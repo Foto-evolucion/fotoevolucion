@@ -24,9 +24,16 @@ export default function Ubicacion({ compacto = false }) {
     ? `${direccion.calle}, ${direccion.localidad}, ${direccion.provincia}, ${direccion.pais}`
     : `${direccion.localidad}, ${direccion.provincia}, ${direccion.pais}`;
 
+  /* Con coordenadas el mapa apunta a la puerta; sin ellas, cae al
+     nombre de la localidad. */
+  const punto =
+    direccion.lat && direccion.lng
+      ? `${direccion.lat},${direccion.lng}`
+      : consulta;
+
   const mapa = `https://www.google.com/maps?q=${encodeURIComponent(
-    consulta
-  )}&output=embed`;
+    punto
+  )}&z=17&output=embed`;
 
   return (
     <section className={`contenedor ${estilos.seccion}`}>

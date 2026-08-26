@@ -27,6 +27,10 @@ export const site = {
     provincia: "Buenos Aires",
     pais: "Argentina",
     codigoPostal: "B1712CDT",
+    /* Coordenadas exactas del local, tomadas de la ficha de Google.
+       Centran el mapa en la puerta y no en el centro del barrio. */
+    lat: -34.6494384,
+    lng: -58.6528533,
     /** Dato de accesibilidad: se comunica en Contacto y junto al mapa. */
     accesibilidad: "El instituto está en un primer piso, con acceso por escalera.",
   },
@@ -48,8 +52,9 @@ export const site = {
     youtube: "",
   },
 
-  /** PENDIENTE_CLIENTE: enlace a la ficha de Google Business. */
-  fichaGoogle: "",
+  /** Ficha de Google Business. El enlace vive en content/reviews.js. */
+  fichaGoogle:
+    "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6494384,-58.6528533,17z/data=!4m7!3m6!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533!9m1!1b1",
 };
 
 /**

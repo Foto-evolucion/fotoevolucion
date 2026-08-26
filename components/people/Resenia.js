@@ -1,9 +1,19 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { IconoEstrella } from "@/components/ui/Iconos";
 import { tonoAvatar, inicialesAutor, fechaLegible } from "@/content/reviews";
 import estilos from "./Resenia.module.css";
 
 /**
  * Una reseña de Google.
+ *
+ * El texto se recorta a seis líneas y se expande con "Leer más". El botón
+ * solo aparece si el texto realmente se está cortando, cosa que se mide
+ * después de pintar: una reseña de dos renglones no muestra un botón que
+ * no haría nada.
+ *
+ * Se conservan los saltos de línea y los emojis originales.
  *
  * Sobre la foto de perfil del autor: no se muestra, y es a propósito.
  *
@@ -14,12 +24,30 @@ import estilos from "./Resenia.module.css";
  *
  * En su lugar va la inicial sobre un color derivado del nombre —siempre
  * el mismo para la misma persona—, que es exactamente lo que hace Google
- * cuando alguien no tiene foto de perfil, y lo que hacen Gmail o Slack.
- * Se ve prolijo, es consistente y no depende de nadie.
+ * cuando alguien no tiene foto de perfil.
  */
 export default function Resenia({ resenia }) {
   const tono = tonoAvatar(resenia.autor);
   const fecha = fechaLegible(resenia.fecha);
+
+  const textoRef = useRef(null);
+  const [seCorta, setSeCorta] = useState(false);
+  const [abierta, setAbierta] = useState(false);
+
+  useEffect(() => {
+    const nodo = textoRef.current;
+    if (!nodo) return;
+
+    const medir = () => {
+      // Con el recorte aplicado, si el contenido no entra, sobresale.
+      setSeCorta(nodo.scrollHeight > nodo.clientHeight + 2);
+    };
+
+    medir();
+    const observador = new ResizeObserver(medir);
+    observador.observe(nodo);
+    return () => observador.disconnect();
+  }, [resenia.texto]);
 
   return (
     <article className={estilos.tarjeta}>
@@ -52,7 +80,22 @@ export default function Resenia({ resenia }) {
         ))}
       </span>
 
-      <blockquote className={estilos.texto}>{resenia.texto}</blockquote>
+      <blockquote
+        ref={textoRef}
+        className={`${estilos.texto} ${abierta ? estilos.abierta : ""}`}
+      >
+        {resenia.texto}
+      </blockquote>
+
+      {seCorta && (
+        <button
+          type="button"
+          className={estilos.leerMas}
+          onClick={() => setAbierta((previo) => !previo)}
+        >
+          {abierta ? "Leer menos" : "Leer más"}
+        </button>
+      )}
     </article>
   );
 }

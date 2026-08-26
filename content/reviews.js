@@ -1,72 +1,78 @@
 /**
  * Reseñas de Google.
  *
- * ─────────────────────────────────────────────────────────────────
- *  HAY DOS LISTAS: las reales y las de boceto.
- *
- *  `reseñas`        → vacío. Acá van las definitivas, aprobadas por la
- *                     escuela. Es lo único que debería salir publicado.
- *
- *  `reseñasBoceto`  → transcripción provisoria de tres opiniones, hecha
- *                     desde una captura del sitio actual, solo para poder
- *                     ver cómo queda el carrusel. NO están validadas.
- *
- *  El interruptor de abajo decide cuál se usa. Antes de publicar hay que
- *  cargar las reales y ponerlo en false.
- * ─────────────────────────────────────────────────────────────────
- *
- * Las reseñas se transcriben literalmente, sin corregir ortografía ni
- * acortar. No se inventa ninguna: el testimonio de "Martín López" que
- * traía el boceto de la Home era ficticio y no se migró.
+ * Transcritas literalmente desde la ficha de Google Business: no se
+ * corrige ortografía, no se acortan y se conservan los emojis y los
+ * saltos de línea tal como los escribió cada persona. Editarlas sería
+ * falsificar un testimonio.
  *
  * Se eligió transcribir en vez de consumir la Places API porque esta
  * devuelve como máximo cinco reseñas, no permite elegir cuáles, requiere
  * una key facturable y consume cuota en cada carga.
- */
-
-/**
- * Poner en false cuando estén cargadas las reseñas definitivas.
- * Mientras esté en true, el carrusel muestra un aviso de vista previa.
- */
-export const USAR_BOCETO = true;
-
-/**
- * Reseñas definitivas.
  *
- * Formato de cada una:
+ * Las fotos de perfil de los autores no se republican: son imágenes
+ * personales alojadas en servidores de Google. Ver components/people/Resenia.js.
+ */
+
+/**
+ * Interruptor de vista previa.
+ * En false se publican las reseñas reales del array `reseñas`.
+ */
+export const USAR_BOCETO = false;
+
+/**
+ * Formato de cada reseña:
  * {
  *   autor: "Nombre tal como figura en Google",
  *   puntuacion: 5,
  *   texto: "Transcripción literal, sin editar.",
- *   fecha: "2023-02-06",   // ISO, para poder ordenarlas
+ *   fecha: "2025-03-10",   // ISO. Opcional: si falta, no se muestra.
  * }
  */
-export const reseñas = [];
+export const reseñas = [
+  {
+    autor: "Sonia Veronica Kucharczuk",
+    puntuacion: 5,
+    texto: `Foto Evolución fue mucho más que una escuela para mí. Durante dos años encontré un espacio de aprendizaje y crecimiento.
+Los profesores, unos genios, transmiten su pasión por la fotografía acompañando constantemente y brindando motivación en cada clase y en cada práctica.
+Destaco la calidad humana, la dedicación y el profesionalismo.
+Me llevo conocimientos, mucho más de lo que pensaba, y también personas excelentes.
+Agradecida por todo lo aprendido y por haber sido parte de esta escuela. Sin dudas, un lugar que me marcó y que recomiendo.
+Gracias miles foto evolución! 🫶`,
+  },
+  {
+    autor: "Klaas Jan Sant",
+    puntuacion: 5,
+    texto: `Dos años, aprendiendo a full el mundo maravilloso de fotografia! El curso forma un muy buen balance entre la teoría (el porque), la practica (el como hacer) de cada tema de fotografia y los ejercicios / tareas que tenes que hacer afuera de la escuela.
+Los profesores son unos genios que, con su amplia experiencia, dan ejemplos para facilitar la toma de fotos en cualquier tema (muchos Tips & Tricks alucinantes).
+La verdad es que volaron estos dos años y recontra valio la pena la inversion! Muy recomendable!`,
+  },
+  {
+    autor: "Naty Alarcón",
+    puntuacion: 5,
+    texto: `Mi experiencia en foto evolución fue hermosa, desde que decidí aprender fotografía sabia que era el lugar correcto.
+Pablo y omar (los profes) siempre muy respetuosos, dispuestos a explicarnos y la mejor onda.
+Las prácticas siempre interesantes que no me daban ganas de faltar nunca.
+Por lejos la mejor escuela de zona oeste 😊 foto evolución gracias por este hermoso camino recorrido junto a ustedes🤗`,
+  },
+  {
+    autor: "Aldana Albamonte",
+    puntuacion: 5,
+    texto: `Cada paso dejó huella.
+Esta escuela fue aprendizaje, errores, crecimiento y mucha humanidad.
+Me llevo herramientas, pero sobre todo personas, miradas amorosas y un espacio donde aprender fue también sentirse acompañado. Gracias 🙏🏻 por estos dos años 🫶🏻✨🌸
+Abrazo a todo el equipo.
+Súper recomendables`,
+  },
+];
 
-/**
- * PROVISORIAS — no publicar.
- * Transcritas de una captura del sitio actual para probar el diseño.
- */
+/** Contenido de ejemplo, solo para probar el diseño. No publicar. */
 export const reseñasBoceto = [
   {
     autor: "Nombre Apellido",
     puntuacion: 5,
     texto:
-      "Texto de ejemplo para ver cómo se acomoda una reseña de largo medio dentro de la tarjeta, con dos o tres renglones de contenido.",
-    fecha: "2025-03-10",
-  },
-  {
-    autor: "Otra Persona",
-    puntuacion: 5,
-    texto: "Reseña corta, para ver el contraste de alturas en el carrusel.",
-    fecha: "2025-01-22",
-  },
-  {
-    autor: "Tercer Ejemplo",
-    puntuacion: 4,
-    texto:
-      "Reseña más larga, para comprobar que la tarjeta crece sin romper la grilla y que el texto sigue siendo cómodo de leer cuando alguien se explaya bastante sobre su experiencia en la escuela.",
-    fecha: "2024-11-05",
+      "Texto de ejemplo para ver cómo se acomoda una reseña de largo medio dentro de la tarjeta.",
   },
 ];
 
@@ -75,13 +81,14 @@ export const reseñasVisibles = USAR_BOCETO ? reseñasBoceto : reseñas;
 
 export const hayReseñas = reseñasVisibles.length > 0;
 
-/** Datos de la ficha de Google Business, provistos por la escuela. */
+/** Datos de la ficha de Google Business. */
 export const resumenGoogle = {
   puntuacion: 4.9,
   cantidad: 153,
-  /* PENDIENTE_CLIENTE: enlace directo a la ficha, para que desde el sitio
-     se pueda ir a leer todas las opiniones. */
-  url: "",
+  /* Link a la pestaña de opiniones. Se le quitaron los parámetros de
+     sesión (`entry` y `g_ep`) que trae Google al copiar desde el
+     navegador: son efímeros y caducan. */
+  url: "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6494384,-58.6528533,17z/data=!4m7!3m6!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533!9m1!1b1",
 };
 
 export const hayResumen =
@@ -118,7 +125,7 @@ export function inicialesAutor(nombre) {
     .toUpperCase();
 }
 
-/** "marzo de 2025" a partir del ISO. */
+/** "marzo de 2025" a partir del ISO. Devuelve null si no hay fecha. */
 export function fechaLegible(iso) {
   if (!iso) return null;
   return new Date(`${iso}T12:00:00`).toLocaleDateString("es-AR", {
