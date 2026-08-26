@@ -158,8 +158,9 @@
   background-color: var(--blanco);
 }
 
-/* En desktop la navegación completa está en la barra: el menú sobra. */
-@media (min-width: 64rem) {
+/* En desktop la navegación completa está en la barra: el menú sobra.
+   El corte acompaña al de Navbar.module.css. */
+@media (min-width: 72rem) {
   .disparador,
   .capa,
   .panel {

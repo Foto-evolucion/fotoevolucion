@@ -68,36 +68,67 @@
   );
 }
 
-/* ---------- Indicadores ---------- */
+/* ---------- Indicadores ----------
+
+  Van en una columna sobre el borde derecho, centrados verticalmente.
+
+  Antes estaban abajo, y ahí chocaban con el bloque de 4,9 estrellas del
+  hero: se superponían y quedaban tapados. Centrados a la derecha no
+  compiten con nada — el texto vive abajo a la izquierda y el botón
+  flotante de WhatsApp, abajo a la derecha.
+
+  El z-index los pone por encima del texto del hero, que ocupa todo el
+  ancho del contenedor y si no les comería los clics.
+*/
 
 .indicadores {
   position: absolute;
   right: var(--margen);
-  bottom: calc(var(--seccion) + var(--e-4));
-  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
   display: flex;
+  flex-direction: column;
   gap: var(--e-3);
-  padding: var(--e-3);
 }
 
+
+
+/*
+  El punto visible mide 10px, pero el botón real mide 44 para que sea
+  cómodo de tocar en un celular. El área extra es transparente.
+*/
 .punto {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: none;
+}
+
+.punto::after {
+  content: "";
+  display: block;
   width: 10px;
   height: 10px;
-  padding: 0;
   border-radius: var(--radio-pleno);
-  background-color: rgba(232, 236, 238, 0.4);
+  background-color: rgba(232, 236, 238, 0.45);
+  box-shadow: 0 1px 3px rgba(38, 43, 48, 0.4);
   transition:
     background-color var(--vel) var(--curva),
-    width var(--vel) var(--curva);
+    height var(--vel) var(--curva);
 }
 
-.punto:hover {
-  background-color: rgba(232, 236, 238, 0.75);
+.punto:hover::after {
+  background-color: rgba(232, 236, 238, 0.8);
 }
 
 /* El activo se alarga: la posición se lee sin depender del color. */
-.puntoActivo {
-  width: 30px;
+.puntoActivo::after {
+  height: 30px;
   background-color: var(--celeste);
 }
 
@@ -107,12 +138,9 @@
   }
 }
 
-/* En pantallas chicas los indicadores compiten con el botón flotante
-   de WhatsApp, así que se corren a la izquierda. */
 @media (max-width: 48rem) {
   .indicadores {
-    right: auto;
-    left: var(--margen);
-    bottom: var(--e-5);
+    right: calc(var(--margen) / 2);
+    gap: var(--e-2);
   }
 }

@@ -48,7 +48,8 @@ export const site = {
   redes: {
     instagram: "https://www.instagram.com/fotoevolucion/",
     facebook: "https://www.facebook.com/Fotoevolucion",
-    // PENDIENTE_CLIENTE: confirmar si tienen canal de YouTube.
+    /* No tienen canal de YouTube. Si algún día abren uno, con cargar la
+       URL acá aparece el ícono, que ya está hecho. */
     youtube: "",
   },
 

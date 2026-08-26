@@ -31,7 +31,8 @@
 .barra {
   display: flex;
   align-items: center;
-  gap: var(--e-5);
+  gap: var(--e-4);
+  min-width: 0;
   /* Con la barra en píldora el radio ronda los 30px, así que el
      contenido necesita más aire lateral para no tocar la curva. */
   padding: var(--e-3) var(--e-4) var(--e-3) var(--e-6);
@@ -139,13 +140,25 @@
   }
 }
 
-/* ---------- Desktop: aparece la navegación completa ---------- */
-@media (min-width: 64rem) {
+/*
+  Desktop: aparece la navegación completa.
+
+  El corte va en 72rem (1152px) y no en 64rem (1024px), que era el valor
+  anterior. La barra completa —logo, ocho enlaces y el CTA— necesita unos
+  990px, y a 1024px de ventana el contenedor deja 944px: se desbordaba
+  justo en el ancho donde se activaba. Entre 1024 y 1152 se sigue usando
+  el menú hamburguesa, que ahí entra cómodo.
+*/
+@media (min-width: 72rem) {
   .enlaces {
     display: flex;
   }
 
   .acciones {
     margin-inline-start: 0;
+  }
+
+  .barra {
+    gap: var(--e-5);
   }
 }

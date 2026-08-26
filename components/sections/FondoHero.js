@@ -26,6 +26,12 @@ import estilos from "./FondoHero.module.css";
  *
  * - Con `prefers-reduced-motion` no rota: se queda en la primera imagen.
  *   Los indicadores siguen funcionando para cambiarla a mano.
+ *
+ * - Los indicadores se renderizan FUERA del div de fondo. Ese div tiene
+ *   z-index 0 y crea un contexto de apilamiento propio, así que el bloque
+ *   de texto del hero —que tiene z-index 1 y ocupa todo el ancho— quedaba
+ *   por encima de ellos y se comía los clics. Como hermanos, con un
+ *   z-index mayor, quedan realmente arriba.
  */
 export default function FondoHero({ fotos, segundos = 6 }) {
   const disponibles = fotos.filter((foto) => foto.src);
@@ -80,30 +86,32 @@ export default function FondoHero({ fotos, segundos = 6 }) {
   }
 
   return (
-    <div className={estilos.fondo}>
-      {/* Decorativo: el contenido lo aporta el titular, no la foto.
-          Por eso alt vacío y aria-hidden en todo el bloque. */}
-      <div className={estilos.capas} aria-hidden="true">
-        {disponibles.map((foto, indice) => (
-          <div
-            key={foto.clave}
-            className={`${estilos.capa} ${indice === activa ? estilos.activa : ""}`}
-          >
-            <Image
-              src={foto.src}
-              alt=""
-              fill
-              quality={82}
-              sizes="100vw"
-              priority={indice === 0}
-              loading={indice === 0 ? undefined : "lazy"}
-              className={estilos.imagen}
-            />
-          </div>
-        ))}
-      </div>
+    <>
+      <div className={estilos.fondo}>
+        {/* Decorativo: el contenido lo aporta el titular, no la foto.
+            Por eso alt vacío y aria-hidden en todo el bloque. */}
+        <div className={estilos.capas} aria-hidden="true">
+          {disponibles.map((foto, indice) => (
+            <div
+              key={foto.clave}
+              className={`${estilos.capa} ${indice === activa ? estilos.activa : ""}`}
+            >
+              <Image
+                src={foto.src}
+                alt=""
+                fill
+                quality={82}
+                sizes="100vw"
+                priority={indice === 0}
+                loading={indice === 0 ? undefined : "lazy"}
+                className={estilos.imagen}
+              />
+            </div>
+          ))}
+        </div>
 
-      <div className={estilos.velo} aria-hidden="true" />
+        <div className={estilos.velo} aria-hidden="true" />
+      </div>
 
       {rota && (
         <div
@@ -123,6 +131,6 @@ export default function FondoHero({ fotos, segundos = 6 }) {
           ))}
         </div>
       )}
-    </div>
+    </>
   );
 }
