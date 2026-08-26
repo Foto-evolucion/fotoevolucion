@@ -50,11 +50,30 @@
 }
 
 .pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-4);
   margin-top: var(--e-4);
+}
+
+.trayectoria {
   font-weight: var(--peso-bold);
   font-size: var(--t-etiqueta);
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
   color: var(--blanco);
   opacity: 0.7;
+}
+
+/* Sobre la foto del hero, la calificación necesita su propio fondo. */
+.pie > :global(p),
+.pie > :global(a) {
+  background-color: rgba(38, 43, 48, 0.55);
+  border-color: rgba(232, 236, 238, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.pie :global(strong) {
+  color: var(--blanco);
 }

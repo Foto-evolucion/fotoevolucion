@@ -1,0 +1,106 @@
+.persona {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+}
+
+.marco {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radio-grande);
+  background-color: var(--fondo-alt);
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transform: scale(1.04);
+  transition:
+    filter var(--vel-lenta) var(--curva),
+    transform var(--vel-lenta) var(--curva);
+}
+
+.persona:hover .imagen {
+  filter: grayscale(0);
+  transform: scale(1);
+}
+
+/* Placeholder con iniciales: se ve terminado, no roto. */
+.iniciales {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: var(--negro);
+  color: var(--celeste);
+}
+
+.iniciales span {
+  font-weight: var(--peso-black);
+  font-size: clamp(2rem, 1rem + 4vw, 3.25rem);
+  letter-spacing: var(--track-titulo);
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.nombre {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.especialidad {
+  font-size: var(--t-menor);
+  font-weight: var(--peso-bold);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.bio {
+  font-size: var(--t-chico);
+  color: var(--texto-suave);
+}
+
+.enlace {
+  margin-top: var(--e-1);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  transition: color var(--vel-rapida) var(--curva);
+}
+
+.persona:hover .enlace {
+  color: var(--celeste);
+}
+
+/* La ficha del director ocupa más lugar en desktop. */
+@media (min-width: 64rem) {
+  .destacada {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--e-6);
+  }
+
+  .destacada .marco {
+    flex: 0 0 46%;
+    aspect-ratio: 4 / 5;
+  }
+
+  .destacada .nombre {
+    font-size: var(--t-h2);
+    font-weight: var(--peso-black);
+  }
+}

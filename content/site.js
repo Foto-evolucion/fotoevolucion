@@ -21,13 +21,12 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITIO || "https://www.fotoevolucion.com.ar",
 
   direccion: {
-    // PENDIENTE_CLIENTE: calle, altura y código postal
-    calle: "PENDIENTE_CLIENTE",
+    calle: "Gdor. Inocencio Arias 3148",
     localidad: "Castelar",
     partido: "Morón",
     provincia: "Buenos Aires",
     pais: "Argentina",
-    codigoPostal: "PENDIENTE_CLIENTE",
+    codigoPostal: "B1712CDT",
     /** Dato de accesibilidad: se comunica en Contacto y junto al mapa. */
     accesibilidad: "El instituto está en un primer piso, con acceso por escalera.",
   },
@@ -43,8 +42,8 @@ export const site = {
   },
 
   redes: {
-    // PENDIENTE_CLIENTE: URLs reales de cada perfil
-    instagram: "",
+    instagram: "https://www.instagram.com/fotoevolucion/",
+    // PENDIENTE_CLIENTE: confirmar si tienen Facebook y YouTube
     facebook: "",
     youtube: "",
   },

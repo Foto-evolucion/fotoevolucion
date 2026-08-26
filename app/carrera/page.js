@@ -5,6 +5,8 @@ import TituloSeccion from "@/components/ui/TituloSeccion";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import { cursos, carrera, valorPublicable } from "@/content/courses";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
+import DatosEstructurados from "@/components/DatosEstructurados";
+import { carreraCompleta } from "@/lib/structured-data";
 import estilos from "./carrera.module.css";
 
 export const metadata = {
@@ -17,6 +19,8 @@ export const metadata = {
 export default function PaginaCarrera() {
   return (
     <>
+      <DatosEstructurados datos={carreraCompleta()} />
+
       <section className={`contenedor ${estilos.hero}`}>
         <div className={estilos.heroTexto}>
           <p className={estilos.meta}>

@@ -14,6 +14,8 @@ import { miniGalerias } from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import { site } from "@/content/site";
+import DatosEstructurados from "@/components/DatosEstructurados";
+import { curso as cursoJsonLd, migas } from "@/lib/structured-data";
 import estilos from "./curso.module.css";
 
 /** Genera las páginas de curso en el build: se sirven como estáticas. */
@@ -55,6 +57,15 @@ export default async function PaginaCurso({ params }) {
 
   return (
     <>
+      <DatosEstructurados datos={cursoJsonLd(curso)} />
+      <DatosEstructurados
+        datos={migas([
+          { nombre: "Inicio", href: "/" },
+          { nombre: "Cursos", href: "/cursos" },
+          { nombre: curso.nombre, href: `/cursos/${curso.slug}` },
+        ])}
+      />
+
       {/* ---------- Hero ---------- */}
       <section className={`contenedor ${estilos.hero}`}>
         <div className={estilos.heroTexto}>

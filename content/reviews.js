@@ -24,11 +24,16 @@
  */
 export const reseñas = [];
 
-/** PENDIENTE_CLIENTE: puntuación media y cantidad total de la ficha. */
+/** Datos de la ficha de Google Business, provistos por la escuela. */
 export const resumenGoogle = {
-  puntuacion: null,
-  cantidad: null,
+  puntuacion: 4.9,
+  cantidad: 153,
+  /* PENDIENTE_CLIENTE: enlace directo a la ficha, para que desde el sitio
+     se pueda ir a leer todas las opiniones. */
   url: "",
 };
+
+export const hayResumen =
+  resumenGoogle.puntuacion !== null && resumenGoogle.cantidad !== null;
 
 export const hayReseñas = reseñas.length > 0;

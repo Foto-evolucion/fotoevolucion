@@ -3,6 +3,7 @@ import FondoHero from "./FondoHero";
 import { heroHome, SEGUNDOS_HERO, imagen } from "@/content/imagenes";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import { aniosTrayectoria } from "@/content/site";
+import Calificacion from "@/components/people/Calificacion";
 import estilos from "./HeroHome.module.css";
 
 /**
@@ -52,9 +53,12 @@ export default function HeroHome() {
           </Boton>
         </div>
 
-        <p className={estilos.pie}>
-          {aniosTrayectoria()} años formando fotógrafos en la zona oeste
-        </p>
+        <div className={estilos.pie}>
+          <span className={estilos.trayectoria}>
+            {aniosTrayectoria()} años formando fotógrafos en la zona oeste
+          </span>
+          <Calificacion compacto />
+        </div>
       </div>
     </section>
   );

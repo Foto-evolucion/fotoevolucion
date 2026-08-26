@@ -17,6 +17,7 @@
  *   cursos/     formaciones y mini galerías de cada curso
  *   instituto/  estudio, archivo histórico y equipamiento
  *   director/   retrato y obra de Omar Perera
+ *   staff/      retratos del equipo docente
  *   galeria/    trabajos de alumnos
  *
  * Las 40 imágenes de los bocetos no se migraron: eran generadas por IA
@@ -228,6 +229,31 @@ for (const [curso, claves] of Object.entries(miniGalerias)) {
       }. ${forma.ancho === 1600 ? "Apaisada 16:9" : "Cuadrada 1:1"}.`,
     };
   });
+}
+
+/**
+ * Retratos del equipo. Las claves salen de content/personas.js.
+ * Todos verticales 3:4, para que la grilla quede pareja.
+ */
+export const staffClaves = [
+  "staffOmarPerera",
+  "staffPabloBrusco",
+  "staffSoledadPucciarelli",
+  "staffCesarLlull",
+  "staffPaulaOlivieri",
+  "staffManuelPerera",
+  "staffNicolasCordoba",
+];
+
+for (const clave of staffClaves) {
+  imagenes[clave] = {
+    carpeta: "staff",
+    archivo: null,
+    ancho: 900,
+    alto: 1200,
+    alt: "Integrante del equipo de Foto Evolución",
+    nota: "Retrato del equipo. Vertical 3:4, criterio visual homogéneo.",
+  };
 }
 
 /**

@@ -1,0 +1,57 @@
+.bloque {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-4);
+  padding: var(--e-3) var(--e-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pleno);
+  transition: border-color var(--vel-rapida) var(--curva);
+}
+
+a.bloque:hover {
+  border-color: var(--celeste);
+}
+
+.estrellas {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.llena {
+  color: var(--celeste);
+}
+
+.vacia {
+  color: var(--linea);
+}
+
+.datos {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--e-2);
+}
+
+.puntuacion {
+  font-weight: var(--peso-black);
+  font-size: var(--t-h3);
+  line-height: 1;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.cantidad {
+  font-size: var(--t-menor);
+  font-weight: var(--peso-bold);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.compacto {
+  padding: var(--e-2) var(--e-4);
+  gap: var(--e-3);
+}
+
+.compacto .puntuacion {
+  font-size: var(--t-cuerpo);
+}

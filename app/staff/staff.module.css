@@ -1,108 +1,37 @@
 .hero {
-  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--e-8);
+  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--e-7);
 }
 
 .seccion {
-  padding-block: var(--e-8) var(--seccion);
+  padding-block: var(--e-7);
+}
+
+.grupoTitulo {
+  padding-bottom: var(--e-4);
+  margin-bottom: var(--e-7);
+  border-bottom: 1px solid var(--linea);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
 }
 
 .grilla {
   display: grid;
-  gap: var(--e-7);
-  grid-template-columns: 1fr;
-  margin: 0;
-  align-items: start;
-}
-
-.persona {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-3);
-}
-
-.nombre {
-  margin-top: var(--e-3);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
-  letter-spacing: var(--track-titulo);
-  text-transform: uppercase;
-}
-
-.nombreGrande {
-  font-weight: var(--peso-black);
-  font-size: var(--t-h2);
-  letter-spacing: var(--track-titulo);
-  text-transform: uppercase;
-}
-
-.especialidad {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-}
-
-.bio {
-  font-size: var(--t-chico);
-  color: var(--texto-suave);
-  max-width: 48ch;
-}
-
-.rol {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-}
-
-.enlace {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-}
-
-.enlace:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.soloDirector {
-  display: grid;
-  gap: var(--e-7);
-  grid-template-columns: 1fr;
-  align-items: center;
-}
-
-.soloDirectorTexto {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--e-4);
+  gap: var(--e-6);
+  grid-template-columns: repeat(2, 1fr);
 }
 
 @media (min-width: 48rem) {
   .grilla {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--e-7);
   }
 }
 
 @media (min-width: 64rem) {
   .grilla {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--e-8);
-  }
-
-  /* Desfase del boceto: el del medio baja. */
-  .persona:nth-child(3n + 2) {
-    margin-top: var(--e-9);
-  }
-
-  .soloDirector {
-    grid-template-columns: 5fr 7fr;
-    gap: var(--e-8);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
