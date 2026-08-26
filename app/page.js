@@ -12,7 +12,7 @@ import Reveal from "@/components/ui/Reveal";
 import { cursos, carrera, valorPublicable } from "@/content/courses";
 import { galeria } from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
-import { director } from "@/content/personas";
+import { director, ctaDirector } from "@/content/personas";
 import CarruselResenias from "@/components/people/CarruselResenias";
 import { reseñasVisibles, hayReseñas } from "@/content/reviews";
 import { aniosTrayectoria, site } from "@/content/site";
@@ -126,7 +126,7 @@ export default function Home() {
               </p>
             ))}
             <Boton href="/director" variante="contorno">
-              Conocé su trayectoria
+              {ctaDirector}
             </Boton>
           </Reveal>
 

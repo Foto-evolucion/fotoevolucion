@@ -11,6 +11,21 @@
   transform: translateX(-50%);
   z-index: var(--z-nav);
   width: min(calc(100% - var(--margen) * 2), var(--ancho));
+  transition:
+    opacity var(--vel) var(--curva),
+    transform var(--vel) var(--curva),
+    visibility var(--vel) var(--curva);
+}
+
+/*
+  Con el menú abierto la barra se aparta. Si se queda, la capa oscura la
+  cubre a medias y la píldora blanca se ve gris y sucia detrás del panel.
+*/
+.oculto {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-0.75rem);
+  pointer-events: none;
 }
 
 .barra {

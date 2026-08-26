@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { imagen } from "@/content/imagenes";
-import { IconoCamara } from "./Iconos";
+import Placeholder from "./Placeholder";
 import estilos from "./Figura.module.css";
 
 /**
@@ -37,14 +37,13 @@ export default function Figura({
   if (foto.pendiente) {
     return (
       <div className={clases} style={{ aspectRatio: proporcion }}>
-        <div className={estilos.pendiente}>
-          <IconoCamara />
-          <span className={estilos.clave}>{foto.clave}</span>
-          <span className={estilos.nota}>{foto.nota}</span>
-          <span className={estilos.medida}>
-            {foto.ancho}×{foto.alto}
-          </span>
-        </div>
+        <Placeholder
+          descripcion={foto.alt}
+          clave={foto.clave}
+          ancho={foto.ancho}
+          alto={foto.alto}
+          nota={foto.nota}
+        />
       </div>
     );
   }

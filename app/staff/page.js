@@ -35,7 +35,16 @@ export default function PaginaStaff() {
 
             <div className={estilos.grilla}>
               {personas.map((persona, indice) => (
-                <Reveal key={persona.nombre} demora={indice * 70}>
+                <Reveal
+                  key={persona.nombre}
+                  demora={indice * 70}
+                  /* La clase va acá y no en Persona: el elemento de la
+                     grilla es este Reveal, así que grid-column tiene que
+                     aplicarse sobre él para que ocupe dos columnas. */
+                  className={
+                    grupo.clave === "direccion" ? estilos.destacado : ""
+                  }
+                >
                   <Persona
                     persona={persona}
                     destacada={grupo.clave === "direccion"}

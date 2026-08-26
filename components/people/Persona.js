@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { imagen } from "@/content/imagenes";
-import { iniciales } from "@/content/personas";
+import { iniciales, ctaDirector } from "@/content/personas";
 import estilos from "./Persona.module.css";
 
 /**
@@ -40,7 +40,7 @@ export default function Persona({ persona, destacada = false }) {
         <p className={estilos.especialidad}>{persona.especialidad}</p>
         {persona.bio && <p className={estilos.bio}>{persona.bio}</p>}
         {persona.enlace && (
-          <span className={estilos.enlace}>Ver trayectoria →</span>
+          <span className={estilos.enlace}>{ctaDirector} →</span>
         )}
       </div>
     </>

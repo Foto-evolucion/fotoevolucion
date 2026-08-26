@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { navegacion, esRutaActiva } from "@/content/navigation";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
@@ -15,15 +15,14 @@ import estilos from "./MenuMobile.module.css";
  * atrapado dentro del panel, cierre con Escape, bloqueo del scroll de
  * fondo y devolución del foco al botón que lo abrió.
  */
-export default function MenuMobile({ ruta }) {
-  const [abierto, setAbierto] = useState(false);
+export default function MenuMobile({ ruta, abierto, setAbierto }) {
   const panelRef = useRef(null);
   const botonRef = useRef(null);
 
   // Se cierra solo al navegar a otra ruta.
   useEffect(() => {
     setAbierto(false);
-  }, [ruta]);
+  }, [ruta, setAbierto]);
 
   useEffect(() => {
     if (!abierto) return;
@@ -73,7 +72,7 @@ export default function MenuMobile({ ruta }) {
       document.body.style.paddingRight = paddingPrevio;
       botonRef.current?.focus();
     };
-  }, [abierto]);
+  }, [abierto, setAbierto]);
 
   return (
     <>
@@ -95,6 +94,8 @@ export default function MenuMobile({ ruta }) {
         aria-hidden="true"
       />
 
+      {/* Con el panel cerrado, `inert` lo saca del foco y de los lectores
+          de pantalla. En React 19 es un booleano real, no una cadena. */}
       <div
         id="menu-mobile"
         ref={panelRef}
@@ -102,7 +103,7 @@ export default function MenuMobile({ ruta }) {
         role="dialog"
         aria-modal="true"
         aria-label="Navegación"
-        inert={abierto ? undefined : ""}
+        inert={!abierto}
       >
         <div className={estilos.cabecera}>
           <span className={estilos.titulo}>Navegación</span>

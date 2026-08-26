@@ -18,6 +18,10 @@ export default function Reveal({
   demora = 0,
   as: Etiqueta = "div",
   className = "",
+  /* Todo lo demás baja al elemento. Sin esto, atributos como data-*
+     se perdían en silencio: el CSS que dependía de ellos nunca aplicaba
+     y el layout colapsaba sin ningún error visible. */
+  ...props
 }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -51,6 +55,7 @@ export default function Reveal({
       ref={ref}
       className={`${estilos.reveal} ${visible ? estilos.visible : ""} ${className}`}
       style={demora ? { transitionDelay: `${demora}ms` } : undefined}
+      {...props}
     >
       {children}
     </Etiqueta>

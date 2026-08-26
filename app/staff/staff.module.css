@@ -28,6 +28,11 @@
     grid-template-columns: repeat(3, 1fr);
     gap: var(--e-7);
   }
+
+  /* La ficha del director ocupa dos columnas. */
+  .destacado {
+    grid-column: span 2;
+  }
 }
 
 @media (min-width: 64rem) {

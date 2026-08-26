@@ -92,6 +92,18 @@ export const staff = [
 
 export const hayStaff = staff.length > 0;
 
+/**
+ * Mientras la trayectoria de Omar no esté confirmada, su página no tiene
+ * esa sección. Los botones que llevan ahí usan esto para no prometer algo
+ * que la página todavía no muestra: cuando se cargue la trayectoria, el
+ * texto vuelve solo a "Conocé su trayectoria".
+ */
+export const hayTrayectoria = director.trayectoria.length > 0;
+
+export const ctaDirector = hayTrayectoria
+  ? "Conocé su trayectoria"
+  : "Conocé al director";
+
 /** Agrupa el equipo para poder mostrarlo por área. */
 export const grupos = [
   { clave: "direccion", titulo: "Dirección" },

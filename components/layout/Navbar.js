@@ -13,6 +13,11 @@ export default function Navbar() {
   const ruta = usePathname();
   const [scrolleado, setScrolleado] = useState(false);
 
+  /* El estado del menú vive acá y no dentro de MenuMobile porque la barra
+     también necesita saberlo: con el panel abierto se aparta, en vez de
+     quedar debajo de la capa oscura viéndose sucia. */
+  const [menuAbierto, setMenuAbierto] = useState(false);
+
   // La barra pasa a fondo sólido apenas se scrollea, para que el texto
   // siga legible sobre el hero con imagen.
   useEffect(() => {
@@ -23,7 +28,15 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className={`${estilos.header} ${scrolleado ? estilos.compacto : ""}`}>
+    <header
+      className={[
+        estilos.header,
+        scrolleado ? estilos.compacto : "",
+        menuAbierto ? estilos.oculto : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <nav className={estilos.barra} aria-label="Navegación principal">
         <Logo alto={34} />
 
@@ -53,7 +66,11 @@ export default function Navbar() {
           >
             Consultar por WhatsApp
           </a>
-          <MenuMobile ruta={ruta} />
+          <MenuMobile
+            ruta={ruta}
+            abierto={menuAbierto}
+            setAbierto={setMenuAbierto}
+          />
         </div>
       </nav>
     </header>

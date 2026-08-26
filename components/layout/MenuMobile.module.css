@@ -32,7 +32,9 @@
   position: fixed;
   top: 0;
   right: 0;
-  bottom: 0;
+  /* dvh en lugar de bottom:0 — en mobile las barras del navegador
+     aparecen y desaparecen, y con bottom el panel quedaba corto. */
+  height: 100dvh;
   z-index: calc(var(--z-menu) + 1);
   display: flex;
   flex-direction: column;
@@ -47,6 +49,13 @@
     visibility var(--vel) var(--curva);
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* La barra de scroll del panel se ve fea sobre el fondo negro y solo
+     aparece en pantallas muy bajas. */
+  scrollbar-width: none;
+}
+
+.panel::-webkit-scrollbar {
+  display: none;
 }
 
 .panel.visible {

@@ -1,0 +1,102 @@
+/*
+  Hueco de imagen pendiente.
+
+  Va sobre el negro de marca a propósito. La versión anterior usaba el
+  gris claro de las superficies con el nombre en celeste, y eso daba
+  1,93:1 de contraste. Sobre negro, el blanco da 11:1.
+*/
+.hueco {
+  container-type: inline-size;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  text-align: center;
+  background-color: var(--negro);
+  border-radius: inherit;
+}
+
+.icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: var(--radio-pleno);
+  background-color: rgba(71, 174, 233, 0.16);
+  color: var(--celeste);
+}
+
+.descripcion {
+  max-width: 26ch;
+  font-size: var(--t-chico);
+  line-height: 1.4;
+  color: var(--blanco);
+  text-wrap: balance;
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2) var(--e-3);
+}
+
+.clave {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--t-etiqueta);
+  padding: 2px 8px;
+  border-radius: var(--radio-chico);
+  background-color: rgba(232, 236, 238, 0.1);
+  color: var(--celeste);
+}
+
+.medida {
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  color: var(--blanco);
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.nota {
+  font-size: var(--t-etiqueta);
+  font-style: italic;
+  color: var(--blanco);
+  opacity: 0.45;
+  max-width: 30ch;
+}
+
+/*
+  En cajas angostas el texto no entra y se amontona. Se va ocultando por
+  capas, de lo menos a lo más importante, hasta quedar solo el ícono.
+*/
+@container (max-width: 15rem) {
+  .nota,
+  .medida {
+    display: none;
+  }
+}
+
+@container (max-width: 11rem) {
+  .descripcion {
+    display: none;
+  }
+}
+
+@container (max-width: 7rem) {
+  .pie {
+    display: none;
+  }
+
+  .icono {
+    width: 40px;
+    height: 40px;
+  }
+}

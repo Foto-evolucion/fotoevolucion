@@ -88,7 +88,6 @@
 /* La ficha del director ocupa más lugar en desktop. */
 @media (min-width: 64rem) {
   .destacada {
-    grid-column: span 2;
     flex-direction: row;
     align-items: center;
     gap: var(--e-6);
