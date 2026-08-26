@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { navegacion, esRutaActiva } from "@/content/navigation";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
@@ -11,6 +12,15 @@ import estilos from "./MenuMobile.module.css";
  * Menú mobile. No existía en ninguno de los bocetos: por debajo de
  * 1024px la navegación simplemente desaparecía.
  *
+ * La capa y el panel se montan con un portal directamente en el <body>,
+ * no donde vive este componente. Es necesario: el botón que lo abre está
+ * dentro del header, y el header se desvanece cuando el menú abre. Un
+ * `opacity: 0` en un elemento se aplica a todo su subárbol y ningún hijo
+ * puede revertirlo, así que el panel se volvía invisible junto con la
+ * barra —abría, no se veía nada, y la página quedaba bloqueada con el
+ * scroll trabado—. Colgando del body, el panel es independiente del
+ * header y de su contexto de apilamiento.
+ *
  * Incluye lo que un panel modal necesita para ser accesible: foco
  * atrapado dentro del panel, cierre con Escape, bloqueo del scroll de
  * fondo y devolución del foco al botón que lo abrió.
@@ -18,6 +28,10 @@ import estilos from "./MenuMobile.module.css";
 export default function MenuMobile({ ruta, abierto, setAbierto }) {
   const panelRef = useRef(null);
   const botonRef = useRef(null);
+
+  /* El portal necesita el DOM, que en el servidor no existe. */
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMontado(true), []);
 
   // Se cierra solo al navegar a otra ruta.
   useEffect(() => {
@@ -48,7 +62,7 @@ export default function MenuMobile({ ruta, abierto, setAbierto }) {
 
       // Ciclo de foco: el tabulador no se escapa del panel.
       const focusables = panelRef.current?.querySelectorAll(
-        'a[href], button:not([disabled])'
+        "a[href], button:not([disabled])"
       );
       if (!focusables?.length) return;
 
@@ -74,20 +88,8 @@ export default function MenuMobile({ ruta, abierto, setAbierto }) {
     };
   }, [abierto, setAbierto]);
 
-  return (
+  const panel = (
     <>
-      <button
-        ref={botonRef}
-        type="button"
-        className={estilos.disparador}
-        onClick={() => setAbierto(true)}
-        aria-expanded={abierto}
-        aria-controls="menu-mobile"
-        aria-label="Abrir menú de navegación"
-      >
-        <IconoMenu />
-      </button>
-
       <div
         className={`${estilos.capa} ${abierto ? estilos.visible : ""}`}
         onClick={() => setAbierto(false)}
@@ -146,6 +148,24 @@ export default function MenuMobile({ ruta, abierto, setAbierto }) {
           Consultar por WhatsApp
         </a>
       </div>
+    </>
+  );
+
+  return (
+    <>
+      <button
+        ref={botonRef}
+        type="button"
+        className={estilos.disparador}
+        onClick={() => setAbierto(true)}
+        aria-expanded={abierto}
+        aria-controls="menu-mobile"
+        aria-label="Abrir menú de navegación"
+      >
+        <IconoMenu />
+      </button>
+
+      {montado && createPortal(panel, document.body)}
     </>
   );
 }

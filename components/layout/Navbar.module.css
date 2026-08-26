@@ -20,6 +20,10 @@
 /*
   Con el menú abierto la barra se aparta. Si se queda, la capa oscura la
   cubre a medias y la píldora blanca se ve gris y sucia detrás del panel.
+
+  Esto solo afecta al header. La capa y el panel del menú se montan en el
+  <body> mediante un portal, así que no heredan esta opacidad: si lo
+  hicieran, el menú se volvería invisible justo al abrirlo.
 */
 .oculto {
   opacity: 0;
