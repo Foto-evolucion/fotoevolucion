@@ -13,28 +13,28 @@
  *
  * `mensaje` es opcional y pisa la etiqueta por defecto del estado.
  * Sirve para textos como "QUEDAN 8 CUPOS" o "APURATE, QUEDAN POCOS".
+ *
+ * Ejemplo de uso del mensaje libre:
+ *   { dia: "Martes", desde: "19:00", hasta: "22:00",
+ *     estado: "pocos-lugares", mensaje: "Quedan 8 cupos" }
  */
 
 export const ETIQUETAS = {
-  disponible: "Disponible",
+  disponible: "Cupos disponibles",
   "pocos-lugares": "Últimos lugares",
   "sin-cupos": "Sin cupos",
 };
 
-/* PENDIENTE_CLIENTE: días y horarios reales de cada curso.
-   Los de abajo vienen del boceto de Curso Inicial. */
 export const horarios = {
+  /* Datos provistos por la escuela. */
   inicial: [
-    { dia: "Lunes", desde: "09:00", hasta: "12:00", estado: "disponible" },
-    { dia: "Lunes", desde: "15:30", hasta: "18:30", estado: "sin-cupos" },
-    {
-      dia: "Lunes",
-      desde: "19:00",
-      hasta: "22:00",
-      estado: "pocos-lugares",
-      mensaje: "",
-    },
+    { dia: "Martes", desde: "09:00", hasta: "12:00", estado: "disponible" },
+    { dia: "Martes", desde: "15:30", hasta: "18:30", estado: "disponible" },
+    { dia: "Martes", desde: "19:00", hasta: "22:00", estado: "disponible" },
   ],
+
+  /* PENDIENTE_CLIENTE: días y horarios del Curso Profesional.
+     Mientras esté vacío, la sección no se muestra en su página. */
   profesional: [],
 };
 

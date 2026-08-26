@@ -85,6 +85,28 @@ export default async function PaginaCurso({ params }) {
           <p className={estilos.subtitulo}>{curso.subtitulo}</p>
           <p className={estilos.descripcion}>{curso.descripcion}</p>
 
+          <dl className={estilos.ficha}>
+            <div>
+              <dt>Duración</dt>
+              <dd>
+                {duracion}
+                {curso.duracionNota && (
+                  <span className={estilos.fichaNota}>
+                    {curso.duracionNota}
+                  </span>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>Cursada</dt>
+              <dd>{curso.cursada}</dd>
+            </div>
+            <div>
+              <dt>Modalidad</dt>
+              <dd>{curso.modalidad}</dd>
+            </div>
+          </dl>
+
           {curso.requisito && (
             <p className={estilos.requisito}>
               <strong>Requisito:</strong> {curso.requisito}

@@ -182,3 +182,46 @@
   color: var(--celeste-hover);
   margin-right: var(--e-2);
 }
+
+/* Ficha de datos del curso: duración, cursada y modalidad de un vistazo. */
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-4);
+  margin: var(--e-3) 0 0;
+  padding: var(--e-5) 0;
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  width: 100%;
+}
+
+.ficha dt {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  margin-bottom: var(--e-1);
+}
+
+.ficha dd {
+  margin: 0;
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chico);
+  color: var(--texto);
+}
+
+.fichaNota {
+  display: block;
+  font-weight: var(--peso-light);
+  font-style: italic;
+  font-size: var(--t-menor);
+  color: var(--texto-suave);
+}
+
+@media (min-width: 40rem) {
+  .ficha {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--e-5);
+  }
+}

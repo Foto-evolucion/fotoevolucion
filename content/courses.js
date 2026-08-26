@@ -17,6 +17,7 @@ export const cursos = [
     subtitulo: "Bases fotográficas y técnicas avanzadas",
     eyebrow: "Nivel inicial",
     duracion: "9 meses",
+    duracionNota: "Programa completo",
     modalidad: "Presencial en Castelar",
     cursada: "Una vez por semana, 3 horas",
     requisito: null,
