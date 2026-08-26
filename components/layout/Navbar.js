@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navegacion, esRutaActiva } from "@/content/navigation";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
+import { IconoWhatsApp } from "@/components/ui/Iconos";
 import Logo from "./Logo";
 import MenuMobile from "./MenuMobile";
 import estilos from "./Navbar.module.css";
@@ -38,7 +39,7 @@ export default function Navbar() {
         .join(" ")}
     >
       <nav className={estilos.barra} aria-label="Navegación principal">
-        <Logo alto={34} />
+        <Logo alto={34} prioritaria />
 
         <ul className={estilos.enlaces}>
           {navegacion.map(({ href, etiqueta }) => {
@@ -58,13 +59,19 @@ export default function Navbar() {
         </ul>
 
         <div className={estilos.acciones}>
+          {/* Dice solo "WhatsApp": el ícono ya explica de qué se trata, y
+              "Consultar por WhatsApp" ocupaba 110px de más en una barra
+              donde el espacio es lo que escasea. El texto completo queda
+              en el hero y en las franjas, donde sí hay lugar. */}
           <a
             className={estilos.cta}
             href={linkWhatsApp(mensajes.general)}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Consultar por WhatsApp"
           >
-            Consultar por WhatsApp
+            <IconoWhatsApp size={17} />
+            <span className={estilos.ctaTexto}>WhatsApp</span>
           </a>
           <MenuMobile
             ruta={ruta}

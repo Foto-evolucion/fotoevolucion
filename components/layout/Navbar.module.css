@@ -54,9 +54,11 @@
 .enlaces {
   display: none;
   align-items: center;
-  gap: clamp(var(--e-3), 1.4vw, var(--e-5));
+  gap: clamp(var(--e-2), 1vw, var(--e-4));
   margin: 0;
   margin-inline-start: auto;
+  /* Puede comprimirse antes que empujar al CTA fuera de la barra. */
+  min-width: 0;
 }
 
 .enlace {
@@ -108,12 +110,16 @@
   align-items: center;
   gap: var(--e-2);
   margin-inline-start: auto;
+  /* El CTA y la hamburguesa conservan su tamaño pase lo que pase. */
+  flex-shrink: 0;
 }
 
 .cta {
   display: none;
   align-items: center;
+  gap: var(--e-2);
   padding: var(--e-3) var(--e-5);
+  flex-shrink: 0;
   background-color: var(--celeste);
   color: var(--negro);
   border-radius: var(--radio-pleno);
@@ -126,6 +132,10 @@
   white-space: nowrap;
   transition: background-color var(--vel-rapida) var(--curva),
     color var(--vel-rapida) var(--curva);
+}
+
+.ctaTexto {
+  white-space: nowrap;
 }
 
 .cta:hover {
@@ -147,22 +157,21 @@
 /*
   Desktop: aparece la navegación completa.
 
-  El corte va en 72rem (1152px) y no en 64rem (1024px), que era el valor
-  anterior. La barra completa —logo, ocho enlaces y el CTA— necesita unos
-  990px, y a 1024px de ventana el contenedor deja 944px: se desbordaba
-  justo en el ancho donde se activaba. Entre 1024 y 1152 se sigue usando
-  el menú hamburguesa, que ahí entra cómodo.
+  El corte estuvo primero en 1024px y después en 1152px, y en los dos
+  casos el CTA se salía de la píldora. Calcular el ancho exacto que
+  necesitan ocho enlaces resultó poco fiable, así que ahora la barra no
+  puede desbordar por construcción: el CTA dice solo "WhatsApp", los
+  enlaces se comprimen antes que empujarlo, y el logo y las acciones
+  tienen flex-shrink 0. El corte queda en 70rem (1120px), donde sobran
+  unos 66px incluso midiendo los textos con holgura.
 */
-@media (min-width: 72rem) {
+@media (min-width: 70rem) {
   .enlaces {
     display: flex;
+    gap: clamp(var(--e-3), 1.2vw, var(--e-5));
   }
 
   .acciones {
     margin-inline-start: 0;
-  }
-
-  .barra {
-    gap: var(--e-5);
   }
 }

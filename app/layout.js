@@ -35,7 +35,13 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es-AR" className={archivo.variable}>
+    /* data-scroll-behavior le avisa a Next que el scroll suave es
+       intencional, para que siga desactivándolo en los cambios de ruta. */
+    <html
+      lang="es-AR"
+      className={archivo.variable}
+      data-scroll-behavior="smooth"
+    >
       <body>
         <a className="saltar" href="#contenido">
           Saltar al contenido

@@ -9,6 +9,9 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    /* A partir de Next 16 hay que declarar las calidades que se usan.
+       82 es el valor del hero; 75 es el que Next aplica por defecto. */
+    qualities: [75, 82],
   },
   async headers() {
     return [

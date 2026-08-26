@@ -160,7 +160,7 @@
 
 /* En desktop la navegación completa está en la barra: el menú sobra.
    El corte acompaña al de Navbar.module.css. */
-@media (min-width: 72rem) {
+@media (min-width: 70rem) {
   .disparador,
   .capa,
   .panel {
