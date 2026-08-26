@@ -13,6 +13,8 @@ import { cursos, carrera, valorPublicable } from "@/content/courses";
 import { galeria } from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
 import { director } from "@/content/personas";
+import CarruselResenias from "@/components/people/CarruselResenias";
+import { reseñasVisibles, hayReseñas } from "@/content/reviews";
 import { aniosTrayectoria, site } from "@/content/site";
 import estilos from "./page.module.css";
 
@@ -166,6 +168,19 @@ export default function Home() {
           ))}
         </ul>
       </section>
+
+      {/* ---------- Reseñas ---------- */}
+      {hayReseñas && (
+        <section className={`contenedor ${estilos.seccion}`}>
+          <TituloSeccion
+            eyebrow="Testimonios"
+            titulo="Lo que dicen nuestros alumnos"
+            bajada="Opiniones reales publicadas en Google por quienes pasaron por nuestras aulas."
+            className={estilos.tituloSuelto}
+          />
+          <CarruselResenias reseñas={reseñasVisibles} />
+        </section>
+      )}
 
       <FranjaCTA />
     </>

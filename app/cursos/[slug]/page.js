@@ -76,12 +76,20 @@ export default async function PaginaCurso({ params }) {
           </nav>
 
           <p className={estilos.meta}>
-            {[duracion, curso.modalidad].filter(Boolean).join(" · ")}
+            {[duracion, curso.cursada, curso.modalidad]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
 
           <h1 className={estilos.titulo}>{curso.nombre}</h1>
           <p className={estilos.subtitulo}>{curso.subtitulo}</p>
           <p className={estilos.descripcion}>{curso.descripcion}</p>
+
+          {curso.requisito && (
+            <p className={estilos.requisito}>
+              <strong>Requisito:</strong> {curso.requisito}
+            </p>
+          )}
 
           <div className={estilos.acciones}>
             <Boton

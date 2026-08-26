@@ -1,0 +1,70 @@
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  height: 100%;
+  padding: var(--e-6);
+  background-color: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radio-pleno);
+  font-weight: var(--peso-black);
+  font-size: var(--t-menor);
+  letter-spacing: 0.02em;
+}
+
+.identidad {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.autor {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chico);
+  color: var(--texto);
+}
+
+.fecha {
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.estrellas {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.llena {
+  color: var(--celeste);
+}
+
+.vacia {
+  color: var(--linea);
+}
+
+.texto {
+  margin: 0;
+  font-size: var(--t-chico);
+  font-style: italic;
+  color: var(--texto-suave);
+  flex-grow: 1;
+}

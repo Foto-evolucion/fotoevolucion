@@ -18,6 +18,8 @@ export const cursos = [
     eyebrow: "Nivel inicial",
     duracion: "9 meses",
     modalidad: "Presencial en Castelar",
+    cursada: "Una vez por semana, 3 horas",
+    requisito: null,
     imagen: "cursoInicial",
     resumen:
       "El punto de partida para quienes quieren dominar su cámara. Un recorrido desde lo técnico hasta lo expresivo, pensado para construir bases sólidas.",
@@ -52,10 +54,11 @@ export const cursos = [
     nombre: "Curso Profesional",
     subtitulo: "Especialización y flujo de trabajo profesional",
     eyebrow: "Nivel avanzado",
-    /* PENDIENTE_CLIENTE: el brief dice 9 meses, los TyC hablan de 10
-       cuotas. Confirmar cuál se publica. */
-    duracion: "PENDIENTE_CLIENTE",
+    duracion: "10 meses",
     modalidad: "Presencial en Castelar",
+    cursada: "Una vez por semana, 3 horas",
+    /* Se muestra como aviso destacado antes del temario. */
+    requisito: "Curso Inicial completo",
     imagen: "cursoProfesional",
     resumen:
       "Para quienes ya tienen las bases y buscan especializarse. Técnica avanzada, iluminación de estudio y gestión de proyectos fotográficos.",
@@ -66,7 +69,7 @@ export const cursos = [
       "Fotografía de producto y moda",
       "Edición profesional y flujo de trabajo",
     ],
-    /* PENDIENTE_CLIENTE: no había temario detallado en los bocetos. */
+    /* PENDIENTE_CLIENTE: falta el temario detallado del nivel. */
     temario: [],
     /* Confirmado en los Términos y Condiciones del curso. */
     certificacion:

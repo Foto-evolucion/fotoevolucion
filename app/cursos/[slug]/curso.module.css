@@ -163,3 +163,22 @@
     gap: var(--e-8);
   }
 }
+
+/* Aviso de requisito previo. Solo aparece en los cursos que lo tienen. */
+.requisito {
+  padding: var(--e-3) var(--e-5);
+  border-left: 3px solid var(--celeste);
+  background-color: var(--celeste-tenue);
+  border-radius: var(--radio-chico);
+  font-size: var(--t-chico);
+  color: var(--texto);
+}
+
+.requisito strong {
+  font-weight: var(--peso-bold);
+  text-transform: uppercase;
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  color: var(--celeste-hover);
+  margin-right: var(--e-2);
+}
