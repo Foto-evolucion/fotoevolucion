@@ -1,0 +1,289 @@
+/**
+ * Registro de imágenes del sitio.
+ *
+ * Cada entrada declara dónde va la foto, qué proporción necesita y su
+ * texto alternativo. Los componentes nunca escriben una ruta a mano:
+ * piden una clave de acá.
+ *
+ * Mientras `archivo` sea null, se dibuja un placeholder marcado con el
+ * nombre de la clave, para que en pantalla se vea exactamente qué falta.
+ * Reemplazar una imagen = dejar el archivo en /public/images y poner su
+ * nombre acá. No se toca ningún componente.
+ *
+ * Las imágenes viven en subcarpetas de /public/images, una por área del
+ * sitio, para que sea fácil encontrarlas y reemplazarlas:
+ *
+ *   landing/    hero de la Home
+ *   cursos/     formaciones y mini galerías de cada curso
+ *   instituto/  estudio, archivo histórico y equipamiento
+ *   director/   retrato y obra de Omar Perera
+ *   galeria/    trabajos de alumnos
+ *
+ * Las 40 imágenes de los bocetos no se migraron: eran generadas por IA
+ * en un bucket temporal de la herramienta de prototipado y ninguna
+ * mostraba a Foto Evolución.
+ */
+
+const IMG = "/images";
+
+export const imagenes = {
+  // ---------- Formaciones ----------
+  cursoInicial: {
+    carpeta: "cursos",
+    archivo: null,
+    ancho: 1200,
+    alto: 1500,
+    alt: "Alumna del Curso Inicial ajustando la cámara durante una práctica",
+    nota: "Vertical 4:5.",
+  },
+  cursoProfesional: {
+    carpeta: "cursos",
+    archivo: null,
+    ancho: 1200,
+    alto: 1500,
+    alt: "Práctica de iluminación de estudio en el Curso Profesional",
+    nota: "Vertical 4:5.",
+  },
+  carrera: {
+    carpeta: "cursos",
+    archivo: null,
+    ancho: 1200,
+    alto: 1500,
+    alt: "Revisión de trabajos impresos junto al docente",
+    nota: "Vertical 4:5.",
+  },
+
+  // ---------- Director ----------
+  directorRetrato: {
+    carpeta: "director",
+    archivo: null,
+    ancho: 1200,
+    alto: 1500,
+    alt: "Omar Perera, director de Foto Evolución",
+    nota: "Retrato editorial vertical 4:5.",
+  },
+  directorObra1: {
+    carpeta: "director",
+    archivo: null,
+    ancho: 800,
+    alto: 1000,
+    alt: "Fotografía de autoría de Omar Perera",
+    nota: "Obra del director. Miniatura flotante.",
+  },
+  directorObra2: {
+    carpeta: "director",
+    archivo: null,
+    ancho: 800,
+    alto: 1000,
+    alt: "Fotografía de autoría de Omar Perera",
+    nota: "Obra del director. Miniatura flotante.",
+  },
+
+  // ---------- Instituto ----------
+  institutoEstudio: {
+    carpeta: "instituto",
+    archivo: null,
+    ancho: 2400,
+    alto: 1350,
+    alt: "Interior del estudio de Foto Evolución",
+    nota: "Apaisada grande, encabeza la página Instituto.",
+  },
+  institutoArchivo1: {
+    carpeta: "instituto",
+    archivo: null,
+    ancho: 1000,
+    alto: 1000,
+    alt: "Material de archivo de la escuela",
+    nota: "Cuadrada.",
+  },
+  institutoArchivo2: {
+    carpeta: "instituto",
+    archivo: null,
+    ancho: 1000,
+    alto: 1000,
+    alt: "Grupo de alumnos de una camada anterior",
+    nota: "Cuadrada. Foto histórica.",
+  },
+  equipo1: {
+    carpeta: "instituto",
+    archivo: null,
+    ancho: 900,
+    alto: 1200,
+    alt: "Lentes profesionales disponibles para los alumnos",
+    nota: "Vertical 3:4.",
+  },
+  equipo2: {
+    carpeta: "instituto",
+    archivo: null,
+    ancho: 1000,
+    alto: 1000,
+    alt: "Equipo de iluminación de estudio",
+    nota: "Cuadrada.",
+  },
+  equipo3: {
+    carpeta: "instituto",
+    archivo: null,
+    ancho: 1000,
+    alto: 1000,
+    alt: "Alumno preparando el trípode en el estudio",
+    nota: "Cuadrada.",
+  },
+  equipo4: {
+    carpeta: "instituto",
+    archivo: null,
+    ancho: 900,
+    alto: 1200,
+    alt: "Puesto de edición con monitor calibrado",
+    nota: "Vertical 3:4.",
+  },
+};
+
+/**
+ * Fondo del hero de la Home.
+ *
+ * Si hay una sola imagen, se muestra fija. Si hay varias, rotan con un
+ * fundido cada `SEGUNDOS_HERO` segundos.
+ *
+ * Todas necesitan la misma proporción apaisada y una zona despejada a la
+ * izquierda, donde va el titular. Conviene que tengan luz parecida entre
+ * sí: si una es muy clara y otra muy oscura, el fundido se nota como un
+ * parpadeo.
+ *
+ * La primera es el LCP de la página, así que se carga con prioridad.
+ * Poner más de cuatro o cinco empieza a pesar sin que nadie las vea.
+ */
+export const SEGUNDOS_HERO = 6;
+
+export const heroHome = [
+  {
+    clave: "heroHome1",
+    archivo: "herohome1.jpg",
+    ancho: 2400,
+    alto: 1350,
+    alt: "Alumnos de Foto Evolución durante una clase práctica",
+  },
+  {
+    clave: "heroHome2",
+    archivo: "herohome2.jpg",
+    ancho: 2400,
+    alto: 1350,
+    alt: "Práctica de iluminación en el estudio de la escuela",
+  },
+  {
+    clave: "heroHome3",
+    archivo: "herohome3.jpg",
+    ancho: 2400,
+    alto: 1350,
+    alt: "Salida fotográfica grupal",
+  },
+];
+
+for (const item of heroHome) {
+  imagenes[item.clave] = {
+    carpeta: "landing",
+    archivo: item.archivo,
+    ancho: item.ancho,
+    alto: item.alto,
+    alt: item.alt,
+    nota: "Hero de la Home. Apaisada 16:9, con aire a la izquierda para el titular.",
+  };
+}
+
+/**
+ * Mini galería de cada curso: trabajos ligados a lo que se practica en
+ * ese nivel. Viene del bloque "Aprender haciendo" del boceto de Curso
+ * Inicial, que era un mosaico de cuatro piezas sobre franja oscura.
+ */
+export const miniGalerias = {
+  inicial: ["miniInicial1", "miniInicial2", "miniInicial3", "miniInicial4"],
+  profesional: [
+    "miniProfesional1",
+    "miniProfesional2",
+    "miniProfesional3",
+    "miniProfesional4",
+  ],
+};
+
+/* El mosaico alterna apaisadas y cuadradas: 8/4 y luego 4/8. */
+const FORMA_MOSAICO = [
+  { ancho: 1600, alto: 900 },
+  { ancho: 1000, alto: 1000 },
+  { ancho: 1000, alto: 1000 },
+  { ancho: 1600, alto: 900 },
+];
+
+for (const [curso, claves] of Object.entries(miniGalerias)) {
+  claves.forEach((clave, indice) => {
+    const forma = FORMA_MOSAICO[indice % FORMA_MOSAICO.length];
+    imagenes[clave] = {
+      carpeta: "cursos",
+      archivo: null,
+      ancho: forma.ancho,
+      alto: forma.alto,
+      alt: `Trabajo realizado durante el Curso ${
+        curso === "inicial" ? "Inicial" : "Profesional"
+      }`,
+      nota: `Mini galería del Curso ${
+        curso === "inicial" ? "Inicial" : "Profesional"
+      }. ${forma.ancho === 1600 ? "Apaisada 16:9" : "Cuadrada 1:1"}.`,
+    };
+  });
+}
+
+/**
+ * Galería de trabajos de alumnos.
+ *
+ * `autor` es obligatorio para los trabajos del Curso Profesional: sus
+ * Términos y Condiciones ceden los derechos de publicación "siempre
+ * mencionando la autoría".
+ */
+export const galeria = [
+  { clave: "galeria1", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
+  { clave: "galeria2", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
+  { clave: "galeria3", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
+  { clave: "galeria4", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
+  { clave: "galeria5", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
+  { clave: "galeria6", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
+];
+
+/* Se registran para que Figura pueda resolverlas por clave. */
+for (const item of galeria) {
+  imagenes[item.clave] = {
+    carpeta: "galeria",
+    archivo: item.archivo,
+    ancho: item.ancho,
+    alto: item.alto,
+    alt: item.alt || "Trabajo de un alumno de Foto Evolución",
+    nota: "Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor.",
+  };
+}
+
+/** Disciplinas de la tira "Aprender haciendo". */
+export const disciplinas = [
+  { clave: "retrato", etiqueta: "Retrato", archivo: null },
+  { clave: "iluminacion", etiqueta: "Iluminación", archivo: null },
+  { clave: "producto", etiqueta: "Producto", archivo: null },
+  { clave: "composicion", etiqueta: "Composición", archivo: null },
+  { clave: "nocturna", etiqueta: "Nocturna", archivo: null },
+];
+
+/**
+ * Devuelve la entrada lista para usar. Si todavía no hay archivo,
+ * marca `pendiente` para que el componente dibuje el placeholder.
+ */
+export function imagen(clave) {
+  const entrada = imagenes[clave];
+
+  if (!entrada) {
+    throw new Error(`No existe la imagen "${clave}" en content/imagenes.js`);
+  }
+
+  return {
+    ...entrada,
+    clave,
+    src: entrada.archivo
+      ? `${IMG}/${entrada.carpeta}/${entrada.archivo}`
+      : null,
+    pendiente: !entrada.archivo,
+  };
+}

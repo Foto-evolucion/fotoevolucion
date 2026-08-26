@@ -1,0 +1,7 @@
+.hero {
+  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--e-8);
+}
+
+.seccion {
+  padding-block: var(--e-8) var(--seccion);
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <meta charset="utf-8">
+    <title>Curso Inicial | Foto Evolución</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgBase: '#F5F2EC',
+                        surface: '#FFFFFF',
+                        ink: '#171717',
+                        stoneGray: '#A8A39A',
+                        accent: '#B89A62',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F5F2EC; color: #171717; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 1px;
+            background: currentColor; transform: scaleX(0); transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] lg:w-[1200px]">
+        <nav class="bg-surface/90 backdrop-blur-md px-8 py-4 rounded-full border border-stoneGray/20 shadow-xl">
+            <ul class="flex items-center justify-between gap-x-8">
+                <li class="mr-auto"><a href="Home__desktop.html" class="text-lg font-serif font-bold tracking-tight text-ink">Foto Evolución</a></li>
+                <li class="hidden lg:block"><a href="Home__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Inicio</a></li>
+                <li class="hidden lg:block"><a href="Instituto__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Instituto</a></li>
+                <li class="hidden lg:block"><a href="Cursos__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Cursos</a></li>
+                <li class="hidden lg:block"><a href="#" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Carrera</a></li>
+                <li class="hidden lg:block"><a href="Contacto__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Contacto</a></li>
+                <li><a href="#" class="bg-accent text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest hover:brightness-110 transition-all shadow-md">Consultar por WhatsApp</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="pt-32">
+        <!-- Hero Section -->
+        <section class="py-20 px-4 lg:px-0">
+            <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <div class="lg:col-span-7">
+                    <span class="text-accent text-xs font-bold uppercase tracking-[0.3em] block mb-6">9 Meses • Presencial en Castelar</span>
+                    <h1 class="text-7xl lg:text-9xl font-serif font-bold text-ink mb-6 leading-none uppercase">CURSO INICIAL</h1>
+                    <h2 class="text-2xl lg:text-3xl font-light text-ink/60 mb-10">Bases Fotográficas y Técnicas Avanzadas</h2>
+                    <div class="flex flex-col sm:flex-row gap-6">
+                        <a href="#" class="bg-accent text-white px-10 py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all shadow-lg text-center">Consultar por WhatsApp</a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 aspect-[4/5] bg-stoneGray/10 overflow-hidden rounded-2xl shadow-2xl">
+                    <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_1d6a9f8a8d_d25a1ba8fa3a04a2.png" alt="close up of a student focusing a camera lens, professional equipment, warm natural lighting" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Syllabus Section -->
+        <section class="py-32 px-4 lg:px-0 border-t border-stoneGray/10">
+            <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <div class="lg:col-span-4">
+                    <h2 class="text-4xl font-serif font-bold text-ink">¿Qué vas a aprender?</h2>
+                    <p class="text-stoneGray mt-4">Un programa completo diseñado para que domines tu equipo y desarrolles tu mirada desde el primer día.</p>
+                </div>
+                <div class="lg:col-span-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">01</span>
+                                <span class="text-ink font-medium">Cámara y exposición</span>
+                            </div>
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">02</span>
+                                <span class="text-ink font-medium">Obturador</span>
+                            </div>
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">03</span>
+                                <span class="text-ink font-medium">Diafragma</span>
+                            </div>
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">04</span>
+                                <span class="text-ink font-medium">ISO</span>
+                            </div>
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">05</span>
+                                <span class="text-ink font-medium">Composición</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">06</span>
+                                <span class="text-ink font-medium">Iluminación</span>
+                            </div>
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">07</span>
+                                <span class="text-ink font-medium">Flash</span>
+                            </div>
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">08</span>
+                                <span class="text-ink font-medium">Fotografía nocturna</span>
+                            </div>
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">09</span>
+                                <span class="text-ink font-medium">Fotografía de producto</span>
+                            </div>
+                            <div class="flex items-center gap-4 py-3 border-b border-stoneGray/10">
+                                <span class="text-accent text-sm font-bold">10</span>
+                                <span class="text-ink font-medium">Edición</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learn by Doing Gallery -->
+        <section class="py-32 bg-ink text-white overflow-hidden">
+            <div class="max-w-[1200px] mx-auto px-4 lg:px-0">
+                <h2 class="text-5xl font-serif font-bold mb-16 italic text-center">Aprender haciendo</h2>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <div class="md:col-span-8 aspect-video rounded-2xl overflow-hidden shadow-2xl">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_c87adc1b24_02e016bf1c40e637.png" alt="wide angle student landscape photography, cinematic mountains, high contrast" />
+                    </div>
+                    <div class="md:col-span-4 aspect-square rounded-2xl overflow-hidden shadow-2xl">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_b60cb70f9a_ae46e020352dd5f6.png" alt="macro photography of an eye, intense detail, student work" />
+                    </div>
+                    <div class="md:col-span-4 aspect-square rounded-2xl overflow-hidden shadow-2xl">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_303c801f87_990880ea97cc63a3.png" alt="night city street, long exposure light trails, urban atmosphere" />
+                    </div>
+                    <div class="md:col-span-8 aspect-video rounded-2xl overflow-hidden shadow-2xl">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_7d3b542c47_ae846172aefd5586.png" alt="editorial studio portrait, student work using softbox lighting" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Recap -->
+        <section class="py-32 px-4 lg:px-0">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="max-w-2xl mb-16">
+                    <h2 class="text-4xl font-serif font-bold text-ink">Mucho más que una clase</h2>
+                    <p class="text-stoneGray mt-4">Nuestra propuesta educativa incluye todo lo necesario para que tu única preocupación sea aprender.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="space-y-4">
+                        <i class="fas fa-camera text-2xl text-accent"></i>
+                        <h4 class="font-bold uppercase text-xs tracking-widest">Préstamo de equipos</h4>
+                        <p class="text-sm text-stoneGray">Si no tenés cámara, nosotros te prestamos una durante las clases sin costo adicional.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <i class="fas fa-file-alt text-2xl text-accent"></i>
+                        <h4 class="font-bold uppercase text-xs tracking-widest">Apuntes personalizados</h4>
+                        <p class="text-sm text-stoneGray">Material didáctico exclusivo desarrollado por Omar Perera para cada módulo.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <i class="fas fa-user-check text-2xl text-accent"></i>
+                        <h4 class="font-bold uppercase text-xs tracking-widest">Seguimiento docente</h4>
+                        <p class="text-sm text-stoneGray">Correcciones individuales de tus trabajos para que veas tu progreso clase a clase.</p>
+                    </div>
+                    <div class="space-y-4">
+                        <i class="fas fa-lightbulb text-2xl text-accent"></i>
+                        <h4 class="font-bold uppercase text-xs tracking-widest">Sugerencias para mejorar</h4>
+                        <p class="text-sm text-stoneGray">Feedback constructivo constante para potenciar tu estilo personal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section class="py-32 px-4 lg:px-0 bg-surface">
+            <div class="max-w-[800px] mx-auto">
+                <h2 class="text-4xl font-serif font-bold text-ink mb-12 text-center uppercase tracking-tight">Horarios disponibles</h2>
+                <div class="space-y-4">
+                    <!-- Schedule 1 -->
+                    <div class="flex items-center justify-between p-6 bg-bgBase rounded-2xl border border-stoneGray/10">
+                        <div>
+                            <span class="block text-sm font-bold uppercase tracking-widest text-ink">Lunes</span>
+                            <span class="text-lg font-light text-ink/70">09:00 / 12:00</span>
+                        </div>
+                        <div class="px-6 py-2 bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-widest rounded-full">Disponible</div>
+                    </div>
+                    <!-- Schedule 2 -->
+                    <div class="flex items-center justify-between p-6 bg-bgBase rounded-2xl border border-stoneGray/10 opacity-60">
+                        <div>
+                            <span class="block text-sm font-bold uppercase tracking-widest text-ink">Lunes</span>
+                            <span class="text-lg font-light text-ink/70">15:30 / 18:30</span>
+                        </div>
+                        <div class="px-6 py-2 bg-red-100 text-red-700 text-[10px] font-bold uppercase tracking-widest rounded-full">Sin Cupos</div>
+                    </div>
+                    <!-- Schedule 3 -->
+                    <div class="flex items-center justify-between p-6 bg-bgBase rounded-2xl border border-stoneGray/10">
+                        <div>
+                            <span class="block text-sm font-bold uppercase tracking-widest text-ink">Lunes</span>
+                            <span class="text-lg font-light text-ink/70">19:00 / 22:00</span>
+                        </div>
+                        <div class="px-6 py-2 bg-accent/20 text-accent text-[10px] font-bold uppercase tracking-widest rounded-full animate-pulse">Últimos Lugares</div>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <p class="text-[10px] uppercase font-bold tracking-widest text-stoneGray mb-10">La disponibilidad se gestiona manualmente por la institución.</p>
+                    <a href="#" class="inline-block bg-accent text-white px-10 py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all shadow-lg">Inscribirme vía WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-ink text-white py-12 px-4 lg:px-0 text-center">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-stoneGray">Foto Evolución • Academia de Fotografía • Castelar</p>
+    </footer>
+
+</body>
+</html>

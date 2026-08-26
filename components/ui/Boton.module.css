@@ -1,0 +1,67 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-6);
+  border: 1px solid transparent;
+  border-radius: var(--radio-pleno);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  line-height: 1;
+  min-height: 44px; /* objetivo táctil accesible */
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva),
+    border-color var(--vel-rapida) var(--curva);
+}
+
+.grande {
+  padding: var(--e-4) var(--e-7);
+  font-size: var(--t-menor);
+  min-height: 52px;
+}
+
+/* ---------- Sólido: el CTA principal ---------- */
+.solido {
+  background-color: var(--celeste);
+  color: var(--negro);
+}
+
+.solido:hover {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+/* ---------- Contorno: acción secundaria ---------- */
+.contorno {
+  background-color: transparent;
+  color: var(--texto);
+  border-color: var(--texto);
+}
+
+.contorno:hover {
+  background-color: var(--texto);
+  color: var(--fondo);
+}
+
+/* ---------- Inverso: sobre fondo oscuro o imagen ---------- */
+.inverso {
+  background-color: transparent;
+  color: var(--blanco);
+  border-color: rgba(232, 236, 238, 0.45);
+}
+
+.inverso:hover {
+  background-color: var(--blanco);
+  color: var(--negro);
+  border-color: var(--blanco);
+}
+
+.boton :global(svg) {
+  flex-shrink: 0;
+}

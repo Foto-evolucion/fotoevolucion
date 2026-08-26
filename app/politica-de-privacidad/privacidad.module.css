@@ -1,0 +1,36 @@
+.pagina {
+  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--seccion);
+}
+
+.encabezado {
+  margin-bottom: var(--e-8);
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  max-width: var(--ancho-texto);
+}
+
+.texto h2 {
+  margin-top: var(--e-5);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+}
+
+.texto h2:first-child {
+  margin-top: 0;
+}
+
+.texto p {
+  color: var(--texto-suave);
+}
+
+.texto a {
+  color: var(--celeste);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

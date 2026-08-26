@@ -1,0 +1,46 @@
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/*
+  Los PNG traen margen transparente alrededor del dibujo. El marco
+  recorta ese aire por CSS para que el logo ocupe el alto real que
+  se le pide, sin modificar el archivo original.
+
+  Proporciones medidas sobre cada archivo:
+  - horizontal: contenido 1040x267 dentro de 1551x453
+  - letras:     contenido  726x202 dentro de  934x310
+*/
+.marco {
+  display: block;
+  overflow: hidden;
+  height: var(--alto-logo);
+}
+
+.horizontal {
+  /* 1040/267 = 3.895 → ancho visible a partir del alto pedido */
+  width: calc(var(--alto-logo) * 3.895);
+}
+
+.horizontal .imagen {
+  height: calc(var(--alto-logo) * (453 / 267));
+  width: auto;
+  max-width: none;
+  margin-left: calc(var(--alto-logo) * (-257 / 267));
+  margin-top: calc(var(--alto-logo) * (-92 / 267));
+}
+
+.letras {
+  /* 726/202 = 3.594 */
+  width: calc(var(--alto-logo) * 3.594);
+}
+
+.letras .imagen {
+  height: calc(var(--alto-logo) * (310 / 202));
+  width: auto;
+  max-width: none;
+  margin-left: calc(var(--alto-logo) * (-110 / 202));
+  margin-top: calc(var(--alto-logo) * (-68 / 202));
+}

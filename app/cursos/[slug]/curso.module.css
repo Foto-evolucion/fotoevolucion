@@ -1,0 +1,165 @@
+.hero {
+  display: grid;
+  gap: var(--e-7);
+  grid-template-columns: 1fr;
+  align-items: center;
+  padding-block: calc(var(--alto-nav) + var(--e-8)) var(--seccion);
+}
+
+.heroTexto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-4);
+}
+
+.migas {
+  display: flex;
+  gap: var(--e-3);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.migas a:hover {
+  color: var(--celeste);
+}
+
+.meta {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.titulo {
+  font-weight: var(--peso-black);
+  font-size: var(--t-h1);
+  line-height: var(--alto-apretado);
+  letter-spacing: var(--track-hero);
+  text-transform: uppercase;
+}
+
+.subtitulo {
+  font-size: var(--t-destacado);
+  color: var(--texto-suave);
+  max-width: 34ch;
+}
+
+.descripcion {
+  max-width: 52ch;
+  color: var(--texto);
+}
+
+.acciones {
+  margin-top: var(--e-3);
+}
+
+/* ---------- Secciones ---------- */
+
+.seccion {
+  padding-block: var(--seccion);
+}
+
+.tituloSuelto {
+  margin-bottom: var(--e-8);
+}
+
+/* ---------- Temario ---------- */
+
+.temarioGrilla {
+  display: grid;
+  gap: var(--e-7);
+  grid-template-columns: 1fr;
+}
+
+.temario {
+  display: grid;
+  gap: 0 var(--e-7);
+  grid-template-columns: 1fr;
+  margin: 0;
+  counter-reset: tema;
+}
+
+.temario li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e-4);
+  padding-block: var(--e-4);
+  border-bottom: 1px solid var(--linea);
+}
+
+.numero {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-menor);
+  color: var(--celeste);
+  font-variant-numeric: tabular-nums;
+}
+
+.tema {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chico);
+  color: var(--texto);
+}
+
+/* ---------- Horarios ---------- */
+
+.horarios {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-7);
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.horariosCta {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Certificación ---------- */
+
+.certificacion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  max-width: 60ch;
+}
+
+.certificacionTexto {
+  font-size: var(--t-destacado);
+  color: var(--texto);
+}
+
+.legal {
+  font-size: var(--t-menor);
+  font-style: italic;
+  color: var(--texto-suave);
+}
+
+.enlace {
+  color: var(--celeste);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 48rem) {
+  .temario {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--e-8);
+  }
+
+  .temarioGrilla {
+    grid-template-columns: 4fr 8fr;
+    gap: var(--e-8);
+  }
+}

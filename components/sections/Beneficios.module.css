@@ -1,0 +1,62 @@
+.grilla {
+  display: grid;
+  gap: var(--e-4);
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  height: 100%;
+  padding: var(--e-6);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  transition: border-color var(--vel) var(--curva);
+}
+
+.tarjeta:hover {
+  border-color: var(--celeste);
+}
+
+.icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--e-2);
+  border-radius: var(--radio-pleno);
+  background-color: var(--celeste-tenue);
+  color: var(--celeste);
+}
+
+.titulo {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.texto {
+  font-size: var(--t-chico);
+  color: var(--texto-suave);
+}
+
+@media (min-width: 40rem) {
+  .grilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .grilla[data-columnas="3"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grilla[data-columnas="4"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

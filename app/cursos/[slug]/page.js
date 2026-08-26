@@ -1,0 +1,177 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import Figura from "@/components/ui/Figura";
+import Boton from "@/components/ui/Boton";
+import Reveal from "@/components/ui/Reveal";
+import TituloSeccion from "@/components/ui/TituloSeccion";
+import Beneficios from "@/components/sections/Beneficios";
+import FranjaCTA from "@/components/sections/FranjaCTA";
+import TablaHorarios from "@/components/courses/TablaHorarios";
+import MiniGaleria from "@/components/courses/MiniGaleria";
+import { cursos, cursoPorSlug, valorPublicable } from "@/content/courses";
+import { horariosVisibles } from "@/content/horarios";
+import { miniGalerias } from "@/content/imagenes";
+import { beneficios } from "@/content/beneficios";
+import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
+import { site } from "@/content/site";
+import estilos from "./curso.module.css";
+
+/** Genera las páginas de curso en el build: se sirven como estáticas. */
+export function generateStaticParams() {
+  return cursos.map((curso) => ({ slug: curso.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const curso = cursoPorSlug(slug);
+  if (!curso) return {};
+
+  const duracion = valorPublicable(curso.duracion);
+  const descripcion = `${curso.resumen} ${
+    duracion ? `Duración: ${duracion}.` : ""
+  } Presencial en Castelar, zona oeste del Gran Buenos Aires.`.trim();
+
+  return {
+    title: `${curso.nombre} en Castelar`,
+    description: descripcion,
+    alternates: { canonical: `/cursos/${curso.slug}` },
+    openGraph: {
+      title: `${curso.nombre} | ${site.nombre}`,
+      description: descripcion,
+      url: `/cursos/${curso.slug}`,
+    },
+  };
+}
+
+export default async function PaginaCurso({ params }) {
+  const { slug } = await params;
+  const curso = cursoPorSlug(slug);
+  if (!curso) notFound();
+
+  const duracion = valorPublicable(curso.duracion);
+  const filas = horariosVisibles(curso.slug);
+  const tieneTemario = curso.temario.length > 0;
+  const mini = miniGalerias[curso.slug] ?? [];
+
+  return (
+    <>
+      {/* ---------- Hero ---------- */}
+      <section className={`contenedor ${estilos.hero}`}>
+        <div className={estilos.heroTexto}>
+          <nav aria-label="Migas de pan" className={estilos.migas}>
+            <Link href="/cursos">Cursos</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{curso.nombre}</span>
+          </nav>
+
+          <p className={estilos.meta}>
+            {[duracion, curso.modalidad].filter(Boolean).join(" · ")}
+          </p>
+
+          <h1 className={estilos.titulo}>{curso.nombre}</h1>
+          <p className={estilos.subtitulo}>{curso.subtitulo}</p>
+          <p className={estilos.descripcion}>{curso.descripcion}</p>
+
+          <div className={estilos.acciones}>
+            <Boton
+              href={linkWhatsApp(mensajes.curso(curso.nombre))}
+              tamano="grande"
+            >
+              Consultar por WhatsApp
+            </Boton>
+          </div>
+        </div>
+
+        <div className={estilos.heroFoto}>
+          <Figura
+            clave={curso.imagen}
+            prioritaria
+            sizes="(max-width: 64rem) 100vw, 42vw"
+          />
+        </div>
+      </section>
+
+      {/* ---------- Temario ---------- */}
+      {tieneTemario && (
+        <section className={`contenedor ${estilos.seccion}`}>
+          <div className={estilos.temarioGrilla}>
+            <TituloSeccion
+              titulo="¿Qué vas a aprender?"
+              bajada="Un programa completo para que domines tu equipo y desarrolles tu mirada desde la primera clase."
+            />
+
+            <ol className={estilos.temario}>
+              {curso.temario.map((tema, indice) => (
+                <Reveal as="li" key={tema} demora={indice * 35}>
+                  <span className={estilos.numero}>
+                    {String(indice + 1).padStart(2, "0")}
+                  </span>
+                  <span className={estilos.tema}>{tema}</span>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      <MiniGaleria claves={mini} />
+
+      {/* ---------- Beneficios ---------- */}
+      <section className={`contenedor ${estilos.seccion}`}>
+        <TituloSeccion
+          eyebrow="Incluido en la cursada"
+          titulo="Mucho más que una clase"
+          bajada="Nuestra propuesta incluye lo necesario para que tu única preocupación sea aprender."
+          className={estilos.tituloSuelto}
+        />
+        <Beneficios items={beneficios.slice(0, 4)} columnas={4} />
+      </section>
+
+      {/* ---------- Horarios ---------- */}
+      {filas.length > 0 && (
+        <section className={`contenedor ${estilos.seccion}`}>
+          <div className={estilos.horarios}>
+            <TituloSeccion
+              eyebrow="Cursada"
+              titulo="Días y horarios"
+              bajada="La disponibilidad la actualiza la escuela. Consultanos para confirmar el cupo del día que te sirva."
+              alineado="centro"
+            />
+            <TablaHorarios filas={filas} />
+            <div className={estilos.horariosCta}>
+              <Boton
+                href={linkWhatsApp(mensajes.inscripcion(curso.nombre))}
+                tamano="grande"
+              >
+                Consultar disponibilidad
+              </Boton>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Certificación ---------- */}
+      {curso.certificacion && (
+        <section className={`contenedor ${estilos.seccion}`}>
+          <div className={estilos.certificacion}>
+            <TituloSeccion eyebrow="Al finalizar" titulo="Certificación" />
+            <p className={estilos.certificacionTexto}>{curso.certificacion}</p>
+            <p className={estilos.legal}>
+              Las condiciones completas están en los{" "}
+              <Link className={estilos.enlace} href="/terminos">
+                Términos y Condiciones
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+      )}
+
+      <FranjaCTA
+        titulo={`Empezá el ${curso.nombre}`}
+        mensaje={mensajes.inscripcion(curso.nombre)}
+        etiqueta="Quiero inscribirme"
+      />
+    </>
+  );
+}

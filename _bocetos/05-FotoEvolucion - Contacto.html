@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <meta charset="utf-8">
+    <title>Contacto | Foto Evolución</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgBase: '#F5F2EC',
+                        surface: '#FFFFFF',
+                        ink: '#171717',
+                        stoneGray: '#A8A39A',
+                        accent: '#B89A62',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F5F2EC; color: #171717; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 1px;
+            background: currentColor; transform: scaleX(0); transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] lg:w-[1200px]">
+        <nav class="bg-surface/90 backdrop-blur-md px-8 py-4 rounded-full border border-stoneGray/20 shadow-xl">
+            <ul class="flex items-center justify-between gap-x-8">
+                <li class="mr-auto"><a href="Home__desktop.html" class="text-lg font-serif font-bold tracking-tight text-ink">Foto Evolución</a></li>
+                <li class="hidden lg:block"><a href="Home__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Inicio</a></li>
+                <li class="hidden lg:block"><a href="Instituto__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Instituto</a></li>
+                <li class="hidden lg:block"><a href="Cursos__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Cursos</a></li>
+                <li class="hidden lg:block"><a href="Contacto__desktop.html" class="nav-link relative pb-1 text-[11px] font-bold uppercase tracking-widest text-ink underline underline-offset-8 decoration-accent">Contacto</a></li>
+                <li><a href="#" class="bg-accent text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest hover:brightness-110 transition-all shadow-md">Consultar por WhatsApp</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="pt-32">
+        <section class="py-24 px-4 lg:px-0">
+            <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24">
+                
+                <!-- Left Side: Info -->
+                <div class="space-y-12">
+                    <div>
+                        <h1 class="text-6xl lg:text-7xl font-serif font-bold text-ink leading-tight mb-8">Hablemos de fotografía</h1>
+                        <p class="text-xl font-light text-ink/70 leading-relaxed max-w-md">
+                            Estamos para responder todas tus dudas. Escribinos o visitanos en nuestro estudio en Castelar.
+                        </p>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-6">
+                            <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] uppercase font-bold tracking-widest text-stoneGray mb-1">WhatsApp</h4>
+                                <a href="#" class="text-lg font-medium hover:text-accent transition-colors">Consultar ahora</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6">
+                            <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] uppercase font-bold tracking-widest text-stoneGray mb-1">Ubicación</h4>
+                                <p class="text-lg font-medium">Castelar, Buenos Aires, Argentina</p>
+                                <p class="text-sm text-stoneGray italic mt-1">Primer piso por escalera</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-6">
+                            <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+                                <i class="far fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-[10px] uppercase font-bold tracking-widest text-stoneGray mb-1">Email</h4>
+                                <a href="mailto:hola@fotoevolucion.com.ar" class="text-lg font-medium hover:text-accent transition-colors">hola@fotoevolucion.com.ar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Image -->
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden shadow-xl border border-stoneGray/10 relative">
+                         <img class="w-full h-full object-cover grayscale opacity-50" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_cbecbad334_9cd69e3784dd951b.png" alt="abstract minimalist map representation of Castelar Buenos Aires, architectural lines" />
+                         <div class="absolute inset-0 flex items-center justify-center">
+                             <div class="bg-surface px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 border border-stoneGray/10">
+                                 <span class="w-2 h-2 bg-accent rounded-full animate-ping"></span>
+                                 <span class="text-[10px] font-bold uppercase tracking-widest">Estamos aquí</span>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Form -->
+                <div class="bg-surface p-8 lg:p-12 rounded-3xl shadow-2xl border border-stoneGray/10">
+                    <form class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-bold tracking-widest text-stoneGray ml-1">Nombre</label>
+                                <input type="text" placeholder="Tu nombre" class="w-full bg-bgBase border-b border-stoneGray/20 px-4 py-4 rounded-xl focus:border-accent outline-none text-sm transition-colors">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] uppercase font-bold tracking-widest text-stoneGray ml-1">Apellido</label>
+                                <input type="text" placeholder="Tu apellido" class="w-full bg-bgBase border-b border-stoneGray/20 px-4 py-4 rounded-xl focus:border-accent outline-none text-sm transition-colors">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-bold tracking-widest text-stoneGray ml-1">Email</label>
+                            <input type="email" placeholder="tu@email.com" class="w-full bg-bgBase border-b border-stoneGray/20 px-4 py-4 rounded-xl focus:border-accent outline-none text-sm transition-colors">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-bold tracking-widest text-stoneGray ml-1">Teléfono</label>
+                            <input type="tel" placeholder="Tu número de teléfono" class="w-full bg-bgBase border-b border-stoneGray/20 px-4 py-4 rounded-xl focus:border-accent outline-none text-sm transition-colors">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] uppercase font-bold tracking-widest text-stoneGray ml-1">Mensaje</label>
+                            <textarea rows="4" placeholder="¿En qué podemos ayudarte?" class="w-full bg-bgBase border-b border-stoneGray/20 px-4 py-4 rounded-xl focus:border-accent outline-none text-sm transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-ink text-white py-5 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-accent transition-all shadow-lg">ENVIAR CONSULTA</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 px-4 lg:px-0 text-center">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-stoneGray">Foto Evolución • Academia de Fotografía • Castelar</p>
+    </footer>
+
+</body>
+</html>

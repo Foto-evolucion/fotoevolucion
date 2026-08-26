@@ -1,0 +1,141 @@
+/* ============================================================
+   FOTO EVOLUCIÓN — Sistema de diseño
+   Fuente única de verdad. Ningún componente escribe un color,
+   un tamaño de fuente ni un espaciado a mano: todo sale de acá.
+   ============================================================ */
+
+:root {
+  /* ---------- MARCA ------------------------------------------
+     Los cuatro colores de la identidad. Si el cliente confirma
+     otro celeste (ver nota en README), se cambia SOLO acá.      */
+  --blanco: #e8ecee;
+  --negro: #262b30;
+  --celeste: #47aee9;
+  --gris: #7a848d;
+
+  /* Variantes derivadas — nunca colores nuevos, siempre
+     ajustes de luminosidad sobre los cuatro de arriba.          */
+  --celeste-hover: #2f9ad9;
+  --celeste-tenue: rgba(71, 174, 233, 0.12);
+  --negro-suave: #31373d;
+  --gris-legible: #68727b; /* 4.6:1 sobre --blanco, para texto chico */
+  --linea: rgba(38, 43, 48, 0.14);
+  --linea-inversa: rgba(232, 236, 238, 0.16);
+
+  /* ---------- SUPERFICIES ------------------------------------
+     Roles semánticos. Los componentes usan estos, no los de marca. */
+  --fondo: var(--blanco);
+  --fondo-alt: #dfe4e7;
+  --fondo-oscuro: var(--negro);
+
+  --texto: var(--negro);
+  --texto-suave: var(--gris);
+  --texto-chico: var(--gris-legible);
+  --texto-inverso: var(--blanco);
+  --texto-inverso-suave: var(--celeste); /* sobre negro el gris no va */
+
+  /* ---------- TIPOGRAFÍA -------------------------------------
+     Una sola familia. El peso hace toda la jerarquía.           */
+  --fuente: var(--fuente-archivo), "Archivo", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  --peso-black: 900;
+  --peso-bold: 700;
+  --peso-light: 300;
+
+  /* Escala fluida. Cada paso interpola entre mobile y desktop,
+     así no hacen falta media queries para el tamaño de texto.   */
+  --t-hero: clamp(2.75rem, 1.2rem + 7.6vw, 8rem);
+  --t-h1: clamp(2.25rem, 1.3rem + 4.6vw, 5rem);
+  --t-h2: clamp(1.75rem, 1.2rem + 2.6vw, 3rem);
+  --t-h3: clamp(1.25rem, 1.05rem + 0.95vw, 1.75rem);
+  --t-destacado: clamp(1.15rem, 1rem + 0.85vw, 1.6rem);
+  --t-cuerpo: clamp(1rem, 0.97rem + 0.16vw, 1.0625rem);
+  --t-chico: 0.9375rem;
+  --t-menor: 0.8125rem;
+  --t-etiqueta: 0.6875rem;
+
+  --alto-apretado: 0.94;
+  --alto-titulo: 1.12;
+  --alto-cuerpo: 1.62;
+
+  --track-hero: -0.03em;
+  --track-titulo: -0.018em;
+  --track-etiqueta: 0.16em;
+
+  /* ---------- ESPACIADO --------------------------------------
+     Base 4. Los tres últimos son separaciones entre secciones
+     y también se adaptan solos al ancho.                        */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+  --e-9: 6rem;
+  --seccion: clamp(4rem, 2rem + 8vw, 8rem);
+  --seccion-amplia: clamp(5rem, 2rem + 11vw, 11rem);
+
+  /* ---------- ESTRUCTURA -------------------------------------- */
+  --ancho: 1200px;
+  --ancho-texto: 68ch;
+  --margen: clamp(1.25rem, 4vw, 2.5rem);
+  --alto-nav: 4.5rem;
+
+  /* ---------- FORMA ------------------------------------------
+     La curvatura es parte de la identidad: el isotipo es un
+     cuadrado redondeado de radio generoso (medido sobre el
+     archivo: ~22% del lado) y el lente es un círculo perfecto.
+     De ahí salen los dos extremos de la escala.
+
+     "Evitar el exceso" no se resuelve achicando el radio, sino
+     con dos reglas de uso:
+       1. Las franjas a todo el ancho van rectas — no se redondea
+          una sección que toca los bordes de la ventana.
+       2. No se anidan superficies redondeadas dentro de otras.   */
+  --radio-pleno: 999px; /* botones y etiquetas — el lente */
+  --radio-grande: 26px; /* imágenes y superficies — el cuerpo */
+  --radio: 14px; /* tarjetas, inputs, barra de navegación */
+  --radio-chico: 8px; /* detalles y elementos menores */
+
+  --sombra: 0 1px 2px rgba(38, 43, 48, 0.07);
+  --sombra-alta: 0 6px 24px rgba(38, 43, 48, 0.1);
+
+  /* ---------- MOVIMIENTO -------------------------------------- */
+  --vel-rapida: 160ms;
+  --vel: 280ms;
+  --vel-lenta: 620ms;
+  --curva: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* ---------- CAPAS -------------------------------------------- */
+  --z-nav: 100;
+  --z-menu: 200;
+  --z-whatsapp: 150;
+  --z-lightbox: 300;
+}
+
+/* ------------------------------------------------------------
+   Bloque oscuro. Cualquier sección con [data-tono="oscuro"]
+   invierte los roles semánticos, y todo lo que haya adentro se
+   adapta solo sin que el componente sepa dónde está.
+   ------------------------------------------------------------ */
+[data-tono="oscuro"] {
+  --fondo: var(--negro);
+  --fondo-alt: #2f353b;
+  --texto: var(--blanco);
+  --texto-suave: var(--celeste);
+  --texto-chico: var(--celeste);
+  --linea: var(--linea-inversa);
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vel-rapida: 1ms;
+    --vel: 1ms;
+    --vel-lenta: 1ms;
+  }
+}

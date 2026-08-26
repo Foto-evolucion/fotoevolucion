@@ -1,0 +1,48 @@
+import "@/styles/globals.css";
+import { archivo } from "./fuentes";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import WhatsAppFlotante from "@/components/layout/WhatsAppFlotante";
+import { site } from "@/content/site";
+
+export const metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.nombre} | Escuela de Fotografía en Castelar`,
+    template: `%s | ${site.nombre}`,
+  },
+  description: site.descripcion,
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    siteName: site.nombre,
+    title: `${site.nombre} | Escuela de Fotografía en Castelar`,
+    description: site.descripcion,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport = {
+  themeColor: "#262b30",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="es-AR" className={archivo.variable}>
+      <body>
+        <a className="saltar" href="#contenido">
+          Saltar al contenido
+        </a>
+        <Navbar />
+        <main id="contenido">{children}</main>
+        <Footer />
+        <WhatsAppFlotante />
+      </body>
+    </html>
+  );
+}

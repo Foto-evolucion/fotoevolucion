@@ -1,0 +1,49 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-4);
+  padding-block: calc(var(--alto-nav) + var(--seccion-amplia)) var(--seccion-amplia);
+}
+
+.codigo {
+  font-weight: var(--peso-black);
+  font-size: clamp(4rem, 2rem + 12vw, 10rem);
+  line-height: 1;
+  letter-spacing: var(--track-hero);
+  color: var(--celeste);
+  font-variant-numeric: tabular-nums;
+}
+
+.titulo {
+  font-weight: var(--peso-black);
+  font-size: var(--t-h1);
+  line-height: var(--alto-apretado);
+  letter-spacing: var(--track-hero);
+  text-transform: uppercase;
+}
+
+.texto {
+  max-width: 48ch;
+  font-size: var(--t-destacado);
+  color: var(--texto-suave);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-4);
+  margin-top: var(--e-4);
+}
+
+.ayuda {
+  margin-top: var(--e-4);
+  font-size: var(--t-chico);
+  color: var(--texto-suave);
+}
+
+.enlace {
+  color: var(--celeste);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <meta charset="utf-8">
+    <title>Instituto | Foto Evolución</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgBase: '#F5F2EC',
+                        surface: '#FFFFFF',
+                        ink: '#171717',
+                        stoneGray: '#A8A39A',
+                        accent: '#B89A62',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F5F2EC; color: #171717; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 1px;
+            background: currentColor; transform: scaleX(0); transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+        .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] lg:w-[1200px]">
+        <nav class="bg-surface/90 backdrop-blur-md px-8 py-4 rounded-full border border-stoneGray/20 shadow-xl">
+            <ul class="flex items-center justify-between gap-x-8">
+                <li class="mr-auto"><a href="Home__desktop.html" class="text-lg font-serif font-bold tracking-tight text-ink">Foto Evolución</a></li>
+                <li class="hidden lg:block"><a href="Home__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Inicio</a></li>
+                <li class="hidden lg:block"><a href="Instituto__desktop.html" class="nav-link relative pb-1 text-[11px] font-bold uppercase tracking-widest text-ink underline underline-offset-8 decoration-accent">Instituto</a></li>
+                <li class="hidden lg:block"><a href="Cursos__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Cursos</a></li>
+                <li class="hidden lg:block"><a href="#" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Carrera</a></li>
+                <li class="hidden lg:block"><a href="Contacto__desktop.html" class="nav-link relative pb-1 text-[11px] font-medium uppercase tracking-widest text-ink/70 hover:text-ink">Contacto</a></li>
+                <li><a href="#" class="bg-accent text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest hover:brightness-110 transition-all shadow-md">Consultar por WhatsApp</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="pt-32">
+        <!-- Hero Section -->
+        <section class="py-24 px-4 lg:px-0">
+            <div class="max-w-[1200px] mx-auto text-center">
+                <h1 class="text-5xl lg:text-8xl font-serif font-bold text-ink leading-tight uppercase mb-12">
+                    Una escuela con historia, experiencia y una mirada propia.
+                </h1>
+                <div class="h-[600px] rounded-3xl overflow-hidden shadow-2xl">
+                    <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_1d127cd9bd_5aace40661c828b5.png" alt="wide angle interior of a modern photography studio, student work displayed on walls, professional li" />
+                </div>
+            </div>
+        </section>
+
+        <!-- History & Trayectoria -->
+        <section class="py-32 px-4 lg:px-0">
+            <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+                <div class="lg:col-span-5 sticky top-40">
+                    <span class="text-accent text-xs font-bold uppercase tracking-widest block mb-4">Historia</span>
+                    <h2 class="text-4xl lg:text-5xl font-serif font-bold text-ink leading-tight">Más de tres décadas formando la mirada.</h2>
+                </div>
+                <div class="lg:col-span-7 space-y-12">
+                    <p class="text-2xl font-light leading-relaxed text-ink/80">
+                        Foto Evolución nació hace 34 años con el propósito de democratizar la enseñanza de la fotografía profesional en el oeste del Gran Buenos Aires.
+                    </p>
+                    <div class="prose prose-lg text-stoneGray leading-relaxed space-y-6">
+                        <p>
+                            Bajo la dirección de Omar Perera, docente con amplia trayectoria académica y profesional, la escuela se ha consolidado como el referente indiscutido en la formación de fotógrafos en la zona de Castelar.
+                        </p>
+                        <p>
+                            Nuestra trayectoria no se mide solo en años, sino en los miles de alumnos que hoy viven de la fotografía, habiendo encontrado en nuestras aulas no solo conocimientos técnicos, sino también una pasión compartida y una red de colegas.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
+                        <div class="aspect-square rounded-2xl overflow-hidden shadow-xl">
+                            <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_418630fce2_b44ddc029f5ee74e.png" alt="vintage film cameras on a shelf, nostalgic photography school archive" />
+                        </div>
+                        <div class="aspect-square rounded-2xl overflow-hidden shadow-xl mt-12">
+                            <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_d48f2c71d0_2e92fa99e63f26e3.png" alt="old group photograph of photography students outside the school, historical archive" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodology (Editorial Grid) -->
+        <section class="py-32 px-4 lg:px-0 bg-ink text-white">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="flex flex-col lg:flex-row justify-between items-end mb-24 gap-12">
+                    <div class="max-w-xl">
+                        <span class="text-accent text-xs font-bold uppercase tracking-widest block mb-4">Metodología</span>
+                        <h2 class="text-4xl lg:text-6xl font-serif font-bold leading-tight">Cómo son las clases</h2>
+                    </div>
+                    <p class="text-stoneGray max-w-sm text-lg leading-relaxed">
+                        Un enfoque 100% práctico y personalizado que garantiza resultados reales desde las primeras sesiones.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+                    <div class="space-y-6">
+                        <span class="text-accent font-serif italic text-4xl">01</span>
+                        <h3 class="text-xl font-bold uppercase tracking-wider">Aprender Haciendo</h3>
+                        <p class="text-sm text-stoneGray leading-relaxed">La teoría se explica mientras se practica. Cada concepto técnico se aplica inmediatamente en ejercicios reales dentro o fuera del estudio.</p>
+                    </div>
+                    <div class="space-y-6 mt-12 md:mt-24">
+                        <span class="text-accent font-serif italic text-4xl">02</span>
+                        <h3 class="text-xl font-bold uppercase tracking-wider">Grupos Reducidos</h3>
+                        <p class="text-sm text-stoneGray leading-relaxed">Limitamos el cupo de alumnos por clase para asegurar que cada uno reciba el tiempo y la atención necesaria de parte del docente.</p>
+                    </div>
+                    <div class="space-y-6">
+                        <span class="text-accent font-serif italic text-4xl">03</span>
+                        <h3 class="text-xl font-bold uppercase tracking-wider">Equipamiento</h3>
+                        <p class="text-sm text-stoneGray leading-relaxed">Contamos con un estudio totalmente equipado con flashes profesionales, fondos y modificadores a disposición de los alumnos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits & Equipamiento -->
+        <section class="py-32 px-4 lg:px-0">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-12">
+                        <div class="max-w-md">
+                            <span class="text-accent text-xs font-bold uppercase tracking-widest block mb-4">Beneficios</span>
+                            <h2 class="text-4xl lg:text-5xl font-serif font-bold text-ink leading-tight">Todo lo que necesitás, incluido.</h2>
+                        </div>
+                        <ul class="space-y-8">
+                            <li class="flex items-start gap-6">
+                                <i class="fas fa-camera text-accent text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold uppercase text-xs tracking-widest mb-2">Préstamo de equipos</h4>
+                                    <p class="text-sm text-stoneGray">Contamos con cuerpos y lentes para que no tengas que invertir antes de conocer qué necesitás.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-6">
+                                <i class="fas fa-file-pdf text-accent text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold uppercase text-xs tracking-widest mb-2">Material de estudio</h4>
+                                    <p class="text-sm text-stoneGray">Apuntes desarrollados por la escuela que resumen lo más importante de cada módulo.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-6">
+                                <i class="fas fa-certificate text-accent text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold uppercase text-xs tracking-widest mb-2">Certificación</h4>
+                                    <p class="text-sm text-stoneGray">Al finalizar cada trayecto formativo, recibís un certificado que avala tus conocimientos.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-6">
+                            <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
+                                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_8e6c6f3ff7_e6945f4f5ca205af.png" alt="collection of professional camera lenses on a studio table" />
+                            </div>
+                            <div class="aspect-square rounded-2xl overflow-hidden shadow-xl">
+                                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_8b604cf436_d64dadd3354025ec.png" alt="studio strobe flash with large octabox softbox" />
+                            </div>
+                        </div>
+                        <div class="space-y-6 mt-12">
+                            <div class="aspect-square rounded-2xl overflow-hidden shadow-xl">
+                                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_2804f6aef6_2ab4812dae9ef460.png" alt="photography student adjusting a tripod in a studio" />
+                            </div>
+                            <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
+                                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_0eb0fdd5a1_47ccc2dea1c09cad.png" alt="color grading workspace with large calibrated monitor" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section class="py-32 px-4 lg:px-0 bg-surface">
+            <div class="max-w-[1200px] mx-auto text-center">
+                <span class="text-accent text-xs font-bold uppercase tracking-widest block mb-6">Ubicación</span>
+                <h2 class="text-4xl lg:text-5xl font-serif font-bold text-ink mb-4">Castelar, Buenos Aires</h2>
+                <p class="text-xl font-light text-ink/60 mb-12 italic">Mencionar claramente: “Primer piso por escalera”</p>
+                
+                <div class="w-full h-[400px] rounded-3xl overflow-hidden bg-stoneGray/20 relative shadow-2xl">
+                    <!-- Map Placeholder -->
+                    <div class="absolute inset-0 flex items-center justify-center flex-col gap-4 text-stoneGray">
+                        <i class="fas fa-map-marked-alt text-5xl"></i>
+                        <p class="uppercase font-bold tracking-widest text-xs">Mapa Interactivo - Castelar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-ink text-white py-12 px-4 lg:px-0 text-center">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-stoneGray">Foto Evolución • Desde 1992 formando fotógrafos</p>
+    </footer>
+
+</body>
+</html>

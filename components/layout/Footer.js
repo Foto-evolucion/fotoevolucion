@@ -1,0 +1,135 @@
+import Link from "next/link";
+import { navegacion, legales } from "@/content/navigation";
+import { site, aniosTrayectoria } from "@/content/site";
+import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
+import { IconoWhatsApp, IconoUbicacion, IconoMail } from "@/components/ui/Iconos";
+import Logo from "./Logo";
+import estilos from "./Footer.module.css";
+
+/**
+ * Footer único para todas las rutas.
+ *
+ * Los bocetos tenían cuatro versiones distintas (completa en Home,
+ * reducida en Cursos, y una línea suelta en las otras tres). Queda la
+ * completa en todas: es la que aporta enlaces internos.
+ *
+ * El bloque de newsletter del boceto no está: quedó fuera del alcance
+ * de la Etapa 1 por necesitar proveedor de email y gestión de bajas.
+ */
+export default function Footer() {
+  const anio = new Date().getFullYear();
+  const { direccion, atencion, redes, email } = site;
+
+  const redesActivas = Object.entries(redes).filter(([, url]) => url);
+  const emailCargado = email && !email.startsWith("PENDIENTE");
+  const calleCargada = direccion.calle && !direccion.calle.startsWith("PENDIENTE");
+
+  return (
+    <footer className={estilos.footer} data-tono="oscuro">
+      <div className="contenedor">
+        <div className={estilos.grilla}>
+          <div className={estilos.marca}>
+            <Logo variante="letras" alto={38} />
+            <p className={estilos.bajada}>
+              Formación profesional en fotografía en Castelar, zona oeste del
+              Gran Buenos Aires. {aniosTrayectoria()} años enseñando a mirar.
+            </p>
+          </div>
+
+          <nav className={estilos.columna} aria-label="Navegación del pie">
+            <h2 className={estilos.titulo}>Navegación</h2>
+            <ul className={estilos.lista}>
+              {navegacion
+                .filter(({ href }) => href !== "/")
+                .map(({ href, etiqueta }) => (
+                  <li key={href}>
+                    <Link className={estilos.enlace} href={href}>
+                      {etiqueta}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </nav>
+
+          <div className={estilos.columna}>
+            <h2 className={estilos.titulo}>Contacto</h2>
+            <ul className={estilos.lista}>
+              {hayWhatsApp && (
+                <li>
+                  <a
+                    className={estilos.enlaceIcono}
+                    href={linkWhatsApp(mensajes.general)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <IconoWhatsApp size={17} />
+                    Consultar por WhatsApp
+                  </a>
+                </li>
+              )}
+              {emailCargado && (
+                <li>
+                  <a className={estilos.enlaceIcono} href={`mailto:${email}`}>
+                    <IconoMail size={17} />
+                    {email}
+                  </a>
+                </li>
+              )}
+              <li>
+                <Link className={estilos.enlaceIcono} href="/contacto">
+                  <IconoUbicacion size={17} />
+                  {calleCargada
+                    ? `${direccion.calle}, ${direccion.localidad}`
+                    : `${direccion.localidad}, ${direccion.provincia}`}
+                </Link>
+              </li>
+            </ul>
+            <p className={estilos.nota}>{direccion.accesibilidad}</p>
+          </div>
+
+          <div className={estilos.columna}>
+            <h2 className={estilos.titulo}>Atención</h2>
+            <p className={estilos.horario}>
+              {atencion.dias}
+              <br />
+              <strong>{atencion.horario}</strong>
+            </p>
+            <p className={estilos.nota}>{atencion.nota}</p>
+
+            {redesActivas.length > 0 && (
+              <ul className={estilos.redes}>
+                {redesActivas.map(([nombre, url]) => (
+                  <li key={nombre}>
+                    <a
+                      className={estilos.red}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {nombre}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+
+        <div className={estilos.legal}>
+          <p>
+            © {anio} {site.nombre}. Castelar, Buenos Aires.
+          </p>
+          <ul className={estilos.legales}>
+            {legales.map(({ href, etiqueta }) => (
+              <li key={href}>
+                <Link className={estilos.enlace} href={href}>
+                  {etiqueta}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}

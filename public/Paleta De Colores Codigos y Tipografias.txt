@@ -1,0 +1,13 @@
+**TIPOGRAFIAS**
+
+ARCHIVO BLACK (en mayus para textos muy grandes y titulos grandes)
+ARCHIVO Bold (en mayus para titulos y botones)
+ARCHIVO Light  (Para bloques de texto)
+ARCHIVO Light italic (punteos/ listas)
+
+**PALETA DE COLORES**
+
+Blanco Hex #e8ecee
+Negro Hex #262b30
+Celeste #47aee9 (Detalles 30%)
+Gris Hex #7a848d (bloques de texto con menor importancia sobre blanco)

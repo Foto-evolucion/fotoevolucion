@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+build/
+.env
+.env*.local
+.vercel
+*.log
+.DS_Store
+.next-verify/
+
+# Notas de trabajo locales
+*.local.md
+
+# Originales sin optimizar de las fotos: se guardan fuera del repo
+# para no arrastrar decenas de MB en la historia.
+_originales/

@@ -1,0 +1,118 @@
+.fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--negro);
+}
+
+.capas {
+  position: absolute;
+  inset: 0;
+}
+
+.capa {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  /* El fundido corre sobre opacity, que el navegador resuelve en el
+     compositor: no recalcula layout ni repinta la página. */
+  transition: opacity 1.4s var(--curva);
+}
+
+.activa {
+  opacity: 1;
+}
+
+.imagen {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Sostiene el hero mientras no haya fotos cargadas. */
+.sinFoto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-image: linear-gradient(
+    150deg,
+    var(--negro) 0%,
+    #2f3a42 55%,
+    #1c2226 100%
+  );
+}
+
+.marca {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: rgba(232, 236, 238, 0.28);
+}
+
+/*
+  Garantiza contraste del titular sin depender de cómo sea cada foto, y
+  abajo funde con el fondo del sitio para encadenar con la sección
+  siguiente. Es lo que permite rotar imágenes distintas sin que el texto
+  deje de leerse en alguna.
+*/
+.velo {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(38, 43, 48, 0.62) 0%,
+    rgba(38, 43, 48, 0.5) 42%,
+    rgba(38, 43, 48, 0.82) 78%,
+    var(--blanco) 100%
+  );
+}
+
+/* ---------- Indicadores ---------- */
+
+.indicadores {
+  position: absolute;
+  right: var(--margen);
+  bottom: calc(var(--seccion) + var(--e-4));
+  z-index: 2;
+  display: flex;
+  gap: var(--e-3);
+  padding: var(--e-3);
+}
+
+.punto {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: var(--radio-pleno);
+  background-color: rgba(232, 236, 238, 0.4);
+  transition:
+    background-color var(--vel) var(--curva),
+    width var(--vel) var(--curva);
+}
+
+.punto:hover {
+  background-color: rgba(232, 236, 238, 0.75);
+}
+
+/* El activo se alarga: la posición se lee sin depender del color. */
+.puntoActivo {
+  width: 30px;
+  background-color: var(--celeste);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capa {
+    transition: none;
+  }
+}
+
+/* En pantallas chicas los indicadores compiten con el botón flotante
+   de WhatsApp, así que se corren a la izquierda. */
+@media (max-width: 48rem) {
+  .indicadores {
+    right: auto;
+    left: var(--margen);
+    bottom: var(--e-5);
+  }
+}

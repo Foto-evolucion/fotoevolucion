@@ -1,0 +1,148 @@
+.hero {
+  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--e-8);
+}
+
+.seccion {
+  padding-block: var(--seccion);
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  margin-bottom: var(--e-8);
+}
+
+.fichas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seccion);
+}
+
+/* ---------- Aprender haciendo ---------- */
+
+.disciplinas {
+  padding-block: var(--seccion);
+  /* Franja a todo el ancho: recta. */
+}
+
+.tituloDisciplinas {
+  margin-bottom: var(--e-8);
+}
+
+.tira {
+  display: grid;
+  gap: var(--e-4);
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+}
+
+.disciplina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.disciplinaFoto {
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--linea-inversa);
+  border-radius: var(--radio-grande);
+  background-color: rgba(232, 236, 238, 0.05);
+}
+
+.disciplinaPendiente {
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: rgba(232, 236, 238, 0.35);
+}
+
+.disciplinaNombre {
+  text-align: center;
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+/* ---------- Workshops ---------- */
+
+.workshops {
+  display: grid;
+  gap: var(--e-4);
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.taller {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  height: 100%;
+  padding: var(--e-6);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  transition: border-color var(--vel) var(--curva);
+}
+
+.taller:hover {
+  border-color: var(--celeste);
+}
+
+.tallerTitulo {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+}
+
+.tallerTexto {
+  font-size: var(--t-chico);
+  color: var(--texto-suave);
+  flex-grow: 1;
+}
+
+.tallerEnlace {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.tallerEnlace:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 48rem) {
+  .workshops {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .encabezado {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--e-7);
+  }
+
+  .tira {
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--e-5);
+  }
+
+  /* Desfase alternado, como en el boceto. */
+  .disciplina:nth-child(even) {
+    margin-top: var(--e-7);
+  }
+
+  .workshops {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

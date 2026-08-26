@@ -1,0 +1,125 @@
+# Imágenes del sitio
+
+Las fotos van en subcarpetas, una por área del sitio:
+
+| Carpeta | Qué contiene |
+| --- | --- |
+| `landing/` | Hero de la Home |
+| `cursos/` | Formaciones y mini galerías de cada curso |
+| `instituto/` | Estudio, archivo histórico y equipamiento |
+| `director/` | Retrato y obra de Omar Perera |
+| `galeria/` | Trabajos de alumnos |
+
+## Cómo cargar una foto
+
+**1.** Dejá el archivo en la carpeta y con el nombre que figura en la tabla.
+
+**2.** Abrí `content/imagenes.js`, buscá la **clave** que indica la tabla
+y cambiá `archivo: null` por el nombre del archivo:
+
+```js
+{
+  clave: "heroHome1",
+  carpeta: "landing",
+  archivo: "herohome1.jpg",   // antes decía null
+  ...
+}
+```
+
+No hay que tocar ningún componente: la foto aparece sola, con la
+proporción correcta y optimizada.
+
+Mientras una imagen siga en `null`, en pantalla se ve un recuadro punteado
+con su nombre y su medida, para que el hueco no pase desapercibido.
+
+## Antes de subir una foto
+
+- **Formato:** JPG para fotografías. Next las convierte sola a WebP y AVIF.
+- **Medida:** la de la tabla es el **mínimo**. Más grande está bien; más
+  chico se ve borroso en pantallas buenas.
+- **Peso:** exportá con calidad 80–85 y **por debajo de 1 MB**. Next optimiza
+  al servir, pero el archivo original igual viaja al repositorio y al deploy.
+- **Nombres:** exactamente como figuran en la tabla. Todo en minúscula, sin
+  espacios, sin tildes y sin eñes. Windows no distingue mayúsculas pero el
+  servidor sí, así que un archivo con mayúsculas anda en tu máquina y falla
+  al publicar.
+- **Permisos:** para los trabajos de alumnos hace falta autorización. Los del
+  Curso Profesional además exigen mencionar al autor, así que anotá el nombre
+  en el campo `autor` de `content/imagenes.js`.
+
+## Estado: 3 de 30 cargadas
+
+### Hero de la Home
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `landing/herohome1.jpg` | `heroHome1` | 2400×1350 | Cargada | Hero de la Home. Apaisada 16:9, con aire a la izquierda para el titular. |
+| `landing/herohome2.jpg` | `heroHome2` | 2400×1350 | Cargada | Hero de la Home. Apaisada 16:9, con aire a la izquierda para el titular. |
+| `landing/herohome3.jpg` | `heroHome3` | 2400×1350 | Cargada | Hero de la Home. Apaisada 16:9, con aire a la izquierda para el titular. |
+
+### Formaciones (Home y Cursos)
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `cursos/cursoinicial.jpg` | `cursoInicial` | 1200×1500 | Falta | Vertical 4:5. |
+| `cursos/cursoprofesional.jpg` | `cursoProfesional` | 1200×1500 | Falta | Vertical 4:5. |
+| `cursos/carrera.jpg` | `carrera` | 1200×1500 | Falta | Vertical 4:5. |
+
+### Director
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `director/directorretrato.jpg` | `directorRetrato` | 1200×1500 | Falta | Retrato editorial vertical 4:5. |
+| `director/directorobra1.jpg` | `directorObra1` | 800×1000 | Falta | Obra del director. Miniatura flotante. |
+| `director/directorobra2.jpg` | `directorObra2` | 800×1000 | Falta | Obra del director. Miniatura flotante. |
+
+### Instituto
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `instituto/institutoestudio.jpg` | `institutoEstudio` | 2400×1350 | Falta | Apaisada grande, encabeza la página Instituto. |
+| `instituto/institutoarchivo1.jpg` | `institutoArchivo1` | 1000×1000 | Falta | Cuadrada. |
+| `instituto/institutoarchivo2.jpg` | `institutoArchivo2` | 1000×1000 | Falta | Cuadrada. Foto histórica. |
+
+### Equipamiento (Instituto)
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `instituto/equipo1.jpg` | `equipo1` | 900×1200 | Falta | Vertical 3:4. |
+| `instituto/equipo2.jpg` | `equipo2` | 1000×1000 | Falta | Cuadrada. |
+| `instituto/equipo3.jpg` | `equipo3` | 1000×1000 | Falta | Cuadrada. |
+| `instituto/equipo4.jpg` | `equipo4` | 900×1200 | Falta | Vertical 3:4. |
+
+### Mini galería del Curso Inicial
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `cursos/miniinicial1.jpg` | `miniInicial1` | 1600×900 | Falta | Mini galería del Curso Inicial. Apaisada 16:9. |
+| `cursos/miniinicial2.jpg` | `miniInicial2` | 1000×1000 | Falta | Mini galería del Curso Inicial. Cuadrada 1:1. |
+| `cursos/miniinicial3.jpg` | `miniInicial3` | 1000×1000 | Falta | Mini galería del Curso Inicial. Cuadrada 1:1. |
+| `cursos/miniinicial4.jpg` | `miniInicial4` | 1600×900 | Falta | Mini galería del Curso Inicial. Apaisada 16:9. |
+
+### Mini galería del Curso Profesional
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `cursos/miniprofesional1.jpg` | `miniProfesional1` | 1600×900 | Falta | Mini galería del Curso Profesional. Apaisada 16:9. |
+| `cursos/miniprofesional2.jpg` | `miniProfesional2` | 1000×1000 | Falta | Mini galería del Curso Profesional. Cuadrada 1:1. |
+| `cursos/miniprofesional3.jpg` | `miniProfesional3` | 1000×1000 | Falta | Mini galería del Curso Profesional. Cuadrada 1:1. |
+| `cursos/miniprofesional4.jpg` | `miniProfesional4` | 1600×900 | Falta | Mini galería del Curso Profesional. Apaisada 16:9. |
+
+### Galería de alumnos
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `galeria/galeria1.jpg` | `galeria1` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
+| `galeria/galeria2.jpg` | `galeria2` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
+| `galeria/galeria3.jpg` | `galeria3` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
+| `galeria/galeria4.jpg` | `galeria4` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
+| `galeria/galeria5.jpg` | `galeria5` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
+| `galeria/galeria6.jpg` | `galeria6` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
+
+---
+
+*Esta tabla se genera desde `content/imagenes.js`. Si agregás o sacás claves
+ahí, queda desactualizada.*

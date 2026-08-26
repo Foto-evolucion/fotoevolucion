@@ -1,0 +1,103 @@
+import Figura from "@/components/ui/Figura";
+import Boton from "@/components/ui/Boton";
+import Reveal from "@/components/ui/Reveal";
+import TituloSeccion from "@/components/ui/TituloSeccion";
+import FranjaCTA from "@/components/sections/FranjaCTA";
+import { cursos, carrera, valorPublicable } from "@/content/courses";
+import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
+import estilos from "./carrera.module.css";
+
+export const metadata = {
+  title: "Carrera de Fotografía en Castelar",
+  description:
+    "Carrera de Fotografía de dos años en Castelar: el Curso Inicial y el Curso Profesional integrados en un recorrido completo, con portafolio profesional al egresar.",
+  alternates: { canonical: "/carrera" },
+};
+
+export default function PaginaCarrera() {
+  return (
+    <>
+      <section className={`contenedor ${estilos.hero}`}>
+        <div className={estilos.heroTexto}>
+          <p className={estilos.meta}>
+            {carrera.eyebrow} · {carrera.duracion}
+          </p>
+          <h1 className={estilos.titulo}>{carrera.nombre}</h1>
+          <p className={estilos.descripcion}>{carrera.descripcion}</p>
+          <Boton href={linkWhatsApp(mensajes.carrera)} tamano="grande">
+            Consultar por WhatsApp
+          </Boton>
+        </div>
+
+        <div>
+          <Figura
+            clave={carrera.imagen}
+            prioritaria
+            sizes="(max-width: 64rem) 100vw, 42vw"
+          />
+        </div>
+      </section>
+
+      {/* ---------- El recorrido ---------- */}
+      <section className={`contenedor ${estilos.seccion}`}>
+        <TituloSeccion
+          eyebrow="El recorrido"
+          titulo="Cómo se cursa la carrera"
+          bajada="Dos niveles consecutivos. Cada uno tiene sentido por sí solo, y juntos forman la carrera completa."
+          className={estilos.tituloSuelto}
+        />
+
+        {/* Numerada porque es una secuencia real: no se puede cursar el
+            segundo nivel sin haber aprobado el primero. */}
+        <ol className={estilos.recorrido}>
+          {cursos.map((curso, indice) => {
+            const duracion = valorPublicable(curso.duracion);
+
+            return (
+              <Reveal
+                as="li"
+                key={curso.slug}
+                demora={indice * 90}
+                className={estilos.paso}
+              >
+                <div className={estilos.pasoNumero}>
+                  <span>{String(indice + 1).padStart(2, "0")}</span>
+                </div>
+
+                <div className={estilos.pasoCuerpo}>
+                  <p className={estilos.pasoMeta}>
+                    {[`Año ${indice + 1}`, duracion].filter(Boolean).join(" · ")}
+                  </p>
+                  <h3 className={estilos.pasoTitulo}>{curso.nombre}</h3>
+                  <p className={estilos.pasoTexto}>{curso.resumen}</p>
+
+                  <ul className={estilos.pasoPuntos}>
+                    {curso.destacados.map((punto) => (
+                      <li key={punto}>{punto}</li>
+                    ))}
+                  </ul>
+
+                  {curso.certificacion && (
+                    <p className={estilos.pasoCertificado}>
+                      {curso.certificacion}
+                    </p>
+                  )}
+
+                  <Boton href={`/cursos/${curso.slug}`} variante="contorno">
+                    Ver el {curso.nombre}
+                  </Boton>
+                </div>
+              </Reveal>
+            );
+          })}
+        </ol>
+      </section>
+
+      <FranjaCTA
+        titulo="Empezá la carrera este año"
+        mensaje={mensajes.carrera}
+        etiqueta="Consultar por WhatsApp"
+      />
+    </>
+  );
+}

@@ -1,0 +1,92 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.etiqueta {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.requerido {
+  color: var(--celeste);
+  margin-left: var(--e-1);
+}
+
+.control {
+  width: 100%;
+  padding: var(--e-4) var(--e-5);
+  background-color: var(--fondo);
+  color: var(--texto);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  font-size: var(--t-cuerpo);
+  font-family: inherit;
+  min-height: 52px;
+  transition:
+    border-color var(--vel-rapida) var(--curva),
+    box-shadow var(--vel-rapida) var(--curva);
+}
+
+.control::placeholder {
+  color: var(--gris-legible);
+}
+
+.control:hover {
+  border-color: var(--gris);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--celeste);
+  box-shadow: 0 0 0 3px var(--celeste-tenue);
+}
+
+textarea.control {
+  resize: vertical;
+  min-height: 8rem;
+  line-height: var(--alto-cuerpo);
+}
+
+.conError {
+  border-color: var(--celeste-hover);
+}
+
+.conError:focus {
+  border-color: var(--celeste-hover);
+}
+
+.ayuda {
+  font-size: var(--t-menor);
+  font-style: italic;
+  color: var(--texto-suave);
+}
+
+/* El error no depende solo del color: lleva peso y un signo delante. */
+.error {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e-2);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-menor);
+  color: var(--celeste-hover);
+}
+
+.error::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: var(--radio-pleno);
+  background-color: var(--celeste-hover);
+  color: var(--blanco);
+  font-size: 0.75em;
+  align-self: center;
+}

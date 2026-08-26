@@ -1,0 +1,47 @@
+.bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  max-width: 46ch;
+}
+
+.centro {
+  align-items: center;
+  text-align: center;
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.titulo {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-h2);
+  line-height: var(--alto-titulo);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.grande {
+  font-weight: var(--peso-black);
+  font-size: var(--t-h1);
+  line-height: var(--alto-apretado);
+  letter-spacing: var(--track-hero);
+}
+
+.bajada {
+  font-size: var(--t-chico);
+  color: var(--texto-suave);
+  max-width: 44ch;
+}
+
+.centro .bajada {
+  max-width: 52ch;
+}

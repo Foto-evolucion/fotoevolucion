@@ -1,0 +1,31 @@
+.franja {
+  padding-block: var(--seccion);
+  /* Franja a todo el ancho: recta. */
+}
+
+.titulo {
+  margin-bottom: var(--e-8);
+}
+
+.mosaico {
+  display: grid;
+  gap: var(--e-4);
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  .mosaico {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--e-5);
+  }
+
+  /* Alterna 8/4 y 4/8, como el mosaico del boceto. */
+  .pieza[data-forma="ancha"] {
+    grid-column: span 8;
+  }
+
+  .pieza[data-forma="cuadrada"] {
+    grid-column: span 4;
+  }
+}

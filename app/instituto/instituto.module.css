@@ -1,0 +1,181 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-7);
+  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--e-8);
+}
+
+.titulo {
+  font-weight: var(--peso-black);
+  font-size: var(--t-h1);
+  line-height: var(--alto-apretado);
+  letter-spacing: var(--track-hero);
+  text-transform: uppercase;
+  max-width: 20ch;
+}
+
+.seccion {
+  padding-block: var(--seccion);
+}
+
+/* ---------- Historia ---------- */
+
+.historia {
+  display: grid;
+  gap: var(--e-7);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.historiaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+}
+
+.destacado {
+  font-size: clamp(1.2rem, 0.95rem + 1.3vw, 1.8rem);
+  line-height: 1.42;
+  color: var(--texto);
+  max-width: 40ch;
+}
+
+.parrafo {
+  color: var(--texto-suave);
+  max-width: 60ch;
+}
+
+.archivo {
+  display: grid;
+  gap: var(--e-4);
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: var(--e-5);
+}
+
+/* ---------- Metodología ---------- */
+
+.metodologia {
+  padding-block: var(--seccion);
+}
+
+.metodologiaEncabezado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  margin-bottom: var(--e-9);
+}
+
+.metodologiaBajada {
+  font-size: var(--t-destacado);
+  color: var(--celeste);
+  max-width: 34ch;
+}
+
+.pasos {
+  display: grid;
+  gap: var(--e-7);
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.pasos li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.numero {
+  font-weight: var(--peso-black);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--celeste);
+  font-variant-numeric: tabular-nums;
+}
+
+.pasoTitulo {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+.pasoTexto {
+  font-size: var(--t-chico);
+  color: var(--blanco);
+  opacity: 0.78;
+}
+
+/* ---------- Equipamiento ---------- */
+
+.equipamiento {
+  display: grid;
+  gap: var(--e-7);
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.equipamientoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-6);
+}
+
+.tituloEquipo {
+  margin-bottom: 0;
+}
+
+.collage {
+  display: grid;
+  gap: var(--e-4);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.collageColumna {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+}
+
+@media (min-width: 64rem) {
+  .historia {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--e-8);
+  }
+
+  /* La columna del título acompaña el scroll del texto, como en el boceto. */
+  .historiaTitulo {
+    position: sticky;
+    top: calc(var(--alto-nav) + var(--e-6));
+  }
+
+  .archivoDesfase {
+    margin-top: var(--e-7);
+  }
+
+  .metodologiaEncabezado {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--e-8);
+  }
+
+  .pasos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--e-8);
+  }
+
+  /* Desfases escalonados del boceto. */
+  .pasos li:nth-child(2) {
+    margin-top: var(--e-8);
+  }
+
+  .equipamiento {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--e-8);
+  }
+
+  .collageDesfase {
+    margin-top: var(--e-7);
+  }
+}

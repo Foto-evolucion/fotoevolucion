@@ -1,0 +1,60 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding-block: calc(var(--alto-nav) + var(--e-8)) var(--seccion);
+  overflow: hidden;
+  /* Ocupa todo el ancho de la ventana: va recto, sin redondear. */
+}
+
+.contenido {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.titulo {
+  max-width: 16ch;
+  font-weight: var(--peso-black);
+  font-size: var(--t-hero);
+  line-height: var(--alto-apretado);
+  letter-spacing: var(--track-hero);
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+.bajada {
+  max-width: 46ch;
+  font-size: var(--t-destacado);
+  color: var(--blanco);
+  opacity: 0.88;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-4);
+  margin-top: var(--e-2);
+}
+
+.pie {
+  margin-top: var(--e-4);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--blanco);
+  opacity: 0.7;
+}
