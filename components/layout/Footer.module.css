@@ -91,16 +91,17 @@
 }
 
 .red {
-  display: inline-block;
-  padding: var(--e-2) var(--e-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--linea-inversa);
   border-radius: var(--radio-pleno);
-  font-size: var(--t-etiqueta);
-  font-weight: var(--peso-bold);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
   color: var(--blanco);
-  transition: background-color var(--vel-rapida) var(--curva),
+  transition:
+    background-color var(--vel-rapida) var(--curva),
+    border-color var(--vel-rapida) var(--curva),
     color var(--vel-rapida) var(--curva);
 }
 

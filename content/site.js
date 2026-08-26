@@ -47,8 +47,8 @@ export const site = {
 
   redes: {
     instagram: "https://www.instagram.com/fotoevolucion/",
-    // PENDIENTE_CLIENTE: confirmar si tienen Facebook y YouTube
-    facebook: "",
+    facebook: "https://www.facebook.com/Fotoevolucion",
+    // PENDIENTE_CLIENTE: confirmar si tienen canal de YouTube.
     youtube: "",
   },
 

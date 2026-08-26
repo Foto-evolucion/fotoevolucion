@@ -2,7 +2,14 @@ import Link from "next/link";
 import { navegacion, legales } from "@/content/navigation";
 import { site, aniosTrayectoria } from "@/content/site";
 import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
-import { IconoWhatsApp, IconoUbicacion, IconoMail } from "@/components/ui/Iconos";
+import {
+  IconoWhatsApp,
+  IconoUbicacion,
+  IconoMail,
+  IconoInstagram,
+  IconoFacebook,
+  IconoYouTube,
+} from "@/components/ui/Iconos";
 import Logo from "./Logo";
 import estilos from "./Footer.module.css";
 
@@ -16,6 +23,14 @@ import estilos from "./Footer.module.css";
  * El bloque de newsletter del boceto no está: quedó fuera del alcance
  * de la Etapa 1 por necesitar proveedor de email y gestión de bajas.
  */
+
+/** Cada red con su ícono y su nombre para lectores de pantalla. */
+const REDES = {
+  instagram: { Icono: IconoInstagram, etiqueta: "Instagram" },
+  facebook: { Icono: IconoFacebook, etiqueta: "Facebook" },
+  youtube: { Icono: IconoYouTube, etiqueta: "YouTube" },
+};
+
 export default function Footer() {
   const anio = new Date().getFullYear();
   const { direccion, atencion, redes, email } = site;
@@ -98,18 +113,24 @@ export default function Footer() {
 
             {redesActivas.length > 0 && (
               <ul className={estilos.redes}>
-                {redesActivas.map(([nombre, url]) => (
-                  <li key={nombre}>
-                    <a
-                      className={estilos.red}
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {nombre}
-                    </a>
-                  </li>
-                ))}
+                {redesActivas.map(([nombre, url]) => {
+                  const { Icono, etiqueta } = REDES[nombre] ?? {};
+                  if (!Icono) return null;
+
+                  return (
+                    <li key={nombre}>
+                      <a
+                        className={estilos.red}
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${site.nombre} en ${etiqueta}`}
+                      >
+                        <Icono size={19} />
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>
