@@ -26,13 +26,19 @@ export const USAR_BOCETO = false;
  *   autor: "Nombre tal como figura en Google",
  *   puntuacion: 5,
  *   texto: "Transcripción literal, sin editar.",
- *   fecha: "2025-03-10",   // ISO. Opcional: si falta, no se muestra.
+ *   fecha: "2026-01-15",   // ISO. Opcional: si falta, no se muestra.
  * }
+ *
+ * Sobre las fechas: Google no muestra la fecha exacta en su ficha, sino
+ * cuánto tiempo pasó ("hace 7 meses"). Se convirtieron a mes y año, que es
+ * lo único que se publica. El día 15 es un relleno para poder guardarlas
+ * en formato ISO; no se muestra en ningún lado.
  */
 export const reseñas = [
   {
     autor: "Sonia Veronica Kucharczuk",
     puntuacion: 5,
+    fecha: "2026-01-15",
     texto: `Foto Evolución fue mucho más que una escuela para mí. Durante dos años encontré un espacio de aprendizaje y crecimiento.
 Los profesores, unos genios, transmiten su pasión por la fotografía acompañando constantemente y brindando motivación en cada clase y en cada práctica.
 Destaco la calidad humana, la dedicación y el profesionalismo.
@@ -43,6 +49,7 @@ Gracias miles foto evolución! 🫶`,
   {
     autor: "Klaas Jan Sant",
     puntuacion: 5,
+    fecha: "2026-01-15",
     texto: `Dos años, aprendiendo a full el mundo maravilloso de fotografia! El curso forma un muy buen balance entre la teoría (el porque), la practica (el como hacer) de cada tema de fotografia y los ejercicios / tareas que tenes que hacer afuera de la escuela.
 Los profesores son unos genios que, con su amplia experiencia, dan ejemplos para facilitar la toma de fotos en cualquier tema (muchos Tips & Tricks alucinantes).
 La verdad es que volaron estos dos años y recontra valio la pena la inversion! Muy recomendable!`,
@@ -50,6 +57,7 @@ La verdad es que volaron estos dos años y recontra valio la pena la inversion! 
   {
     autor: "Naty Alarcón",
     puntuacion: 5,
+    fecha: "2025-08-15",
     texto: `Mi experiencia en foto evolución fue hermosa, desde que decidí aprender fotografía sabia que era el lugar correcto.
 Pablo y omar (los profes) siempre muy respetuosos, dispuestos a explicarnos y la mejor onda.
 Las prácticas siempre interesantes que no me daban ganas de faltar nunca.
@@ -58,6 +66,7 @@ Por lejos la mejor escuela de zona oeste 😊 foto evolución gracias por este h
   {
     autor: "Analia Quiroga",
     puntuacion: 5,
+    fecha: "2026-01-15",
     /* Los puntos suspensivos del final venían del recorte con que Google
        muestra las reseñas largas en su ficha, no del texto original. */
     texto:
@@ -66,12 +75,14 @@ Por lejos la mejor escuela de zona oeste 😊 foto evolución gracias por este h
   {
     autor: "Sofi Espinoza",
     puntuacion: 5,
+    fecha: "2024-08-15",
     texto:
       "Es una increíble escuela!! Mi experiencia ahí fue hermosa, aprendí no solo a fotografiar. Los profesores son muy amables y pacientes. Me recibí hace poco de fotógrafa profesional, foto evolución es una escuela muy recomendable donde aprender y recibirte",
   },
   {
     autor: "Aldana Albamonte",
     puntuacion: 5,
+    fecha: "2026-01-15",
     texto: `Cada paso dejó huella.
 Esta escuela fue aprendizaje, errores, crecimiento y mucha humanidad.
 Me llevo herramientas, pero sobre todo personas, miradas amorosas y un espacio donde aprender fue también sentirse acompañado. Gracias 🙏🏻 por estos dos años 🫶🏻✨🌸
