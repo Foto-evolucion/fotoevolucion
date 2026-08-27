@@ -2,11 +2,14 @@ import { leerTodos } from "@/lib/terminos";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import estilos from "./terminos.module.css";
 
+/**
+ * No es una página pública. Se llega por el enlace que la escuela envía
+ * al confirmar una inscripción, o desde el propio flujo de /inscripcion.
+ * Por eso no se indexa ni figura en el sitemap ni en el pie.
+ */
 export const metadata = {
   title: "Términos y Condiciones",
-  description:
-    "Términos y condiciones de cursada de Foto Evolución para el Curso Inicial, el Curso Inicial Avanzado y el Curso Profesional.",
-  alternates: { canonical: "/terminos" },
+  robots: { index: false, follow: false },
 };
 
 export default function PaginaTerminos() {

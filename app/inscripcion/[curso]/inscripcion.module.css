@@ -1,0 +1,45 @@
+.pagina {
+  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--seccion-amplia);
+  max-width: 52rem;
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e-3);
+  padding-bottom: var(--seccion);
+}
+
+.encabezado > :first-child {
+  margin-bottom: var(--e-5);
+}
+
+.eyebrow {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.titulo {
+  font-weight: var(--peso-black);
+  font-size: var(--t-h1);
+  line-height: var(--alto-apretado);
+  letter-spacing: var(--track-hero);
+  text-transform: uppercase;
+}
+
+.nota {
+  font-style: italic;
+  font-size: var(--t-chico);
+  color: var(--texto-suave);
+}
+
+.bajada {
+  margin-top: var(--e-3);
+  font-size: var(--t-destacado);
+  color: var(--texto-suave);
+  max-width: 52ch;
+}

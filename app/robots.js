@@ -5,8 +5,9 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      // El formulario de inscripción se alcanza solo por link directo.
-      disallow: ["/api/", "/inscripcion"],
+      /* Inscripción y Términos se alcanzan solo por el enlace que envía
+         la escuela: no tiene sentido que Google los rastree. */
+      disallow: ["/api/", "/inscripcion", "/terminos"],
     },
     sitemap: `${site.url}/sitemap.xml`,
   };

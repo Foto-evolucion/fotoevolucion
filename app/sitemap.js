@@ -5,9 +5,9 @@ import { cursos } from "@/content/courses";
 /**
  * Sitemap. Nativo del App Router, sin librerías.
  *
- * Quedan fuera a propósito las rutas que no aportan al posicionamiento
- * o que no deben indexarse: /inscripcion (se llega solo por link) y las
- * legales, que se enlazan desde el footer.
+ * Quedan fuera a propósito las rutas privadas: /inscripcion y /terminos
+ * se alcanzan solo por el enlace que envía la escuela, y las legales se
+ * enlazan desde el pie.
  */
 export default function sitemap() {
   const ahora = new Date();

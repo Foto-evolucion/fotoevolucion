@@ -15,9 +15,14 @@ export const navegacion = [
   { href: "/contacto", etiqueta: "Contacto" },
 ];
 
-/** Enlaces legales del pie. */
+/**
+ * Enlaces legales del pie.
+ *
+ * Los Términos y Condiciones no están acá a propósito: no son públicos.
+ * La escuela los envía por WhatsApp cuando alguien decide inscribirse, y
+ * se leen dentro del flujo de /inscripcion.
+ */
 export const legales = [
-  { href: "/terminos", etiqueta: "Términos y condiciones" },
   { href: "/politica-de-privacidad", etiqueta: "Política de privacidad" },
 ];
 

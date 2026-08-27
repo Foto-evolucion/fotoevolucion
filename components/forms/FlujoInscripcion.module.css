@@ -1,0 +1,384 @@
+.flujo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seccion);
+}
+
+.paso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+}
+
+.pasoNumero {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.pasoTitulo {
+  font-weight: var(--peso-black);
+  font-size: var(--t-h2);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+}
+
+.pasoBajada {
+  color: var(--texto-suave);
+  margin-bottom: var(--e-4);
+  max-width: 56ch;
+}
+
+/* ---------- Documento de Términos ---------- */
+
+/*
+  Con scroll propio: son 26 puntos y ocupan varias pantallas. Metidos en
+  su propia caja, se ve de un vistazo dónde empieza y dónde termina lo
+  que hay que aceptar, y el botón de continuar queda siempre a la vista.
+*/
+.documento {
+  max-height: min(55vh, 32rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--e-6);
+  background-color: var(--fondo-alt);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+}
+
+.documento:focus-visible {
+  outline: 2px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+.puntos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  margin: 0;
+}
+
+.puntos li {
+  display: flex;
+  gap: var(--e-4);
+  align-items: flex-start;
+}
+
+.puntos p {
+  margin: 0;
+  font-size: var(--t-chico);
+  color: var(--texto-suave);
+}
+
+.numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radio-pleno);
+  background-color: var(--celeste-tenue);
+  color: var(--celeste-hover);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Aceptación ---------- */
+
+.aceptacion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  align-items: flex-start;
+  margin-top: var(--e-6);
+}
+
+.check {
+  display: flex;
+  gap: var(--e-4);
+  align-items: flex-start;
+  cursor: pointer;
+  font-size: var(--t-chico);
+  color: var(--texto);
+  max-width: 60ch;
+}
+
+.check input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  accent-color: var(--celeste);
+  cursor: pointer;
+}
+
+.continuar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3);
+  padding: var(--e-4) var(--e-7);
+  background-color: var(--celeste);
+  color: var(--negro);
+  border-radius: var(--radio-pleno);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-menor);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  min-height: 52px;
+  transition:
+    background-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva),
+    opacity var(--vel-rapida) var(--curva);
+}
+
+.continuar:hover:not(:disabled) {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+.continuar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.aceptado {
+  margin-top: var(--e-5);
+  padding: var(--e-3) var(--e-5);
+  align-self: flex-start;
+  border: 1px solid var(--celeste);
+  border-radius: var(--radio-pleno);
+  background-color: var(--celeste-tenue);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste-hover);
+}
+
+/* ---------- Formulario ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  padding: var(--e-6);
+  background-color: var(--fondo-alt);
+  border-radius: var(--radio-grande);
+}
+
+.fila {
+  display: grid;
+  gap: var(--e-5);
+  grid-template-columns: 1fr;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.etiqueta {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.requerido {
+  color: var(--celeste);
+  margin-left: var(--e-1);
+}
+
+.select {
+  width: 100%;
+  padding: var(--e-4) var(--e-5);
+  background-color: var(--fondo);
+  color: var(--texto);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  font-size: var(--t-cuerpo);
+  min-height: 52px;
+  cursor: pointer;
+  transition:
+    border-color var(--vel-rapida) var(--curva),
+    box-shadow var(--vel-rapida) var(--curva);
+}
+
+.select:hover {
+  border-color: var(--gris);
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--celeste);
+  box-shadow: 0 0 0 3px var(--celeste-tenue);
+}
+
+.conError {
+  border-color: var(--celeste-hover);
+}
+
+.error {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e-2);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-menor);
+  color: var(--celeste-hover);
+}
+
+.trampa {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.alerta {
+  padding: var(--e-4) var(--e-5);
+  border: 1px solid var(--celeste-hover);
+  border-radius: var(--radio);
+  background-color: var(--celeste-tenue);
+  font-size: var(--t-chico);
+  color: var(--texto);
+}
+
+.enviar {
+  width: 100%;
+  padding: var(--e-4) var(--e-6);
+  background-color: var(--celeste);
+  color: var(--negro);
+  border-radius: var(--radio-pleno);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-menor);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  min-height: 52px;
+  transition:
+    background-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva);
+}
+
+.enviar:hover:not(:disabled) {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+.enviar:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.nota {
+  font-size: var(--t-menor);
+  font-style: italic;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+/* ---------- Estado final ---------- */
+
+.exito {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  padding: var(--e-7) var(--e-6);
+  background-color: var(--fondo-alt);
+  border: 1px solid var(--celeste);
+  border-radius: var(--radio-grande);
+  text-align: center;
+  align-items: center;
+}
+
+.exitoTitulo {
+  font-weight: var(--peso-black);
+  font-size: var(--t-h2);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+}
+
+.exitoTexto {
+  color: var(--texto-suave);
+  max-width: 46ch;
+}
+
+/* El paso que falta se destaca: sin el comprobante no hay inscripción. */
+.ultimoPaso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e-4);
+  margin-top: var(--e-5);
+  padding: var(--e-6);
+  width: 100%;
+  background-color: var(--negro);
+  border-radius: var(--radio-grande);
+}
+
+.ultimoPasoTitulo {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.ultimoPasoTexto {
+  color: var(--blanco);
+  max-width: 46ch;
+  font-size: var(--t-chico);
+}
+
+.ultimoPasoTexto strong {
+  font-weight: var(--peso-bold);
+}
+
+.exitoWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3);
+  margin-top: var(--e-2);
+  padding: var(--e-4) var(--e-6);
+  background-color: var(--celeste);
+  color: var(--negro);
+  border-radius: var(--radio-pleno);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-menor);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  min-height: 52px;
+  transition: background-color var(--vel-rapida) var(--curva);
+}
+
+.exitoWhatsapp:hover {
+  background-color: var(--blanco);
+}
+
+@media (min-width: 40rem) {
+  .form {
+    padding: var(--e-7);
+  }
+
+  .fila {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .aceptacion {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-6);
+  }
+}
