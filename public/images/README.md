@@ -9,6 +9,7 @@ Las fotos van en subcarpetas, una por área del sitio:
 | `instituto/` | Estudio, archivo histórico y equipamiento |
 | `director/` | Retrato y obra de Omar Perera |
 | `galeria/` | Trabajos de alumnos |
+| `staff/` | Retratos del equipo docente |
 
 ## Cómo cargar una foto
 
@@ -47,7 +48,7 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
   Curso Profesional además exigen mencionar al autor, así que anotá el nombre
   en el campo `autor` de `content/imagenes.js`.
 
-## Estado: 3 de 30 cargadas
+## Estado: 9 de 36 cargadas
 
 ### Hero de la Home
 
@@ -72,6 +73,17 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 | `director/directorretrato.jpg` | `directorRetrato` | 1200×1500 | Falta | Retrato editorial vertical 4:5. |
 | `director/directorobra1.jpg` | `directorObra1` | 800×1000 | Falta | Obra del director. Miniatura flotante. |
 | `director/directorobra2.jpg` | `directorObra2` | 800×1000 | Falta | Obra del director. Miniatura flotante. |
+
+### Retratos del equipo
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `staff/01-Omar-Perera.jpg` | `staffOmarPerera` | 1027×1027 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/02-Pablo-Brusco.jpg` | `staffPabloBrusco` | 1200×800 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/03-Soledad-Pucciarelli.jpg` | `staffSoledadPucciarelli` | 1083×720 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/04-Cesar-Llull.jpg` | `staffCesarLlull` | 1200×1200 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/05-Paula-Olivieri.jpg` | `staffPaulaOlivieri` | 1200×1074 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/06-Manuel-Perera.jpg` | `staffManuelPerera` | 960×1200 | Cargada | Retrato del equipo. Cuadrada 1:1. |
 
 ### Instituto
 
