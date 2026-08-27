@@ -1,6 +1,11 @@
+/*
+  Sin margen exterior. El margen que tenía dejaba ver el fondo del body
+  entre el pie y la sección anterior, y con el cierre en celeste esa franja
+  gris quedaba a la vista. El espacio lo aporta el contenido de arriba: el
+  cierre con su propio relleno, y las páginas que no lo tienen con el suyo.
+*/
 .footer {
   padding-block: var(--seccion) var(--e-7);
-  margin-top: var(--seccion);
 }
 
 .grilla {
