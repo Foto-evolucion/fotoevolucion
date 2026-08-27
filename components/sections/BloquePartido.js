@@ -1,4 +1,6 @@
 import Figura from "@/components/ui/Figura";
+import FiguraRotativa from "@/components/ui/FiguraRotativa";
+import { imagen } from "@/content/imagenes";
 import Boton from "@/components/ui/Boton";
 import Reveal from "@/components/ui/Reveal";
 import estilos from "./BloquePartido.module.css";
@@ -12,6 +14,10 @@ import estilos from "./BloquePartido.module.css";
  *
  * En mobile la imagen siempre va arriba, sin importar el lado que tenga
  * asignado en desktop.
+ *
+ * Acepta una imagen suelta (`imagen`) o un conjunto que rota
+ * (`imagenes`). Lo segundo se usa en las formaciones, donde en vez de una
+ * foto de contexto se muestran trabajos reales de esa cursada.
  */
 export default function BloquePartido({
   eyebrow,
@@ -20,10 +26,18 @@ export default function BloquePartido({
   descripcion,
   puntos = [],
   imagen: claveImagen,
+  imagenes: clavesImagenes,
   cta,
   invertido = false,
   demora = 0,
+  /* Posición del bloque dentro de la página. Solo se usa para escalonar
+     el arranque del carrusel; no tiene que ver con la animación de
+     entrada, que va por `demora`. */
+  orden = 0,
 }) {
+  const rotativas = (clavesImagenes ?? [])
+    .map((clave) => imagen(clave))
+    .filter((foto) => foto.src);
   return (
     <Reveal
       as="article"
@@ -31,11 +45,21 @@ export default function BloquePartido({
       className={`${estilos.bloque} ${invertido ? estilos.invertido : ""}`}
     >
       <div className={estilos.medio}>
-        <Figura
-          clave={claveImagen}
-          zoom
-          sizes="(max-width: 64rem) 100vw, 45vw"
-        />
+        {rotativas.length > 0 ? (
+          <FiguraRotativa
+            fotos={rotativas}
+            /* Un tercio del intervalo entre bloque y bloque: así las
+               fotos nunca cambian todas en el mismo instante, que se
+               leería como un parpadeo de la página entera. */
+            demoraInicio={orden * 1700}
+          />
+        ) : (
+          <Figura
+            clave={claveImagen}
+            zoom
+            sizes="(max-width: 64rem) 100vw, 45vw"
+          />
+        )}
       </div>
 
       <div className={estilos.texto}>

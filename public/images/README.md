@@ -47,7 +47,7 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
   Curso Profesional además exigen mencionar al autor, así que anotá el nombre
   en el campo `autor` de `content/imagenes.js`.
 
-## Estado: 29 de 41 cargadas
+## Estado: 35 de 47 cargadas
 
 ### Hero de la Home
 
@@ -116,6 +116,12 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 
 | Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
 | --- | --- | --- | --- | --- |
+| `cursos/profesional/01-Profesional.jpg` | `mini-profesional-1` | 2048×2048 | Cargada | Mini galería del Curso Profesional. |
+| `cursos/profesional/02-Profesional.jpg` | `mini-profesional-2` | 1080×1080 | Cargada | Mini galería del Curso Profesional. |
+| `cursos/profesional/03-Profesional.jpg` | `mini-profesional-3` | 1050×1050 | Cargada | Mini galería del Curso Profesional. |
+| `cursos/profesional/04-Profesional.jpg` | `mini-profesional-4` | 1080×1080 | Cargada | Mini galería del Curso Profesional. |
+| `cursos/profesional/05-Profesional.jpg` | `mini-profesional-5` | 2048×2048 | Cargada | Mini galería del Curso Profesional. |
+| `cursos/profesional/06-Profesional.jpg` | `mini-profesional-6` | 1080×1080 | Cargada | Mini galería del Curso Profesional. |
 
 ### Galería de alumnos
 

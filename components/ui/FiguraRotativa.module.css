@@ -1,0 +1,29 @@
+.marco {
+  position: relative;
+  display: grid;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radio-grande);
+  background-color: var(--fondo-alt);
+}
+
+.imagen {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  /* El fundido corre sobre opacity, que el navegador resuelve en el
+     compositor sin recalcular layout. */
+  transition: opacity 1s var(--curva);
+}
+
+.activa {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imagen {
+    transition: none;
+  }
+}

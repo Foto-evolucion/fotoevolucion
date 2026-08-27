@@ -263,9 +263,14 @@ export const miniGalerias = {
     { archivo: "05-Avanzado.jpg", ancho: 1080, alto: 1080 },
     { archivo: "06-Avanzado.jpg", ancho: 1080, alto: 1080 },
   ],
-  /* PENDIENTE_CLIENTE: faltan las fotos del Curso Profesional. Mientras
-     el array esté vacío, esa sección no se muestra en su página. */
-  profesional: [],
+  profesional: [
+    { archivo: "01-Profesional.jpg", ancho: 2048, alto: 2048 },
+    { archivo: "02-Profesional.jpg", ancho: 1080, alto: 1080 },
+    { archivo: "03-Profesional.jpg", ancho: 1050, alto: 1050 },
+    { archivo: "04-Profesional.jpg", ancho: 1080, alto: 1080 },
+    { archivo: "05-Profesional.jpg", ancho: 2048, alto: 2048 },
+    { archivo: "06-Profesional.jpg", ancho: 1080, alto: 1080 },
+  ],
 };
 
 /* Se registran con clave propia para que Figura las resuelva. */
@@ -286,6 +291,22 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
     return clave;
   });
 }
+
+/**
+ * Fotos que rotan en cada bloque de formación de la Home y de /cursos.
+ *
+ * Salen de la galería de trabajos de cada curso: es material real de la
+ * cursada, mucho mejor que una sola foto de contexto. La carrera combina
+ * las dos, porque es exactamente eso: los dos niveles juntos.
+ */
+export const rotacionFormaciones = {
+  inicial: clavesMiniGaleria.inicial,
+  profesional: clavesMiniGaleria.profesional,
+  carrera: [
+    ...clavesMiniGaleria.inicial.slice(0, 3),
+    ...clavesMiniGaleria.profesional.slice(0, 3),
+  ],
+};
 
 /**
  * Galería de trabajos de alumnos.

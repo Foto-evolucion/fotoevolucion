@@ -4,7 +4,7 @@ import TituloSeccion from "@/components/ui/TituloSeccion";
 import Reveal from "@/components/ui/Reveal";
 import Boton from "@/components/ui/Boton";
 import { cursos, carrera, valorPublicable } from "@/content/courses";
-import { disciplinas } from "@/content/imagenes";
+import { disciplinas, rotacionFormaciones } from "@/content/imagenes";
 import { workshops } from "@/content/workshops";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import estilos from "./cursos.module.css";
@@ -44,7 +44,9 @@ export default function PaginaCursos() {
               descripcion={curso.descripcion}
               puntos={curso.destacados}
               imagen={curso.imagen}
+              imagenes={rotacionFormaciones[curso.slug]}
               invertido={indice % 2 === 1}
+              orden={indice}
               cta={{
                 href: `/cursos/${curso.slug}`,
                 etiqueta: "Ver detalles del curso",
@@ -58,6 +60,8 @@ export default function PaginaCursos() {
             descripcion={carrera.descripcion}
             puntos={carrera.destacados}
             imagen={carrera.imagen}
+            imagenes={rotacionFormaciones.carrera}
+            orden={2}
             cta={{ href: "/carrera", etiqueta: "Ver la carrera" }}
           />
         </div>
