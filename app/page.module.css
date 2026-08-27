@@ -2,6 +2,20 @@
   padding-block: var(--seccion);
 }
 
+/*
+  Franja a todo el ancho sobre fondo oscuro.
+
+  Va recta, sin bordes redondeados: toca los dos costados de la ventana y
+  redondearla dejaría esquinas sueltas contra el borde.
+
+  El data-tono del elemento ya invierte los roles de color del sistema, así
+  que todo lo que hay adentro —títulos, textos, íconos, bordes— se adapta
+  solo sin que cada componente tenga que enterarse de dónde está.
+*/
+.franjaOscura {
+  padding-block: var(--seccion);
+}
+
 /* Encabezado de sección: título a la izquierda, acción a la derecha. */
 .encabezado {
   display: flex;
@@ -39,14 +53,6 @@
   line-height: 1.42;
   color: var(--texto);
   max-width: 34ch;
-}
-
-/* ---------- Formaciones ---------- */
-
-.formaciones {
-  display: flex;
-  flex-direction: column;
-  gap: var(--seccion);
 }
 
 /* ---------- Director ---------- */

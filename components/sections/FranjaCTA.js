@@ -16,9 +16,18 @@ export default function FranjaCTA({
   titulo = "Tu próxima fotografía empieza acá.",
   mensaje = mensajes.general,
   etiqueta = "Consultar por WhatsApp",
+  /* En la portada el cierre va claro, porque justo debajo arranca el pie,
+     que es oscuro: dos bloques oscuros seguidos se leen como uno solo y el
+     cierre pierde presencia. */
+  tono = "oscuro",
 }) {
+  const oscuro = tono === "oscuro";
+
   return (
-    <section className={`${estilos.franja} ancho-total`} data-tono="oscuro">
+    <section
+      className={`${estilos.franja} ancho-total ${oscuro ? "" : estilos.clara}`}
+      data-tono={oscuro ? "oscuro" : undefined}
+    >
       <div className="contenedor">
         <div className={estilos.contenido}>
           <h2 className={estilos.titulo}>{titulo}</h2>

@@ -10,6 +10,16 @@
   text-align: center;
 }
 
+/* Variante clara: el borde superior la separa de la sección anterior, que
+   sin cambio de fondo quedaría pegada. */
+.clara {
+  border-top: 1px solid var(--linea);
+}
+
+.clara .titulo {
+  color: var(--texto);
+}
+
 .titulo {
   max-width: 18ch;
   font-weight: var(--peso-black);

@@ -9,7 +9,7 @@ import TituloSeccion from "@/components/ui/TituloSeccion";
 import Boton from "@/components/ui/Boton";
 import Figura from "@/components/ui/Figura";
 import Reveal from "@/components/ui/Reveal";
-import { cursos, carrera, valorPublicable } from "@/content/courses";
+import { cursoPorSlug, carrera, valorPublicable } from "@/content/courses";
 import { galeria, rotacionFormaciones } from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
 import { director, ctaDirector } from "@/content/personas";
@@ -34,6 +34,9 @@ const COLUMNAS_GALERIA = 3;
 const FILAS_GALERIA = 2;
 
 export default function Home() {
+  const inicial = cursoPorSlug("inicial");
+  const profesional = cursoPorSlug("profesional");
+
   const galeriaPortada = galeria.slice(
     0,
     Math.min(
@@ -74,7 +77,11 @@ export default function Home() {
 
       <Cita texto="La fotografía combina técnica, creatividad y sensibilidad. Buscamos que cada alumno desarrolle esas tres cosas para poder contar lo suyo." />
 
-      {/* ---------- Formaciones ---------- */}
+      {/*
+        Formaciones. Se parte en tres bloques para que el Curso Profesional
+        vaya sobre fondo oscuro: el corte marca que es otro nivel, y de paso
+        el scroll deja de ser una sucesión plana de bloques iguales.
+      */}
       <section className={`contenedor ${estilos.seccion}`} id="formaciones">
         <div className={estilos.encabezado}>
           <TituloSeccion
@@ -87,49 +94,64 @@ export default function Home() {
           </Boton>
         </div>
 
-        <div className={estilos.formaciones}>
-          {cursos.map((curso, indice) => (
-            <BloquePartido
-              key={curso.slug}
-              eyebrow={curso.eyebrow}
-              titulo={curso.nombre}
-              duracion={valorPublicable(curso.duracion)}
-              descripcion={curso.resumen}
-              puntos={curso.destacados}
-              imagen={curso.imagen}
-              imagenes={rotacionFormaciones[curso.slug]}
-              invertido={indice % 2 === 1}
-              orden={indice}
-              cta={{
-                href: `/cursos/${curso.slug}`,
-                etiqueta: "Más información",
-              }}
-            />
-          ))}
+        <BloquePartido
+          eyebrow={inicial.eyebrow}
+          titulo={inicial.nombre}
+          duracion={valorPublicable(inicial.duracion)}
+          descripcion={inicial.resumen}
+          puntos={inicial.destacados}
+          imagen={inicial.imagen}
+          imagenes={rotacionFormaciones.inicial}
+          orden={0}
+          cta={{ href: `/cursos/${inicial.slug}`, etiqueta: "Más información" }}
+        />
+      </section>
 
+      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+        <div className="contenedor">
           <BloquePartido
-            eyebrow={carrera.eyebrow}
-            titulo={carrera.nombre}
-            duracion={carrera.duracion}
-            descripcion={carrera.resumen}
-            puntos={carrera.destacados}
-            imagen={carrera.imagen}
-            imagenes={rotacionFormaciones.carrera}
-            orden={2}
-            cta={{ href: "/carrera", etiqueta: "Ver la carrera" }}
+            eyebrow={profesional.eyebrow}
+            titulo={profesional.nombre}
+            duracion={valorPublicable(profesional.duracion)}
+            descripcion={profesional.resumen}
+            puntos={profesional.destacados}
+            imagen={profesional.imagen}
+            imagenes={rotacionFormaciones.profesional}
+            invertido
+            orden={1}
+            cta={{
+              href: `/cursos/${profesional.slug}`,
+              etiqueta: "Más información",
+            }}
           />
         </div>
       </section>
 
-      {/* ---------- Beneficios ---------- */}
       <section className={`contenedor ${estilos.seccion}`}>
-        <TituloSeccion
-          eyebrow="Por qué elegirnos"
-          titulo="Mucho más que aprender fotografía"
-          bajada="Todo lo que necesitás para crecer como fotógrafo, incluido en la cursada."
-          className={estilos.tituloSuelto}
+        <BloquePartido
+          eyebrow={carrera.eyebrow}
+          titulo={carrera.nombre}
+          duracion={carrera.duracion}
+          descripcion={carrera.resumen}
+          puntos={carrera.destacados}
+          imagen={carrera.imagen}
+          imagenes={rotacionFormaciones.carrera}
+          orden={2}
+          cta={{ href: "/carrera", etiqueta: "Ver la carrera" }}
         />
-        <Beneficios items={beneficios} columnas={3} />
+      </section>
+
+      {/* ---------- Beneficios ---------- */}
+      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+        <div className="contenedor">
+          <TituloSeccion
+            eyebrow="Por qué elegirnos"
+            titulo="Mucho más que aprender fotografía"
+            bajada="Todo lo que necesitás para crecer como fotógrafo, incluido en la cursada."
+            className={estilos.tituloSuelto}
+          />
+          <Beneficios items={beneficios} columnas={3} />
+        </div>
       </section>
 
       {/* ---------- Director ---------- */}
@@ -161,7 +183,8 @@ export default function Home() {
       </section>
 
       {/* ---------- Galería ---------- */}
-      <section className={`contenedor ${estilos.seccion}`}>
+      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+        <div className="contenedor">
         <div className={estilos.encabezado}>
           <TituloSeccion
             eyebrow="Galería"
@@ -188,6 +211,7 @@ export default function Home() {
             </Reveal>
           ))}
         </ul>
+        </div>
       </section>
 
       {/* ---------- Reseñas ---------- */}
@@ -203,7 +227,7 @@ export default function Home() {
         </section>
       )}
 
-      <FranjaCTA />
+      <FranjaCTA tono="claro" />
     </>
   );
 }
