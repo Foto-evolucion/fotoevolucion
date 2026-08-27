@@ -6,6 +6,7 @@ import WhatsAppFlotante from "@/components/layout/WhatsAppFlotante";
 import { site } from "@/content/site";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { escuela } from "@/lib/structured-data";
+import { robotsSegunEntorno } from "@/lib/indexacion";
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -21,10 +22,9 @@ export const metadata = {
     title: `${site.nombre} | Escuela de Fotografía en Castelar`,
     description: site.descripcion,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  /* Apagado por defecto: solo se indexa cuando NEXT_PUBLIC_INDEXAR
+     vale "true". Ver lib/indexacion.js */
+  robots: robotsSegunEntorno,
 };
 
 export const viewport = {
