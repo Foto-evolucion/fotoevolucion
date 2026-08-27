@@ -5,13 +5,13 @@ import Beneficios from "@/components/sections/Beneficios";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import Ubicacion from "@/components/sections/Ubicacion";
 import { beneficios, metodologia } from "@/content/beneficios";
-import { aniosTrayectoria, ANIO_FUNDACION } from "@/content/site";
+import { aniosTrayectoria } from "@/content/site";
 import estilos from "./instituto.module.css";
 
 export const metadata = {
   title: "El Instituto",
   description:
-    "Foto Evolución es una escuela de fotografía en Castelar con más de tres décadas de trayectoria. Clases prácticas, grupos reducidos y estudio equipado.",
+    "Foto Evolución es una escuela de fotografía en Castelar con más de tres décadas y media de trayectoria. Clases prácticas, grupos reducidos y estudio equipado.",
   alternates: { canonical: "/instituto" },
 };
 
@@ -33,13 +33,13 @@ export default function PaginaInstituto() {
           <div className={estilos.historiaTitulo}>
             <TituloSeccion
               eyebrow="Historia"
-              titulo="Más de tres décadas formando la mirada"
+              titulo={`${anios} años formando la mirada`}
             />
           </div>
 
           <div className={estilos.historiaTexto}>
             <p className={estilos.destacado}>
-              Foto Evolución nació en {ANIO_FUNDACION} con el propósito de
+              Foto Evolución nació hace {anios} años con el propósito de
               acercar la enseñanza de la fotografía profesional al oeste del
               Gran Buenos Aires.
             </p>

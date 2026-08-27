@@ -8,7 +8,7 @@ import estilos from "./director.module.css";
 
 export const metadata = {
   title: `${director.nombre}, director`,
-  description: `${director.nombre} dirige Foto Evolución, escuela de fotografía en Castelar, desde hace más de tres décadas.`,
+  description: `${director.nombre} enseña fotografía desde hace ${aniosTrayectoria()} años y dirige Foto Evolución, escuela de fotografía en Castelar.`,
   alternates: { canonical: "/director" },
 };
 

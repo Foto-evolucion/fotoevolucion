@@ -5,11 +5,43 @@
  * PENDIENTE_CLIENTE marca los datos que todavía no nos pasaron.
  */
 
-export const ANIO_FUNDACION = 1992;
+/**
+ * Año desde el que Omar enseña fotografía. Es el único número que hay que
+ * tocar: todos los "X años" del sitio salen de acá y se recalculan solos
+ * cada 1 de enero, así que nadie tiene que acordarse de revisarlos.
+ */
+export const ENSENANDO_DESDE = 1990;
 
-/** Se calcula sola: no hay que editar "34 años" nunca más. */
-export const aniosTrayectoria = () =>
-  new Date().getFullYear() - ANIO_FUNDACION;
+/**
+ * Mes del aniversario, del 1 al 12.
+ *
+ * En null la cuenta va por año calendario, que es lo habitual cuando una
+ * institución comunica su trayectoria. Si algún día quieren precisión —que
+ * el número suba recién en el mes exacto y no el 1 de enero— alcanza con
+ * poner el mes acá.
+ */
+export const MES_ANIVERSARIO = null;
+
+export const aniosTrayectoria = () => {
+  const hoy = new Date();
+  const anios = hoy.getFullYear() - ENSENANDO_DESDE;
+
+  if (MES_ANIVERSARIO && hoy.getMonth() + 1 < MES_ANIVERSARIO) {
+    return anios - 1;
+  }
+
+  return anios;
+};
+
+/**
+ * Año de fundación de la escuela, para los datos estructurados.
+ *
+ * PENDIENTE_CLIENTE: hoy coincide con ENSENANDO_DESDE. Si la escuela se
+ * fundó después de que Omar empezara a enseñar, son dos datos distintos y
+ * este hay que corregirlo: el número de años que se comunica sale del
+ * otro, no de este.
+ */
+export const ANIO_FUNDACION = ENSENANDO_DESDE;
 
 export const site = {
   nombre: "Foto Evolución",
