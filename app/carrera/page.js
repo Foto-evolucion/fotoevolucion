@@ -62,7 +62,8 @@ export default function PaginaCarrera() {
       </section>
 
       {/* ---------- El recorrido ---------- */}
-      <section className={`contenedor ${estilos.seccion}`}>
+      <section className={estilos.franjaOscura} data-tono="oscuro">
+        <div className="contenedor">
         <TituloSeccion
           eyebrow="El recorrido"
           titulo="Cómo se cursa la carrera"
@@ -114,6 +115,7 @@ export default function PaginaCarrera() {
             );
           })}
         </ol>
+        </div>
       </section>
 
       <FranjaCTA

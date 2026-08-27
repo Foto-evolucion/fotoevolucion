@@ -134,3 +134,8 @@
   border-color: var(--celeste);
   color: var(--negro);
 }
+
+/* Franja a todo el ancho sobre fondo oscuro. */
+.franjaOscura {
+  padding-block: var(--seccion);
+}

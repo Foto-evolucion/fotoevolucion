@@ -51,3 +51,8 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Franja a todo el ancho sobre fondo oscuro. */
+.franjaOscura {
+  padding-block: var(--seccion);
+}

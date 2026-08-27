@@ -45,7 +45,9 @@ export default function PaginaPreguntas() {
         </p>
       </section>
 
-      <PreguntasFrecuentes titulo="" bajada="" sinEncabezado />
+      <section className={estilos.franjaOscura} data-tono="oscuro">
+        <PreguntasFrecuentes titulo="" bajada="" sinEncabezado sinRelleno />
+      </section>
 
       <section className={`contenedor ${estilos.cierre}`}>
         <h2 className={estilos.cierreTitulo}>¿Te quedó alguna duda?</h2>

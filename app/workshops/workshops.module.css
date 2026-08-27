@@ -118,3 +118,8 @@
   letter-spacing: var(--track-titulo);
   text-transform: uppercase;
 }
+
+/* Franja a todo el ancho sobre fondo oscuro. */
+.franjaOscura {
+  padding-block: var(--seccion);
+}

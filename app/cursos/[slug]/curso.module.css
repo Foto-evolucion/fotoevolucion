@@ -64,6 +64,11 @@
   padding-block: var(--seccion);
 }
 
+/* Franja a todo el ancho sobre fondo oscuro. */
+.franjaOscura {
+  padding-block: var(--seccion);
+}
+
 .tituloSuelto {
   margin-bottom: var(--e-8);
 }

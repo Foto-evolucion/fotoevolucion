@@ -24,9 +24,15 @@ export default function PaginaGaleria() {
         />
       </section>
 
-      <section className={`contenedor ${estilos.seccion}`}>
-        <Galeria items={galeria} />
+      {/* Las fotos van sobre fondo oscuro: es lo que hace cualquier sala
+          de exposición, y acá el contraste las despega del fondo. */}
+      <section className={estilos.franjaOscura} data-tono="oscuro">
+        <div className="contenedor">
+          <Galeria items={galeria} />
+        </div>
+      </section>
 
+      <section className="contenedor">
         <div className={estilos.contexto}>
           <h2 className={estilos.contextoTitulo}>
             Lo que se practica en la escuela

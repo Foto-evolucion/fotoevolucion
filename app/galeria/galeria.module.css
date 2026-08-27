@@ -14,11 +14,9 @@
   flex-direction: column;
   gap: var(--e-4);
   max-width: var(--ancho-texto);
-  margin-top: var(--seccion);
-  /* El padding de abajo separa este bloque de la franja oscura del CTA,
-     que arranca justo después: sin él el texto quedaba pegado al borde. */
-  padding-block: var(--e-7) var(--seccion);
-  border-top: 1px solid var(--linea);
+  /* Ya no cuelga de la galería: vive en su propia sección clara, así que
+     el cambio de fondo lo separa y no hace falta la línea. */
+  padding-block: var(--seccion);
 }
 
 .contexto p {
@@ -30,4 +28,9 @@
   font-size: var(--t-h3);
   letter-spacing: var(--track-titulo);
   text-transform: uppercase;
+}
+
+/* Franja a todo el ancho sobre fondo oscuro. */
+.franjaOscura {
+  padding-block: var(--seccion);
 }

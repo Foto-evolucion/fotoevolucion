@@ -81,7 +81,8 @@ export default function PaginaDirector() {
       )}
 
       {/* ---------- Obra ---------- */}
-      <section className={`contenedor ${estilos.seccion}`}>
+      <section className={estilos.franjaOscura} data-tono="oscuro">
+        <div className="contenedor">
         <TituloSeccion
           eyebrow="Su mirada"
           titulo="Obra propia"
@@ -99,6 +100,7 @@ export default function PaginaDirector() {
             </Reveal>
           ))}
         </ul>
+        </div>
       </section>
 
       <FranjaCTA

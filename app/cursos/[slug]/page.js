@@ -189,9 +189,14 @@ export default async function PaginaCurso({ params }) {
         <Beneficios items={beneficios.slice(0, 4)} columnas={4} />
       </section>
 
-      {/* ---------- Horarios ---------- */}
+      {/*
+        Horarios sobre fondo oscuro. Es la sección donde se decide —qué día
+        y a qué hora se puede cursar— y el cambio de fondo la separa del
+        resto en lugar de dejarla como un bloque más.
+      */}
       {filas.length > 0 && (
-        <section className={`contenedor ${estilos.seccion}`}>
+        <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
+          <div className="contenedor">
           <div className={estilos.horarios}>
             <TituloSeccion
               eyebrow="Cursada"
@@ -208,6 +213,7 @@ export default async function PaginaCurso({ params }) {
                 Consultar disponibilidad
               </Boton>
             </div>
+          </div>
           </div>
         </section>
       )}

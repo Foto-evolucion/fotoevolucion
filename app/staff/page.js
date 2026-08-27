@@ -56,7 +56,8 @@ export default function PaginaStaff() {
         );
       })}
 
-      <section className={`contenedor ${estilos.contexto}`}>
+      <section className={estilos.franjaOscura} data-tono="oscuro">
+        <div className={`contenedor ${estilos.contexto}`}>
         <h2 className={estilos.contextoTitulo}>Cómo trabaja el equipo</h2>
         <p>
           Las clases las dictan fotógrafos que siguen trabajando de esto, no
@@ -70,6 +71,7 @@ export default function PaginaStaff() {
           alumno recibe devoluciones sobre sus propios trabajos, clase a clase,
           y no una corrección general para todos.
         </p>
+        </div>
       </section>
 
       <FranjaCTA

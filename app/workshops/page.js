@@ -66,7 +66,8 @@ export default function PaginaWorkshops() {
         )}
       </section>
 
-      <section className={`contenedor ${estilos.contexto}`}>
+      <section className={estilos.franjaOscura} data-tono="oscuro">
+        <div className={`contenedor ${estilos.contexto}`}>
         <h2 className={estilos.contextoTitulo}>
           Para quiénes son estos talleres
         </h2>
@@ -83,6 +84,7 @@ export default function PaginaWorkshops() {
           la misma sede de Castelar donde funcionan los cursos regulares.
           Escribinos por WhatsApp para consultar las próximas fechas.
         </p>
+        </div>
       </section>
 
       <FranjaCTA
