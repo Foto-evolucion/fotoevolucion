@@ -13,6 +13,7 @@
 export const director = {
   nombre: "Omar Perera",
   rol: "Director",
+  instagram: "https://www.instagram.com/omarpereraph",
   especialidad: "Director de la escuela y fotógrafo profesional",
   imagen: "directorRetrato",
 
@@ -41,12 +42,14 @@ export const director = {
  * cuerpo docente, y al final los roles de apoyo.
  *
  * `imagen` es la clave en content/imagenes.js.
+ * `instagram` es opcional: si falta, la ficha no muestra el enlace.
  * `bio` es opcional y hoy no la tiene nadie: si la escuela quiere sumar una
  * reseña breve de cada docente, se agrega el campo y aparece sola.
  */
 export const staff = [
   {
     nombre: "Omar Perera",
+    instagram: "https://www.instagram.com/omarpereraph",
     especialidad: "Director y fotógrafo profesional",
     imagen: "staffOmarPerera",
     grupo: "direccion",
@@ -55,30 +58,36 @@ export const staff = [
   },
   {
     nombre: "Pablo Brusco",
+    instagram: "https://www.instagram.com/pablobruscofotografia",
     especialidad: "Profesor",
     imagen: "staffPabloBrusco",
     grupo: "docentes",
   },
   {
     nombre: "Soledad Pucciarelli",
+    instagram: "https://www.instagram.com/sole.pucciarelli",
     especialidad: "Profesora",
     imagen: "staffSoledadPucciarelli",
     grupo: "docentes",
   },
   {
     nombre: "César Llull",
+    instagram: "https://www.instagram.com/cesarllull",
     especialidad: "Profesor",
     imagen: "staffCesarLlull",
     grupo: "docentes",
   },
   {
     nombre: "Paula Olivieri",
+    /* PENDIENTE_CLIENTE: falta su Instagram. Sin el dato, su ficha
+       simplemente no muestra el enlace. */
     especialidad: "Profesora",
     imagen: "staffPaulaOlivieri",
     grupo: "docentes",
   },
   {
     nombre: "Manuel Perera",
+    instagram: "https://www.instagram.com/staker.ph",
     especialidad: "Fotógrafo profesional, community manager y creador de contenido",
     imagen: "staffManuelPerera",
     grupo: "docentes",

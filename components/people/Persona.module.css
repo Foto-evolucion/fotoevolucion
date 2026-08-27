@@ -40,6 +40,10 @@
   transform: scale(1.04);
 }
 
+.marco:focus-within .imagen {
+  filter: grayscale(0);
+}
+
 /* Quien no quiere movimiento igual ve el color al pasar el mouse. */
 @media (prefers-reduced-motion: reduce) {
   .persona:hover .imagen {
@@ -61,6 +65,49 @@
   font-weight: var(--peso-black);
   font-size: clamp(2rem, 1rem + 4vw, 3.25rem);
   letter-spacing: var(--track-titulo);
+}
+
+/*
+  Botón de Instagram sobre la foto. Aparece al pasar el mouse; en pantallas
+  táctiles, donde no hay hover, queda siempre visible pero más discreto.
+*/
+.instagram {
+  position: absolute;
+  right: var(--e-3);
+  bottom: var(--e-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radio-pleno);
+  background-color: rgba(38, 43, 48, 0.72);
+  color: var(--blanco);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--vel) var(--curva),
+    transform var(--vel) var(--curva),
+    background-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva);
+}
+
+.persona:hover .instagram,
+.instagram:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.instagram:hover {
+  background-color: var(--celeste);
+  color: var(--negro);
+}
+
+@media (hover: none) {
+  .instagram {
+    opacity: 0.9;
+    transform: none;
+  }
 }
 
 .datos {
@@ -91,17 +138,22 @@
 }
 
 .enlace {
-  margin-top: var(--e-1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
   font-weight: var(--peso-bold);
   font-size: var(--t-etiqueta);
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
-  color: var(--texto-suave);
-  transition: color var(--vel-rapida) var(--curva);
+  color: var(--celeste);
+  transition: gap var(--vel-rapida) var(--curva);
 }
 
-.persona:hover .enlace {
-  color: var(--celeste);
+.enlace:hover {
+  gap: var(--e-3);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* La ficha del director ocupa más lugar en desktop. */
