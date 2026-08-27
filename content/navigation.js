@@ -1,17 +1,34 @@
 /**
  * Fuente única de la navegación.
- * La Navbar, el menú mobile y el footer leen de acá: agregar o sacar
- * una sección es editar este array y nada más.
+ * La Navbar, el menú mobile y el footer leen de acá: agregar, sacar o
+ * reordenar una sección es editar este array y nada más.
+ *
+ * El orden sigue lo que busca quien visita el sitio, no el organigrama de
+ * la institución:
+ *
+ *   1. Las tres formaciones primero y juntas, de mayor a menor
+ *      compromiso. Quien entra viene con una pregunta concreta —qué puedo
+ *      estudiar— y esa parte la responde.
+ *
+ *   2. Galería enseguida. En una escuela de fotografía no es decoración:
+ *      es la prueba de que enseñan bien, y el argumento más fuerte que
+ *      tienen.
+ *
+ *   3. Staff antes que Instituto. Las seis reseñas de Google hablan de
+ *      los profesores por nombre y ninguna de la historia de la escuela;
+ *      si eso es lo que los alumnos valoran, va antes.
+ *
+ *   4. Contacto al final, que es donde la gente lo busca.
  */
 
 export const navegacion = [
   { href: "/", etiqueta: "Inicio" },
-  { href: "/instituto", etiqueta: "Instituto" },
   { href: "/cursos", etiqueta: "Cursos" },
   { href: "/carrera", etiqueta: "Carrera" },
   { href: "/workshops", etiqueta: "Workshops" },
-  { href: "/staff", etiqueta: "Staff" },
   { href: "/galeria", etiqueta: "Galería" },
+  { href: "/staff", etiqueta: "Staff" },
+  { href: "/instituto", etiqueta: "Instituto" },
   { href: "/contacto", etiqueta: "Contacto" },
 ];
 
