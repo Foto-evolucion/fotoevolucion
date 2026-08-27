@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Auditoría del código, no de memoria. Actualizado al 26/08/2026.
+Auditoría del código, no de memoria. Actualizado al 27/08/2026.
 
 **Vista previa:** https://fotoevolucion.vercel.app
 
@@ -87,6 +87,18 @@ mismo que *"la escuela tiene 36 años"*: si se fundó después, son dos datos
 distintos y hay que corregir el año de fundación, que es el que se le
 declara a Google.
 
+### Cuatro preguntas frecuentes sin responder
+
+Son de las dudas más habituales antes de inscribirse, y hoy no están en
+la página porque falta el dato. Anotadas en `content/faq.js`.
+
+| Pregunta | Qué hace falta |
+| --- | --- |
+| ¿Cuánto sale? | Definir si se publican precios o se derivan a WhatsApp. Publicarlos capta más búsqueda pero obliga a mantenerlos al día. |
+| ¿Cuándo empiezan las clases? | Fecha de inicio de cada camada. |
+| ¿Qué días se cursa el Profesional? | Mismo dato que falta para su tabla de horarios. |
+| ¿Puedo entrar con el ciclo empezado? | El Curso Inicial Avanzado existe justamente para eso, pero no está explicado en ninguna página pública. Es una ventaja real que hoy nadie ve. |
+
 ### Workshops
 
 Solo está confirmado **Fotografía para emprendedores**, y sin duración ni
@@ -132,7 +144,7 @@ Ver el pedido redactado al final de este documento.
 ## 5. Lo que ya está resuelto
 
 **Estructura y diseño**
-- 16 rutas, compilando y navegables
+- 17 rutas, compilando y navegables
 - Sistema de diseño completo en variables CSS, con la identidad definitiva
 - Tipografía Archivo auto-hospedada: 51 KB los cuatro estilos
 - Navbar con menú mobile, footer unificado y botón flotante de WhatsApp
@@ -156,7 +168,9 @@ Ver el pedido redactado al final de este documento.
 
 **SEO y técnica**
 - Datos estructurados con dirección, coordenadas, horarios y calificación
-- Metadata por página, sitemap, robots y política de privacidad
+- Diez preguntas frecuentes con página propia y marcado FAQPage, más un
+  resumen en /cursos
+- Metadata por página, sitemap de 12 URLs, robots y política de privacidad
 - Imagen de compartir para WhatsApp
 - Indexación apagada hasta el lanzamiento, con doble protección
 
