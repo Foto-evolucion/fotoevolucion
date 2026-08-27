@@ -68,46 +68,36 @@
 }
 
 /*
-  Botón de Instagram sobre la foto. Aparece al pasar el mouse; en pantallas
-  táctiles, donde no hay hover, queda siempre visible pero más discreto.
+  Nombre y enlace a Instagram en la misma línea.
+
+  El botón mide 34px aunque el ícono sea de 17: es el área que hay que
+  poder tocar con el dedo sin errarle.
 */
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  flex-wrap: wrap;
+}
+
 .instagram {
-  position: absolute;
-  right: var(--e-3);
-  bottom: var(--e-3);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: calc(var(--e-1) * -1);
   border-radius: var(--radio-pleno);
-  background-color: rgba(38, 43, 48, 0.72);
-  color: var(--blanco);
-  opacity: 0;
-  transform: translateY(6px);
+  color: var(--texto-suave);
   transition:
-    opacity var(--vel) var(--curva),
-    transform var(--vel) var(--curva),
     background-color var(--vel-rapida) var(--curva),
     color var(--vel-rapida) var(--curva);
-}
-
-.persona:hover .instagram,
-.instagram:focus-visible {
-  opacity: 1;
-  transform: none;
 }
 
 .instagram:hover {
   background-color: var(--celeste);
   color: var(--negro);
-}
-
-@media (hover: none) {
-  .instagram {
-    opacity: 0.9;
-    transform: none;
-  }
 }
 
 .datos {

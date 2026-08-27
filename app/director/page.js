@@ -1,6 +1,7 @@
 import Figura from "@/components/ui/Figura";
 import Reveal from "@/components/ui/Reveal";
 import TituloSeccion from "@/components/ui/TituloSeccion";
+import { IconoInstagram } from "@/components/ui/Iconos";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import { director } from "@/content/personas";
 import { aniosTrayectoria } from "@/content/site";
@@ -25,6 +26,18 @@ export default function PaginaDirector() {
             Dirige Foto Evolución desde su fundación, hace {aniosTrayectoria()}{" "}
             años, en Castelar.
           </p>
+
+          {director.instagram && (
+            <a
+              className={estilos.instagram}
+              href={director.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <IconoInstagram size={18} />
+              Ver su trabajo en Instagram
+            </a>
+          )}
         </div>
 
         <div className={estilos.heroFoto}>

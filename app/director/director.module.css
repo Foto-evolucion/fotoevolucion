@@ -106,3 +106,31 @@
     gap: var(--e-8);
   }
 }
+
+/* Enlace a su Instagram: es donde se ve su trabajo actual, más allá de
+   las dos fotos de obra que están más abajo. */
+.instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  align-self: flex-start;
+  margin-top: var(--e-3);
+  padding: var(--e-3) var(--e-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-pleno);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  min-height: 44px;
+  transition:
+    background-color var(--vel-rapida) var(--curva),
+    border-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva);
+}
+
+.instagram:hover {
+  background-color: var(--celeste);
+  border-color: var(--celeste);
+  color: var(--negro);
+}

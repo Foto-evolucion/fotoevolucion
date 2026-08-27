@@ -9,8 +9,8 @@ import estilos from "./Persona.module.css";
  * Retrato de un integrante del equipo.
  *
  * La tarjeta NO es un enlace envolvente, aunque lo fue en su momento.
- * Ahora puede tener dos destinos distintos —el perfil de Instagram sobre
- * la foto y la página del director debajo— y un enlace dentro de otro es
+ * Ahora puede tener dos destinos distintos —el perfil de Instagram junto
+ * al nombre y la página del director debajo— y un enlace dentro de otro es
  * HTML inválido: el navegador lo repara como puede y el resultado es
  * impredecible, sobre todo con teclado y lectores de pantalla.
  *
@@ -48,22 +48,28 @@ export default function Persona({ persona, destacada = false }) {
           </div>
         )}
 
-        {persona.instagram && (
-          <a
-            className={estilos.instagram}
-            href={persona.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Ver el Instagram de ${persona.nombre}`}
-            title={`Instagram de ${persona.nombre}`}
-          >
-            <IconoInstagram size={20} />
-          </a>
-        )}
       </div>
 
       <div className={estilos.datos}>
-        <h3 className={estilos.nombre}>{persona.nombre}</h3>
+        <div className={estilos.cabecera}>
+          <h3 className={estilos.nombre}>{persona.nombre}</h3>
+
+          {/* Al lado del nombre y no sobre la foto: ahí solo aparecía al
+              pasar el mouse, así que en la práctica casi nadie lo
+              encontraba, y en celular no hay hover. */}
+          {persona.instagram && (
+            <a
+              className={estilos.instagram}
+              href={persona.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Ver el Instagram de ${persona.nombre}`}
+              title={`Instagram de ${persona.nombre}`}
+            >
+              <IconoInstagram size={17} />
+            </a>
+          )}
+        </div>
         <p className={estilos.especialidad}>{persona.especialidad}</p>
         {persona.bio && <p className={estilos.bio}>{persona.bio}</p>}
 

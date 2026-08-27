@@ -79,13 +79,9 @@ Mientras tanto los botones que llevan a su página dicen "Conocé al
 director" en lugar de "Conocé su trayectoria", para no prometer una
 sección que todavía no existe. El texto vuelve solo cuando se cargue.
 
-El reparo no es sobre Omar: ese texto lo escribió el generador de IA de
-los bocetos, el mismo que inventó a los tres docentes ficticios y el
-testimonio de "Martín López". Alcanza con que él lo lea y confirme.
-
-Alternativa si se quiere avanzar sin esperar: redactar su trayectoria sin
-cargos ni instituciones concretas, que dice lo mismo en espíritu y no
-afirma nada verificable.
+**Pedido y en camino:** Omar quedó en pasar su trayectoria completa. Con
+solo cargarla en `content/personas.js`, la sección aparece en su página y
+los botones vuelven a decir "Conocé su trayectoria" sin tocar nada más.
 
 ### Cuatro preguntas frecuentes sin responder
 
@@ -108,6 +104,8 @@ profesional desde cero*, que no se publicaron por no estar confirmados.
 ### Otros
 
 - **Bio breve de cada docente**, opcional. Hoy solo figura su rol.
+- **El Instagram de Paula Olivieri.** Los otros cinco ya están y aparecen
+  junto a su nombre en /staff.
 
 *Resueltos: no usan YouTube. La razón social y el CUIT no hacen falta: para
 un sitio informativo que no vende online alcanza con identificar al
