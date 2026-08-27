@@ -7,7 +7,7 @@
   margin-bottom: var(--e-8);
 }
 
-.mosaico {
+.grilla {
   display: grid;
   gap: var(--e-4);
   grid-template-columns: 1fr;
@@ -15,17 +15,30 @@
 }
 
 @media (min-width: 48rem) {
-  .mosaico {
-    grid-template-columns: repeat(12, 1fr);
+  .grilla {
     gap: var(--e-5);
   }
 
-  /* Alterna 8/4 y 4/8, como el mosaico del boceto. */
-  .pieza[data-forma="ancha"] {
+  /* Conjunto homogéneo: grilla pareja de tres columnas. */
+  .grilla[data-modo="pareja"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Desfase alternado, para que no quede una cuadrícula plana. */
+  .grilla[data-modo="pareja"] .pieza:nth-child(3n + 2) {
+    margin-top: var(--e-7);
+  }
+
+  /* Formas mezcladas: el mosaico 8/4 del boceto. */
+  .grilla[data-modo="mosaico"] {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .grilla[data-modo="mosaico"] .pieza[data-forma="ancha"] {
     grid-column: span 8;
   }
 
-  .pieza[data-forma="cuadrada"] {
+  .grilla[data-modo="mosaico"] .pieza[data-forma="cuadrada"] {
     grid-column: span 4;
   }
 }

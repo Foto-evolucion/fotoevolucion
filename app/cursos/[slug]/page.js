@@ -10,7 +10,7 @@ import TablaHorarios from "@/components/courses/TablaHorarios";
 import MiniGaleria from "@/components/courses/MiniGaleria";
 import { cursos, cursoPorSlug, valorPublicable } from "@/content/courses";
 import { horariosVisibles } from "@/content/horarios";
-import { miniGalerias } from "@/content/imagenes";
+import { clavesMiniGaleria } from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import { site } from "@/content/site";
@@ -53,7 +53,7 @@ export default async function PaginaCurso({ params }) {
   const duracion = valorPublicable(curso.duracion);
   const filas = horariosVisibles(curso.slug);
   const tieneTemario = curso.temario.length > 0;
-  const mini = miniGalerias[curso.slug] ?? [];
+  const mini = clavesMiniGaleria[curso.slug] ?? [];
 
   return (
     <>

@@ -191,47 +191,6 @@ for (const item of heroHome) {
 }
 
 /**
- * Mini galería de cada curso: trabajos ligados a lo que se practica en
- * ese nivel. Viene del bloque "Aprender haciendo" del boceto de Curso
- * Inicial, que era un mosaico de cuatro piezas sobre franja oscura.
- */
-export const miniGalerias = {
-  inicial: ["miniInicial1", "miniInicial2", "miniInicial3", "miniInicial4"],
-  profesional: [
-    "miniProfesional1",
-    "miniProfesional2",
-    "miniProfesional3",
-    "miniProfesional4",
-  ],
-};
-
-/* El mosaico alterna apaisadas y cuadradas: 8/4 y luego 4/8. */
-const FORMA_MOSAICO = [
-  { ancho: 1600, alto: 900 },
-  { ancho: 1000, alto: 1000 },
-  { ancho: 1000, alto: 1000 },
-  { ancho: 1600, alto: 900 },
-];
-
-for (const [curso, claves] of Object.entries(miniGalerias)) {
-  claves.forEach((clave, indice) => {
-    const forma = FORMA_MOSAICO[indice % FORMA_MOSAICO.length];
-    imagenes[clave] = {
-      carpeta: "cursos",
-      archivo: null,
-      ancho: forma.ancho,
-      alto: forma.alto,
-      alt: `Trabajo realizado durante el Curso ${
-        curso === "inicial" ? "Inicial" : "Profesional"
-      }`,
-      nota: `Mini galería del Curso ${
-        curso === "inicial" ? "Inicial" : "Profesional"
-      }. ${forma.ancho === 1600 ? "Apaisada 16:9" : "Cuadrada 1:1"}.`,
-    };
-  });
-}
-
-/**
  * Retratos del equipo. Las claves salen de content/personas.js.
  *
  * El marco es CUADRADO y no vertical 3:4 como estaba pensado. Las fotos
@@ -282,6 +241,47 @@ for (const [clave, datos] of Object.entries(staffRetratos)) {
     alt: "Integrante del equipo de Foto Evolución",
     nota: "Retrato del equipo. Cuadrada 1:1.",
   };
+}
+
+/**
+ * Mini galería de cada curso: trabajos ligados a lo que se practica en
+ * ese nivel. Viene del bloque "Aprender haciendo" del boceto.
+ *
+ * Cada curso guarda sus fotos en su propia subcarpeta, y la grilla se
+ * arma según lo que haya: si todas comparten proporción sale una grilla
+ * pareja, y si hay mezcla se usa el mosaico alternado del boceto.
+ */
+export const miniGalerias = {
+  inicial: [
+    { archivo: "01-Avanzado.jpg", ancho: 1080, alto: 1080 },
+    { archivo: "02-Avanzado.jpg", ancho: 1080, alto: 1080 },
+    { archivo: "03-Avanzado.jpg", ancho: 1080, alto: 1080 },
+    { archivo: "04-Avanzado.jpg", ancho: 1080, alto: 1080 },
+    { archivo: "05-Avanzado.jpg", ancho: 1080, alto: 1080 },
+    { archivo: "06-Avanzado.jpg", ancho: 1080, alto: 1080 },
+  ],
+  /* PENDIENTE_CLIENTE: faltan las fotos del Curso Profesional. Mientras
+     el array esté vacío, esa sección no se muestra en su página. */
+  profesional: [],
+};
+
+/* Se registran con clave propia para que Figura las resuelva. */
+export const clavesMiniGaleria = {};
+
+for (const [curso, fotos] of Object.entries(miniGalerias)) {
+  const nombreCurso = curso === "inicial" ? "Inicial" : "Profesional";
+  clavesMiniGaleria[curso] = fotos.map((foto, indice) => {
+    const clave = `mini-${curso}-${indice + 1}`;
+    imagenes[clave] = {
+      carpeta: `cursos/${curso}`,
+      archivo: foto.archivo,
+      ancho: foto.ancho,
+      alto: foto.alto,
+      alt: `Trabajo realizado durante el Curso ${nombreCurso}`,
+      nota: `Mini galería del Curso ${nombreCurso}.`,
+    };
+    return clave;
+  });
 }
 
 /**

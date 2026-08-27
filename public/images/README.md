@@ -5,11 +5,12 @@ Las fotos van en subcarpetas, una por área del sitio:
 | Carpeta | Qué contiene |
 | --- | --- |
 | `landing/` | Hero de la Home |
-| `cursos/` | Formaciones y mini galerías de cada curso |
+| `cursos/` | Foto principal de cada formación |
+| `cursos/inicial/` | Trabajos de alumnos del Curso Inicial |
+| `cursos/profesional/` | Trabajos de alumnos del Curso Profesional |
 | `instituto/` | Estudio, archivo histórico y equipamiento |
 | `director/` | Retrato y obra de Omar Perera |
 | `galeria/` | Trabajos de alumnos |
-| `staff/` | Retratos del equipo docente |
 
 ## Cómo cargar una foto
 
@@ -48,7 +49,7 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
   Curso Profesional además exigen mencionar al autor, así que anotá el nombre
   en el campo `autor` de `content/imagenes.js`.
 
-## Estado: 9 de 36 cargadas
+## Estado: 15 de 34 cargadas
 
 ### Hero de la Home
 
@@ -102,23 +103,21 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 | `instituto/equipo3.jpg` | `equipo3` | 1000×1000 | Falta | Cuadrada. |
 | `instituto/equipo4.jpg` | `equipo4` | 900×1200 | Falta | Vertical 3:4. |
 
-### Mini galería del Curso Inicial
+### Trabajos del Curso Inicial
 
 | Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
 | --- | --- | --- | --- | --- |
-| `cursos/miniinicial1.jpg` | `miniInicial1` | 1600×900 | Falta | Mini galería del Curso Inicial. Apaisada 16:9. |
-| `cursos/miniinicial2.jpg` | `miniInicial2` | 1000×1000 | Falta | Mini galería del Curso Inicial. Cuadrada 1:1. |
-| `cursos/miniinicial3.jpg` | `miniInicial3` | 1000×1000 | Falta | Mini galería del Curso Inicial. Cuadrada 1:1. |
-| `cursos/miniinicial4.jpg` | `miniInicial4` | 1600×900 | Falta | Mini galería del Curso Inicial. Apaisada 16:9. |
+| `cursos/inicial/01-Avanzado.jpg` | `mini-inicial-1` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
+| `cursos/inicial/02-Avanzado.jpg` | `mini-inicial-2` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
+| `cursos/inicial/03-Avanzado.jpg` | `mini-inicial-3` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
+| `cursos/inicial/04-Avanzado.jpg` | `mini-inicial-4` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
+| `cursos/inicial/05-Avanzado.jpg` | `mini-inicial-5` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
+| `cursos/inicial/06-Avanzado.jpg` | `mini-inicial-6` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
 
-### Mini galería del Curso Profesional
+### Trabajos del Curso Profesional
 
 | Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
 | --- | --- | --- | --- | --- |
-| `cursos/miniprofesional1.jpg` | `miniProfesional1` | 1600×900 | Falta | Mini galería del Curso Profesional. Apaisada 16:9. |
-| `cursos/miniprofesional2.jpg` | `miniProfesional2` | 1000×1000 | Falta | Mini galería del Curso Profesional. Cuadrada 1:1. |
-| `cursos/miniprofesional3.jpg` | `miniProfesional3` | 1000×1000 | Falta | Mini galería del Curso Profesional. Cuadrada 1:1. |
-| `cursos/miniprofesional4.jpg` | `miniProfesional4` | 1600×900 | Falta | Mini galería del Curso Profesional. Apaisada 16:9. |
 
 ### Galería de alumnos
 
