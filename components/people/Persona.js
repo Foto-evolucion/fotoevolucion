@@ -84,10 +84,9 @@ export default function Persona({ persona, destacada = false }) {
         <h3 className={estilos.nombre}>{persona.nombre}</h3>
         <p className={estilos.especialidad}>{persona.especialidad}</p>
 
-        {/* En su propia línea y con el usuario a la vista. Al lado del
-            nombre la posición dependía de cuánto ocupara: con nombres
-            cortos quedaba al costado y con largos caía abajo, así que
-            entre una ficha y otra no coincidía. */}
+        {/* Solo el usuario, sin ícono: el de Instagram ya aparece sobre la
+            foto al pasar el mouse, y repetirlo acá cargaba de más una
+            línea que solo tiene que decir de qué cuenta se trata. */}
         {persona.instagram && (
           <a
             className={estilos.instagram}
@@ -96,7 +95,6 @@ export default function Persona({ persona, destacada = false }) {
             rel="noopener noreferrer"
             aria-label={`Ver el Instagram de ${persona.nombre}`}
           >
-            <IconoInstagram size={16} />
             {usuarioInstagram(persona.instagram)}
           </a>
         )}

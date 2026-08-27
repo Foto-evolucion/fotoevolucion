@@ -112,17 +112,15 @@
 }
 
 /*
-  Enlace al perfil, en su propia línea.
+  Enlace al perfil, en su propia línea. Solo el usuario: el ícono ya está
+  sobre la foto.
 
-  Muestra el usuario y no solo el ícono: un ícono chico junto a un nombre
-  en negrita se pierde, y con el texto se entiende a dónde lleva. El gris
-  usado da 4.6:1 sobre el fondo claro, que es el mínimo legible; el celeste
-  queda para el hover, donde sí llama la atención.
+  El gris da 4.6:1 sobre el fondo claro, que es el mínimo legible; el
+  celeste queda para el hover, donde sí tiene que llamar la atención.
 */
 .instagram {
   display: inline-flex;
   align-items: center;
-  gap: var(--e-2);
   align-self: flex-start;
   margin-top: var(--e-1);
   padding: var(--e-2) 0;
