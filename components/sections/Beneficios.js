@@ -28,9 +28,10 @@ const iconos = {
  *                tres. Solo puede haber uno: con dos, los anchos dejan de
  *                sumar múltiplo de tres y vuelve a abrirse el hueco.
  *
- *   `invertido`  va sobre fondo oscuro, sin cambiar de tamaño. Sirve para
- *                señalar un beneficio de otra naturaleza sin tocar la
- *                grilla.
+ *   `acento`     lleva fondo celeste tenue y borde celeste, sin cambiar
+ *                de tamaño. Sirve para señalar un beneficio de otra
+ *                naturaleza sin tocar la grilla. Admite además un
+ *                `eyebrow` que explique por qué está separado.
  */
 export default function Beneficios({ items, columnas = 3 }) {
   return (
@@ -49,16 +50,18 @@ export default function Beneficios({ items, columnas = 3 }) {
               className={[
                 estilos.tarjeta,
                 item.destacado ? estilos.tarjetaDoble : "",
-                item.invertido ? estilos.tarjetaInvertida : "",
+                item.acento ? estilos.tarjetaAcento : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
-              data-tono={item.invertido ? "oscuro" : undefined}
             >
               <span className={estilos.icono}>
                 <Icono width={26} height={26} />
               </span>
               <div className={estilos.cuerpo}>
+                {item.eyebrow && (
+                  <p className={estilos.eyebrow}>{item.eyebrow}</p>
+                )}
                 <h3 className={estilos.titulo}>{item.titulo}</h3>
                 <p className={estilos.texto}>{item.texto}</p>
               </div>

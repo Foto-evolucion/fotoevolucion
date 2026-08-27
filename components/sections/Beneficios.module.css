@@ -53,19 +53,26 @@
 }
 
 /*
-  Tarjeta sobre fondo oscuro. El atributo data-tono ya invierte los roles
-  de color del sistema, así que el ícono y el texto se adaptan solos.
+  Tarjeta con acento. El fondo oscuro que tenía antes cortaba demasiado el
+  ritmo de la grilla; el celeste al 12% se distingue igual sin gritar, y es
+  el mismo color de acento que ya usa el resto de la página.
 */
-.tarjetaInvertida {
-  border-color: var(--negro);
-}
-
-.tarjetaInvertida:hover {
+.tarjetaAcento {
+  background-color: var(--celeste-tenue);
   border-color: var(--celeste);
 }
 
-.tarjetaInvertida .icono {
-  background-color: rgba(71, 174, 233, 0.2);
+.tarjetaAcento .icono {
+  background-color: var(--celeste);
+  color: var(--negro);
+}
+
+.eyebrow {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste-hover);
 }
 
 @media (min-width: 40rem) {
@@ -76,7 +83,7 @@
 
 @media (min-width: 48rem) {
   /* Con dos columnas, la destacada ocupa la fila entera. */
-  .doble {
+  .grilla[data-columnas="3"] .doble {
     grid-column: span 2;
   }
 }

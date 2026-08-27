@@ -19,6 +19,22 @@ export const beneficios = [
       "Cámaras, lentes, flashes, fondos y modificadores a disposición durante las clases. Si todavía no tenés equipo propio, podés cursar sin invertir un peso hasta saber qué necesitás de verdad.",
   },
   {
+    icono: "certificado",
+    titulo: "Certificación",
+    eyebrow: "Al finalizar",
+    /*
+      Segunda tarjeta y con acento propio. No puede ser doble —dos dobles
+      en una grilla de tres dejan de cerrar la fila— así que se distingue
+      por color: fondo celeste tenue y borde celeste. El eyebrow explica
+      por qué está separada, que es lo que el color solo insinúa: las otras
+      son lo que la escuela pone durante la cursada, esta es lo que el
+      alumno se lleva al terminar.
+    */
+    acento: true,
+    texto:
+      "Al terminar el Curso Inicial podés solicitar tu Certificado de Aprobación, y al completar el Profesional, el Diploma de Fotógrafo o Fotógrafa Profesional.",
+  },
+  {
     icono: "apuntes",
     titulo: "Apuntes propios",
     texto:
@@ -35,19 +51,6 @@ export const beneficios = [
     titulo: "Devoluciones para mejorar",
     texto:
       "Feedback constructivo y constante, orientado a que encuentres tu estilo propio.",
-  },
-  {
-    icono: "certificado",
-    titulo: "Certificación",
-    /*
-      Se destaca por tratamiento y no por ancho: dos tarjetas dobles en una
-      grilla de tres no cierran la fila. Va sobre fondo oscuro, que además
-      la separa bien de las otras cuatro: esas son lo que la escuela da
-      durante la cursada, y esta es lo que el alumno se lleva al terminar.
-    */
-    invertido: true,
-    texto:
-      "Al terminar el Curso Inicial podés solicitar tu Certificado de Aprobación, y al completar el Profesional, el Diploma de Fotógrafo o Fotógrafa Profesional.",
   },
 ];
 
