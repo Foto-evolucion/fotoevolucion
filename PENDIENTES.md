@@ -114,6 +114,30 @@ Importa definirlo: si es oferta formativa que el sitio hoy no muestra,
 habría que darle su lugar. Es el mismo caso del Curso Inicial Avanzado,
 que existe y no figura en ninguna página pública.
 
+### Qué diferencia a la Carrera
+
+Hoy se presenta como un tercer producto al lado de los dos que la
+componen, y puesta así la comparación siempre la pierde: quien entra
+piensa "hago el Inicial y después el Profesional, y listo".
+
+Hace falta averiguar si existe algo concreto que solo aplique al recorrido
+completo:
+
+- ¿Hay **descuento** por anotarse a los dos años juntos?
+- ¿Hay **prioridad de cupo** para el segundo año?
+- ¿Sigue **el mismo grupo** de un nivel al otro?
+- ¿Hay **acompañamiento de portafolio** a lo largo de los dos años?
+
+Si existe alguna, ahí está el argumento y la página se arma sola. Si no
+existe ninguna, la Carrera no es un producto sino una forma de contar el
+recorrido, y convendría que sea una sección dentro de `/cursos` en lugar de
+una página propia.
+
+En cualquier caso, la página debería cambiar el eje: pasar de "qué cursás"
+a "en qué te convertís". El Diploma de Fotógrafo/a Profesional es lo único
+que ninguno de los dos cursos da por separado, y hoy aparece perdido en una
+tarjeta de beneficios.
+
 ### Fotos propias para la carrera
 
 Su carrusel combina hoy material de los dos niveles, que es lo más honesto
