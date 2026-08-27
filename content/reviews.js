@@ -56,6 +56,14 @@ Las prácticas siempre interesantes que no me daban ganas de faltar nunca.
 Por lejos la mejor escuela de zona oeste 😊 foto evolución gracias por este hermoso camino recorrido junto a ustedes🤗`,
   },
   {
+    autor: "Analia Quiroga",
+    puntuacion: 5,
+    /* Los puntos suspensivos del final venían del recorte con que Google
+       muestra las reseñas largas en su ficha, no del texto original. */
+    texto:
+      "Escuela de fotografía super recomendable, desde el primer dia se nota q todo lo hacen con mucho amor, fueron 2 años de un increible aprendizaje, si t gusta la fotografía este es el lugar ideal. Gracias por estos años compartidos🫶",
+  },
+  {
     autor: "Aldana Albamonte",
     puntuacion: 5,
     texto: `Cada paso dejó huella.
