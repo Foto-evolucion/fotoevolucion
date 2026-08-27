@@ -24,7 +24,24 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
+/*
+  La galería de la portada va en tres columnas, así que la cantidad tiene
+  que ser múltiplo de 3: con 5 quedaba un hueco en la última fila. Se
+  redondea hacia abajo por las dudas, para que sumar o sacar fotos en
+  content/imagenes.js nunca vuelva a dejar la grilla coja.
+*/
+const COLUMNAS_GALERIA = 3;
+const FILAS_GALERIA = 2;
+
 export default function Home() {
+  const galeriaPortada = galeria.slice(
+    0,
+    Math.min(
+      COLUMNAS_GALERIA * FILAS_GALERIA,
+      Math.floor(galeria.length / COLUMNAS_GALERIA) * COLUMNAS_GALERIA
+    )
+  );
+
   return (
     <>
       <HeroHome />
@@ -152,7 +169,7 @@ export default function Home() {
           </Boton>
         </div>
         <ul className={estilos.galeria}>
-          {galeria.slice(0, 5).map((item, indice) => (
+          {galeriaPortada.map((item, indice) => (
             <Reveal
               as="li"
               key={item.clave}

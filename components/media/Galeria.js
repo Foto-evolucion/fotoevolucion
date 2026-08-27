@@ -3,7 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { imagen } from "@/content/imagenes";
-import { IconoCerrar, IconoFlecha, IconoCamara } from "@/components/ui/Iconos";
+import {
+  IconoCerrar,
+  IconoFlecha,
+  IconoCamara,
+  IconoExpandir,
+} from "@/components/ui/Iconos";
 import estilos from "./Galeria.module.css";
 
 /**
@@ -15,6 +20,11 @@ import estilos from "./Galeria.module.css";
  *
  * Las flechas del teclado navegan entre fotos. Las imágenes pendientes no
  * abren el visor, porque no habría nada que ampliar.
+ *
+ * Dentro del visor se montan también la foto anterior y la siguiente,
+ * ocultas. Es lo que hace que pasar de una a otra sea instantáneo: sin
+ * eso, cada cambio disparaba la descarga de una imagen grande recién en
+ * ese momento y se notaba el tirón.
  */
 export default function Galeria({ items }) {
   const [activa, setActiva] = useState(null);
@@ -72,6 +82,14 @@ export default function Galeria({ items }) {
 
   const foto = activa !== null ? disponibles[activa] : null;
 
+  /* Índices a montar: la actual y sus dos vecinas, para que el navegador
+     ya las tenga descargadas cuando se navegue. */
+  const total = disponibles.length;
+  const aMontar =
+    activa === null
+      ? []
+      : [...new Set([(activa - 1 + total) % total, activa, (activa + 1) % total])];
+
   return (
     <>
       <ul className={estilos.grilla}>
@@ -107,6 +125,12 @@ export default function Galeria({ items }) {
                   loading={indice < 3 ? undefined : "lazy"}
                   priority={indice < 3}
                 />
+
+                {/* Indicador propio en vez del cursor de lupa del sistema,
+                    que cambia de aspecto según el sistema operativo. */}
+                <span className={estilos.ampliar} aria-hidden="true">
+                  <IconoExpandir width={20} height={20} />
+                </span>
               </button>
             </li>
           );
@@ -129,14 +153,26 @@ export default function Galeria({ items }) {
             </button>
 
             <figure className={estilos.figura}>
-              <Image
-                src={foto.src}
-                alt={foto.alt}
-                width={foto.ancho}
-                height={foto.alto}
-                sizes="90vw"
-                className={estilos.visorImagen}
-              />
+              <div className={estilos.lienzo}>
+                {aMontar.map((indice) => {
+                  const item = disponibles[indice];
+                  return (
+                    <Image
+                      key={item.clave}
+                      src={item.src}
+                      alt={indice === activa ? item.alt : ""}
+                      width={item.ancho}
+                      height={item.alto}
+                      sizes="90vw"
+                      priority
+                      className={`${estilos.visorImagen} ${
+                        indice === activa ? estilos.visorActiva : ""
+                      }`}
+                      aria-hidden={indice === activa ? undefined : "true"}
+                    />
+                  );
+                })}
+              </div>
               <figcaption className={estilos.pie}>
                 <span>{foto.titulo ?? foto.alt}</span>
                 {/* Los TyC del Curso Profesional ceden los derechos

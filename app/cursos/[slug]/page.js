@@ -197,12 +197,12 @@ export default async function PaginaCurso({ params }) {
           <div className={estilos.certificacion}>
             <TituloSeccion eyebrow="Al finalizar" titulo="Certificación" />
             <p className={estilos.certificacionTexto}>{curso.certificacion}</p>
+            {/* Sin enlace a /terminos: los Términos no son públicos. Se
+                leen dentro del flujo de inscripción, desde el enlace que
+                envía la escuela al confirmar el interés. */}
             <p className={estilos.legal}>
-              Las condiciones completas están en los{" "}
-              <Link className={estilos.enlace} href="/terminos">
-                Términos y Condiciones
-              </Link>
-              .
+              Las condiciones completas de cursada se entregan al momento de
+              la inscripción.
             </p>
           </div>
         </section>

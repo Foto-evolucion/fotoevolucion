@@ -197,3 +197,11 @@ export function IconoYouTube({ size = 20, ...props }) {
     </svg>
   );
 }
+
+export function IconoExpandir(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7" />
+    </svg>
+  );
+}

@@ -17,7 +17,55 @@
   border-radius: var(--radio-grande);
   background-color: var(--fondo-alt);
   aspect-ratio: 4 / 5;
-  cursor: zoom-in;
+  /* `zoom-in` dibuja la lupa del sistema operativo, que cambia de aspecto
+     según la máquina y suele verse tosca. Con `pointer` el cursor es el
+     mismo en todos lados y la señal de "esto se amplía" la da el
+     indicador de la esquina. */
+  cursor: pointer;
+  position: relative;
+}
+
+/* ---------- Indicador de ampliar ---------- */
+
+.ampliar {
+  position: absolute;
+  right: var(--e-4);
+  bottom: var(--e-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radio-pleno);
+  background-color: rgba(38, 43, 48, 0.72);
+  color: var(--blanco);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--vel) var(--curva),
+    transform var(--vel) var(--curva),
+    background-color var(--vel-rapida) var(--curva);
+  pointer-events: none;
+}
+
+.disparador:hover .ampliar,
+.disparador:focus-visible .ampliar {
+  opacity: 1;
+  transform: none;
+}
+
+.disparador:hover .ampliar {
+  background-color: var(--celeste);
+  color: var(--negro);
+}
+
+/* En pantallas táctiles no hay hover: el indicador queda siempre visible
+   pero más discreto. */
+@media (hover: none) {
+  .ampliar {
+    opacity: 0.85;
+    transform: none;
+  }
 }
 
 .imagen {
@@ -112,13 +160,32 @@
   min-height: 0;
 }
 
+/*
+  Las tres imágenes montadas se apilan en el mismo lugar. Solo la activa
+  es visible; las vecinas están ahí para que ya estén descargadas cuando
+  se navegue.
+*/
+.lienzo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
 .visorImagen {
+  grid-area: 1 / 1;
   width: auto;
   height: auto;
   max-width: min(92vw, 1200px);
   max-height: 72vh;
   object-fit: contain;
   border-radius: var(--radio);
+  opacity: 0;
+  transition: opacity var(--vel) var(--curva);
+}
+
+.visorActiva {
+  opacity: 1;
 }
 
 .pie {
