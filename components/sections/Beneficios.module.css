@@ -24,12 +24,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 52px;
   height: 52px;
   margin-bottom: var(--e-2);
   border-radius: var(--radio-pleno);
   background-color: var(--celeste-tenue);
   color: var(--celeste);
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
 }
 
 .titulo {
@@ -51,6 +58,13 @@
   }
 }
 
+@media (min-width: 48rem) {
+  /* Con dos columnas, la destacada ocupa la fila entera. */
+  .doble {
+    grid-column: span 2;
+  }
+}
+
 @media (min-width: 64rem) {
   .grilla[data-columnas="3"] {
     grid-template-columns: repeat(3, 1fr);
@@ -58,5 +72,26 @@
 
   .grilla[data-columnas="4"] {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  /*
+    La tarjeta destacada se acuesta: el ícono pasa al costado en lugar de
+    ir arriba. Con el doble de ancho y el ícono encima, el texto quedaba
+    en una franja finita y sobraba aire abajo.
+  */
+  .tarjetaDoble {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--e-5);
+  }
+
+  .tarjetaDoble .icono {
+    margin-bottom: 0;
+    width: 64px;
+    height: 64px;
+  }
+
+  .tarjetaDoble .texto {
+    max-width: 46ch;
   }
 }

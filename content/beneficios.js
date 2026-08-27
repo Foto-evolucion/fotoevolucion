@@ -9,8 +9,14 @@ export const beneficios = [
   {
     icono: "camara",
     titulo: "Préstamo de equipos",
+    /*
+      Ocupa el doble de ancho en la grilla. Es el beneficio que la escuela
+      más destaca —tienen bastante más equipo que la competencia— y además
+      resuelve que cinco tarjetas dejen coja la última fila.
+    */
+    destacado: true,
     texto:
-      "Si no tenés cámara, te prestamos una durante las clases. No hace falta invertir antes de saber qué necesitás.",
+      "Cámaras, lentes, flashes, fondos y modificadores a disposición durante las clases. Si todavía no tenés equipo propio, podés cursar sin invertir un peso hasta saber qué necesitás de verdad.",
   },
   {
     icono: "apuntes",
