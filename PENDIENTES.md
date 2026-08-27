@@ -101,6 +101,26 @@ Solo está confirmado **Fotografía para emprendedores**, y sin duración ni
 contenidos. El boceto listaba además *Fotografía móvil* y *Edición
 profesional desde cero*, que no se publicaron por no estar confirmados.
 
+Falta la lista real de qué talleres dictan, y qué imagen del drive
+corresponde a cada uno.
+
+### "Especialización" — qué es
+
+En el drive de la marca hay una carpeta con ese nombre y no está claro a
+qué se refiere. Puede ser un nivel más de la carrera, una serie de
+talleres, o áreas dentro del Curso Profesional.
+
+Importa definirlo: si es oferta formativa que el sitio hoy no muestra,
+habría que darle su lugar. Es el mismo caso del Curso Inicial Avanzado,
+que existe y no figura en ninguna página pública.
+
+### Fotos propias para la carrera
+
+Su carrusel combina hoy material de los dos niveles, que es lo más honesto
+sin fotos propias. Si en el drive hay imágenes que representen la carrera
+completa, se crea `public/images/cursos/carrera/` y se reemplaza en un
+solo lugar.
+
 ### Otros
 
 - **Bio breve de cada docente**, opcional. Hoy solo figura su rol.
@@ -136,7 +156,6 @@ Ver el pedido redactado al final de este documento.
 | **Encabezado de los Términos** | Los tres dicen *"completá solo cuando vayas a ¡Realizar el pago!"*, pero la web no procesa pagos. Ahí la aceptación es el paso previo al pago presencial. |
 | **Gris a 4.6:1** | `#7a848d` sobre `#e8ecee` da 2.9:1 y no pasa WCAG AA en textos chicos. Propongo `#68727B` solo en párrafos secundarios. |
 | **Revisión legal** | La política de privacidad describe con exactitud lo que el sitio hace, pero hay datos sensibles de por medio y conviene que la vea un asesor. |
-| **Fotos propias de la carrera** | Hoy su carrusel combina material de los dos niveles, que es lo más honesto sin fotos propias. |
 
 ---
 
