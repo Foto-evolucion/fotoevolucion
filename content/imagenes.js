@@ -316,28 +316,49 @@ function intercalar(a, b) {
 }
 
 /**
- * Fotos que rotan en cada bloque de formación de la Home y de /cursos.
+ * Fotos que rotan en cada bloque de formación, en la Home y en /cursos.
  *
- * Salen de la galería de trabajos de cada curso: es material real de la
- * cursada, mucho mejor que una sola foto de contexto. La carrera combina
- * las dos, porque es exactamente eso: los dos niveles juntos.
+ * Los tres bloques se ven juntos en la misma pantalla, así que no pueden
+ * compartir fotos: se notaba enseguida que la Carrera repetía las mismas
+ * dos imágenes con las que abrían el Inicial y el Profesional.
+ *
+ * Por eso cada nivel reserva sus dos últimas fotos para la Carrera, y el
+ * resto queda para su propio bloque. El reparto es exclusivo: ninguna
+ * foto aparece en dos tarjetas a la vez.
+ *
+ * Esto afecta solo a las tarjetas. La galería completa de cada curso, más
+ * abajo en su página, sigue mostrando las seis.
  */
+const RESERVADAS_PARA_CARRERA = 2;
+
+/* Si un curso no tiene fotos de sobra, se prioriza que su propia tarjeta
+   no quede vacía y la carrera vuelve a compartir material. */
+const alcanzaParaRepartir = (claves) =>
+  claves.length > RESERVADAS_PARA_CARRERA;
+
+const paraNivel = (claves) =>
+  alcanzaParaRepartir(claves)
+    ? claves.slice(0, claves.length - RESERVADAS_PARA_CARRERA)
+    : claves;
+
+const paraCarrera = (claves) =>
+  alcanzaParaRepartir(claves) ? claves.slice(-RESERVADAS_PARA_CARRERA) : claves;
+
 export const rotacionFormaciones = {
-  inicial: clavesMiniGaleria.inicial,
-  profesional: clavesMiniGaleria.profesional,
+  inicial: paraNivel(clavesMiniGaleria.inicial),
+  profesional: paraNivel(clavesMiniGaleria.profesional),
   /*
-    La carrera intercala un nivel y el otro: inicial, profesional,
-    inicial, profesional. Puestas en bloque, las tres primeras y las tres
-    últimas se leían como dos grupos separados; alternadas se entiende que
-    la carrera es justamente los dos niveles juntos.
+    La carrera alterna un nivel y el otro —inicial, profesional, inicial,
+    profesional— para que se lea como los dos niveles juntos y no como dos
+    grupos separados.
 
     PENDIENTE_CLIENTE: es provisorio, con material de los dos cursos. Si
     la escuela pasa fotos propias de la carrera, se crea su carpeta y se
     reemplaza acá.
   */
   carrera: intercalar(
-    clavesMiniGaleria.inicial,
-    clavesMiniGaleria.profesional
+    paraCarrera(clavesMiniGaleria.inicial),
+    paraCarrera(clavesMiniGaleria.profesional)
   ),
 };
 
