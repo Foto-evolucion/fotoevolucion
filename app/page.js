@@ -227,7 +227,10 @@ export default function Home() {
         </section>
       )}
 
-      <FranjaCTA tono="claro" />
+      <FranjaCTA
+        tono="claro"
+        bajada="Contanos qué te interesa y te ayudamos a elegir por dónde empezar."
+      />
     </>
   );
 }

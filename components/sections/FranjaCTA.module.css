@@ -2,6 +2,24 @@
   padding-block: var(--seccion-amplia);
 }
 
+/*
+  Variante clara, para cuando el cierre queda pegado al pie oscuro.
+
+  Va sobre celeste al 12%, el mismo acento que usa la tarjeta de
+  certificación. Resuelve dos cosas de una: separa del bloque de arriba sin
+  necesidad de una línea divisoria, que cortaba de forma brusca, y le
+  devuelve color a un bloque que en blanco quedaba desierto.
+
+  Es el único fondo así de toda la portada, lo que lo vuelve el acento
+  visual del cierre.
+*/
+.clara {
+  background-color: var(--celeste-tenue);
+  /* Menos alto: con el fondo marcando el bloque, el espaciado más grande
+     del sistema dejaba demasiado aire alrededor de tres elementos. */
+  padding-block: var(--seccion);
+}
+
 .contenido {
   display: flex;
   flex-direction: column;
@@ -10,14 +28,20 @@
   text-align: center;
 }
 
-/* Variante clara: el borde superior la separa de la sección anterior, que
-   sin cambio de fondo quedaría pegada. */
-.clara {
-  border-top: 1px solid var(--linea);
-}
-
 .clara .titulo {
   color: var(--texto);
+}
+
+.clara .bajada {
+  color: var(--texto-suave);
+}
+
+.bajada {
+  max-width: 42ch;
+  font-size: var(--t-destacado);
+  color: var(--blanco);
+  opacity: 0.82;
+  margin-top: calc(var(--e-4) * -1);
 }
 
 .titulo {

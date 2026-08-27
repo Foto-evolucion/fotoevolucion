@@ -14,6 +14,7 @@ import estilos from "./FranjaCTA.module.css";
  */
 export default function FranjaCTA({
   titulo = "Tu próxima fotografía empieza acá.",
+  bajada,
   mensaje = mensajes.general,
   etiqueta = "Consultar por WhatsApp",
   /* En la portada el cierre va claro, porque justo debajo arranca el pie,
@@ -31,6 +32,7 @@ export default function FranjaCTA({
       <div className="contenedor">
         <div className={estilos.contenido}>
           <h2 className={estilos.titulo}>{titulo}</h2>
+          {bajada && <p className={estilos.bajada}>{bajada}</p>}
           <Boton href={linkWhatsApp(mensaje)} tamano="grande">
             {etiqueta}
             <IconoFlecha width={18} height={18} />
