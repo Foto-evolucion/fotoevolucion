@@ -1,8 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { IconoEstrella } from "@/components/ui/Iconos";
-import { tonoAvatar, inicialesAutor, fechaLegible } from "@/content/reviews";
+import { IconoEstrella, IconoGoogle } from "@/components/ui/Iconos";
+import {
+  tonoAvatar,
+  inicialesAutor,
+  fechaLegible,
+  resumenGoogle,
+} from "@/content/reviews";
 import estilos from "./Resenia.module.css";
 
 /**
@@ -14,6 +19,10 @@ import estilos from "./Resenia.module.css";
  * no haría nada.
  *
  * Se conservan los saltos de línea y los emojis originales.
+ *
+ * Cada tarjeta lleva el logo de Google, enlazado a la ficha real. Sin esa
+ * señal las reseñas se leen como inventadas, por más que sean textuales:
+ * lo que convence no es el texto sino poder comprobar de dónde salió.
  *
  * Sobre la foto de perfil del autor: no se muestra, y es a propósito.
  *
@@ -64,6 +73,23 @@ export default function Resenia({ resenia }) {
           <span className={estilos.autor}>{resenia.autor}</span>
           {fecha && <span className={estilos.fecha}>{fecha}</span>}
         </span>
+
+        {resumenGoogle.url ? (
+          <a
+            className={estilos.google}
+            href={resumenGoogle.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver las opiniones en Google"
+            title="Ver las opiniones en Google"
+          >
+            <IconoGoogle size={22} />
+          </a>
+        ) : (
+          <span className={estilos.google}>
+            <IconoGoogle size={22} />
+          </span>
+        )}
       </header>
 
       <span
