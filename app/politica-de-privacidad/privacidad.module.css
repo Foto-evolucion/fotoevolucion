@@ -13,8 +13,16 @@
   max-width: var(--ancho-texto);
 }
 
+.entrada {
+  padding: var(--e-5) var(--e-6);
+  border-left: 3px solid var(--celeste);
+  background-color: var(--celeste-tenue);
+  border-radius: var(--radio-chico);
+  color: var(--texto) !important;
+}
+
 .texto h2 {
-  margin-top: var(--e-5);
+  margin-top: var(--e-6);
   font-weight: var(--peso-bold);
   font-size: var(--t-h3);
   letter-spacing: var(--track-titulo);
@@ -25,8 +33,22 @@
   margin-top: 0;
 }
 
+.texto h3 {
+  margin-top: var(--e-4);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chico);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
 .texto p {
   color: var(--texto-suave);
+}
+
+.texto strong {
+  font-weight: var(--peso-bold);
+  color: var(--texto);
 }
 
 .texto a {
