@@ -24,31 +24,61 @@ import estilos from "./Persona.module.css";
 export default function Persona({ persona, destacada = false }) {
   const foto = imagen(persona.imagen);
 
+  /* La foto lleva al perfil, salvo la del director: su ficha ya apunta a
+     /director y tener la imagen yendo a otro lado sería confuso. */
+  const fotoEnlazada = Boolean(persona.instagram) && !persona.enlace;
+
+  const retrato = (
+    <>
+      {foto.src ? (
+        <Image
+          src={foto.src}
+          alt={`${persona.nombre}, ${persona.especialidad}`}
+          width={foto.ancho}
+          height={foto.alto}
+          sizes="(max-width: 48rem) 50vw, (max-width: 64rem) 33vw, 25vw"
+          className={estilos.imagen}
+          style={foto.encuadre ? { objectPosition: foto.encuadre } : undefined}
+        />
+      ) : (
+        /* Mientras no haya foto van las iniciales sobre fondo oscuro, en
+           vez del recuadro punteado que usa el resto del sitio: un cartel
+           de "falta imagen" sobre la cara de una persona real queda mal. */
+        <div className={estilos.iniciales} aria-hidden="true">
+          <span>{iniciales(persona.nombre)}</span>
+        </div>
+      )}
+
+      {fotoEnlazada && (
+        <span className={estilos.marca} aria-hidden="true">
+          <IconoInstagram size={18} />
+        </span>
+      )}
+    </>
+  );
+
   return (
     <article
       className={`${estilos.persona} ${destacada ? estilos.destacada : ""}`}
     >
-      <div className={estilos.marco}>
-        {foto.src ? (
-          <Image
-            src={foto.src}
-            alt={`${persona.nombre}, ${persona.especialidad}`}
-            width={foto.ancho}
-            height={foto.alto}
-            sizes="(max-width: 48rem) 50vw, (max-width: 64rem) 33vw, 25vw"
-            className={estilos.imagen}
-            style={foto.encuadre ? { objectPosition: foto.encuadre } : undefined}
-          />
-        ) : (
-          /* Mientras no haya foto van las iniciales sobre fondo oscuro, en
-             vez del recuadro punteado que usa el resto del sitio: un cartel
-             de "falta imagen" sobre la cara de una persona real queda mal. */
-          <div className={estilos.iniciales} aria-hidden="true">
-            <span>{iniciales(persona.nombre)}</span>
-          </div>
-        )}
-
-      </div>
+      {fotoEnlazada ? (
+        /* Va fuera del recorrido con teclado y oculto para lectores de
+           pantalla: el enlace con el usuario, debajo, lleva al mismo lugar
+           y anunciar dos veces el mismo destino solo entorpece. Con el
+           mouse, en cambio, tocar la foto es lo natural. */
+        <a
+          className={`${estilos.marco} ${estilos.marcoEnlace}`}
+          href={persona.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          {retrato}
+        </a>
+      ) : (
+        <div className={estilos.marco}>{retrato}</div>
+      )}
 
       <div className={estilos.datos}>
         <h3 className={estilos.nombre}>{persona.nombre}</h3>

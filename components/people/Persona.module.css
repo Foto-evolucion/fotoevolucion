@@ -67,6 +67,50 @@
   letter-spacing: var(--track-titulo);
 }
 
+.marcoEnlace {
+  display: block;
+  cursor: pointer;
+}
+
+/*
+  Señal de que la foto lleva a Instagram. Aparece al pasar el mouse; en
+  pantallas táctiles, donde no hay hover, queda visible pero tenue.
+*/
+.marca {
+  position: absolute;
+  right: var(--e-3);
+  bottom: var(--e-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio-pleno);
+  background-color: rgba(38, 43, 48, 0.7);
+  color: var(--blanco);
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity var(--vel) var(--curva),
+    transform var(--vel) var(--curva),
+    background-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva);
+}
+
+.marcoEnlace:hover .marca {
+  opacity: 1;
+  transform: none;
+  background-color: var(--celeste);
+  color: var(--negro);
+}
+
+@media (hover: none) {
+  .marca {
+    opacity: 0.85;
+    transform: none;
+  }
+}
+
 /*
   Enlace al perfil, en su propia línea.
 
