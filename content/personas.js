@@ -80,13 +80,7 @@ export const staff = [
     nombre: "Manuel Perera",
     especialidad: "Fotógrafo profesional, community manager y creador de contenido",
     imagen: "staffManuelPerera",
-    grupo: "equipo",
-  },
-  {
-    nombre: "Nicolás Córdoba",
-    especialidad: "Asesor de marketing digital",
-    imagen: "staffNicolasCordoba",
-    grupo: "equipo",
+    grupo: "docentes",
   },
 ];
 
@@ -108,7 +102,6 @@ export const ctaDirector = hayTrayectoria
 export const grupos = [
   { clave: "direccion", titulo: "Dirección" },
   { clave: "docentes", titulo: "Cuerpo docente" },
-  { clave: "equipo", titulo: "Equipo" },
 ];
 
 export function staffPorGrupo(clave) {

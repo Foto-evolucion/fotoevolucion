@@ -7,6 +7,8 @@ import estilos from "./Persona.module.css";
 /**
  * Retrato de un integrante del equipo.
  *
+ * El marco toma la proporción del registro de imágenes, hoy cuadrada.
+ *
  * Mientras no haya foto, en vez del recuadro punteado de Figura muestra
  * las iniciales sobre fondo oscuro. Es una decisión deliberada: esta
  * página va a estar publicada con retratos faltantes durante un tiempo, y
@@ -27,6 +29,9 @@ export default function Persona({ persona, destacada = false }) {
             height={foto.alto}
             sizes="(max-width: 48rem) 50vw, (max-width: 64rem) 33vw, 25vw"
             className={estilos.imagen}
+            /* Ajusta qué parte se conserva al recortar, para las fotos
+               que quedan descentradas en el marco cuadrado. */
+            style={foto.encuadre ? { objectPosition: foto.encuadre } : undefined}
           />
         ) : (
           <div className={estilos.iniciales} aria-hidden="true">

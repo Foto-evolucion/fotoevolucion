@@ -7,7 +7,10 @@
 .marco {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
+  /* Cuadrado para todos. Las fotos llegan en proporciones dispares y
+     object-fit las recorta: en cuadrado el recorte máximo es de un
+     tercio, mientras que forzarlas a 3:4 llegaba al 55%. */
+  aspect-ratio: 1 / 1;
   border-radius: var(--radio-grande);
   background-color: var(--fondo-alt);
 }
@@ -94,8 +97,7 @@
   }
 
   .destacada .marco {
-    flex: 0 0 46%;
-    aspect-ratio: 4 / 5;
+    flex: 0 0 42%;
   }
 
   .destacada .nombre {

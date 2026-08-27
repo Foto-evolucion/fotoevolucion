@@ -233,26 +233,54 @@ for (const [curso, claves] of Object.entries(miniGalerias)) {
 
 /**
  * Retratos del equipo. Las claves salen de content/personas.js.
- * Todos verticales 3:4, para que la grilla quede pareja.
+ *
+ * El marco es CUADRADO y no vertical 3:4 como estaba pensado. Las fotos
+ * que mandó la escuela vienen en proporciones muy dispares —dos
+ * cuadradas, tres apaisadas y una vertical— y forzarlas a 3:4 recortaba
+ * hasta el 55% del ancho en las apaisadas, con riesgo de cortar caras.
+ * En cuadrado el recorte máximo baja a un tercio y las dos que ya son
+ * cuadradas entran enteras.
+ *
+ * `encuadre` ajusta qué parte de la foto se conserva al recortar, para
+ * las que quedan descentradas. Acepta cualquier valor de object-position;
+ * por defecto va al centro.
  */
-export const staffClaves = [
-  "staffOmarPerera",
-  "staffPabloBrusco",
-  "staffSoledadPucciarelli",
-  "staffCesarLlull",
-  "staffPaulaOlivieri",
-  "staffManuelPerera",
-  "staffNicolasCordoba",
-];
+export const staffRetratos = {
+  staffOmarPerera: { archivo: "01-Omar-Perera.jpg", ancho: 1027, alto: 1027 },
+  staffPabloBrusco: { archivo: "02-Pablo-Brusco.jpg", ancho: 1200, alto: 800 },
+  staffSoledadPucciarelli: {
+    archivo: "03-Soledad-Pucciarelli.jpg",
+    ancho: 1083,
+    alto: 720,
+  },
+  staffCesarLlull: { archivo: "04-Cesar-Llull.jpg", ancho: 1200, alto: 1200 },
+  staffPaulaOlivieri: {
+    archivo: "05-Paula-Olivieri.jpg",
+    ancho: 1200,
+    alto: 1074,
+  },
+  staffManuelPerera: {
+    archivo: "06-Manuel-Perera.jpg",
+    ancho: 960,
+    alto: 1200,
+    encuadre: "center 30%",
+  },
+};
 
-for (const clave of staffClaves) {
+export const staffClaves = Object.keys(staffRetratos);
+
+for (const [clave, datos] of Object.entries(staffRetratos)) {
   imagenes[clave] = {
     carpeta: "staff",
-    archivo: null,
-    ancho: 900,
-    alto: 1200,
+    archivo: datos.archivo,
+    encuadre: datos.encuadre ?? null,
+    /* Dimensiones reales del archivo. El marco cuadrado lo impone el CSS
+       y recorta con object-fit, así que no hace falta que las fotos
+       vengan ya cuadradas. */
+    ancho: datos.ancho ?? 1000,
+    alto: datos.alto ?? 1000,
     alt: "Integrante del equipo de Foto Evolución",
-    nota: "Retrato del equipo. Vertical 3:4, criterio visual homogéneo.",
+    nota: "Retrato del equipo. Cuadrada 1:1.",
   };
 }
 
