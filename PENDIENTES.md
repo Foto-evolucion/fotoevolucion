@@ -79,13 +79,13 @@ Mientras tanto los botones que llevan a su página dicen "Conocé al
 director" en lugar de "Conocé su trayectoria", para no prometer una
 sección que todavía no existe. El texto vuelve solo cuando se cargue.
 
-### Año de fundación
+El reparo no es sobre Omar: ese texto lo escribió el generador de IA de
+los bocetos, el mismo que inventó a los tres docentes ficticios y el
+testimonio de "Martín López". Alcanza con que él lo lea y confirme.
 
-Los 36 años de trayectoria se calculan desde 1990 y se actualizan solos
-cada 1 de enero. Pero *"Omar enseña hace 36 años"* no es necesariamente lo
-mismo que *"la escuela tiene 36 años"*: si se fundó después, son dos datos
-distintos y hay que corregir el año de fundación, que es el que se le
-declara a Google.
+Alternativa si se quiere avanzar sin esperar: redactar su trayectoria sin
+cargos ni instituciones concretas, que dice lo mismo en espíritu y no
+afirma nada verificable.
 
 ### Cuatro preguntas frecuentes sin responder
 
@@ -107,10 +107,11 @@ profesional desde cero*, que no se publicaron por no estar confirmados.
 
 ### Otros
 
-- ¿Tienen canal de **YouTube**? El ícono ya está hecho; aparece solo si se
-  carga la URL. Instagram y Facebook ya están.
-- **Razón social y CUIT**, para la política de privacidad.
 - **Bio breve de cada docente**, opcional. Hoy solo figura su rol.
+
+*Resueltos: no usan YouTube. La razón social y el CUIT no hacen falta: para
+un sitio informativo que no vende online alcanza con identificar al
+responsable por nombre y domicilio, que ya está.*
 
 ---
 
@@ -156,6 +157,7 @@ Ver el pedido redactado al final de este documento.
 - Seis reseñas de Google textuales, con logo, fecha y enlace a la ficha
 - Calificación 4,9 sobre 153 opiniones, enlazada y verificable
 - Curso Inicial completo: temario, horarios, duración y certificación
+- Trayectoria: 35 años, calculados desde 1991 y actualizados solos
 - Instagram y Facebook
 
 **Funcionalidad**

@@ -11,7 +11,7 @@ import estilos from "./instituto.module.css";
 export const metadata = {
   title: "El Instituto",
   description:
-    "Foto Evolución es una escuela de fotografía en Castelar con más de tres décadas y media de trayectoria. Clases prácticas, grupos reducidos y estudio equipado.",
+    "Foto Evolución es una escuela de fotografía en Castelar con tres décadas y media de trayectoria. Clases prácticas, grupos reducidos y estudio equipado.",
   alternates: { canonical: "/instituto" },
 };
 

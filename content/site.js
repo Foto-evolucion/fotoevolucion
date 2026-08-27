@@ -6,11 +6,15 @@
  */
 
 /**
- * Año desde el que Omar enseña fotografía. Es el único número que hay que
- * tocar: todos los "X años" del sitio salen de acá y se recalculan solos
- * cada 1 de enero, así que nadie tiene que acordarse de revisarlos.
+ * Año en que arrancó la escuela, que es también el año desde el que Omar
+ * enseña: la escuela confirmó que para ellos es el mismo dato y no
+ * distinguen entre una cosa y la otra.
+ *
+ * Es el único número que hay que tocar. Todos los "X años" del sitio
+ * salen de acá y se recalculan solos cada 1 de enero, así que nadie tiene
+ * que acordarse de revisarlos.
  */
-export const ENSENANDO_DESDE = 1990;
+export const ENSENANDO_DESDE = 1991;
 
 /**
  * Mes del aniversario, del 1 al 12.
@@ -34,12 +38,8 @@ export const aniosTrayectoria = () => {
 };
 
 /**
- * Año de fundación de la escuela, para los datos estructurados.
- *
- * PENDIENTE_CLIENTE: hoy coincide con ENSENANDO_DESDE. Si la escuela se
- * fundó después de que Omar empezara a enseñar, son dos datos distintos y
- * este hay que corregirlo: el número de años que se comunica sale del
- * otro, no de este.
+ * Año de fundación, para los datos estructurados. Coincide con el
+ * anterior: la escuela no distingue entre su trayectoria y la de Omar.
  */
 export const ANIO_FUNDACION = ENSENANDO_DESDE;
 

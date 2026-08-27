@@ -17,7 +17,7 @@ export const director = {
   imagen: "directorRetrato",
 
   parrafos: [
-    "Soy Omar Perera, director de Foto Evolución. Dediqué mi vida a la fotografía y a formar a quienes se acercan a ella, y desde hace más de tres décadas y media enseño en esta escuela de Castelar.",
+    "Soy Omar Perera, director de Foto Evolución. Dediqué mi vida a la fotografía y a formar a quienes se acercan a ella, y desde hace tres décadas y media enseño en esta escuela de Castelar.",
     "Hoy trabajo junto a un equipo de profesionales que comparten la misma idea: que se aprende fotografía haciendo fotos, con acompañamiento cercano y devoluciones honestas.",
   ],
 
