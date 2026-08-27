@@ -48,7 +48,10 @@ export default function PaginaGaleria() {
         </div>
       </section>
 
-      <FranjaCTA />
+      <FranjaCTA
+        tono="claro"
+        bajada="Estas fotos las hicieron alumnos como vos. Contanos qué te gustaría aprender."
+      />
     </>
   );
 }

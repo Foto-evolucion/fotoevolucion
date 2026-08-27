@@ -8,7 +8,7 @@ import estilos from "./Cita.module.css";
  */
 export default function Cita({ texto, autor }) {
   return (
-    <section className={`${estilos.franja} ancho-total`} data-tono="oscuro">
+    <section className={`${estilos.franja}`} data-tono="oscuro">
       <div className="contenedor">
         <figure className={estilos.figura}>
           <blockquote className={estilos.cita}>{texto}</blockquote>

@@ -96,7 +96,7 @@ export default function Ubicacion({ compacto = false, tono = "claro" }) {
   if (oscuro) {
     return (
       <section
-        className={`${estilos.franjaOscura} ancho-total`}
+        className={`${estilos.franjaOscura}`}
         data-tono="oscuro"
       >
         <div className="contenedor">{contenido}</div>

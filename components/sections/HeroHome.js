@@ -21,7 +21,7 @@ export default function HeroHome() {
   const fotos = heroHome.map((item) => imagen(item.clave));
 
   return (
-    <section className={`${estilos.hero} ancho-total`}>
+    <section className={estilos.hero}>
       <FondoHero fotos={fotos} segundos={SEGUNDOS_HERO} />
 
       <div className={`contenedor ${estilos.contenido}`}>

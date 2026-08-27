@@ -87,6 +87,8 @@ export default function PaginaWorkshops() {
 
       <FranjaCTA
         titulo="¿Te interesa algún taller?"
+        tono="claro"
+        bajada="Escribinos y te avisamos cuándo abre la próxima fecha."
         etiqueta="Consultar fechas"
       />
     </>

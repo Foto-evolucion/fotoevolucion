@@ -65,7 +65,7 @@ export default function PaginaCursos() {
         />
       </section>
 
-      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
         <div className="contenedor">
           <BloquePartido
             eyebrow={`${profesional.eyebrow}${
@@ -104,7 +104,7 @@ export default function PaginaCursos() {
       </section>
 
       {/* ---------- Aprender haciendo ---------- */}
-      <section className={`${estilos.disciplinas} ancho-total`} data-tono="oscuro">
+      <section className={`${estilos.disciplinas}`} data-tono="oscuro">
         <div className="contenedor">
           <TituloSeccion
             titulo="Aprender haciendo"
@@ -171,7 +171,7 @@ export default function PaginaCursos() {
 
       {/* Resumen. Las diez completas y el FAQPage de los datos
           estructurados viven en /preguntas-frecuentes. */}
-      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
         <PreguntasFrecuentes limite={5} enlaceMas sinRelleno />
       </section>
 

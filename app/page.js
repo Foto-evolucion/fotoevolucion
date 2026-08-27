@@ -107,7 +107,7 @@ export default function Home() {
         />
       </section>
 
-      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
         <div className="contenedor">
           <BloquePartido
             eyebrow={profesional.eyebrow}
@@ -142,7 +142,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Beneficios ---------- */}
-      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
         <div className="contenedor">
           <TituloSeccion
             eyebrow="Por qué elegirnos"
@@ -183,7 +183,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Galería ---------- */}
-      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
         <div className="contenedor">
         <div className={estilos.encabezado}>
           <TituloSeccion

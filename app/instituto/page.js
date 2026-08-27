@@ -78,7 +78,7 @@ export default function PaginaInstituto() {
       </section>
 
       {/* ---------- Metodología ---------- */}
-      <section className={`${estilos.metodologia} ancho-total`} data-tono="oscuro">
+      <section className={`${estilos.metodologia}`} data-tono="oscuro">
         <div className="contenedor">
           <div className={estilos.metodologiaEncabezado}>
             <TituloSeccion

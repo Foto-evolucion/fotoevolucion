@@ -101,7 +101,10 @@ export default function PaginaDirector() {
         </ul>
       </section>
 
-      <FranjaCTA />
+      <FranjaCTA
+        tono="claro"
+        bajada="Escribinos y te contamos cómo son las clases y por dónde conviene empezar."
+      />
     </>
   );
 }

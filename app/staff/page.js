@@ -72,7 +72,10 @@ export default function PaginaStaff() {
         </p>
       </section>
 
-      <FranjaCTA />
+      <FranjaCTA
+        tono="claro"
+        bajada="Vení a conocerlos: escribinos y coordinamos una visita a la escuela."
+      />
     </>
   );
 }

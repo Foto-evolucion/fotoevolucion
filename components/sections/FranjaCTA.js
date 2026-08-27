@@ -26,7 +26,7 @@ export default function FranjaCTA({
 
   return (
     <section
-      className={`${estilos.franja} ancho-total ${oscuro ? "" : estilos.clara}`}
+      className={`${estilos.franja} ${oscuro ? "" : estilos.clara}`}
       data-tono={oscuro ? "oscuro" : undefined}
     >
       <div className="contenedor">

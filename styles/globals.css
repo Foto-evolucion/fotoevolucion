@@ -136,8 +136,17 @@ ol {
   padding-inline: var(--margen);
 }
 
-/* Escapa del contenedor para ocupar todo el ancho de la ventana */
-.ancho-total {
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
-}
+/*
+  No hay utilidad para "escapar del contenedor" y es a propósito.
+
+  Existió una con `width: 100vw` y márgenes negativos, y causaba un
+  problema difícil de ver: 100vw incluye el ancho de la barra de scroll
+  —unos 17px en Windows—, así que esos bloques quedaban más anchos que el
+  área visible y generaban scroll horizontal. El pie, que es un bloque
+  normal, no llegaba hasta ese borde y dejaba dos franjas claras a los
+  costados.
+
+  No hace falta: las secciones a todo el ancho son hijas directas de
+  <main>, que ya ocupa el ancho completo. Alcanza con que la sección lleve
+  su color de fondo y que el contenido de adentro use .contenedor.
+*/

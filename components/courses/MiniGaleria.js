@@ -28,7 +28,7 @@ export default function MiniGaleria({ claves, titulo = "Aprender haciendo" }) {
   const homogenea = proporciones.size === 1;
 
   return (
-    <section className={`${estilos.franja} ancho-total`} data-tono="oscuro">
+    <section className={`${estilos.franja}`} data-tono="oscuro">
       <div className="contenedor">
         <TituloSeccion
           titulo={titulo}
