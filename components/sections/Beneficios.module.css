@@ -67,7 +67,8 @@
   color: var(--negro);
 }
 
-.eyebrow {
+.nota {
+  margin-top: calc(var(--e-2) * -1);
   font-weight: var(--peso-bold);
   font-size: var(--t-etiqueta);
   letter-spacing: var(--track-etiqueta);

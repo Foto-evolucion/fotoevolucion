@@ -30,8 +30,8 @@ const iconos = {
  *
  *   `acento`     lleva fondo celeste tenue y borde celeste, sin cambiar
  *                de tamaño. Sirve para señalar un beneficio de otra
- *                naturaleza sin tocar la grilla. Admite además un
- *                `eyebrow` que explique por qué está separado.
+ *                naturaleza sin tocar la grilla. Admite además una `nota`
+ *                bajo el título que explique por qué está separado.
  */
 export default function Beneficios({ items, columnas = 3 }) {
   return (
@@ -59,10 +59,10 @@ export default function Beneficios({ items, columnas = 3 }) {
                 <Icono width={26} height={26} />
               </span>
               <div className={estilos.cuerpo}>
-                {item.eyebrow && (
-                  <p className={estilos.eyebrow}>{item.eyebrow}</p>
-                )}
                 <h3 className={estilos.titulo}>{item.titulo}</h3>
+                {/* Debajo del título y no encima: primero se lee qué es,
+                    y después el matiz que lo distingue. */}
+                {item.nota && <p className={estilos.nota}>{item.nota}</p>}
                 <p className={estilos.texto}>{item.texto}</p>
               </div>
             </div>

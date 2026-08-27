@@ -21,12 +21,13 @@ export const beneficios = [
   {
     icono: "certificado",
     titulo: "Certificación",
-    eyebrow: "Al finalizar",
+    nota: "Al finalizar",
     /*
       Segunda tarjeta y con acento propio. No puede ser doble —dos dobles
       en una grilla de tres dejan de cerrar la fila— así que se distingue
-      por color: fondo celeste tenue y borde celeste. El eyebrow explica
-      por qué está separada, que es lo que el color solo insinúa: las otras
+      por color: fondo celeste tenue y borde celeste. La nota bajo el
+      título explica por qué está separada, que es lo que el color solo
+      insinúa: las otras
       son lo que la escuela pone durante la cursada, esta es lo que el
       alumno se lleva al terminar.
     */
