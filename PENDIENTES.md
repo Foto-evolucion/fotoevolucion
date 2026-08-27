@@ -41,6 +41,15 @@ cargar `NEXT_PUBLIC_SITIO` con el dominio real y poner
 
 ## 2. Falta contenido del cliente
 
+**Ya pedido** (27/08): fotos de la carrera · mail institucional · trayectoria
+de Omar · las 9 imágenes · temario y horarios del Profesional · info de
+workshops y sus imágenes · qué es "especialización".
+
+**Sin pedir todavía:** lo que diferencia a la Carrera · los cuatro datos de
+las preguntas frecuentes · el Instagram de Paula · las bios de los docentes
+· el dominio definitivo.
+
+
 ### Imágenes — 35 de 44
 
 El detalle completo, con carpeta y nombre de archivo, está en
