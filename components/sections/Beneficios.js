@@ -20,11 +20,17 @@ const iconos = {
  * Grilla de beneficios con ícono.
  * Se usa en Home, Instituto y en cada página de curso.
  *
- * Un beneficio marcado como `destacado` ocupa el doble de ancho y acomoda
- * el ícono al costado del texto. Es el recurso que usaba el boceto para
- * que cinco tarjetas no dejen coja la última fila de una grilla de tres,
- * y de paso le da más peso al beneficio que la escuela más quiere
- * mostrar.
+ * Hay dos formas de destacar un beneficio:
+ *
+ *   `destacado`  ocupa el doble de ancho y acuesta el ícono al costado.
+ *                Es el recurso que usaba el boceto para que cinco
+ *                tarjetas no dejen coja la última fila de una grilla de
+ *                tres. Solo puede haber uno: con dos, los anchos dejan de
+ *                sumar múltiplo de tres y vuelve a abrirse el hueco.
+ *
+ *   `invertido`  va sobre fondo oscuro, sin cambiar de tamaño. Sirve para
+ *                señalar un beneficio de otra naturaleza sin tocar la
+ *                grilla.
  */
 export default function Beneficios({ items, columnas = 3 }) {
   return (
@@ -40,7 +46,14 @@ export default function Beneficios({ items, columnas = 3 }) {
             className={item.destacado ? estilos.doble : undefined}
           >
             <div
-              className={`${estilos.tarjeta} ${item.destacado ? estilos.tarjetaDoble : ""}`}
+              className={[
+                estilos.tarjeta,
+                item.destacado ? estilos.tarjetaDoble : "",
+                item.invertido ? estilos.tarjetaInvertida : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              data-tono={item.invertido ? "oscuro" : undefined}
             >
               <span className={estilos.icono}>
                 <Icono width={26} height={26} />

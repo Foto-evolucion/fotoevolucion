@@ -52,6 +52,22 @@
   color: var(--texto-suave);
 }
 
+/*
+  Tarjeta sobre fondo oscuro. El atributo data-tono ya invierte los roles
+  de color del sistema, así que el ícono y el texto se adaptan solos.
+*/
+.tarjetaInvertida {
+  border-color: var(--negro);
+}
+
+.tarjetaInvertida:hover {
+  border-color: var(--celeste);
+}
+
+.tarjetaInvertida .icono {
+  background-color: rgba(71, 174, 233, 0.2);
+}
+
 @media (min-width: 40rem) {
   .grilla {
     grid-template-columns: repeat(2, 1fr);

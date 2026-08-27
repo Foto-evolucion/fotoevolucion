@@ -39,8 +39,15 @@ export const beneficios = [
   {
     icono: "certificado",
     titulo: "Certificación",
+    /*
+      Se destaca por tratamiento y no por ancho: dos tarjetas dobles en una
+      grilla de tres no cierran la fila. Va sobre fondo oscuro, que además
+      la separa bien de las otras cuatro: esas son lo que la escuela da
+      durante la cursada, y esta es lo que el alumno se lleva al terminar.
+    */
+    invertido: true,
     texto:
-      "Al completar cada trayecto podés solicitar el certificado que corresponde a ese nivel.",
+      "Al terminar el Curso Inicial podés solicitar tu Certificado de Aprobación, y al completar el Profesional, el Diploma de Fotógrafo o Fotógrafa Profesional.",
   },
 ];
 
