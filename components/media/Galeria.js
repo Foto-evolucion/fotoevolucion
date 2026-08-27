@@ -138,7 +138,7 @@ export default function Galeria({ items }) {
                 className={estilos.visorImagen}
               />
               <figcaption className={estilos.pie}>
-                <span>{foto.alt}</span>
+                <span>{foto.titulo ?? foto.alt}</span>
                 {/* Los TyC del Curso Profesional ceden los derechos
                     "siempre mencionando la autoría". */}
                 {foto.autor && (

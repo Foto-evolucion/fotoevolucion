@@ -80,7 +80,7 @@ export default function PaginaDirector() {
             <Reveal as="li" key={clave} demora={indice * 80}>
               <Figura
                 clave={clave}
-                gris
+                zoom
                 sizes="(max-width: 48rem) 100vw, 45vw"
               />
             </Reveal>

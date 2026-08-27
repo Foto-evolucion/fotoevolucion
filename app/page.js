@@ -161,7 +161,7 @@ export default function Home() {
             >
               <Figura
                 clave={item.clave}
-                gris
+                zoom
                 sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 33vw"
               />
             </Reveal>

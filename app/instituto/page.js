@@ -61,14 +61,14 @@ export default function PaginaInstituto() {
               <Reveal>
                 <Figura
                   clave="institutoArchivo1"
-                  gris
+                  zoom
                   sizes="(max-width: 48rem) 100vw, 30vw"
                 />
               </Reveal>
               <Reveal demora={90} className={estilos.archivoDesfase}>
                 <Figura
                   clave="institutoArchivo2"
-                  gris
+                  zoom
                   sizes="(max-width: 48rem) 100vw, 30vw"
                 />
               </Reveal>

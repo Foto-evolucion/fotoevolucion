@@ -5,9 +5,7 @@ Las fotos van en subcarpetas, una por área del sitio:
 | Carpeta | Qué contiene |
 | --- | --- |
 | `landing/` | Hero de la Home |
-| `cursos/` | Foto principal de cada formación |
-| `cursos/inicial/` | Trabajos de alumnos del Curso Inicial |
-| `cursos/profesional/` | Trabajos de alumnos del Curso Profesional |
+| `cursos/` | Formaciones y mini galerías de cada curso |
 | `instituto/` | Estudio, archivo histórico y equipamiento |
 | `director/` | Retrato y obra de Omar Perera |
 | `galeria/` | Trabajos de alumnos |
@@ -49,7 +47,7 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
   Curso Profesional además exigen mencionar al autor, así que anotá el nombre
   en el campo `autor` de `content/imagenes.js`.
 
-## Estado: 15 de 34 cargadas
+## Estado: 28 de 41 cargadas
 
 ### Hero de la Home
 
@@ -123,12 +121,19 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 
 | Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
 | --- | --- | --- | --- | --- |
-| `galeria/galeria1.jpg` | `galeria1` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
-| `galeria/galeria2.jpg` | `galeria2` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
-| `galeria/galeria3.jpg` | `galeria3` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
-| `galeria/galeria4.jpg` | `galeria4` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
-| `galeria/galeria5.jpg` | `galeria5` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
-| `galeria/galeria6.jpg` | `galeria6` | 1200×1500 | Falta | Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor. |
+| `galeria/01-books.jpg` | `galeria-1` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/02-fotografia-macro.jpg` | `galeria-2` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/03-producciones-en-estudio.jpg` | `galeria-3` | 2048×2048 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/04-fotografia-infantil.jpg` | `galeria-4` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/05-iluminacion.jpg` | `galeria-5` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/06-fotografia-publicitaria.jpg` | `galeria-6` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/07-salidas-y-fotografia-nocturna.jpg` | `galeria-7` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/08-fotografia-nocturna.jpg` | `galeria-8` | 1967×1147 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/09-practicas-con-modelos.jpg` | `galeria-9` | 2048×2048 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/10-retrato-beauty.jpg` | `galeria-10` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/11-manejo-de-camara.jpg` | `galeria-11` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/12-cursos-de-edicion.jpg` | `galeria-12` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
+| `galeria/13-control-de-exposicion.jpg` | `galeria-13` | 1080×1080 | Cargada | Trabajo de alumno. Requiere permiso y nombre de autor. |
 
 ---
 

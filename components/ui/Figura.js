@@ -11,13 +11,18 @@ import estilos from "./Figura.module.css";
  * hueco se ve en pantalla en vez de pasar desapercibido, y el layout ya
  * ocupa el espacio definitivo.
  *
- * gris: aplica el viraje a escala de grises que recupera color al pasar
- * el mouse, tal como en los bocetos.
+ * zoom: acerca la imagen suavemente al pasar el mouse.
+ *
+ * Los bocetos mostraban las fotos en blanco y negro y les devolvían el
+ * color en hover. No se conservó: este es el sitio de una escuela de
+ * fotografía, y desaturar el trabajo de los alumnos arruina justamente
+ * lo que se está mostrando. El zoom da la misma señal de "esto responde"
+ * sin tocar la imagen.
  */
 export default function Figura({
   clave,
   prioritaria = false,
-  gris = false,
+  zoom = false,
   radio = "grande",
   sizes = "(max-width: 64rem) 100vw, 50vw",
   className = "",
@@ -28,7 +33,7 @@ export default function Figura({
   const clases = [
     estilos.marco,
     radio === "grande" ? estilos.radioGrande : estilos.radioNormal,
-    gris ? estilos.gris : "",
+    zoom ? estilos.zoom : "",
     className,
   ]
     .filter(Boolean)

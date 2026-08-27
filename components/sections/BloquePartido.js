@@ -33,7 +33,7 @@ export default function BloquePartido({
       <div className={estilos.medio}>
         <Figura
           clave={claveImagen}
-          gris
+          zoom
           sizes="(max-width: 64rem) 100vw, 45vw"
         />
       </div>

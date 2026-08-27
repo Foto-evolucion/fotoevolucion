@@ -287,18 +287,28 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
 /**
  * Galería de trabajos de alumnos.
  *
+ * El nombre de cada archivo describe la temática, así que sirve también
+ * como texto alternativo y como pie en la vista ampliada.
+ *
  * `autor` es obligatorio para los trabajos del Curso Profesional: sus
  * Términos y Condiciones ceden los derechos de publicación "siempre
  * mencionando la autoría".
  */
 export const galeria = [
-  { clave: "galeria1", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
-  { clave: "galeria2", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
-  { clave: "galeria3", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
-  { clave: "galeria4", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
-  { clave: "galeria5", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
-  { clave: "galeria6", archivo: null, ancho: 1200, alto: 1500, alt: "", autor: "" },
-];
+  { archivo: "01-books.jpg", titulo: "Producción de books", ancho: 1080, alto: 1080 },
+  { archivo: "02-fotografia-macro.jpg", titulo: "Fotografía macro", ancho: 1080, alto: 1080 },
+  { archivo: "03-producciones-en-estudio.jpg", titulo: "Producción en estudio", ancho: 2048, alto: 2048 },
+  { archivo: "04-fotografia-infantil.jpg", titulo: "Fotografía infantil", ancho: 1080, alto: 1080 },
+  { archivo: "05-iluminacion.jpg", titulo: "Trabajo de iluminación", ancho: 1080, alto: 1080 },
+  { archivo: "06-fotografia-publicitaria.jpg", titulo: "Fotografía publicitaria", ancho: 1080, alto: 1080 },
+  { archivo: "07-salidas-y-fotografia-nocturna.jpg", titulo: "Salida de fotografía nocturna", ancho: 1080, alto: 1080 },
+  { archivo: "08-fotografia-nocturna.jpg", titulo: "Fotografía nocturna", ancho: 1967, alto: 1147 },
+  { archivo: "09-practicas-con-modelos.jpg", titulo: "Práctica con modelos", ancho: 2048, alto: 2048 },
+  { archivo: "10-retrato-beauty.jpg", titulo: "Retrato beauty", ancho: 1080, alto: 1080 },
+  { archivo: "11-manejo-de-camara.jpg", titulo: "Manejo de cámara", ancho: 1080, alto: 1080 },
+  { archivo: "12-cursos-de-edicion.jpg", titulo: "Clase de edición", ancho: 1080, alto: 1080 },
+  { archivo: "13-control-de-exposicion.jpg", titulo: "Control de exposición", ancho: 1080, alto: 1080 },
+].map((foto, indice) => ({ ...foto, clave: `galeria-${indice + 1}`, autor: "" }));
 
 /* Se registran para que Figura pueda resolverlas por clave. */
 for (const item of galeria) {
@@ -307,8 +317,10 @@ for (const item of galeria) {
     archivo: item.archivo,
     ancho: item.ancho,
     alto: item.alto,
-    alt: item.alt || "Trabajo de un alumno de Foto Evolución",
-    nota: "Trabajo de alumno. Vertical 4:5. Requiere permiso y nombre de autor.",
+    titulo: item.titulo,
+    autor: item.autor,
+    alt: `${item.titulo} — trabajo de alumnos de Foto Evolución`,
+    nota: "Trabajo de alumno. Requiere permiso y nombre de autor.",
   };
 }
 
