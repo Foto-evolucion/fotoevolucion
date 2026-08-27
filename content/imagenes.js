@@ -56,12 +56,15 @@ export const imagenes = {
 
   // ---------- Director ----------
   directorRetrato: {
-    carpeta: "director",
-    archivo: null,
-    ancho: 1200,
-    alto: 1500,
+    /* Provisorio: se reutiliza el retrato del equipo hasta que llegue una
+       foto propia para esta sección. Cuando esté, se cambian carpeta,
+       archivo y medidas acá y aparece sola en la Home y en /director. */
+    carpeta: "staff",
+    archivo: "01-Omar-Perera.jpg",
+    ancho: 1027,
+    alto: 1027,
     alt: "Omar Perera, director de Foto Evolución",
-    nota: "Retrato editorial vertical 4:5.",
+    nota: "Retrato del director. Ideal vertical 4:5; hoy usa el del equipo.",
   },
   directorObra1: {
     carpeta: "director",

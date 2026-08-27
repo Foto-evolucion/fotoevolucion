@@ -47,7 +47,7 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
   Curso Profesional además exigen mencionar al autor, así que anotá el nombre
   en el campo `autor` de `content/imagenes.js`.
 
-## Estado: 28 de 41 cargadas
+## Estado: 29 de 41 cargadas
 
 ### Hero de la Home
 
@@ -69,7 +69,7 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 
 | Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
 | --- | --- | --- | --- | --- |
-| `director/directorretrato.jpg` | `directorRetrato` | 1200×1500 | Falta | Retrato editorial vertical 4:5. |
+| `staff/01-Omar-Perera.jpg` | `directorRetrato` | 1027×1027 | Cargada | Retrato del director. Ideal vertical 4:5; hoy usa el del equipo. |
 | `director/directorobra1.jpg` | `directorObra1` | 800×1000 | Falta | Obra del director. Miniatura flotante. |
 | `director/directorobra2.jpg` | `directorObra2` | 800×1000 | Falta | Obra del director. Miniatura flotante. |
 
