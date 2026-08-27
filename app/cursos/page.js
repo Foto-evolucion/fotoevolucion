@@ -4,7 +4,7 @@ import TituloSeccion from "@/components/ui/TituloSeccion";
 import Reveal from "@/components/ui/Reveal";
 import Boton from "@/components/ui/Boton";
 import Figura from "@/components/ui/Figura";
-import { cursos, carrera, valorPublicable } from "@/content/courses";
+import { cursoPorSlug, carrera, valorPublicable } from "@/content/courses";
 import { disciplinas, rotacionFormaciones } from "@/content/imagenes";
 import { workshops } from "@/content/workshops";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
@@ -21,6 +21,9 @@ export const metadata = {
 };
 
 export default function PaginaCursos() {
+  const inicial = cursoPorSlug("inicial");
+  const profesional = cursoPorSlug("profesional");
+
   return (
     <>
       <DatosEstructurados datos={listaCursos()} />
@@ -36,43 +39,68 @@ export default function PaginaCursos() {
         />
       </section>
 
+      {/*
+        Mismo criterio que la portada: el Curso Profesional sobre fondo
+        oscuro. El corte marca que es otro nivel y no una tercera ficha
+        igual a las otras dos.
+      */}
       <section className={`contenedor ${estilos.seccion}`}>
-        <div className={estilos.fichas}>
-          {cursos.map((curso, indice) => (
-            <BloquePartido
-              key={curso.slug}
-              eyebrow={`${curso.eyebrow}${
-                valorPublicable(curso.duracion)
-                  ? ` · ${valorPublicable(curso.duracion)}`
-                  : ""
-              }`}
-              titulo={curso.nombre}
-              descripcion={curso.descripcion}
-              puntos={curso.destacados}
-              imagen={curso.imagen}
-              imagenes={rotacionFormaciones[curso.slug]}
-              nivelTitulo="h2"
-              invertido={indice % 2 === 1}
-              orden={indice}
-              cta={{
-                href: `/cursos/${curso.slug}`,
-                etiqueta: "Ver detalles del curso",
-              }}
-            />
-          ))}
+        <BloquePartido
+          eyebrow={`${inicial.eyebrow}${
+            valorPublicable(inicial.duracion)
+              ? ` · ${valorPublicable(inicial.duracion)}`
+              : ""
+          }`}
+          titulo={inicial.nombre}
+          descripcion={inicial.descripcion}
+          puntos={inicial.destacados}
+          imagen={inicial.imagen}
+          imagenes={rotacionFormaciones.inicial}
+          nivelTitulo="h2"
+          orden={0}
+          cta={{
+            href: `/cursos/${inicial.slug}`,
+            etiqueta: "Ver detalles del curso",
+          }}
+        />
+      </section>
 
+      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+        <div className="contenedor">
           <BloquePartido
-            eyebrow={`${carrera.eyebrow} · ${carrera.duracion}`}
-            titulo={carrera.nombre}
-            descripcion={carrera.descripcion}
-            puntos={carrera.destacados}
-            imagen={carrera.imagen}
-            imagenes={rotacionFormaciones.carrera}
+            eyebrow={`${profesional.eyebrow}${
+              valorPublicable(profesional.duracion)
+                ? ` · ${valorPublicable(profesional.duracion)}`
+                : ""
+            }`}
+            titulo={profesional.nombre}
+            descripcion={profesional.descripcion}
+            puntos={profesional.destacados}
+            imagen={profesional.imagen}
+            imagenes={rotacionFormaciones.profesional}
             nivelTitulo="h2"
-            orden={2}
-            cta={{ href: "/carrera", etiqueta: "Ver la carrera" }}
+            invertido
+            orden={1}
+            cta={{
+              href: `/cursos/${profesional.slug}`,
+              etiqueta: "Ver detalles del curso",
+            }}
           />
         </div>
+      </section>
+
+      <section className={`contenedor ${estilos.seccion}`}>
+        <BloquePartido
+          eyebrow={`${carrera.eyebrow} · ${carrera.duracion}`}
+          titulo={carrera.nombre}
+          descripcion={carrera.descripcion}
+          puntos={carrera.destacados}
+          imagen={carrera.imagen}
+          imagenes={rotacionFormaciones.carrera}
+          nivelTitulo="h2"
+          orden={2}
+          cta={{ href: "/carrera", etiqueta: "Ver la carrera" }}
+        />
       </section>
 
       {/* ---------- Aprender haciendo ---------- */}
@@ -143,9 +171,14 @@ export default function PaginaCursos() {
 
       {/* Resumen. Las diez completas y el FAQPage de los datos
           estructurados viven en /preguntas-frecuentes. */}
-      <PreguntasFrecuentes limite={5} enlaceMas />
+      <section className={`${estilos.franjaOscura} ancho-total`} data-tono="oscuro">
+        <PreguntasFrecuentes limite={5} enlaceMas sinRelleno />
+      </section>
 
-      <FranjaCTA />
+      <FranjaCTA
+        tono="claro"
+        bajada="Escribinos y te contamos cómo son las clases, los días y todo lo que necesites saber."
+      />
     </>
   );
 }

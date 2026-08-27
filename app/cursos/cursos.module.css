@@ -6,6 +6,12 @@
   padding-block: var(--seccion);
 }
 
+/* Franja a todo el ancho sobre fondo oscuro. Va recta: toca los dos
+   costados de la ventana. */
+.franjaOscura {
+  padding-block: var(--seccion);
+}
+
 .encabezado {
   display: flex;
   flex-direction: column;

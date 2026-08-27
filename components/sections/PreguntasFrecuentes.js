@@ -31,6 +31,8 @@ export default function PreguntasFrecuentes({
   limite,
   /* Enlace a la página completa, cuando esto es un resumen. */
   enlaceMas = false,
+  /* Cuando va dentro de una franja que ya aporta su propio espaciado. */
+  sinRelleno = false,
 }) {
   if (!preguntas.length) return null;
 
@@ -38,7 +40,9 @@ export default function PreguntasFrecuentes({
   const restantes = preguntas.length - visibles.length;
 
   return (
-    <section className={`contenedor ${estilos.seccion}`}>
+    <section
+      className={`contenedor ${sinRelleno ? "" : estilos.seccion}`}
+    >
       {!sinEncabezado && (
         <TituloSeccion
           eyebrow="Antes de empezar"
