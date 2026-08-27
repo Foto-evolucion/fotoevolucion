@@ -8,7 +8,7 @@ import estilos from "./staff.module.css";
 export const metadata = {
   title: "Equipo docente",
   description:
-    "Conocé al equipo de Foto Evolución: fotógrafos en actividad que acompañan a los alumnos durante toda la cursada, en Castelar.",
+    "El equipo docente de Foto Evolución: fotógrafos profesionales en actividad que acompañan a cada alumno durante toda la cursada, en la escuela de Castelar.",
   alternates: { canonical: "/staff" },
 };
 
@@ -55,6 +55,22 @@ export default function PaginaStaff() {
           </section>
         );
       })}
+
+      <section className={`contenedor ${estilos.contexto}`}>
+        <h2 className={estilos.contextoTitulo}>Cómo trabaja el equipo</h2>
+        <p>
+          Las clases las dictan fotógrafos que siguen trabajando de esto, no
+          docentes que enseñan una teoría que no practican. Eso cambia la
+          manera de explicar: los ejemplos salen de encargos reales y las
+          correcciones apuntan a lo que efectivamente se le pide a un fotógrafo
+          cuando trabaja.
+        </p>
+        <p>
+          Los grupos son reducidos justamente para que esto sea posible. Cada
+          alumno recibe devoluciones sobre sus propios trabajos, clase a clase,
+          y no una corrección general para todos.
+        </p>
+      </section>
 
       <FranjaCTA />
     </>

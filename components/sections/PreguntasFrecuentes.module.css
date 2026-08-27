@@ -1,0 +1,102 @@
+.seccion {
+  padding-block: var(--seccion);
+}
+
+.titulo {
+  margin-bottom: var(--e-8);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-3);
+  margin: 0;
+  max-width: 56rem;
+}
+
+.item {
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  background-color: var(--fondo);
+  transition: border-color var(--vel-rapida) var(--curva);
+}
+
+.item[open] {
+  border-color: var(--celeste);
+}
+
+.pregunta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-5);
+  padding: var(--e-5) var(--e-6);
+  cursor: pointer;
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chico);
+  color: var(--texto);
+  list-style: none;
+}
+
+/* Safari dibuja su propio triángulo si no se lo saca. */
+.pregunta::-webkit-details-marker {
+  display: none;
+}
+
+.pregunta:hover {
+  color: var(--celeste-hover);
+}
+
+.pregunta:focus-visible {
+  outline: 2px solid var(--celeste);
+  outline-offset: -2px;
+  border-radius: var(--radio-grande);
+}
+
+/* Un más que gira hasta convertirse en menos. */
+.signo {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.signo::before,
+.signo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background-color: var(--celeste);
+  transition: transform var(--vel) var(--curva);
+}
+
+.signo::before {
+  width: 14px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.signo::after {
+  width: 2px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+}
+
+.item[open] .signo::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.respuesta {
+  padding: 0 var(--e-6) var(--e-6);
+  font-size: var(--t-chico);
+  color: var(--texto-suave);
+  max-width: 68ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signo::before,
+  .signo::after {
+    transition: none;
+  }
+}

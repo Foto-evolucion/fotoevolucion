@@ -33,6 +33,18 @@ export const navegacion = [
 ];
 
 /**
+ * Enlaces del pie que no están en la barra.
+ *
+ * /director no entra en la navegación principal para no estirarla, pero
+ * sin esto solo le llegaban enlaces desde la portada y desde /staff. Los
+ * enlaces internos son parte de cómo un buscador decide qué páginas de un
+ * sitio importan.
+ */
+export const secundarios = [
+  { href: "/director", etiqueta: "El director" },
+];
+
+/**
  * Enlaces legales del pie.
  *
  * Los Términos y Condiciones no están acá a propósito: no son públicos.

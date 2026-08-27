@@ -7,7 +7,7 @@ import estilos from "./galeria.module.css";
 export const metadata = {
   title: "Galería de trabajos",
   description:
-    "Fotografías realizadas por alumnos de Foto Evolución durante su formación en la escuela, en Castelar.",
+    "Trabajos de alumnos: retrato, macro, producto, iluminación de estudio y nocturna. Escuela de fotografía en Castelar, zona oeste del Gran Buenos Aires.",
   alternates: { canonical: "/galeria" },
 };
 
@@ -26,6 +26,26 @@ export default function PaginaGaleria() {
 
       <section className={`contenedor ${estilos.seccion}`}>
         <Galeria items={galeria} />
+
+        <div className={estilos.contexto}>
+          <h2 className={estilos.contextoTitulo}>
+            Lo que se practica en la escuela
+          </h2>
+          <p>
+            Cada una de estas fotos salió de un ejercicio de clase. A lo largo
+            de la cursada se trabaja retrato, fotografía macro, producto y
+            publicidad, iluminación de estudio con flashes y modificadores,
+            fotografía infantil, nocturna con larga exposición y producciones
+            con modelos, tanto en el estudio como en salidas fotográficas
+            fuera de la escuela.
+          </p>
+          <p>
+            No son trabajos de alumnos avanzados seleccionados para la vidriera:
+            son los ejercicios que hace cualquiera que cursa. Es la forma más
+            honesta de mostrar qué se aprende acá, en Castelar y para toda la
+            zona oeste del Gran Buenos Aires.
+          </p>
+        </div>
       </section>
 
       <FranjaCTA />

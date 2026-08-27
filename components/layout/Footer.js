@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navegacion, legales } from "@/content/navigation";
+import { navegacion, legales, secundarios } from "@/content/navigation";
 import { site, aniosTrayectoria } from "@/content/site";
 import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
 import {
@@ -54,15 +54,15 @@ export default function Footer() {
           <nav className={estilos.columna} aria-label="Navegación del pie">
             <h2 className={estilos.titulo}>Navegación</h2>
             <ul className={estilos.lista}>
-              {navegacion
-                .filter(({ href }) => href !== "/")
-                .map(({ href, etiqueta }) => (
+              {[...navegacion.filter(({ href }) => href !== "/"), ...secundarios].map(
+                ({ href, etiqueta }) => (
                   <li key={href}>
                     <Link className={estilos.enlace} href={href}>
                       {etiqueta}
                     </Link>
                   </li>
-                ))}
+                )
+              )}
             </ul>
           </nav>
 

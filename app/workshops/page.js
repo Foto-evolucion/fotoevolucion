@@ -9,7 +9,7 @@ import estilos from "./workshops.module.css";
 export const metadata = {
   title: "Workshops y seminarios",
   description:
-    "Talleres cortos y seminarios de fotografía en Castelar, para potenciar habilidades puntuales sin cursar una carrera completa.",
+    "Talleres cortos y seminarios de fotografía en Castelar, partido de Morón. Para sumar una habilidad puntual sin comprometerse con una cursada anual.",
   alternates: { canonical: "/workshops" },
 };
 
@@ -64,6 +64,25 @@ export default function PaginaWorkshops() {
             WhatsApp y te avisamos cuando abran las inscripciones.
           </p>
         )}
+      </section>
+
+      <section className={`contenedor ${estilos.contexto}`}>
+        <h2 className={estilos.contextoTitulo}>
+          Para quiénes son estos talleres
+        </h2>
+        <p>
+          A diferencia del Curso Inicial y del Profesional, que son cursadas
+          anuales, los workshops son propuestas cortas y enfocadas en un tema.
+          Sirven para quien necesita resolver algo puntual: emprendedores que
+          quieren fotografiar sus propios productos, personas que ya sacan
+          fotos y quieren ordenar su técnica, o alumnos y egresados que buscan
+          profundizar en un área.
+        </p>
+        <p>
+          No hace falta tener formación previa ni equipo propio, y se dictan en
+          la misma sede de Castelar donde funcionan los cursos regulares.
+          Escribinos por WhatsApp para consultar las próximas fechas.
+        </p>
       </section>
 
       <FranjaCTA

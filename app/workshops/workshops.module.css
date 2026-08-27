@@ -92,3 +92,27 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Texto de contexto: le da a la página algo que decir más allá de las
+   imágenes o la grilla, que es lo que un buscador necesita para entender
+   de qué trata. */
+.contexto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  max-width: var(--ancho-texto);
+  margin-top: var(--seccion);
+  padding-top: var(--e-7);
+  border-top: 1px solid var(--linea);
+}
+
+.contexto p {
+  color: var(--texto-suave);
+}
+
+.contextoTitulo {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+}

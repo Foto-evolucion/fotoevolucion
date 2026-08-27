@@ -8,18 +8,24 @@ import { cursos, carrera, valorPublicable } from "@/content/courses";
 import { disciplinas, rotacionFormaciones } from "@/content/imagenes";
 import { workshops } from "@/content/workshops";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
+import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes";
+import DatosEstructurados from "@/components/DatosEstructurados";
+import { faq, listaCursos } from "@/lib/structured-data";
 import estilos from "./cursos.module.css";
 
 export const metadata = {
   title: "Cursos de Fotografía en Castelar",
   description:
-    "Curso Inicial, Curso Profesional y Carrera de Fotografía en Castelar. Formación presencial y práctica en la zona oeste del Gran Buenos Aires.",
+    "Curso Inicial, Profesional y Carrera de Fotografía en Castelar, partido de Morón. Clases presenciales, grupos reducidos y préstamo de equipos.",
   alternates: { canonical: "/cursos" },
 };
 
 export default function PaginaCursos() {
   return (
     <>
+      <DatosEstructurados datos={listaCursos()} />
+      <DatosEstructurados datos={faq()} />
+
       <section className={`contenedor ${estilos.hero}`}>
         <TituloSeccion
           eyebrow="Formación"
@@ -46,6 +52,7 @@ export default function PaginaCursos() {
               puntos={curso.destacados}
               imagen={curso.imagen}
               imagenes={rotacionFormaciones[curso.slug]}
+              nivelTitulo="h2"
               invertido={indice % 2 === 1}
               orden={indice}
               cta={{
@@ -62,6 +69,7 @@ export default function PaginaCursos() {
             puntos={carrera.destacados}
             imagen={carrera.imagen}
             imagenes={rotacionFormaciones.carrera}
+            nivelTitulo="h2"
             orden={2}
             cta={{ href: "/carrera", etiqueta: "Ver la carrera" }}
           />
@@ -133,6 +141,8 @@ export default function PaginaCursos() {
           </ul>
         </section>
       )}
+
+      <PreguntasFrecuentes />
 
       <FranjaCTA />
     </>

@@ -30,6 +30,11 @@ export default function BloquePartido({
   cta,
   invertido = false,
   demora = 0,
+  /* En la portada estos bloques cuelgan de un h2 de sección, así que su
+     título es h3. En /cursos son el primer nivel bajo el h1, y ahí tienen
+     que ser h2: saltar de h1 a h3 deja un nivel colgado, que un lector de
+     pantalla anuncia como estructura rota. */
+  nivelTitulo: Titulo = "h3",
   /* Posición del bloque dentro de la página. Solo se usa para escalonar
      el arranque del carrusel; no tiene que ver con la animación de
      entrada, que va por `demora`. */
@@ -66,10 +71,10 @@ export default function BloquePartido({
       <div className={estilos.texto}>
         {eyebrow && <p className={estilos.eyebrow}>{eyebrow}</p>}
 
-        <h3 className={estilos.titulo}>
+        <Titulo className={estilos.titulo}>
           {titulo}
           {duracion && <span className={estilos.duracion}>{duracion}</span>}
-        </h3>
+        </Titulo>
 
         {descripcion && <p className={estilos.descripcion}>{descripcion}</p>}
 

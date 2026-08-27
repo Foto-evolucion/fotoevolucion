@@ -46,8 +46,11 @@ export const ANIO_FUNDACION = ENSENANDO_DESDE;
 export const site = {
   nombre: "Foto Evolución",
   nombreLargo: "Foto Evolución — Escuela de Fotografía",
+  /* Se usa como description de la portada, en Open Graph y en los datos
+     estructurados. Bajo los 160 caracteres, que es lo que Google llega a
+     mostrar antes de cortar. */
   descripcion:
-    "Escuela de fotografía en Castelar, zona oeste del Gran Buenos Aires. Curso Inicial, Curso Profesional y Carrera de Fotografía con formación práctica y grupos reducidos.",
+    "Escuela de fotografía en Castelar, zona oeste del Gran Buenos Aires. Curso Inicial, Profesional y Carrera, con clases prácticas y grupos reducidos.",
 
   // PENDIENTE_CLIENTE: dominio definitivo
   url: process.env.NEXT_PUBLIC_SITIO || "https://www.fotoevolucion.com.ar",

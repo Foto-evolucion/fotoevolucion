@@ -9,7 +9,7 @@ import estilos from "./contacto.module.css";
 export const metadata = {
   title: "Contacto",
   description:
-    "Escribinos para consultar por los cursos de fotografía. Estamos en Castelar, zona oeste del Gran Buenos Aires.",
+    "Consultá por los cursos de fotografía. Estamos en Gdor. Inocencio Arias 3148, Castelar, partido de Morón. Lunes a jueves de 16:30 a 20:30.",
   alternates: { canonical: "/contacto" },
 };
 
