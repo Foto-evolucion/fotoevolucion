@@ -38,8 +38,10 @@ export const director = {
 };
 
 /**
- * Equipo. El orden es el que se muestra: primero el director, después el
- * cuerpo docente, y al final los roles de apoyo.
+ * Equipo. El orden del array es el que se ve en pantalla y lo define la
+ * escuela, no un criterio alfabético ni de antigüedad. Paula Olivieri va
+ * última mientras no tengamos su Instagram: así la única ficha sin enlace
+ * queda al final de la grilla y no cortando la fila.
  *
  * `imagen` es la clave en content/imagenes.js.
  * `instagram` es opcional: si falta, la ficha no muestra el enlace.
@@ -55,6 +57,13 @@ export const staff = [
     grupo: "direccion",
     /* Tiene página propia con su trayectoria. */
     enlace: "/director",
+  },
+  {
+    nombre: "Manuel Perera",
+    instagram: "https://www.instagram.com/staker.ph",
+    especialidad: "Fotógrafo profesional, community manager y creador de contenido",
+    imagen: "staffManuelPerera",
+    grupo: "docentes",
   },
   {
     nombre: "Pablo Brusco",
@@ -83,13 +92,6 @@ export const staff = [
        simplemente no muestra el enlace. */
     especialidad: "Profesora",
     imagen: "staffPaulaOlivieri",
-    grupo: "docentes",
-  },
-  {
-    nombre: "Manuel Perera",
-    instagram: "https://www.instagram.com/staker.ph",
-    especialidad: "Fotógrafo profesional, community manager y creador de contenido",
-    imagen: "staffManuelPerera",
     grupo: "docentes",
   },
 ];
