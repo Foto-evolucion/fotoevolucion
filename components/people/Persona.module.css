@@ -15,15 +15,36 @@
   background-color: var(--fondo-alt);
 }
 
+/*
+  Los retratos sí van en blanco y negro, al revés que las galerías.
+
+  No es una inconsistencia: acá la foto identifica a una persona, no es
+  la obra que se está mostrando. Y hay una razón práctica: los seis
+  retratos llegaron de fuentes distintas, con luces y tratamientos de
+  color muy dispares. El gris los unifica y hace que la grilla se lea
+  como un conjunto en vez de seis fotos sueltas. Al pasar el mouse
+  recuperan su color.
+*/
 .imagen {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--vel-lenta) var(--curva);
+  filter: grayscale(1);
+  transition:
+    filter var(--vel-lenta) var(--curva),
+    transform var(--vel-lenta) var(--curva);
 }
 
 .persona:hover .imagen {
-  transform: scale(1.05);
+  filter: grayscale(0);
+  transform: scale(1.04);
+}
+
+/* Quien no quiere movimiento igual ve el color al pasar el mouse. */
+@media (prefers-reduced-motion: reduce) {
+  .persona:hover .imagen {
+    transform: none;
+  }
 }
 
 /* Placeholder con iniciales: se ve terminado, no roto. */
