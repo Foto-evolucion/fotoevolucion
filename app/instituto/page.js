@@ -135,9 +135,12 @@ export default function PaginaInstituto() {
         </div>
       </section>
 
-      <Ubicacion />
+      <Ubicacion tono="oscuro" />
 
-      <FranjaCTA />
+      <FranjaCTA
+        tono="claro"
+        bajada="Vení a conocer la escuela o escribinos y te contamos todo."
+      />
     </>
   );
 }

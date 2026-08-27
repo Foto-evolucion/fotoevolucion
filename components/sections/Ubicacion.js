@@ -16,7 +16,8 @@ import estilos from "./Ubicacion.module.css";
  *
  * El iframe se carga en diferido para no penalizar el LCP de la página.
  */
-export default function Ubicacion({ compacto = false }) {
+export default function Ubicacion({ compacto = false, tono = "claro" }) {
+  const oscuro = tono === "oscuro";
   const { direccion, atencion } = site;
   const calleCargada = !direccion.calle.startsWith("PENDIENTE");
 
@@ -35,8 +36,8 @@ export default function Ubicacion({ compacto = false }) {
     punto
   )}&z=17&output=embed`;
 
-  return (
-    <section className={`contenedor ${estilos.seccion}`}>
+  const contenido = (
+    <>
       {!compacto && (
         <TituloSeccion
           eyebrow="Ubicación"
@@ -87,6 +88,23 @@ export default function Ubicacion({ compacto = false }) {
           />
         </div>
       </div>
-    </section>
+    </>
+  );
+
+  /* Sobre franja oscura el mapa, que es claro, resalta como una pieza
+     propia en lugar de fundirse con el fondo de la página. */
+  if (oscuro) {
+    return (
+      <section
+        className={`${estilos.franjaOscura} ancho-total`}
+        data-tono="oscuro"
+      >
+        <div className="contenedor">{contenido}</div>
+      </section>
+    );
+  }
+
+  return (
+    <section className={`contenedor ${estilos.seccion}`}>{contenido}</section>
   );
 }
