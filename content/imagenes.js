@@ -358,13 +358,44 @@ for (const item of galeria) {
   };
 }
 
-/** Disciplinas de la tira "Aprender haciendo". */
+/**
+ * Disciplinas de la tira "Aprender haciendo", en /cursos.
+ *
+ * Reutiliza fotos que ya están registradas en las galerías de los dos
+ * cursos, sin duplicar archivos: cada disciplina apunta a la que mejor la
+ * representa. Se eligieron mirando las fotos una por una, y quedaron
+ * cinco temas bien distintos entre sí para que la tira no repita la misma
+ * idea cinco veces.
+ *
+ * Nocturna quedó afuera a propósito: ya aparece en la galería general y
+ * no aporta repetirla acá.
+ */
 export const disciplinas = [
-  { clave: "retrato", etiqueta: "Retrato", archivo: null },
-  { clave: "iluminacion", etiqueta: "Iluminación", archivo: null },
-  { clave: "producto", etiqueta: "Producto", archivo: null },
-  { clave: "composicion", etiqueta: "Composición", archivo: null },
-  { clave: "nocturna", etiqueta: "Nocturna", archivo: null },
+  {
+    etiqueta: "Retrato",
+    clave: clavesMiniGaleria.inicial[0],
+    alt: "Retrato grupal con antorchas y luz de color",
+  },
+  {
+    etiqueta: "Iluminación",
+    clave: clavesMiniGaleria.inicial[2],
+    alt: "Retrato en blanco y negro con luz dirigida",
+  },
+  {
+    etiqueta: "Macro",
+    clave: clavesMiniGaleria.inicial[4],
+    alt: "Fotografía macro de insectos sobre una planta",
+  },
+  {
+    etiqueta: "Producto",
+    clave: clavesMiniGaleria.profesional[1],
+    alt: "Bodegón publicitario de alfajores y vino en estudio",
+  },
+  {
+    etiqueta: "Salidas",
+    clave: clavesMiniGaleria.profesional[3],
+    alt: "Salida fotográfica grupal con modelo en exteriores",
+  },
 ];
 
 /**

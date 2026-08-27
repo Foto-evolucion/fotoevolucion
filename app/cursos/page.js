@@ -3,6 +3,7 @@ import FranjaCTA from "@/components/sections/FranjaCTA";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import Reveal from "@/components/ui/Reveal";
 import Boton from "@/components/ui/Boton";
+import Figura from "@/components/ui/Figura";
 import { cursos, carrera, valorPublicable } from "@/content/courses";
 import { disciplinas, rotacionFormaciones } from "@/content/imagenes";
 import { workshops } from "@/content/workshops";
@@ -81,15 +82,16 @@ export default function PaginaCursos() {
             {disciplinas.map((disciplina, indice) => (
               <Reveal
                 as="li"
-                key={disciplina.clave}
+                key={disciplina.etiqueta}
                 demora={indice * 60}
                 className={estilos.disciplina}
               >
-                <div className={estilos.disciplinaFoto}>
-                  <span className={estilos.disciplinaPendiente}>
-                    {disciplina.clave}
-                  </span>
-                </div>
+                <Figura
+                  clave={disciplina.clave}
+                  zoom
+                  radio="normal"
+                  sizes="(max-width: 48rem) 50vw, 20vw"
+                />
                 <p className={estilos.disciplinaNombre}>{disciplina.etiqueta}</p>
               </Reveal>
             ))}

@@ -43,22 +43,6 @@
   gap: var(--e-3);
 }
 
-.disciplinaFoto {
-  aspect-ratio: 3 / 4;
-  display: grid;
-  place-items: center;
-  border: 1px dashed var(--linea-inversa);
-  border-radius: var(--radio-grande);
-  background-color: rgba(232, 236, 238, 0.05);
-}
-
-.disciplinaPendiente {
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: rgba(232, 236, 238, 0.35);
-}
-
 .disciplinaNombre {
   text-align: center;
   font-weight: var(--peso-bold);
