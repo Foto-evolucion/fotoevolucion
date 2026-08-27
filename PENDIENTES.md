@@ -2,61 +2,70 @@
 
 Auditoría del código, no de memoria. Actualizado al 26/08/2026.
 
-**Resumen:** las 12 rutas están construidas y el sitio compila y navega.
-Lo que falta se divide en tres: código que tengo que escribir, datos que
-tiene que pasar el cliente, y decisiones que hay que tomar.
+**Vista previa:** https://fotoevolucion.vercel.app
+
+El sitio está publicado, navegable y con contenido real. No se indexa en
+Google: la vista previa está bloqueada a propósito hasta el lanzamiento.
 
 ---
 
-## A. Falta escribir código
+## 1. Lo que bloquea el lanzamiento
 
-| Qué | Dónde va | Por qué falta |
-| --- | --- | --- |
-| **Carrusel de reseñas** | `components/people/ReviewCarousel.js` | El componente no existe. Sin reseñas reales no había qué mostrar, pero conviene tenerlo listo para que cargar los datos sea el único paso. |
-| **Página `/inscripcion`** | `app/inscripcion/` | Bloqueada por una decisión: si los datos van a Supabase o por email. Ver sección C. |
-| **Datos estructurados (JSON-LD)** | `lib/structured-data.js` | Es lo que le dice a Google que esto es una escuela con dirección y horarios. Importa para "escuela de fotografía en Castelar". Necesita la dirección real. |
-| **Favicon e imagen de compartir** | `app/icon.png`, `app/opengraph-image.png` | Depende de que llegue la camarita plana del diseñador. Hoy el sitio no tiene iconito de pestaña. |
-| **Disciplinas de `/cursos`** | `app/cursos/page.js` | Las cinco disciplinas dibujan un placeholder escrito a mano en vez de usar el registro de imágenes como el resto del sitio. Inconsistencia mía, la corrijo. |
+Tres cosas, por orden de urgencia.
+
+### El mail institucional
+
+Sin él no funciona ningún formulario. Es lo único que falta para que
+contacto e inscripción dejen de mostrar el aviso de error.
+
+Va en dos variables de entorno, por si prefieren separar las casillas:
+
+```
+CONTACTO_DESTINO=      consultas del formulario de contacto
+INSCRIPCION_DESTINO=   inscripciones (si se deja vacía, usa la de arriba)
+```
+
+### La cuenta de Resend
+
+Es el servicio que envía los correos. Gratis hasta 3.000 por mes. Hace
+falta acceso al DNS del dominio para verificarlo, así que los mails
+salgan desde `fotoevolucion.com.ar` y no caigan en spam.
+
+### El dominio definitivo
+
+Hoy todo apunta a `fotoevolucion.com.ar` como supuesto. Al lanzar hay que
+cargar `NEXT_PUBLIC_SITIO` con el dominio real y poner
+`NEXT_PUBLIC_INDEXAR=true`, que es lo que habilita la entrada a Google.
 
 ---
 
-## B. Falta contenido del cliente
+## 2. Falta contenido del cliente
 
-### Imágenes — 3 de 30 cargadas
+### Imágenes — 35 de 44
 
-Cargadas: las tres del hero.
-Faltan **27**. El detalle completo, con nombre de archivo, carpeta y
-proporción exacta, está en [`public/images/README.md`](public/images/README.md).
+El detalle completo, con carpeta y nombre de archivo, está en
+[`public/images/README.md`](public/images/README.md).
 
 | Grupo | Estado |
 | --- | --- |
 | Hero de la Home | 3 de 3 ✅ |
-| Formaciones | 0 de 3 |
-| Director | 0 de 3 |
-| Instituto | 0 de 3 |
-| Equipamiento | 0 de 4 |
-| Mini galería Curso Inicial | 0 de 4 |
-| Mini galería Curso Profesional | 0 de 4 |
-| Galería de alumnos | 0 de 6 |
+| Retratos del equipo | 6 de 6 ✅ |
+| Trabajos del Curso Inicial | 6 de 6 ✅ |
+| Trabajos del Curso Profesional | 6 de 6 ✅ |
+| Galería de alumnos | 13 de 13 ✅ |
+| Retrato del director | 1 de 1 ✅ *(provisorio: usa el del equipo)* |
+| **Obra de Omar Perera** | **0 de 2** |
+| **Instituto** — estudio, aula, archivo | **0 de 3** |
+| **Equipamiento** — lentes, luces, edición | **0 de 4** |
 
-### Reseñas de Google
+### Curso Profesional
 
-`content/reviews.js` está vacío, así que la sección **no se renderiza**.
-Necesito, por cada reseña: nombre tal como figura en Google, texto
-transcrito literal, puntuación y enlace a la reseña original. Más el link
-a la ficha de Google Business y la puntuación media.
-
-No se inventa ninguna: el testimonio de "Martín López" que traía el
-boceto era ficticio y no se migró.
-
-### Equipo docente
-
-`content/personas.js` → `staff` está vacío. Mientras tanto `/staff`
-presenta solo al director. Necesito nombre, especialidad, bio breve y
-retrato de cada docente.
-
-Los tres del boceto (María González, Carlos Ruiz, Laura Méndez) eran
-inventados por la herramienta de prototipado.
+- **Temario.** Su página no muestra la sección "¿Qué vas a aprender?"
+  porque no hay contenido. El del Curso Inicial sí está, pero conviene que
+  Omar lo revise antes de publicar.
+- **Días y horarios.** Sin ellos, esa página no muestra la tabla de
+  cursada y el formulario de inscripción pide el horario a mano en vez de
+  ofrecer un desplegable.
 
 ### Trayectoria de Omar Perera
 
@@ -66,69 +75,90 @@ Ministerio de Cultura de la Nación"*. Son credenciales verificables por
 cualquiera, así que **no se publican hasta que él las confirme palabra por
 palabra** (cargo exacto, institución y período).
 
-### Datos institucionales
+Mientras tanto los botones que llevan a su página dicen "Conocé al
+director" en lugar de "Conocé su trayectoria", para no prometer una
+sección que todavía no existe. El texto vuelve solo cuando se cargue.
 
-`content/site.js`
+### Año de fundación
 
-| Dato | Impacto de que falte |
-| --- | --- |
-| **Calle y altura** | El mapa apunta al centro de Castelar, no al local. Y sin dirección no hay datos estructurados ni SEO local. |
-| Código postal | Ídem |
-| Email institucional | El bloque de email no aparece en contacto ni en el footer |
-| Instagram, Facebook, YouTube | El bloque de redes del footer no aparece |
-| Ficha de Google Business | Sin enlace a las reseñas originales |
-| Dominio definitivo | Los canonical y el sitemap apuntan a `fotoevolucion.com.ar` como supuesto |
+Los 36 años de trayectoria se calculan desde 1990 y se actualizan solos
+cada 1 de enero. Pero *"Omar enseña hace 36 años"* no es necesariamente lo
+mismo que *"la escuela tiene 36 años"*: si se fundó después, son dos datos
+distintos y hay que corregir el año de fundación, que es el que se le
+declara a Google.
 
-### Contenido de cursos
+### Workshops
 
-| Falta | Dónde |
-| --- | --- |
-| Duración del Curso Profesional | El brief dice 9 meses, los TyC hablan de 10 cuotas |
-| Temario del Curso Profesional | No había ninguno en los bocetos |
-| Horarios reales de ambos cursos | Los tres del Curso Inicial son del boceto, a confirmar |
-| Revisión del temario del Curso Inicial | Que lo valide Omar antes de publicar |
-| Workshops que existen de verdad | Solo está confirmado "Fotografía para emprendedores" |
+Solo está confirmado **Fotografía para emprendedores**, y sin duración ni
+contenidos. El boceto listaba además *Fotografía móvil* y *Edición
+profesional desde cero*, que no se publicaron por no estar confirmados.
 
-### Variables de entorno
+### Otros
 
-Copiar `.env.example` a `.env.local` y completar:
-
-- `NEXT_PUBLIC_WHATSAPP` — **sin esto el botón flotante no aparece** y los
-  CTA caen a `/contacto`
-- `RESEND_API_KEY` y `CONTACTO_DESTINO` — sin esto el formulario avisa que
-  no pudo enviarse
+- ¿Tienen canal de **YouTube**? El ícono ya está hecho; aparece solo si se
+  carga la URL. Instagram y Facebook ya están.
+- **Razón social y CUIT**, para la política de privacidad.
+- **Bio breve de cada docente**, opcional. Hoy solo figura su rol.
 
 ---
 
-## C. Decisiones pendientes
+## 3. Falta del diseñador
 
-| Decisión | Qué bloquea |
-| --- | --- |
-| **Inscripción: Supabase o email** | La página `/inscripcion` entera. El formulario pide DNI y fecha de nacimiento: son datos personales, y mandarlos por email los deja dando vueltas en una casilla. Recomiendo Supabase con tabla única, inserción solo desde el servidor y RLS que niega toda lectura pública. |
-| **Cuál es el celeste correcto** | El logo y los botones hoy no coinciden. El documento dice `#47AEE9`, el logo usa `#2CBDEF`, la guía de estilo `#00B0EC`. |
-| **Gris a 4.6:1 en textos chicos** | `#7a848d` sobre `#e8ecee` da 2.9:1 y no pasa WCAG AA. Propongo `#68727B` solo en párrafos secundarios chicos. |
-| **Duplicados en los TyC** | En "Curso inicial" y "Curso inicial avanzado" los puntos 6 y 7 son idénticos; en "Curso profesional" el 16 y el 17. No corrijo texto legal por mi cuenta. |
-| **Encabezado de los TyC** | Los tres dicen *"completá solo cuando vayas a ¡Realizar el pago!"*, pero la web no procesa pagos. |
-| **Newsletter** | Lo saqué del footer por estar fuera de alcance. Si lo quieren, hay que elegir proveedor. |
+Ver el pedido redactado al final de este documento.
+
+- **La camarita plana**, para el iconito de la pestaña. Hoy el sitio no
+  tiene: la que hay es un render 3D con sombra que a 32 píxeles se
+  ensucia. La imagen de compartir por WhatsApp sí está resuelta, usando el
+  logo tal cual.
+- **Los logos en SVG**, para que se vean nítidos en cualquier pantalla.
+- **Confirmar el celeste.** El documento de paleta dice `#47AEE9`, pero los
+  archivos usan otros tres valores. Hoy el sitio usa el del documento, así
+  que el logo y los botones no coinciden del todo.
 
 ---
 
-## D. Lo que ya está listo
+## 4. Decisiones pendientes
 
-- 12 rutas construidas, compilando y navegables
-- Sistema de diseño completo en variables CSS
-- Tipografía Archivo auto-hospedada (51 KB los cuatro estilos)
-- Navbar, menú mobile, footer y botón flotante de WhatsApp
-- Carrusel del hero con fundido, pausa e indicadores
-- Formulario de contacto con validación cliente + servidor, trampa
+| Decisión | Qué implica |
+| --- | --- |
+| **Duplicados en los Términos** | En "Curso inicial" y "Curso inicial avanzado" los puntos 6 y 7 son idénticos; en "Curso profesional", el 16 y el 17. Se muestran tal cual: no corregimos un texto legal por nuestra cuenta. |
+| **Encabezado de los Términos** | Los tres dicen *"completá solo cuando vayas a ¡Realizar el pago!"*, pero la web no procesa pagos. Ahí la aceptación es el paso previo al pago presencial. |
+| **Gris a 4.6:1** | `#7a848d` sobre `#e8ecee` da 2.9:1 y no pasa WCAG AA en textos chicos. Propongo `#68727B` solo en párrafos secundarios. |
+| **Revisión legal** | La política de privacidad describe con exactitud lo que el sitio hace, pero hay datos sensibles de por medio y conviene que la vea un asesor. |
+| **Fotos propias de la carrera** | Hoy su carrusel combina material de los dos niveles, que es lo más honesto sin fotos propias. |
+
+---
+
+## 5. Lo que ya está resuelto
+
+**Estructura y diseño**
+- 16 rutas, compilando y navegables
+- Sistema de diseño completo en variables CSS, con la identidad definitiva
+- Tipografía Archivo auto-hospedada: 51 KB los cuatro estilos
+- Navbar con menú mobile, footer unificado y botón flotante de WhatsApp
+
+**Contenido real cargado**
+- Dirección exacta, con el mapa apuntando a la puerta del local
+- Horario de atención, tomado de los Términos y Condiciones
+- Los seis integrantes del equipo, agrupados por área
+- Seis reseñas de Google textuales, con logo, fecha y enlace a la ficha
+- Calificación 4,9 sobre 153 opiniones, enlazada y verificable
+- Curso Inicial completo: temario, horarios, duración y certificación
+- Instagram y Facebook
+
+**Funcionalidad**
+- Carrusel en el hero y en cada tarjeta de formación, con trabajos reales
+- Galería con vista ampliada, navegación por teclado y precarga
+- Formulario de contacto con validación en cliente y servidor, trampa
   anti-spam y límite por IP
-- Galería con lightbox nativo
-- **Mapas de Google Maps reales** en `/contacto` e `/instituto`, con el
-  aviso de acceso por escalera
-- Tabla de horarios con los cuatro estados configurables a mano
-- Los tres documentos de Términos y Condiciones, parseados de los `.txt`
-- Sitemap, robots.txt, 404 y política de privacidad
-- Metadata por página con canonical y Open Graph
+- Flujo de inscripción completo, con enlace propio por curso
+- Google Maps real, con el aviso de acceso por escalera
+
+**SEO y técnica**
+- Datos estructurados con dirección, coordenadas, horarios y calificación
+- Metadata por página, sitemap, robots y política de privacidad
+- Imagen de compartir para WhatsApp
+- Indexación apagada hasta el lanzamiento, con doble protección
 
 ---
 

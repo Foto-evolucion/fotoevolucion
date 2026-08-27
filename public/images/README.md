@@ -47,7 +47,7 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
   Curso Profesional además exigen mencionar al autor, así que anotá el nombre
   en el campo `autor` de `content/imagenes.js`.
 
-## Estado: 35 de 47 cargadas
+## Estado: 35 de 44 cargadas
 
 ### Hero de la Home
 
@@ -56,14 +56,6 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 | `landing/herohome1.jpg` | `heroHome1` | 2400×1350 | Cargada | Hero de la Home. Apaisada 16:9, con aire a la izquierda para el titular. |
 | `landing/herohome2.jpg` | `heroHome2` | 2400×1350 | Cargada | Hero de la Home. Apaisada 16:9, con aire a la izquierda para el titular. |
 | `landing/herohome3.jpg` | `heroHome3` | 2400×1350 | Cargada | Hero de la Home. Apaisada 16:9, con aire a la izquierda para el titular. |
-
-### Formaciones (Home y Cursos)
-
-| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
-| --- | --- | --- | --- | --- |
-| `cursos/cursoinicial.jpg` | `cursoInicial` | 1200×1500 | Falta | Vertical 4:5. |
-| `cursos/cursoprofesional.jpg` | `cursoProfesional` | 1200×1500 | Falta | Vertical 4:5. |
-| `cursos/carrera.jpg` | `carrera` | 1200×1500 | Falta | Vertical 4:5. |
 
 ### Director
 

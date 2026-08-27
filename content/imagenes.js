@@ -28,7 +28,11 @@
 const IMG = "/images";
 
 export const imagenes = {
-  // ---------- Formaciones ----------
+  /* ---------- Formaciones ----------
+     Respaldo, sin uso hoy: las tarjetas de curso muestran un carrusel con
+     los trabajos de cada cursada. Estas claves solo entran en juego si un
+     curso se quedara sin fotos de galería, así que no hace falta pedirlas
+     y quedan fuera del inventario. */
   cursoInicial: {
     carpeta: "cursos",
     archivo: null,

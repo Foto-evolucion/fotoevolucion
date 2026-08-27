@@ -5,9 +5,9 @@
  * bocetos (María González, Carlos Ruiz y Laura Méndez) eran inventados
  * por la herramienta de prototipado y no se migraron.
  *
- * PENDIENTE_CLIENTE: faltan los retratos de todo el equipo. Mientras una
- * foto no esté cargada se dibuja un placeholder con las iniciales, así la
- * grilla se ve completa y ordenada en vez de con huecos.
+ * Los seis retratos están cargados. Si algún día se suma alguien y su foto
+ * todavía no llegó, su ficha muestra las iniciales sobre fondo oscuro en
+ * lugar de un hueco, así la grilla se mantiene prolija.
  */
 
 export const director = {
@@ -41,7 +41,8 @@ export const director = {
  * cuerpo docente, y al final los roles de apoyo.
  *
  * `imagen` es la clave en content/imagenes.js.
- * `bio` es opcional: PENDIENTE_CLIENTE para todos.
+ * `bio` es opcional y hoy no la tiene nadie: si la escuela quiere sumar una
+ * reseña breve de cada docente, se agrega el campo y aparece sola.
  */
 export const staff = [
   {
