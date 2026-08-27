@@ -64,6 +64,12 @@ Por lejos la mejor escuela de zona oeste 😊 foto evolución gracias por este h
       "Escuela de fotografía super recomendable, desde el primer dia se nota q todo lo hacen con mucho amor, fueron 2 años de un increible aprendizaje, si t gusta la fotografía este es el lugar ideal. Gracias por estos años compartidos🫶",
   },
   {
+    autor: "Sofi Espinoza",
+    puntuacion: 5,
+    texto:
+      "Es una increíble escuela!! Mi experiencia ahí fue hermosa, aprendí no solo a fotografiar. Los profesores son muy amables y pacientes. Me recibí hace poco de fotógrafa profesional, foto evolución es una escuela muy recomendable donde aprender y recibirte",
+  },
+  {
     autor: "Aldana Albamonte",
     puntuacion: 5,
     texto: `Cada paso dejó huella.
