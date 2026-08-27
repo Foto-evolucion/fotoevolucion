@@ -3,6 +3,7 @@ import { archivo } from "./fuentes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFlotante from "@/components/layout/WhatsAppFlotante";
+import VolverArriba from "@/components/layout/VolverArriba";
 import { site } from "@/content/site";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { escuela } from "@/lib/structured-data";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }) {
         <main id="contenido">{children}</main>
         <Footer />
         <WhatsAppFlotante />
+        <VolverArriba />
         <DatosEstructurados datos={escuela()} />
       </body>
     </html>

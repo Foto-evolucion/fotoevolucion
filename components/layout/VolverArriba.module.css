@@ -1,0 +1,61 @@
+/*
+  Va apilado sobre el botón de WhatsApp, en la misma esquina.
+
+  La posición se calcula desde abajo: el alto del de WhatsApp más el margen
+  de la página más la separación entre ambos. Si alguno cambia de tamaño,
+  este acompaña sin tocar nada.
+*/
+.boton {
+  position: fixed;
+  right: var(--margen);
+  bottom: calc(52px + var(--margen) + var(--e-3));
+  z-index: var(--z-whatsapp);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radio-pleno);
+  /* En negro y no en celeste: el de WhatsApp es la acción importante y no
+     tiene que competir con este. */
+  background-color: var(--negro);
+  color: var(--blanco);
+  box-shadow: var(--sombra-alta);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition:
+    opacity var(--vel) var(--curva),
+    transform var(--vel) var(--curva),
+    visibility var(--vel) var(--curva),
+    background-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva);
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+
+.boton:hover {
+  background-color: var(--celeste);
+  color: var(--negro);
+}
+
+.flecha {
+  transform: rotate(-90deg);
+}
+
+/* En pantallas chicas se achica un poco: dos botones flotantes de 52px
+   ocupan bastante de una pantalla de celular. */
+@media (max-width: 48rem) {
+  .boton {
+    width: 44px;
+    height: 44px;
+    bottom: calc(52px + var(--margen) + var(--e-2));
+  }
+}
