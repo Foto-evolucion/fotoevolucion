@@ -16,9 +16,13 @@ import estilos from "./FiguraRotativa.module.css";
  *   todos cambiaran a la vez, la página entera parpadearía; escalonados,
  *   el movimiento se percibe como algo vivo y no como un defecto.
  *
- * - Solo la primera foto se carga de entrada; las demás quedan en lazy.
- *   Son bloques que están más abajo del hero y no vale la pena que
- *   compitan por ancho de banda al abrir la página.
+ * - En el DOM viven solo tres fotos: la visible, la anterior y la
+ *   siguiente. `loading="lazy"` no alcanzaba: como todas se apilan en el
+ *   mismo lugar y ese lugar está a la vista, el navegador las considera
+ *   visibles y las descarga todas de entrada, sin importar cuántas sean.
+ *   Montando una ventana de tres, el costo no crece aunque el conjunto
+ *   tenga doce fotos, y la siguiente siempre está lista antes de que le
+ *   toque.
  *
  * - La rotación se detiene al pasar el mouse, cuando la pestaña deja de
  *   estar visible, y cuando el sistema pide menos movimiento.
@@ -72,6 +76,11 @@ export default function FiguraRotativa({
 
   if (!disponibles.length) return null;
 
+  /* Ventana de tres: la anterior sigue montada mientras dura el fundido
+     de salida, y la siguiente ya está descargada para cuando entre. */
+  const total = disponibles.length;
+  const aMontar = [...new Set([(activa - 1 + total) % total, activa, (activa + 1) % total])];
+
   return (
     <div
       className={estilos.marco}
@@ -79,22 +88,26 @@ export default function FiguraRotativa({
       onMouseEnter={() => setPausado(true)}
       onMouseLeave={() => setPausado(false)}
     >
-      {disponibles.map((foto, indice) => (
-        <Image
-          key={foto.clave}
-          src={foto.src}
-          /* Solo la visible se anuncia: las demás son la misma idea
-             repetida y saturarían a un lector de pantalla. */
-          alt={indice === 0 ? foto.alt : ""}
-          aria-hidden={indice === 0 ? undefined : "true"}
-          width={foto.ancho}
-          height={foto.alto}
-          sizes={sizes}
-          priority={prioritaria && indice === 0}
-          loading={indice === 0 ? undefined : "lazy"}
-          className={`${estilos.imagen} ${indice === activa ? estilos.activa : ""}`}
-        />
-      ))}
+      {aMontar.map((indice) => {
+        const foto = disponibles[indice];
+        const esVisible = indice === activa;
+
+        return (
+          <Image
+            key={foto.clave}
+            src={foto.src}
+            /* Solo la visible se anuncia: las demás son la misma idea
+               repetida y saturarían a un lector de pantalla. */
+            alt={esVisible ? foto.alt : ""}
+            aria-hidden={esVisible ? undefined : "true"}
+            width={foto.ancho}
+            height={foto.alto}
+            sizes={sizes}
+            priority={prioritaria && indice === 0}
+            className={`${estilos.imagen} ${esVisible ? estilos.activa : ""}`}
+          />
+        );
+      })}
     </div>
   );
 }

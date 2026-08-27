@@ -303,6 +303,19 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
 }
 
 /**
+ * Alterna dos listas: uno de la primera, uno de la segunda, y así.
+ * Si una es más larga, el resto se agrega al final.
+ */
+function intercalar(a, b) {
+  const salida = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i]) salida.push(a[i]);
+    if (b[i]) salida.push(b[i]);
+  }
+  return salida;
+}
+
+/**
  * Fotos que rotan en cada bloque de formación de la Home y de /cursos.
  *
  * Salen de la galería de trabajos de cada curso: es material real de la
@@ -312,13 +325,20 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
 export const rotacionFormaciones = {
   inicial: clavesMiniGaleria.inicial,
   profesional: clavesMiniGaleria.profesional,
-  /* PENDIENTE_CLIENTE: provisorio. Hoy combina tres fotos de cada nivel,
-     que es lo más honesto sin material propio. Si la escuela pasa fotos
-     específicas de la carrera, se crea su carpeta y se reemplaza acá. */
-  carrera: [
-    ...clavesMiniGaleria.inicial.slice(0, 3),
-    ...clavesMiniGaleria.profesional.slice(0, 3),
-  ],
+  /*
+    La carrera intercala un nivel y el otro: inicial, profesional,
+    inicial, profesional. Puestas en bloque, las tres primeras y las tres
+    últimas se leían como dos grupos separados; alternadas se entiende que
+    la carrera es justamente los dos niveles juntos.
+
+    PENDIENTE_CLIENTE: es provisorio, con material de los dos cursos. Si
+    la escuela pasa fotos propias de la carrera, se crea su carpeta y se
+    reemplaza acá.
+  */
+  carrera: intercalar(
+    clavesMiniGaleria.inicial,
+    clavesMiniGaleria.profesional
+  ),
 };
 
 /**
