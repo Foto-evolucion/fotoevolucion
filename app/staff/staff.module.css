@@ -50,7 +50,9 @@
   gap: var(--e-4);
   max-width: var(--ancho-texto);
   margin-top: var(--seccion);
-  padding-top: var(--e-7);
+  /* El padding de abajo separa este bloque de la franja oscura del CTA,
+     que arranca justo después: sin él el texto quedaba pegado al borde. */
+  padding-block: var(--e-7) var(--seccion);
   border-top: 1px solid var(--linea);
 }
 

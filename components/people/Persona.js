@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { imagen } from "@/content/imagenes";
-import { iniciales, ctaDirector } from "@/content/personas";
+import { iniciales, ctaDirector, usuarioInstagram } from "@/content/personas";
 import { IconoInstagram, IconoFlecha } from "@/components/ui/Iconos";
 import estilos from "./Persona.module.css";
 
@@ -51,26 +51,25 @@ export default function Persona({ persona, destacada = false }) {
       </div>
 
       <div className={estilos.datos}>
-        <div className={estilos.cabecera}>
-          <h3 className={estilos.nombre}>{persona.nombre}</h3>
-
-          {/* Al lado del nombre y no sobre la foto: ahí solo aparecía al
-              pasar el mouse, así que en la práctica casi nadie lo
-              encontraba, y en celular no hay hover. */}
-          {persona.instagram && (
-            <a
-              className={estilos.instagram}
-              href={persona.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Ver el Instagram de ${persona.nombre}`}
-              title={`Instagram de ${persona.nombre}`}
-            >
-              <IconoInstagram size={17} />
-            </a>
-          )}
-        </div>
+        <h3 className={estilos.nombre}>{persona.nombre}</h3>
         <p className={estilos.especialidad}>{persona.especialidad}</p>
+
+        {/* En su propia línea y con el usuario a la vista. Al lado del
+            nombre la posición dependía de cuánto ocupara: con nombres
+            cortos quedaba al costado y con largos caía abajo, así que
+            entre una ficha y otra no coincidía. */}
+        {persona.instagram && (
+          <a
+            className={estilos.instagram}
+            href={persona.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ver el Instagram de ${persona.nombre}`}
+          >
+            <IconoInstagram size={16} />
+            {usuarioInstagram(persona.instagram)}
+          </a>
+        )}
         {persona.bio && <p className={estilos.bio}>{persona.bio}</p>}
 
         {persona.enlace && (

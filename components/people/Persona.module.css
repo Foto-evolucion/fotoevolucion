@@ -68,36 +68,30 @@
 }
 
 /*
-  Nombre y enlace a Instagram en la misma línea.
+  Enlace al perfil, en su propia línea.
 
-  El botón mide 34px aunque el ícono sea de 17: es el área que hay que
-  poder tocar con el dedo sin errarle.
+  Muestra el usuario y no solo el ícono: un ícono chico junto a un nombre
+  en negrita se pierde, y con el texto se entiende a dónde lleva. El gris
+  usado da 4.6:1 sobre el fondo claro, que es el mínimo legible; el celeste
+  queda para el hover, donde sí llama la atención.
 */
-.cabecera {
-  display: flex;
-  align-items: center;
-  gap: var(--e-2);
-  flex-wrap: wrap;
-}
-
 .instagram {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  margin-left: calc(var(--e-1) * -1);
-  border-radius: var(--radio-pleno);
-  color: var(--texto-suave);
-  transition:
-    background-color var(--vel-rapida) var(--curva),
-    color var(--vel-rapida) var(--curva);
+  gap: var(--e-2);
+  align-self: flex-start;
+  margin-top: var(--e-1);
+  padding: var(--e-2) 0;
+  min-height: 32px;
+  font-size: var(--t-menor);
+  color: var(--gris-legible);
+  transition: color var(--vel-rapida) var(--curva);
 }
 
 .instagram:hover {
-  background-color: var(--celeste);
-  color: var(--negro);
+  color: var(--celeste-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .datos {

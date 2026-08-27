@@ -118,6 +118,19 @@ export function staffPorGrupo(clave) {
   return staff.filter((persona) => persona.grupo === clave);
 }
 
+/**
+ * "@usuario" a partir de la URL del perfil.
+ *
+ * Mostrarlo en vez de un ícono suelto tiene dos ventajas: se ve —un ícono
+ * chico y gris al lado de un nombre en negrita se pierde— y le dice a la
+ * persona a qué cuenta va antes de hacer clic.
+ */
+export function usuarioInstagram(url) {
+  if (!url) return null;
+  const limpio = url.replace(/\/+$/, "");
+  return `@${limpio.slice(limpio.lastIndexOf("/") + 1)}`;
+}
+
 /** Iniciales para el placeholder mientras no haya retrato. */
 export function iniciales(nombre) {
   return nombre
