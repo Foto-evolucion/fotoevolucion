@@ -1,6 +1,6 @@
 import Figura from "@/components/ui/Figura";
 import FiguraRotativa from "@/components/ui/FiguraRotativa";
-import { imagen } from "@/content/imagenes";
+import { imagen, SEGUNDOS_FORMACION } from "@/content/imagenes";
 import Boton from "@/components/ui/Boton";
 import Reveal from "@/components/ui/Reveal";
 import estilos from "./BloquePartido.module.css";
@@ -48,10 +48,11 @@ export default function BloquePartido({
         {rotativas.length > 0 ? (
           <FiguraRotativa
             fotos={rotativas}
+            segundos={SEGUNDOS_FORMACION}
             /* Un tercio del intervalo entre bloque y bloque: así las
                fotos nunca cambian todas en el mismo instante, que se
                leería como un parpadeo de la página entera. */
-            demoraInicio={orden * 1700}
+            demoraInicio={orden * ((SEGUNDOS_FORMACION * 1000) / 3)}
           />
         ) : (
           <Figura

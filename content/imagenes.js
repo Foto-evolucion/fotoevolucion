@@ -158,6 +158,16 @@ export const imagenes = {
  */
 export const SEGUNDOS_HERO = 6;
 
+/**
+ * Ritmo del carrusel de cada bloque de formación.
+ *
+ * Va más rápido que el del hero a propósito: son imágenes chicas, dentro
+ * de un bloque que se mira de reojo mientras se lee el texto de al lado.
+ * El hero, en cambio, ocupa la pantalla entera y necesita más aire entre
+ * cambio y cambio.
+ */
+export const SEGUNDOS_FORMACION = 3.5;
+
 export const heroHome = [
   {
     clave: "heroHome1",

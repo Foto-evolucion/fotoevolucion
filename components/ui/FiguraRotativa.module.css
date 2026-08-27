@@ -14,8 +14,10 @@
   object-fit: cover;
   opacity: 0;
   /* El fundido corre sobre opacity, que el navegador resuelve en el
-     compositor sin recalcular layout. */
-  transition: opacity 1s var(--curva);
+     compositor sin recalcular layout. Dura 650ms: con el segundo entero
+     que tenía antes, el cruce se comía buena parte del intervalo y el
+     movimiento se sentía pesado. */
+  transition: opacity 650ms var(--curva);
 }
 
 .activa {

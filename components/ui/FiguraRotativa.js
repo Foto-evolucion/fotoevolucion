@@ -25,7 +25,7 @@ import estilos from "./FiguraRotativa.module.css";
  */
 export default function FiguraRotativa({
   fotos,
-  segundos = 5,
+  segundos = 3.5,
   demoraInicio = 0,
   proporcion = "4 / 5",
   sizes = "(max-width: 64rem) 100vw, 45vw",
