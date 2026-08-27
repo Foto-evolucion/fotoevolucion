@@ -165,8 +165,9 @@
     gap: var(--e-8);
   }
 
-  /* Desfases escalonados del boceto. */
-  .pasos li:nth-child(2) {
+  /* Desfase escalonado del boceto, como patrón: si algún día se suma un
+     paso a la metodología, la grilla no queda plana. */
+  .pasos li:nth-child(even) {
     margin-top: var(--e-8);
   }
 

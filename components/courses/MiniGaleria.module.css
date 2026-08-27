@@ -24,8 +24,8 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  /* Desfase alternado, para que no quede una cuadrícula plana. */
-  .grilla[data-modo="pareja"] .pieza:nth-child(3n + 2) {
+  /* Mismo damero que la galería de la portada: una sí y una no. */
+  .grilla[data-modo="pareja"] .pieza:nth-child(even) {
     margin-top: var(--e-7);
   }
 

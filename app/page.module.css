@@ -108,9 +108,18 @@
     gap: var(--e-5);
   }
 
-  /* Desfases verticales alternados: el aire editorial del boceto. */
-  .galeriaItem:nth-child(2),
-  .galeriaItem:nth-child(4) {
+  /*
+    Desfase alternado, el aire editorial del boceto.
+
+    Va como patrón y no como lista de posiciones: antes decía
+    nth-child(2) y nth-child(4), así que al pasar de cinco fotos a seis la
+    última se quedaba sin regla y quedaba alineada con su vecina.
+
+    Con "even" bajan una sí y una no, lo que arma un damero —alto, bajo,
+    alto en la primera fila; bajo, alto, bajo en la segunda— y sigue
+    funcionando con cualquier cantidad de fotos.
+  */
+  .galeriaItem:nth-child(even) {
     margin-top: var(--e-8);
   }
 }
