@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Figura from "@/components/ui/Figura";
+import FiguraRotativa from "@/components/ui/FiguraRotativa";
 import Boton from "@/components/ui/Boton";
 import Reveal from "@/components/ui/Reveal";
 import TituloSeccion from "@/components/ui/TituloSeccion";
@@ -10,7 +11,12 @@ import TablaHorarios from "@/components/courses/TablaHorarios";
 import MiniGaleria from "@/components/courses/MiniGaleria";
 import { cursos, cursoPorSlug, valorPublicable } from "@/content/courses";
 import { horariosVisibles } from "@/content/horarios";
-import { clavesMiniGaleria } from "@/content/imagenes";
+import {
+  clavesMiniGaleria,
+  rotacionFormaciones,
+  imagen,
+  SEGUNDOS_FORMACION,
+} from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import { site } from "@/content/site";
@@ -54,6 +60,12 @@ export default async function PaginaCurso({ params }) {
   const filas = horariosVisibles(curso.slug);
   const tieneTemario = curso.temario.length > 0;
   const mini = clavesMiniGaleria[curso.slug] ?? [];
+
+  /* La card del encabezado rota entre los trabajos del curso, igual que
+     los bloques de la portada. */
+  const rotativas = (rotacionFormaciones[curso.slug] ?? [])
+    .map((clave) => imagen(clave))
+    .filter((foto) => foto.src);
 
   return (
     <>
@@ -124,11 +136,20 @@ export default async function PaginaCurso({ params }) {
         </div>
 
         <div className={estilos.heroFoto}>
-          <Figura
-            clave={curso.imagen}
-            prioritaria
-            sizes="(max-width: 64rem) 100vw, 42vw"
-          />
+          {rotativas.length > 0 ? (
+            <FiguraRotativa
+              fotos={rotativas}
+              segundos={SEGUNDOS_FORMACION}
+              prioritaria
+              sizes="(max-width: 64rem) 100vw, 42vw"
+            />
+          ) : (
+            <Figura
+              clave={curso.imagen}
+              prioritaria
+              sizes="(max-width: 64rem) 100vw, 42vw"
+            />
+          )}
         </div>
       </section>
 

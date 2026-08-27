@@ -1,4 +1,10 @@
 import Figura from "@/components/ui/Figura";
+import FiguraRotativa from "@/components/ui/FiguraRotativa";
+import {
+  rotacionFormaciones,
+  imagen,
+  SEGUNDOS_FORMACION,
+} from "@/content/imagenes";
 import Boton from "@/components/ui/Boton";
 import Reveal from "@/components/ui/Reveal";
 import TituloSeccion from "@/components/ui/TituloSeccion";
@@ -17,6 +23,10 @@ export const metadata = {
 };
 
 export default function PaginaCarrera() {
+  const rotativas = rotacionFormaciones.carrera
+    .map((clave) => imagen(clave))
+    .filter((foto) => foto.src);
+
   return (
     <>
       <DatosEstructurados datos={carreraCompleta()} />
@@ -34,11 +44,20 @@ export default function PaginaCarrera() {
         </div>
 
         <div>
-          <Figura
-            clave={carrera.imagen}
-            prioritaria
-            sizes="(max-width: 64rem) 100vw, 42vw"
-          />
+          {rotativas.length > 0 ? (
+            <FiguraRotativa
+              fotos={rotativas}
+              segundos={SEGUNDOS_FORMACION}
+              prioritaria
+              sizes="(max-width: 64rem) 100vw, 42vw"
+            />
+          ) : (
+            <Figura
+              clave={carrera.imagen}
+              prioritaria
+              sizes="(max-width: 64rem) 100vw, 42vw"
+            />
+          )}
         </div>
       </section>
 

@@ -312,6 +312,9 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
 export const rotacionFormaciones = {
   inicial: clavesMiniGaleria.inicial,
   profesional: clavesMiniGaleria.profesional,
+  /* PENDIENTE_CLIENTE: provisorio. Hoy combina tres fotos de cada nivel,
+     que es lo más honesto sin material propio. Si la escuela pasa fotos
+     específicas de la carrera, se crea su carpeta y se reemplaza acá. */
   carrera: [
     ...clavesMiniGaleria.inicial.slice(0, 3),
     ...clavesMiniGaleria.profesional.slice(0, 3),

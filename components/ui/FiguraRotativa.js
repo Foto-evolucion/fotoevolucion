@@ -29,6 +29,9 @@ export default function FiguraRotativa({
   demoraInicio = 0,
   proporcion = "4 / 5",
   sizes = "(max-width: 64rem) 100vw, 45vw",
+  /* Solo para el encabezado de una página, donde la primera foto suele
+     ser el elemento más grande que se pinta y conviene adelantarla. */
+  prioritaria = false,
 }) {
   const disponibles = fotos.filter((foto) => foto.src);
   const rota = disponibles.length > 1;
@@ -87,6 +90,7 @@ export default function FiguraRotativa({
           width={foto.ancho}
           height={foto.alto}
           sizes={sizes}
+          priority={prioritaria && indice === 0}
           loading={indice === 0 ? undefined : "lazy"}
           className={`${estilos.imagen} ${indice === activa ? estilos.activa : ""}`}
         />
