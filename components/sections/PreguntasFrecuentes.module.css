@@ -100,3 +100,19 @@
     transition: none;
   }
 }
+
+.verTodas {
+  align-self: flex-start;
+  display: inline-block;
+  margin-top: var(--e-5);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.verTodas:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

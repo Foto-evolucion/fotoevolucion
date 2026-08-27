@@ -35,12 +35,14 @@ export const navegacion = [
 /**
  * Enlaces del pie que no están en la barra.
  *
- * /director no entra en la navegación principal para no estirarla, pero
- * sin esto solo le llegaban enlaces desde la portada y desde /staff. Los
- * enlaces internos son parte de cómo un buscador decide qué páginas de un
- * sitio importan.
+ * Ninguna de las dos entra en la barra principal: con ocho ítems y el
+ * botón de WhatsApp, la barra queda con unos 66px de margen, y cualquiera
+ * de estas etiquetas se los come. Pero sin enlaces internos un buscador
+ * no tiene señales de que estas páginas importan, y el pie es el lugar
+ * natural para las secciones de consulta.
  */
 export const secundarios = [
+  { href: "/preguntas-frecuentes", etiqueta: "Preguntas frecuentes" },
   { href: "/director", etiqueta: "El director" },
 ];
 

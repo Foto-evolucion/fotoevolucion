@@ -30,6 +30,12 @@ export default function sitemap() {
     ...principales,
     ...paginasCurso,
     {
+      url: `${site.url}/preguntas-frecuentes`,
+      lastModified: ahora,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${site.url}/director`,
       lastModified: ahora,
       changeFrequency: "yearly",

@@ -10,7 +10,7 @@ import { workshops } from "@/content/workshops";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes";
 import DatosEstructurados from "@/components/DatosEstructurados";
-import { faq, listaCursos } from "@/lib/structured-data";
+import { listaCursos } from "@/lib/structured-data";
 import estilos from "./cursos.module.css";
 
 export const metadata = {
@@ -24,7 +24,6 @@ export default function PaginaCursos() {
   return (
     <>
       <DatosEstructurados datos={listaCursos()} />
-      <DatosEstructurados datos={faq()} />
 
       <section className={`contenedor ${estilos.hero}`}>
         <TituloSeccion
@@ -142,7 +141,9 @@ export default function PaginaCursos() {
         </section>
       )}
 
-      <PreguntasFrecuentes />
+      {/* Resumen. Las diez completas y el FAQPage de los datos
+          estructurados viven en /preguntas-frecuentes. */}
+      <PreguntasFrecuentes limite={5} enlaceMas />
 
       <FranjaCTA />
     </>
