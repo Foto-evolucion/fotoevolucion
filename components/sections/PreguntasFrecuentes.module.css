@@ -92,6 +92,51 @@
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
+/* ---------- Apertura y cierre suaves ----------
+
+   <details> abre de golpe, así que van dos capas:
+
+   1. La altura se anima con ::details-content, que junto a
+      `interpolate-size: allow-keywords` (declarado en globals.css)
+      permite ir de 0 a `auto`. Anda en Chrome y Edge nuevos.
+   2. La respuesta entra con un fundido, que funciona en todos los
+      navegadores y es lo que más quita la sensación de golpe.
+
+   Importa más acá que en el temario: como las preguntas están
+   agrupadas con `name`, al abrir una el navegador cierra la anterior,
+   y sin transición se ven dos saltos al mismo tiempo. */
+.item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size var(--vel) var(--curva),
+    content-visibility var(--vel) var(--curva) allow-discrete;
+}
+
+.item[open]::details-content {
+  block-size: auto;
+}
+
+.item[open] .respuesta {
+  animation: aparecer var(--vel-lenta) var(--curva) both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item::details-content {
+    transition: none;
+  }
+
+  .item[open] .respuesta {
+    animation: none;
+  }
+}
+
 .respuesta {
   padding: 0 var(--e-6) var(--e-6);
   font-size: var(--t-chico);
