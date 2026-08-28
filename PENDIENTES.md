@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Auditoría del código, no de memoria. Actualizado al 27/08/2026.
+Auditoría del código, no de memoria. Actualizado al 28/08/2026.
 
 **Vista previa:** https://fotoevolucion.vercel.app
 
@@ -39,8 +39,8 @@ cargar `NEXT_PUBLIC_SITIO` con el dominio real y poner
 ## 2. Falta contenido del cliente
 
 **Ya pedido** (27/08): fotos de la carrera · trayectoria
-de Omar · las 9 imágenes · temario y horarios del Profesional · info de
-workshops y sus imágenes · qué es "especialización".
+de Omar · las 9 imágenes · temario y horarios del Profesional · qué es
+"especialización". *(Las imágenes de workshops ya llegaron.)*
 
 **Sin pedir todavía:** lo que diferencia a la Carrera · los cuatro datos de
 las preguntas frecuentes · el Instagram de Paula · las bios de los docentes
@@ -101,14 +101,15 @@ la página porque falta el dato. Anotadas en `content/faq.js`.
 | ¿Qué días se cursa el Profesional? | Mismo dato que falta para su tabla de horarios. |
 | ¿Puedo entrar con el ciclo empezado? | El Curso Inicial Avanzado existe justamente para eso, pero no está explicado en ninguna página pública. Es una ventaja real que hoy nadie ve. |
 
-### Workshops
+### Workshops — resuelto a medias
 
-Solo está confirmado **Fotografía para emprendedores**, y sin duración ni
-contenidos. El boceto listaba además *Fotografía móvil* y *Edición
-profesional desde cero*, que no se publicaron por no estar confirmados.
+**Los tres talleres ya están publicados con foto y descripción propia:**
+Fotografía móvil, Edición fotográfica profesional desde cero y
+Fotografía para emprendedores. Eran justamente los tres del boceto.
 
-Falta la lista real de qué talleres dictan, y qué imagen del drive
-corresponde a cada uno.
+**Sigue faltando de cada uno:** duración, modalidad y fechas. Sin eso la
+tarjeta no muestra la línea de duración y el botón solo invita a
+consultar por WhatsApp.
 
 ### "Especialización" — qué es
 

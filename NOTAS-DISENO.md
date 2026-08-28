@@ -103,7 +103,7 @@ Las dos cosas se arreglan juntas.
 
 ---
 
-## Etapa 3 — Workshops: las tres fotos
+## Etapa 3 — Workshops: las tres fotos ✅ HECHO
 
 David cargó `public/images/workshops/` con tres imágenes. Los nombres de
 archivo **confirman qué talleres dictan**, que era un pendiente del
@@ -137,5 +137,14 @@ También duración y modalidad, que siguen sin estar.
 
 Después de eso, registrarlas en `content/imagenes.js` bajo la carpeta
 `workshops/` y conectarlas a `content/workshops.js`.
+
+---
+
+### Cerrada el 28/08
+
+Renombradas, optimizadas (2513→132 KB, 564→82 KB, 1943→94 KB),
+registradas en `content/imagenes.js` y publicadas con la descripción que
+mandó la escuela. La grilla pasó de dos a tres columnas: con tres
+talleres, en dos el último quedaba huérfano.
 
 ---

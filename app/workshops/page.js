@@ -1,3 +1,4 @@
+import Figura from "@/components/ui/Figura";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import Reveal from "@/components/ui/Reveal";
 import Boton from "@/components/ui/Boton";
@@ -32,6 +33,16 @@ export default function PaginaWorkshops() {
             {workshops.map((taller, indice) => (
               <Reveal as="li" key={taller.slug} demora={indice * 80}>
                 <article className={estilos.taller}>
+                  {taller.imagen && (
+                    <Figura
+                      clave={taller.imagen}
+                      zoom
+                      radio="normal"
+                      className={estilos.tallerFoto}
+                      sizes="(max-width: 64rem) 100vw, 33vw"
+                    />
+                  )}
+
                   <div className={estilos.tallerTexto}>
                     {taller.duracion && (
                       <p className={estilos.meta}>{taller.duracion}</p>
@@ -51,6 +62,7 @@ export default function PaginaWorkshops() {
                   <Boton
                     href={linkWhatsApp(mensajes.workshop(taller.nombre))}
                     variante="contorno"
+                    className={estilos.tallerCta}
                   >
                     Consultar fechas
                   </Boton>

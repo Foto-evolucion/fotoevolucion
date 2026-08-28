@@ -19,6 +19,7 @@
  *   director/   retrato y obra de Omar Perera
  *   staff/      retratos del equipo docente
  *   galeria/    trabajos de alumnos
+ *   workshops/  talleres cortos
  *
  * Las 40 imágenes de los bocetos no se migraron: eran generadas por IA
  * en un bucket temporal de la herramienta de prototipado y ninguna
@@ -143,6 +144,31 @@ export const imagenes = {
     alto: 1200,
     alt: "Puesto de edición con monitor calibrado",
     nota: "Vertical 3:4.",
+  },
+
+  /* ---------- Workshops ----------
+     Las tres las pasó la escuela y son fotos de referencia del tema de
+     cada taller, no de una clase suya. Apaisadas 5:4. */
+  workshopEdicion: {
+    carpeta: "workshops",
+    archivo: "01-edicion.jpg",
+    ancho: 1600,
+    alto: 1280,
+    alt: "La misma fotografía de un edificio antiguo en el campo, partida al medio: a la izquierda el cielo editado, con nubes anaranjadas; a la derecha la captura original, de cielo celeste plano",
+  },
+  workshopMovil: {
+    carpeta: "workshops",
+    archivo: "02-fotografia-movil.jpg",
+    ancho: 1600,
+    alto: 1280,
+    alt: "Unas manos sostienen un celular que encuadra a una modelo en un estudio montado con luces y fondo blanco",
+  },
+  workshopEmprendedores: {
+    carpeta: "workshops",
+    archivo: "03-emprendedores.jpg",
+    ancho: 1600,
+    alto: 1280,
+    alt: "Dos personas fotografían productos en un estudio: una con cámara réflex sobre una mesa de madera con pastelería, otra con el celular sobre artículos de cosmética",
   },
 };
 
