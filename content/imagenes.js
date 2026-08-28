@@ -248,26 +248,29 @@ for (const item of heroHome) {
  * por defecto va al centro.
  */
 export const staffRetratos = {
-  staffOmarPerera: { archivo: "01-Omar-Perera.jpg", ancho: 1027, alto: 1027 },
-  staffPabloBrusco: { archivo: "02-Pablo-Brusco.jpg", ancho: 1200, alto: 800 },
-  staffSoledadPucciarelli: {
-    archivo: "03-Soledad-Pucciarelli.jpg",
-    ancho: 1083,
-    alto: 720,
-  },
-  staffCesarLlull: { archivo: "04-Cesar-Llull.jpg", ancho: 1200, alto: 1200 },
-  staffPaulaOlivieri: {
-    archivo: "05-Paula-Olivieri.jpg",
-    ancho: 1200,
-    alto: 1074,
-  },
+  /* Las seis vienen recortadas en cuadrado por la escuela, así que no
+     hace falta encuadre: la cara ya está donde tiene que estar. El
+     número del archivo es el orden en que van en /staff. */
+  staffOmarPerera: { archivo: "01-omar-perera.jpg", ancho: 1000, alto: 1000 },
+  staffPabloBrusco: { archivo: "02-pablo-brusco.jpg", ancho: 1000, alto: 1000 },
   staffManuelPerera: {
-    archivo: "06-Manuel-Perera.jpg",
-    ancho: 960,
-    alto: 1200,
-    encuadre: "center 30%",
+    archivo: "03-manuel-perera.jpg",
+    ancho: 1000,
+    alto: 1000,
+  },
+  staffSoledadPucciarelli: {
+    archivo: "04-soledad-pucciarelli.jpg",
+    ancho: 1000,
+    alto: 1000,
+  },
+  staffCesarLlull: { archivo: "05-cesar-llull.jpg", ancho: 1000, alto: 1000 },
+  staffPaulaOlivieri: {
+    archivo: "06-paula-olivieri.jpg",
+    ancho: 1000,
+    alto: 1000,
   },
 };
+
 
 export const staffClaves = Object.keys(staffRetratos);
 

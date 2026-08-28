@@ -49,6 +49,8 @@ export const director = {
  * reseña breve de cada docente, se agrega el campo y aparece sola.
  */
 export const staff = [
+  /* El orden y la especialidad de cada uno los definió la escuela: van
+     numerados en el nombre de archivo de su foto. */
   {
     nombre: "Omar Perera",
     instagram: "https://www.instagram.com/omarpereraph",
@@ -59,13 +61,6 @@ export const staff = [
     enlace: "/director",
   },
   {
-    nombre: "Manuel Perera",
-    instagram: "https://www.instagram.com/staker.ph",
-    especialidad: "Fotógrafo profesional, community manager y creador de contenido",
-    imagen: "staffManuelPerera",
-    grupo: "docentes",
-  },
-  {
     nombre: "Pablo Brusco",
     instagram: "https://www.instagram.com/pablobruscofotografia",
     especialidad: "Profesor",
@@ -73,16 +68,23 @@ export const staff = [
     grupo: "docentes",
   },
   {
+    nombre: "Manuel Perera",
+    instagram: "https://www.instagram.com/staker.ph",
+    especialidad: "Fotógrafo profesional y administrador general",
+    imagen: "staffManuelPerera",
+    grupo: "docentes",
+  },
+  {
     nombre: "Soledad Pucciarelli",
     instagram: "https://www.instagram.com/sole.pucciarelli",
-    especialidad: "Profesora",
+    especialidad: "Fotógrafa de eventos sociales",
     imagen: "staffSoledadPucciarelli",
     grupo: "docentes",
   },
   {
     nombre: "César Llull",
     instagram: "https://www.instagram.com/cesarllull",
-    especialidad: "Profesor",
+    especialidad: "Especialista en iluminación",
     imagen: "staffCesarLlull",
     grupo: "docentes",
   },
@@ -90,11 +92,12 @@ export const staff = [
     nombre: "Paula Olivieri",
     /* PENDIENTE_CLIENTE: falta su Instagram. Sin el dato, su ficha
        simplemente no muestra el enlace. */
-    especialidad: "Profesora",
+    especialidad: "Experta en edición",
     imagen: "staffPaulaOlivieri",
     grupo: "docentes",
   },
 ];
+
 
 export const hayStaff = staff.length > 0;
 
