@@ -10,7 +10,11 @@
      centro exacto, que es donde el ojo lo lee como centrado. */
   align-items: center;
   min-height: 100svh;
-  padding-block: calc(var(--alto-nav) + var(--e-8)) var(--e-8);
+  /* Arriba y abajo lo mismo, para que el centro sea el centro real. Con
+     el relleno superior más grande el bloque caía unos 36px por debajo.
+     El valor deja lugar a la navbar flotante cuando el contenido crece
+     lo suficiente como para llegar. */
+  padding-block: calc(var(--alto-nav) + var(--e-4));
   overflow: hidden;
   /* Ocupa todo el ancho de la ventana: va recto, sin redondear. */
 }
