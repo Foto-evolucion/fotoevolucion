@@ -102,3 +102,40 @@ celeste en las secciones oscuras y queda pareja con la versión clara.
 Las dos cosas se arreglan juntas.
 
 ---
+
+## Etapa 3 — Workshops: las tres fotos
+
+David cargó `public/images/workshops/` con tres imágenes. Los nombres de
+archivo **confirman qué talleres dictan**, que era un pendiente del
+cliente:
+
+| Archivo | Workshop |
+| --- | --- |
+| `01-Curso-edicion.jpg` | Curso de edición |
+| `02-Fotografia-movil.jpg` | Fotografía móvil |
+| `03 Fotografía para emprendedores.jpg` | Fotografía para emprendedores |
+
+Coinciden con los tres del boceto. Hasta ahora solo estaba confirmado
+"Fotografía para emprendedores"; los otros dos no se publicaban por no
+tener confirmación. Ya se pueden publicar.
+
+**Falta la descripción de cada uno** — David dijo que la armamos después.
+También duración y modalidad, que siguen sin estar.
+
+### Dos cosas a resolver al integrarlas
+
+1. **Renombrar la tercera.** `03 Fotografía para emprendedores.jpg`
+   tiene espacios y un acento. En Windows anda; en el servidor de Vercel
+   (Linux) los acentos pueden normalizarse distinto y la imagen rompe.
+   Mismo problema que ya tuvimos con la galería. Va como
+   `03-fotografia-emprendedores.jpg`.
+
+2. **Optimizar.** Pesan 2512 KB, 563 KB y 1942 KB. La primera y la
+   tercera son inviables así. Mismo tratamiento que el resto: originales
+   a `_originales/` (ignorado por git) y versiones servidas por
+   `next/image`.
+
+Después de eso, registrarlas en `content/imagenes.js` bajo la carpeta
+`workshops/` y conectarlas a `content/workshops.js`.
+
+---
