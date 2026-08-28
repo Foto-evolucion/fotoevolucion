@@ -22,6 +22,7 @@ import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import { site } from "@/content/site";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { curso as cursoJsonLd, migas } from "@/lib/structured-data";
+import { contarTemas } from "@/content/temarios";
 import estilos from "./curso.module.css";
 
 /** Genera las páginas de curso en el build: se sirven como estáticas. */
@@ -159,19 +160,40 @@ export default async function PaginaCurso({ params }) {
           <div className={estilos.temarioGrilla}>
             <TituloSeccion
               titulo="¿Qué vas a aprender?"
-              bajada="Un programa completo para que domines tu equipo y desarrolles tu mirada desde la primera clase."
+              bajada={`${contarTemas(curso.temario)} temas repartidos en ${
+                curso.temario.length
+              } bloques, de la técnica a la mirada.`}
             />
 
-            <ol className={estilos.temario}>
-              {curso.temario.map((tema, indice) => (
-                <Reveal as="li" key={tema} demora={indice * 35}>
-                  <span className={estilos.numero}>
-                    {String(indice + 1).padStart(2, "0")}
-                  </span>
-                  <span className={estilos.tema}>{tema}</span>
+            {/* Agrupado en bloques y no como lista corrida: son treinta
+                temas en el Inicial y veinte en el Profesional, y de
+                corrido no hay quien los lea. */}
+            <div className={estilos.temario}>
+              {curso.temario.map((grupo, indiceGrupo) => (
+                <Reveal
+                  as="section"
+                  key={grupo.bloque}
+                  demora={indiceGrupo * 60}
+                  className={estilos.bloque}
+                >
+                  <h3 className={estilos.bloqueTitulo}>
+                    <span className={estilos.bloqueNumero}>
+                      {String(indiceGrupo + 1).padStart(2, "0")}
+                    </span>
+                    {grupo.bloque}
+                  </h3>
+
+                  <ul className={estilos.temas}>
+                    {grupo.temas.map((item) => (
+                      <li key={item.tema}>
+                        <h4 className={estilos.tema}>{item.tema}</h4>
+                        <p className={estilos.temaDetalle}>{item.detalle}</p>
+                      </li>
+                    ))}
+                  </ul>
                 </Reveal>
               ))}
-            </ol>
+            </div>
           </div>
         </section>
       )}

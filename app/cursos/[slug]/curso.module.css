@@ -81,33 +81,62 @@
   grid-template-columns: 1fr;
 }
 
+/* ---------- Temario agrupado ----------
+   Cada bloque lleva su número, su título y los temas que contiene.
+   Agrupar era necesario: el Inicial tiene treinta temas y el
+   Profesional veinte, y de corrido no se leen. */
 .temario {
   display: grid;
-  gap: 0 var(--e-7);
+  gap: var(--e-7);
   grid-template-columns: 1fr;
   margin: 0;
-  counter-reset: tema;
 }
 
-.temario li {
+.bloque {
+  padding-top: var(--e-5);
+  border-top: 2px solid var(--linea);
+}
+
+.bloqueTitulo {
   display: flex;
   align-items: baseline;
-  gap: var(--e-4);
-  padding-block: var(--e-4);
-  border-bottom: 1px solid var(--linea);
+  gap: var(--e-3);
+  margin-bottom: var(--e-5);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
 }
 
-.numero {
-  font-weight: var(--peso-bold);
+.bloqueNumero {
   font-size: var(--t-menor);
   color: var(--celeste);
   font-variant-numeric: tabular-nums;
+}
+
+.temas {
+  display: grid;
+  gap: var(--e-5) var(--e-6);
+  grid-template-columns: 1fr;
+  margin: 0;
 }
 
 .tema {
   font-weight: var(--peso-bold);
   font-size: var(--t-chico);
   color: var(--texto);
+}
+
+.temaDetalle {
+  margin-top: var(--e-1);
+  font-size: var(--t-chico);
+  color: var(--texto-suave);
+}
+
+@media (min-width: 48rem) {
+  .temas {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ---------- Horarios ---------- */

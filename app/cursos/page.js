@@ -46,11 +46,8 @@ export default function PaginaCursos() {
       */}
       <section className={`contenedor ${estilos.seccion}`}>
         <BloquePartido
-          eyebrow={`${inicial.eyebrow}${
-            valorPublicable(inicial.duracion)
-              ? ` · ${valorPublicable(inicial.duracion)}`
-              : ""
-          }`}
+          eyebrow={inicial.eyebrow}
+          duracion={valorPublicable(inicial.duracion)}
           titulo={inicial.nombre}
           descripcion={inicial.descripcion}
           puntos={inicial.destacados}
@@ -68,11 +65,8 @@ export default function PaginaCursos() {
       <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
         <div className="contenedor">
           <BloquePartido
-            eyebrow={`${profesional.eyebrow}${
-              valorPublicable(profesional.duracion)
-                ? ` · ${valorPublicable(profesional.duracion)}`
-                : ""
-            }`}
+            eyebrow={profesional.eyebrow}
+            duracion={valorPublicable(profesional.duracion)}
             titulo={profesional.nombre}
             descripcion={profesional.descripcion}
             puntos={profesional.destacados}
@@ -91,7 +85,8 @@ export default function PaginaCursos() {
 
       <section className={`contenedor ${estilos.seccion}`}>
         <BloquePartido
-          eyebrow={`${carrera.eyebrow} · ${carrera.duracion}`}
+          eyebrow={carrera.eyebrow}
+          duracion={carrera.duracion}
           titulo={carrera.nombre}
           descripcion={carrera.descripcion}
           puntos={carrera.destacados}

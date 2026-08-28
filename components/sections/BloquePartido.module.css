@@ -20,10 +20,6 @@
 }
 
 .titulo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--e-3);
   font-weight: var(--peso-black);
   font-size: var(--t-h2);
   line-height: var(--alto-apretado);
@@ -31,12 +27,15 @@
   text-transform: uppercase;
 }
 
+/* El nivel en celeste; la duración en el color de texto de la sección,
+   que se invierte solo entre claro y oscuro. */
+.nivel {
+  color: var(--celeste);
+}
+
+.separador,
 .duracion {
-  font-weight: var(--peso-light);
-  font-size: var(--t-h3);
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 .descripcion {

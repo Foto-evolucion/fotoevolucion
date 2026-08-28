@@ -10,6 +10,8 @@
  * Condiciones, que se sirven desde el flujo de inscripción.
  */
 
+import { temarioInicial, temarioProfesional } from "./temarios";
+
 export const cursos = [
   {
     slug: "inicial",
@@ -31,20 +33,9 @@ export const cursos = [
       "Composición y lenguaje visual",
       "Introducción al revelado digital",
     ],
-    /* Temario del boceto de Curso Inicial. PENDIENTE_CLIENTE: que Omar
-       lo revise antes de publicar. */
-    temario: [
-      "Cámara y exposición",
-      "Obturador",
-      "Diafragma",
-      "ISO",
-      "Composición",
-      "Iluminación",
-      "Flash",
-      "Fotografía nocturna",
-      "Fotografía de producto",
-      "Edición",
-    ],
+    /* El temario real vive en content/temarios.js, agrupado en
+       bloques. Acá solo se referencia. */
+    temario: temarioInicial,
     /* Confirmado en los Términos y Condiciones del curso. */
     certificacion:
       "Al terminar podés solicitar el Certificado de Aprobación del Curso Inicial, cumpliendo con el 80% de asistencia, los trabajos aprobados y el curso al día.",
@@ -54,7 +45,7 @@ export const cursos = [
     slug: "profesional",
     nombre: "Curso Profesional",
     subtitulo: "Especialización y flujo de trabajo profesional",
-    eyebrow: "Nivel avanzado",
+    eyebrow: "Nivel profesional",
     duracion: "10 meses",
     modalidad: "Presencial en Castelar",
     cursada: "Una vez por semana, 3 horas",
@@ -70,8 +61,7 @@ export const cursos = [
       "Fotografía de producto y moda",
       "Edición profesional y flujo de trabajo",
     ],
-    /* PENDIENTE_CLIENTE: falta el temario detallado del nivel. */
-    temario: [],
+    temario: temarioProfesional,
     /* Confirmado en los Términos y Condiciones del curso. */
     certificacion:
       "Al terminar podés recibir el Diploma de Fotógrafo/a Profesional, cumpliendo con el 80% de asistencia, el curso al día, los trabajos prácticos aprobados y el examen teórico final.",

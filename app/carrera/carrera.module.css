@@ -59,11 +59,34 @@
 
 .paso {
   display: grid;
-  gap: var(--e-5);
+  gap: var(--e-4) var(--e-5);
   grid-template-columns: 1fr;
+  grid-template-areas:
+    "meta"
+    "numero"
+    "titulo"
+    "cuerpo";
   padding: var(--e-6);
   border: 1px solid var(--linea);
   border-radius: var(--radio-grande);
+}
+
+.pasoMeta {
+  grid-area: meta;
+}
+
+.pasoNumero {
+  grid-area: numero;
+  align-self: center;
+}
+
+.pasoTitulo {
+  grid-area: titulo;
+  align-self: center;
+}
+
+.pasoCuerpo {
+  grid-area: cuerpo;
 }
 
 .pasoNumero span {
@@ -150,8 +173,86 @@
   }
 
   .paso {
+    /* El número y el título comparten fila y se centran entre sí. La
+       meta cruza las dos columnas arriba; el cuerpo queda alineado con
+       el título, sangrado bajo el número. */
     grid-template-columns: auto 1fr;
-    gap: var(--e-6);
+    grid-template-areas:
+      "meta   meta"
+      "numero titulo"
+      ".      cuerpo";
+    gap: var(--e-4) var(--e-6);
     padding: var(--e-7);
+  }
+
+  .paso .pasoMeta {
+    /* Alineada con el texto, no con el número. */
+    padding-left: calc(64px + var(--e-6));
+  }
+}
+
+/* ---------- Mapa de los dos años ----------
+   Los diez bloques del programa, sin repetir los cincuenta temas que ya
+   están en la página de cada curso. */
+.mapa {
+  display: grid;
+  gap: var(--e-6);
+  grid-template-columns: 1fr;
+  margin-top: var(--e-7);
+}
+
+.mapaAnio {
+  padding: var(--e-6);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+}
+
+.mapaMeta {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.mapaTitulo {
+  margin-top: var(--e-2);
+  margin-bottom: var(--e-5);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-h3);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+}
+
+.mapaBloques {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.mapaBloques li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-4);
+  padding-block: var(--e-3);
+  border-top: 1px solid var(--linea);
+}
+
+.mapaBloque {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chico);
+}
+
+.mapaCuenta {
+  flex-shrink: 0;
+  font-size: var(--t-menor);
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 48rem) {
+  .mapa {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

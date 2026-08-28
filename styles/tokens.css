@@ -19,6 +19,7 @@
   --celeste-tenue: rgba(71, 174, 233, 0.12);
   --negro-suave: #31373d;
   --gris-legible: #68727b; /* 4.6:1 sobre --blanco, para texto chico */
+  --gris-claro: #b9c1c7; /* 7.4:1 sobre --negro, para texto secundario en oscuro */
   --linea: rgba(38, 43, 48, 0.14);
   --linea-inversa: rgba(232, 236, 238, 0.16);
 
@@ -32,7 +33,7 @@
   --texto-suave: var(--gris);
   --texto-chico: var(--gris-legible);
   --texto-inverso: var(--blanco);
-  --texto-inverso-suave: var(--celeste); /* sobre negro el gris no va */
+  --texto-inverso-suave: var(--gris-claro);
 
   /* ---------- TIPOGRAFÍA -------------------------------------
      Una sola familia. El peso hace toda la jerarquía.           */
@@ -45,9 +46,9 @@
 
   /* Escala fluida. Cada paso interpola entre mobile y desktop,
      así no hacen falta media queries para el tamaño de texto.   */
-  --t-hero: clamp(2.75rem, 1.2rem + 7.6vw, 8rem);
-  --t-h1: clamp(2.25rem, 1.3rem + 4.6vw, 5rem);
-  --t-h2: clamp(1.75rem, 1.2rem + 2.6vw, 3rem);
+  --t-hero: clamp(2.75rem, 1.55rem + 5.1vw, 5.5rem);
+  --t-h1: clamp(2.25rem, 1.5rem + 3.1vw, 3.75rem);
+  --t-h2: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
   --t-h3: clamp(1.25rem, 1.05rem + 0.95vw, 1.75rem);
   --t-destacado: clamp(1.15rem, 1rem + 0.85vw, 1.6rem);
   --t-cuerpo: clamp(1rem, 0.97rem + 0.16vw, 1.0625rem);
@@ -125,8 +126,12 @@
   --fondo: var(--negro);
   --fondo-alt: #2f353b;
   --texto: var(--blanco);
-  --texto-suave: var(--celeste);
-  --texto-chico: var(--celeste);
+  /* El celeste sobre negro es para DESTACAR, no para el texto
+     corriente: los párrafos van en claro, como en la lámina de
+     marca. El celeste queda para el eyebrow y los bullets, que lo
+     piden explícito. */
+  --texto-suave: var(--gris-claro);
+  --texto-chico: var(--gris-claro);
   --linea: var(--linea-inversa);
   background-color: var(--fondo);
   color: var(--texto);

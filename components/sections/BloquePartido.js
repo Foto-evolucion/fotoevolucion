@@ -69,12 +69,24 @@ export default function BloquePartido({
       </div>
 
       <div className={estilos.texto}>
-        {eyebrow && <p className={estilos.eyebrow}>{eyebrow}</p>}
+        {/* El nivel va en celeste y la duración en el color de texto de
+            la sección, así que se arman por separado y no como un solo
+            string: de otro modo no se pueden pintar distinto. */}
+        {(eyebrow || duracion) && (
+          <p className={estilos.eyebrow}>
+            {eyebrow && <span className={estilos.nivel}>{eyebrow}</span>}
+            {eyebrow && duracion && (
+              <span className={estilos.separador} aria-hidden="true">
+                {" · "}
+              </span>
+            )}
+            {duracion && (
+              <span className={estilos.duracion}>{duracion}</span>
+            )}
+          </p>
+        )}
 
-        <Titulo className={estilos.titulo}>
-          {titulo}
-          {duracion && <span className={estilos.duracion}>{duracion}</span>}
-        </Titulo>
+        <Titulo className={estilos.titulo}>{titulo}</Titulo>
 
         {descripcion && <p className={estilos.descripcion}>{descripcion}</p>}
 
