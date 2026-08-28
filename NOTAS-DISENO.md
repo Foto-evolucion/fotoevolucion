@@ -56,3 +56,49 @@ Lámina de marca, versión oscura: título en blanco, párrafo en blanco, un
 en claro cursiva.
 
 ---
+
+## Etapa 2 — La duración cambia de lugar según el curso
+
+**Síntoma:** en el Curso Inicial "9 meses" queda al lado del título; en
+el Profesional "10 meses" cae debajo.
+
+### Causa
+
+`components/sections/BloquePartido.module.css`:
+
+```css
+.titulo {
+  display: flex;
+  flex-wrap: wrap;   /* ← acá */
+}
+```
+
+La duración es un `<span>` dentro del título. Con `wrap`, se acomoda al
+lado solo si entra. "CURSO PROFESIONAL" es más largo que "CURSO
+INICIAL", así que empuja la duración a la línea siguiente. La posición
+no es una decisión: es el largo del texto mandando.
+
+Es el mismo caso del ícono de Instagram en /staff, que quedaba al lado
+del nombre en César Llull y debajo en el resto.
+
+### Cómo resolverlo
+
+Elegir una posición fija y sostenerla, en vez de dejarla librada al
+ancho. Dos caminos:
+
+1. **Siempre debajo** — sacar el flex y que la duración sea su propia
+   línea. Es lo más estable: no depende del nombre del curso ni del
+   ancho de pantalla.
+2. **Siempre al lado** — mantener el flex pero con `flex-wrap: nowrap`,
+   achicando la duración lo necesario. Riesgoso en mobile.
+
+Va la 1, salvo indicación contraria.
+
+### Se cruza con la Etapa 1
+
+`.duracion` usa `color: var(--texto-suave)`, el mismo token que en
+oscuro se vuelve celeste. Al corregir el token, la duración deja de ser
+celeste en las secciones oscuras y queda pareja con la versión clara.
+Las dos cosas se arreglan juntas.
+
+---
