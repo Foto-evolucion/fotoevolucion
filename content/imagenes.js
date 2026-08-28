@@ -65,9 +65,9 @@ export const imagenes = {
        foto propia para esta sección. Cuando esté, se cambian carpeta,
        archivo y medidas acá y aparece sola en la Home y en /director. */
     carpeta: "staff",
-    archivo: "01-Omar-Perera.jpg",
-    ancho: 1027,
-    alto: 1027,
+    archivo: "01-omar-perera.jpg",
+    ancho: 1000,
+    alto: 1000,
     alt: "Omar Perera, director de Foto Evolución",
     nota: "Retrato del director. Ideal vertical 4:5; hoy usa el del equipo.",
   },
