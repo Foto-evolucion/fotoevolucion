@@ -1,27 +1,27 @@
 /**
- * Temario detallado pasado por la escuela el 28/08/2026.
+ * Temarios detallados de los dos cursos, pasados por la escuela el
+ * 28/08/2026.
  *
- * ⚠️ TODAVÍA NO SE PUBLICA. Este archivo no lo importa nadie.
+ * Al principio no estaba claro a qué curso correspondía el primero:
+ * llegó rotulado como "Curso Inicial" pero abarcaba eventos,
+ * e-commerce, nocturna, macro y street, que sonaba a demasiado para un
+ * nivel inicial.
  *
- * Llegó rotulado como "temario completo del Curso Inicial", pero
- * abarca fotografía de eventos, e-commerce, nocturna, macro, street y
- * hasta presupuesto: demasiado para un nivel inicial. David sospecha
- * que en realidad es el programa de la carrera completa.
+ * Al llegar el del Profesional quedó resuelto: son distintos y
+ * progresivos. El Profesional retoma cada tema un escalón más arriba
+ * ("Introducción al retrato" -> "Retrato Beauty, Artístico y
+ * Expresivo"; "El flash: modos TTL y manual" -> "Flash strobits:
+ * profundizaremos... estroboscópico") y suma géneros que el Inicial no
+ * toca: bodas, newborn, moda, food styling, boliches.
  *
- * A favor de que sí sea el Inicial, dos pistas del propio documento:
- * dice "Edición en Lightroom y Camera RAW *inicial*" y "*Introducción*
- * al Retrato".
+ * O sea que la Carrera es, literalmente, los dos temarios juntos.
  *
- * CÓMO SE DECIDE: cuando llegue el temario del Curso Profesional se
- * comparan. Si se solapan, esto era la carrera entera y va en
- * /carrera. Si son distintos, esto era el Inicial y va en su página.
- *
- * Los títulos cortos los derivamos del propio texto, que en su mayoría
- * ya venía como "Título: detalle". El detalle respeta lo que
- * redactaron, con la ortografía normalizada.
+ * Los títulos cortos se derivan del propio texto, que en su mayoría ya
+ * venía como "Título: detalle". El detalle respeta lo que redactaron,
+ * con la ortografía normalizada.
  */
 
-export const temarioSinAsignar = [
+export const temarioInicial = [
   {
     tema: "Manejo de la cámara",
     detalle: "Dominar el manejo de la cámara y sus accesorios.",
@@ -131,5 +131,103 @@ export const temarioSinAsignar = [
   {
     tema: "Tu portfolio fotográfico",
     detalle: "Cómo armar tu portfolio fotográfico para las redes.",
+  },
+];
+
+export const temarioProfesional = [
+  {
+    tema: "Edición en Photoshop y ACR",
+    detalle:
+      "Efectos y montajes. Correcciones y color. Selección y recorte. Alisados, Dodge & Burn, clonados. Capas y máscaras.",
+  },
+  {
+    tema: "Photoshop: la edición como estímulo visual",
+    detalle:
+      "Montaje publicitario y artístico. Alisado de piel. Ambientación. Colorización, máscaras.",
+  },
+  {
+    tema: "Iluminación de estudio",
+    detalle:
+      "Flashes y modificadores. Iluminación creativa, strobits, artística y comercial.",
+  },
+  {
+    tema: "Iluminación creativa",
+    detalle:
+      "Luz negra, proyección frontal. Luz complementaria de colores. High key.",
+  },
+  {
+    tema: "Flash strobits",
+    detalle:
+      "Profundizaremos en el conocimiento y uso del flash en sus modos TTL y manual, durante el día y la noche. Experimentaremos con el flash estroboscópico y otras técnicas y esquemas con el flash exterior.",
+  },
+  {
+    tema: "Books de modelos y previas",
+    detalle:
+      "Iluminación en exterior y en estudio. Book profesional para bailarines, deportistas y actores. Tomas para e-commerce y lookbook.",
+  },
+  {
+    tema: "Cómo dirigir a los modelos",
+    detalle: "Cómo dirigir dinámicamente a los modelos.",
+  },
+  {
+    tema: "Retrato beauty, artístico y expresivo",
+    detalle: "El retrato y el ensayo. El retoque y la posproducción.",
+  },
+  {
+    tema: "Fotografía familiar e infantil",
+    detalle:
+      "Equipo, iluminación y edición. Tipos de fotografía infantil y maternity.",
+  },
+  {
+    tema: "Newborn",
+    detalle:
+      "Los cuidados. Equipo e iluminación. Técnicas de relajación y poses. Accesorios, props, diademas, mantas, wraps. Fondos, puff, cestos.",
+  },
+  {
+    tema: "Desnudo artístico",
+    detalle:
+      "El lenguaje del cuerpo. El acercamiento, la estética, la idea y la iluminación.",
+  },
+  {
+    tema: "Fotografía de bodas",
+    detalle:
+      "Marketing, presupuestos y tipo de cliente. Equipo, planificación, iluminación con luz natural y flash. La preboda o el pre 15. La edición.",
+  },
+  {
+    tema: "Fotografía en boliches",
+    detalle:
+      "Seteo y enfoque, iluminar con flash y difusores. Entrega y presupuesto.",
+  },
+  {
+    tema: "Fotografía publicitaria",
+    detalle:
+      "Iluminación de bebidas, cristalería y metal. Los alimentos y la pastelería.",
+  },
+  {
+    tema: "Splash y fotografía ultrarrápida",
+    detalle:
+      "Splash publicitario, roturas creativas (globos, lámparas) y salpicaduras para eventos sociales y books. Configuración y técnica.",
+  },
+  {
+    tema: "Food styling",
+    detalle: "El arte de hacer las cosas más apetecibles.",
+  },
+  {
+    tema: "Fotografía de moda y editorial",
+    detalle:
+      "Concepto, mood board, paleta de color, casting y esquema de iluminación. Desarrollar una campaña de moda y una tapa editorial.",
+  },
+  {
+    tema: "Fotografía conceptual",
+    detalle:
+      "El poder del lenguaje para crear. El concepto. Preproducción. Esquema de iluminación y edición digital.",
+  },
+  {
+    tema: "Fotografía nocturna de larga exposición",
+    detalle: "Técnica y configuración para la larga exposición nocturna.",
+  },
+  {
+    tema: "Redes sociales",
+    detalle: "Creación de un perfil profesional. Publicidad y alcances.",
   },
 ];
