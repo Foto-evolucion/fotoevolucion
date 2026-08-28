@@ -13,23 +13,20 @@ Google: la vista previa está bloqueada a propósito hasta el lanzamiento.
 
 Tres cosas, por orden de urgencia.
 
-### El mail institucional
-
-Sin él no funciona ningún formulario. Es lo único que falta para que
-contacto e inscripción dejen de mostrar el aviso de error.
-
-Va en dos variables de entorno, por si prefieren separar las casillas:
-
-```
-CONTACTO_DESTINO=      consultas del formulario de contacto
-INSCRIPCION_DESTINO=   inscripciones (si se deja vacía, usa la de arriba)
-```
-
 ### La cuenta de Resend
 
-Es el servicio que envía los correos. Gratis hasta 3.000 por mes. Hace
-falta acceso al DNS del dominio para verificarlo, así que los mails
-salgan desde `fotoevolucion.com.ar` y no caigan en spam.
+Es lo único que falta para que los formularios funcionen. El mail
+institucional ya está cargado: `foto-escuela@hotmail.com`, que recibe
+tanto las consultas como las inscripciones.
+
+Gratis hasta 3.000 envíos por mes. **Hace falta verificar un dominio
+propio** para poder enviar desde una dirección de la escuela: Resend no
+deja usar una casilla de Hotmail como remitente, porque nadie puede
+demostrar que es dueño de ella. Sin dominio verificado solo se puede
+enviar desde su dirección de prueba y a una única casilla, que sirve para
+probar pero no para producción.
+
+O sea que esto queda atado al dominio definitivo.
 
 ### El dominio definitivo
 
@@ -41,7 +38,7 @@ cargar `NEXT_PUBLIC_SITIO` con el dominio real y poner
 
 ## 2. Falta contenido del cliente
 
-**Ya pedido** (27/08): fotos de la carrera · mail institucional · trayectoria
+**Ya pedido** (27/08): fotos de la carrera · trayectoria
 de Omar · las 9 imágenes · temario y horarios del Profesional · info de
 workshops y sus imágenes · qué es "especialización".
 

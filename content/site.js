@@ -70,8 +70,7 @@ export const site = {
     accesibilidad: "El instituto está en un primer piso, con acceso por escalera.",
   },
 
-  // PENDIENTE_CLIENTE: email institucional real
-  email: "PENDIENTE_CLIENTE",
+  email: "foto-escuela@hotmail.com",
 
   /** Confirmado en los Términos y Condiciones. */
   atencion: {
