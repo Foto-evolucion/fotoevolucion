@@ -170,7 +170,7 @@ export default async function PaginaCurso({ params }) {
                 corrido no hay quien los lea. */}
             <div className={estilos.temario}>
               {curso.temario.map((grupo, indiceGrupo) => (
-                <Reveal key={grupo.bloque} demora={indiceGrupo * 60}>
+                <Reveal key={grupo.bloque} demora={indiceGrupo * 50}>
                   {/* <details> nativo, igual que en las preguntas
                       frecuentes: abre y cierra sin JavaScript, anda con
                       teclado, y el navegador lo expande solo al buscar
@@ -178,24 +178,16 @@ export default async function PaginaCurso({ params }) {
                       HTML aunque esté cerrado, así que los buscadores lo
                       leen igual.
 
-                      El primero abierto: si estuvieran todos cerrados, la
-                      sección se leería como cinco renglones sueltos y no
-                      se vería qué hay adentro. */}
-                  <details
-                    className={estilos.bloque}
-                    open={indiceGrupo === 0}
-                  >
+                      Todos cerrados: la gracia es que las cinco filas se
+                      lean de un vistazo y cada quien abra la que le
+                      interese. */}
+                  <details className={estilos.bloque}>
                     <summary className={estilos.bloqueTitulo}>
                       <span className={estilos.bloqueNumero}>
-                        {String(indiceGrupo + 1).padStart(2, "0")}
+                        {indiceGrupo + 1}/{curso.temario.length}
                       </span>
-                      <h3 className={estilos.bloqueNombre}>
-                        {grupo.bloque}
-                      </h3>
-                      <span className={estilos.bloqueCuenta}>
-                        {grupo.temas.length}
-                      </span>
-                      <span className={estilos.signo} aria-hidden="true" />
+                      <h3 className={estilos.bloqueNombre}>{grupo.bloque}</h3>
+                      <span className={estilos.flecha} aria-hidden="true" />
                     </summary>
 
                     <ul className={estilos.temas}>

@@ -92,29 +92,32 @@
   margin: 0;
 }
 
-/* Cada bloque abre y cierra: son treinta temas en el Inicial y veinte
-   en el Profesional, y desplegados de una hacían la página larguísima. */
+/* Cada bloque es una fila que abre y cierra. Filas chicas y todas
+   iguales: la idea es leer los cinco bloques de un vistazo y abrir el
+   que interese, no que la página quede larga. */
 .bloque {
   border: 1px solid var(--linea);
-  border-radius: var(--radio-grande);
-  background-color: var(--fondo);
-  transition: border-color var(--vel-rapida) var(--curva);
+  border-radius: var(--radio);
+  background-color: var(--fondo-alt);
+  transition: border-color var(--vel-rapida) var(--curva),
+    background-color var(--vel-rapida) var(--curva);
+}
+
+.bloque:hover {
+  border-color: var(--celeste);
 }
 
 .bloque[open] {
   border-color: var(--celeste);
+  background-color: var(--fondo);
 }
 
 .bloqueTitulo {
   display: flex;
   align-items: center;
   gap: var(--e-4);
-  padding: var(--e-5) var(--e-6);
+  padding: var(--e-4) var(--e-5);
   cursor: pointer;
-  font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
-  letter-spacing: var(--track-titulo);
-  text-transform: uppercase;
   list-style: none;
 }
 
@@ -122,73 +125,63 @@
   display: none;
 }
 
-.bloqueTitulo:hover {
-  color: var(--celeste-hover);
-}
-
 .bloqueTitulo:focus-visible {
   outline: 2px solid var(--celeste);
   outline-offset: -2px;
-  border-radius: var(--radio-grande);
+  border-radius: var(--radio);
 }
 
+/* La posición dentro del programa: "1/5". */
 .bloqueNumero {
   flex-shrink: 0;
+  padding: var(--e-1) var(--e-3);
+  border-radius: var(--radio-chico);
+  background-color: var(--fondo);
   font-size: var(--t-menor);
-  color: var(--celeste);
-  font-variant-numeric: tabular-nums;
-}
-
-.bloqueNombre {
-  flex-grow: 1;
-  /* Es un h3 para que la estructura del documento conserve el
-     agrupamiento, pero hereda el tamaño del summary. */
-  font: inherit;
-  letter-spacing: inherit;
-}
-
-/* Cuántos temas trae el bloque: acá sí sirve, porque anticipa lo que
-   se despliega. En el mapa de /carrera no, que era pura comparación. */
-.bloqueCuenta {
-  flex-shrink: 0;
-  font-weight: var(--peso-light);
-  font-size: var(--t-menor);
-  letter-spacing: 0;
   color: var(--texto-suave);
   font-variant-numeric: tabular-nums;
 }
 
-.signo {
-  position: relative;
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
+.bloque[open] .bloqueNumero {
+  background-color: var(--celeste-tenue);
+  color: var(--celeste-hover);
 }
 
-.signo::before,
-.signo::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  background-color: var(--celeste);
+.bloqueNombre {
+  flex-grow: 1;
+  font-weight: var(--peso-bold);
+  font-size: var(--t-cuerpo);
+  letter-spacing: 0;
+  transition: color var(--vel-rapida) var(--curva);
+}
+
+.bloqueTitulo:hover .bloqueNombre {
+  color: var(--celeste-hover);
+}
+
+/* Señal discreta de que la fila abre. */
+.flecha {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
   transition: transform var(--vel) var(--curva);
 }
 
-.signo::before {
-  width: 14px;
-  height: 2px;
-  transform: translate(-50%, -50%);
+.flecha::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--texto-suave);
+  border-bottom: 2px solid var(--texto-suave);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
-.signo::after {
-  width: 2px;
-  height: 14px;
-  transform: translate(-50%, -50%);
-}
-
-.bloque[open] .signo::after {
-  transform: translate(-50%, -50%) rotate(90deg);
+.bloque[open] .flecha {
+  transform: rotate(180deg);
 }
 
 .temas {
@@ -196,7 +189,7 @@
   gap: var(--e-5) var(--e-6);
   grid-template-columns: 1fr;
   margin: 0;
-  padding: 0 var(--e-6) var(--e-6);
+  padding: var(--e-2) var(--e-5) var(--e-5);
 }
 
 .tema {
