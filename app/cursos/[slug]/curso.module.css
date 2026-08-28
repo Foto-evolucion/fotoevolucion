@@ -87,31 +87,108 @@
    Profesional veinte, y de corrido no se leen. */
 .temario {
   display: grid;
-  gap: var(--e-7);
+  gap: var(--e-4);
   grid-template-columns: 1fr;
   margin: 0;
 }
 
+/* Cada bloque abre y cierra: son treinta temas en el Inicial y veinte
+   en el Profesional, y desplegados de una hacían la página larguísima. */
 .bloque {
-  padding-top: var(--e-5);
-  border-top: 2px solid var(--linea);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  background-color: var(--fondo);
+  transition: border-color var(--vel-rapida) var(--curva);
+}
+
+.bloque[open] {
+  border-color: var(--celeste);
 }
 
 .bloqueTitulo {
   display: flex;
-  align-items: baseline;
-  gap: var(--e-3);
-  margin-bottom: var(--e-5);
+  align-items: center;
+  gap: var(--e-4);
+  padding: var(--e-5) var(--e-6);
+  cursor: pointer;
   font-weight: var(--peso-bold);
   font-size: var(--t-h3);
   letter-spacing: var(--track-titulo);
   text-transform: uppercase;
+  list-style: none;
+}
+
+.bloqueTitulo::-webkit-details-marker {
+  display: none;
+}
+
+.bloqueTitulo:hover {
+  color: var(--celeste-hover);
+}
+
+.bloqueTitulo:focus-visible {
+  outline: 2px solid var(--celeste);
+  outline-offset: -2px;
+  border-radius: var(--radio-grande);
 }
 
 .bloqueNumero {
+  flex-shrink: 0;
   font-size: var(--t-menor);
   color: var(--celeste);
   font-variant-numeric: tabular-nums;
+}
+
+.bloqueNombre {
+  flex-grow: 1;
+  /* Es un h3 para que la estructura del documento conserve el
+     agrupamiento, pero hereda el tamaño del summary. */
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* Cuántos temas trae el bloque: acá sí sirve, porque anticipa lo que
+   se despliega. En el mapa de /carrera no, que era pura comparación. */
+.bloqueCuenta {
+  flex-shrink: 0;
+  font-weight: var(--peso-light);
+  font-size: var(--t-menor);
+  letter-spacing: 0;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.signo {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.signo::before,
+.signo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background-color: var(--celeste);
+  transition: transform var(--vel) var(--curva);
+}
+
+.signo::before {
+  width: 14px;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.signo::after {
+  width: 2px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+}
+
+.bloque[open] .signo::after {
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 
 .temas {
@@ -119,6 +196,7 @@
   gap: var(--e-5) var(--e-6);
   grid-template-columns: 1fr;
   margin: 0;
+  padding: 0 var(--e-6) var(--e-6);
 }
 
 .tema {

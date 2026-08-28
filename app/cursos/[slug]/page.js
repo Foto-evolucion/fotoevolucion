@@ -170,27 +170,43 @@ export default async function PaginaCurso({ params }) {
                 corrido no hay quien los lea. */}
             <div className={estilos.temario}>
               {curso.temario.map((grupo, indiceGrupo) => (
-                <Reveal
-                  as="section"
-                  key={grupo.bloque}
-                  demora={indiceGrupo * 60}
-                  className={estilos.bloque}
-                >
-                  <h3 className={estilos.bloqueTitulo}>
-                    <span className={estilos.bloqueNumero}>
-                      {String(indiceGrupo + 1).padStart(2, "0")}
-                    </span>
-                    {grupo.bloque}
-                  </h3>
+                <Reveal key={grupo.bloque} demora={indiceGrupo * 60}>
+                  {/* <details> nativo, igual que en las preguntas
+                      frecuentes: abre y cierra sin JavaScript, anda con
+                      teclado, y el navegador lo expande solo al buscar
+                      texto dentro de la página. El contenido queda en el
+                      HTML aunque esté cerrado, así que los buscadores lo
+                      leen igual.
 
-                  <ul className={estilos.temas}>
-                    {grupo.temas.map((item) => (
-                      <li key={item.tema}>
-                        <h4 className={estilos.tema}>{item.tema}</h4>
-                        <p className={estilos.temaDetalle}>{item.detalle}</p>
-                      </li>
-                    ))}
-                  </ul>
+                      El primero abierto: si estuvieran todos cerrados, la
+                      sección se leería como cinco renglones sueltos y no
+                      se vería qué hay adentro. */}
+                  <details
+                    className={estilos.bloque}
+                    open={indiceGrupo === 0}
+                  >
+                    <summary className={estilos.bloqueTitulo}>
+                      <span className={estilos.bloqueNumero}>
+                        {String(indiceGrupo + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className={estilos.bloqueNombre}>
+                        {grupo.bloque}
+                      </h3>
+                      <span className={estilos.bloqueCuenta}>
+                        {grupo.temas.length}
+                      </span>
+                      <span className={estilos.signo} aria-hidden="true" />
+                    </summary>
+
+                    <ul className={estilos.temas}>
+                      {grupo.temas.map((item) => (
+                        <li key={item.tema}>
+                          <h4 className={estilos.tema}>{item.tema}</h4>
+                          <p className={estilos.temaDetalle}>{item.detalle}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                 </Reveal>
               ))}
             </div>
