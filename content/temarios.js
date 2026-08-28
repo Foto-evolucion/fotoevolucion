@@ -33,7 +33,7 @@
 
 export const temarioInicial = [
   {
-    bloque: "La cámara y la técnica",
+    bloque: "Técnica fotográfica",
     temas: [
       {
         tema: "Manejo de la cámara",
@@ -80,14 +80,17 @@ export const temarioInicial = [
     ],
   },
   {
-    bloque: "La luz",
+    bloque: "Iluminación",
     temas: [
       {
         tema: "Propiedades de la luz",
         detalle:
           "Cómo se comporta, qué tipo de luz elegir y manejo de la iluminación.",
       },
-      { tema: "Iluminación", detalle: "Esquemas con luz continua y flash." },
+      {
+        tema: "Esquemas de iluminación",
+        detalle: "Esquemas con luz continua y flash.",
+      },
       {
         tema: "El flash",
         detalle: "Tipos, modo TTL y manual, posibilidades creativas y uso.",
@@ -99,7 +102,7 @@ export const temarioInicial = [
     ],
   },
   {
-    bloque: "La mirada",
+    bloque: "Composición y lenguaje visual",
     temas: [
       {
         tema: "Composición",
@@ -119,7 +122,7 @@ export const temarioInicial = [
     ],
   },
   {
-    bloque: "Los géneros",
+    bloque: "Géneros fotográficos",
     temas: [
       {
         tema: "Introducción al retrato",
@@ -160,7 +163,7 @@ export const temarioInicial = [
     ],
   },
   {
-    bloque: "La edición y tu portfolio",
+    bloque: "Edición y portfolio",
     temas: [
       {
         tema: "Edición en Lightroom y Camera RAW",
@@ -181,7 +184,7 @@ export const temarioInicial = [
 
 export const temarioProfesional = [
   {
-    bloque: "Edición avanzada",
+    bloque: "Posproducción avanzada",
     temas: [
       {
         tema: "Edición en Photoshop y ACR",
@@ -196,7 +199,7 @@ export const temarioProfesional = [
     ],
   },
   {
-    bloque: "Iluminación profesional",
+    bloque: "Iluminación de estudio y flash",
     temas: [
       {
         tema: "Iluminación de estudio",
@@ -220,7 +223,7 @@ export const temarioProfesional = [
     ],
   },
   {
-    bloque: "Retrato y personas",
+    bloque: "Retrato y dirección de modelos",
     temas: [
       {
         tema: "Books de modelos y previas",
@@ -253,7 +256,7 @@ export const temarioProfesional = [
     ],
   },
   {
-    bloque: "Producto, moda y publicidad",
+    bloque: "Publicidad, producto y moda",
     temas: [
       {
         tema: "Fotografía publicitaria",
@@ -282,7 +285,7 @@ export const temarioProfesional = [
     ],
   },
   {
-    bloque: "Eventos y salida profesional",
+    bloque: "Eventos y gestión profesional",
     temas: [
       {
         tema: "Fotografía de bodas",

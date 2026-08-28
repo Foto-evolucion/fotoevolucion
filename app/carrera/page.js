@@ -156,12 +156,7 @@ export default function PaginaCarrera() {
 
               <ul className={estilos.mapaBloques}>
                 {curso.temario.map((grupo) => (
-                  <li key={grupo.bloque}>
-                    <span className={estilos.mapaBloque}>{grupo.bloque}</span>
-                    <span className={estilos.mapaCuenta}>
-                      {grupo.temas.length} temas
-                    </span>
-                  </li>
+                  <li key={grupo.bloque}>{grupo.bloque}</li>
                 ))}
               </ul>
             </Reveal>

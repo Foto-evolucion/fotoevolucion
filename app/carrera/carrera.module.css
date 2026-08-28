@@ -231,24 +231,10 @@
 }
 
 .mapaBloques li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--e-4);
   padding-block: var(--e-3);
   border-top: 1px solid var(--linea);
-}
-
-.mapaBloque {
   font-weight: var(--peso-bold);
   font-size: var(--t-chico);
-}
-
-.mapaCuenta {
-  flex-shrink: 0;
-  font-size: var(--t-menor);
-  color: var(--texto-suave);
-  font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 48rem) {
