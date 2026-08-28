@@ -75,6 +75,10 @@
 
 /* ---------- Temario ---------- */
 
+/* Título arriba y acordeón a todo el ancho. Antes el título ocupaba un
+   tercio y las filas se partían en dos columnas más: cada fila medía un
+   tercio de pantalla, y al desplegarse los temas quedaban en columnas de
+   150px, altísimas. */
 .temarioGrilla {
   display: grid;
   gap: var(--e-7);
@@ -184,6 +188,44 @@
   transform: rotate(180deg);
 }
 
+/* Apertura suave. Dos capas, porque <details> abre de golpe:
+
+   1. La altura se anima donde el navegador soporta ::details-content
+      (Chrome y Edge nuevos). Donde no, abre instantáneo.
+   2. El contenido entra con un fundido, que funciona en todos lados y
+      es lo que más suaviza la sensación de golpe. */
+.bloque::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size var(--vel) var(--curva),
+    content-visibility var(--vel) var(--curva) allow-discrete;
+}
+
+.bloque[open]::details-content {
+  block-size: auto;
+}
+
+.bloque[open] .temas {
+  animation: aparecer var(--vel-lenta) var(--curva) both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloque::details-content {
+    transition: none;
+  }
+
+  .bloque[open] .temas {
+    animation: none;
+  }
+}
+
 .temas {
   display: grid;
   gap: var(--e-5) var(--e-6);
@@ -207,6 +249,12 @@
 @media (min-width: 48rem) {
   .temas {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .temas {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -252,9 +300,6 @@
 }
 
 @media (min-width: 48rem) {
-  .temario {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (min-width: 64rem) {
@@ -263,10 +308,6 @@
     gap: var(--e-8);
   }
 
-  .temarioGrilla {
-    grid-template-columns: 4fr 8fr;
-    gap: var(--e-8);
-  }
 }
 
 /* Aviso de requisito previo. Solo aparece en los cursos que lo tienen. */

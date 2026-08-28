@@ -150,3 +150,12 @@ ol {
   <main>, que ya ocupa el ancho completo. Alcanza con que la sección lleve
   su color de fondo y que el contenido de adentro use .contenedor.
 */
+
+/* Permite animar de 0 a `auto`, que es lo que hace falta para que un
+   <details> se despliegue con transición en vez de saltar. Donde el
+   navegador no lo soporta, abre igual: sin animación, nada roto. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
