@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navegacion, esRutaActiva } from "@/content/navigation";
-import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
+import { linkWhatsApp, mensajes, mensajeDesde } from "@/lib/whatsapp";
 import { IconoWhatsApp } from "@/components/ui/Iconos";
 import Logo from "./Logo";
 import MenuMobile from "./MenuMobile";
@@ -65,7 +65,7 @@ export default function Navbar() {
               en el hero y en las franjas, donde sí hay lugar. */}
           <a
             className={estilos.cta}
-            href={linkWhatsApp(mensajes.general)}
+            href={linkWhatsApp(mensajeDesde(ruta))}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Consultar por WhatsApp"

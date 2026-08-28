@@ -167,10 +167,11 @@ export default function PaginaCursos() {
       {/* Resumen. Las diez completas y el FAQPage de los datos
           estructurados viven en /preguntas-frecuentes. */}
       <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
-        <PreguntasFrecuentes limite={5} enlaceMas sinRelleno />
+        <PreguntasFrecuentes limite={5} enlaceMas sinRelleno grupo="faq-resumen" />
       </section>
 
       <FranjaCTA
+        mensaje={mensajes.cierreCursos}
         tono="claro"
         bajada="Escribinos y te contamos cómo son las clases, los días y todo lo que necesites saber."
       />

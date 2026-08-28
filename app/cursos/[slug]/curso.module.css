@@ -107,8 +107,10 @@
     background-color var(--vel-rapida) var(--curva);
 }
 
-.bloque:hover {
-  border-color: var(--celeste);
+@media (hover: hover) {
+  .bloque:hover {
+    border-color: var(--celeste);
+  }
 }
 
 .bloque[open] {
@@ -159,8 +161,10 @@
   transition: color var(--vel-rapida) var(--curva);
 }
 
-.bloqueTitulo:hover .bloqueNombre {
-  color: var(--celeste-hover);
+@media (hover: hover) {
+  .bloqueTitulo:hover .bloqueNombre {
+    color: var(--celeste-hover);
+  }
 }
 
 /* Señal discreta de que la fila abre. */

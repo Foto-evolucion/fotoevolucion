@@ -6,6 +6,7 @@ import FranjaCTA from "@/components/sections/FranjaCTA";
 import { director } from "@/content/personas";
 import { aniosTrayectoria } from "@/content/site";
 import estilos from "./director.module.css";
+import { mensajes } from "@/lib/whatsapp";
 
 export const metadata = {
   title: `${director.nombre}, director`,
@@ -104,6 +105,7 @@ export default function PaginaDirector() {
       </section>
 
       <FranjaCTA
+        mensaje={mensajes.cierreDirector}
         tono="claro"
         bajada="Escribinos y te contamos cómo son las clases y por dónde conviene empezar."
       />

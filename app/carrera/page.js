@@ -15,6 +15,8 @@ import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { carreraCompleta } from "@/lib/structured-data";
 import estilos from "./carrera.module.css";
+import Beneficios from "@/components/sections/Beneficios";
+import { beneficios } from "@/content/beneficios";
 
 export const metadata = {
   title: "Carrera de Fotografía en Castelar",
@@ -161,6 +163,21 @@ export default function PaginaCarrera() {
               </ul>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* ---------- Lo que incluye la cursada ----------
+          Va entre el mapa y el cierre: así la página sigue alternando
+          claro y oscuro sin tocar el orden de lo que ya estaba. */}
+      <section className={estilos.franjaOscura} data-tono="oscuro">
+        <div className="contenedor">
+          <TituloSeccion
+            eyebrow="Incluido en la cursada"
+            titulo="Mucho más que una clase"
+            bajada="Los dos años incluyen lo necesario para que tu única preocupación sea aprender."
+            className={estilos.tituloSuelto}
+          />
+          <Beneficios items={beneficios} />
         </div>
       </section>
 

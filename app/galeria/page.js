@@ -3,6 +3,7 @@ import TituloSeccion from "@/components/ui/TituloSeccion";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import { galeria } from "@/content/imagenes";
 import estilos from "./galeria.module.css";
+import { mensajes } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "Galería de trabajos",
@@ -55,6 +56,7 @@ export default function PaginaGaleria() {
       </section>
 
       <FranjaCTA
+        mensaje={mensajes.cierreGaleria}
         tono="claro"
         bajada="Estas fotos las hicieron alumnos como vos. Contanos qué te gustaría aprender."
       />

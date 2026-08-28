@@ -100,6 +100,7 @@ export default function PaginaWorkshops() {
       </section>
 
       <FranjaCTA
+        mensaje={mensajes.cierreWorkshops}
         titulo="¿Te interesa algún taller?"
         tono="claro"
         bajada="Escribinos y te avisamos cuándo abre la próxima fecha."

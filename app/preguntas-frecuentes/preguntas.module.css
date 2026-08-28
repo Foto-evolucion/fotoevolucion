@@ -53,6 +53,8 @@
 }
 
 /* Franja a todo el ancho sobre fondo oscuro. */
+/* Es la primera sección de la página, así que deja lugar a la navbar
+   flotante. */
 .franjaOscura {
-  padding-block: var(--seccion);
+  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--seccion);
 }

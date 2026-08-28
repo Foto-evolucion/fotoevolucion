@@ -33,6 +33,12 @@ export default function PreguntasFrecuentes({
   enlaceMas = false,
   /* Cuando va dentro de una franja que ya aporta su propio espaciado. */
   sinRelleno = false,
+  /* Agrupa los <details> para que solo uno quede abierto. Tiene que ser
+     distinto en cada página, o dos listas separadas se pisarían. */
+  grupo = "faq",
+  /* En su página propia el encabezado es el h1. */
+  nivelTitulo = "h2",
+  tamanoTitulo = "normal",
 }) {
   if (!preguntas.length) return null;
 
@@ -48,6 +54,8 @@ export default function PreguntasFrecuentes({
           eyebrow="Antes de empezar"
           titulo={titulo}
           bajada={bajada}
+          nivel={nivelTitulo}
+          tamano={tamanoTitulo}
           className={estilos.titulo}
         />
       )}
@@ -55,12 +63,37 @@ export default function PreguntasFrecuentes({
       <ul className={estilos.lista}>
         {visibles.map((item, indice) => (
           <Reveal as="li" key={item.pregunta} demora={indice * 40}>
-            <details className={estilos.item}>
+            {/* `name` agrupa los desplegables: al abrir uno el navegador
+                cierra el anterior, como un grupo de radio buttons. Sin
+                JavaScript. En navegadores viejos se abren varios, que es
+                el comportamiento que había hasta ahora. */}
+            <details className={estilos.item} name={grupo}>
               <summary className={estilos.pregunta}>
                 <span>{item.pregunta}</span>
                 <span className={estilos.signo} aria-hidden="true" />
               </summary>
-              <p className={estilos.respuesta}>{item.respuesta}</p>
+
+              {item.detalle ? (
+                <div className={estilos.respuesta}>
+                  <p>{item.detalle.intro}</p>
+
+                  {item.detalle.bloques.map((bloque) => (
+                    <div key={bloque.titulo} className={estilos.bloque}>
+                      <h3 className={estilos.bloqueTitulo}>{bloque.titulo}</h3>
+                      <ol className={estilos.condiciones}>
+                        {bloque.puntos.map((punto) => (
+                          <li key={punto}>{punto}</li>
+                        ))}
+                      </ol>
+                      {bloque.nota && (
+                        <p className={estilos.nota}>{bloque.nota}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className={estilos.respuesta}>{item.respuesta}</p>
+              )}
             </details>
           </Reveal>
         ))}

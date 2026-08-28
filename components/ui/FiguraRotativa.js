@@ -26,6 +26,11 @@ import estilos from "./FiguraRotativa.module.css";
  *
  * - La rotación se detiene al pasar el mouse, cuando la pestaña deja de
  *   estar visible, y cuando el sistema pide menos movimiento.
+ *
+ * - Los puntos para navegar están SIEMPRE visibles, no en hover: son la
+ *   única señal de que hay más de una foto, y en un celular el hover no
+ *   existe. Van como hermanos del marco de la imagen y no adentro,
+ *   porque ese marco recorta con `overflow` y se los comería.
  */
 export default function FiguraRotativa({
   fotos,
@@ -81,12 +86,16 @@ export default function FiguraRotativa({
   const total = disponibles.length;
   const aMontar = [...new Set([(activa - 1 + total) % total, activa, (activa + 1) % total])];
 
+  const pausar = () => setPausado(true);
+  const reanudar = () => setPausado(false);
+
   return (
+    <div className={estilos.contenedor}>
     <div
       className={estilos.marco}
       style={{ aspectRatio: proporcion }}
-      onMouseEnter={() => setPausado(true)}
-      onMouseLeave={() => setPausado(false)}
+      onMouseEnter={pausar}
+      onMouseLeave={reanudar}
     >
       {aMontar.map((indice) => {
         const foto = disponibles[indice];
@@ -108,6 +117,26 @@ export default function FiguraRotativa({
           />
         );
       })}
+    </div>
+
+      {rota && (
+        <div
+          className={estilos.puntos}
+          onMouseEnter={pausar}
+          onMouseLeave={reanudar}
+        >
+          {disponibles.map((foto, indice) => (
+            <button
+              key={foto.clave}
+              type="button"
+              className={`${estilos.punto} ${indice === activa ? estilos.puntoActivo : ""}`}
+              onClick={() => setActiva(indice)}
+              aria-label={`Ver imagen ${indice + 1} de ${disponibles.length}`}
+              aria-current={indice === activa ? "true" : undefined}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

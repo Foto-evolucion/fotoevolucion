@@ -1,9 +1,16 @@
 .hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  /* Centrado y no apoyado abajo. Con el título grande el bloque llenaba
+     la pantalla y quedaba bien anclado al pie; al achicar la escala
+     tipográfica quedó colgando del degradado, con un vacío arriba.
+
+     El padding superior es mayor que el inferior a propósito: deja
+     lugar a la navbar flotante y empuja el bloque apenas por debajo del
+     centro exacto, que es donde el ojo lo lee como centrado. */
+  align-items: center;
   min-height: 100svh;
-  padding-block: calc(var(--alto-nav) + var(--e-8)) var(--seccion);
+  padding-block: calc(var(--alto-nav) + var(--e-8)) var(--e-8);
   overflow: hidden;
   /* Ocupa todo el ancho de la ventana: va recto, sin redondear. */
 }

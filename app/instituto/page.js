@@ -7,6 +7,7 @@ import Ubicacion from "@/components/sections/Ubicacion";
 import { beneficios, metodologia } from "@/content/beneficios";
 import { aniosTrayectoria } from "@/content/site";
 import estilos from "./instituto.module.css";
+import { mensajes } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "El Instituto",
@@ -138,6 +139,7 @@ export default function PaginaInstituto() {
       <Ubicacion tono="oscuro" />
 
       <FranjaCTA
+        mensaje={mensajes.cierreInstituto}
         tono="claro"
         bajada="Vení a conocer la escuela o escribinos y te contamos todo."
       />

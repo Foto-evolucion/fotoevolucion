@@ -60,6 +60,12 @@ export default async function PaginaCurso({ params }) {
   const duracion = valorPublicable(curso.duracion);
   const filas = horariosVisibles(curso.slug);
   const tieneTemario = curso.temario.length > 0;
+
+  /* La certificación cierra en oscuro solo si antes hubo una sección
+     clara que la separe. Cuando un curso todavía no tiene horarios
+     cargados esa sección no se dibuja, y sin esto la certificación
+     quedaría pegada a la mini galería: dos franjas oscuras seguidas. */
+  const hayHorarios = filas.length > 0;
   const mini = clavesMiniGaleria[curso.slug] ?? [];
 
   /* La card del encabezado rota entre los trabajos del curso, igual que
@@ -88,11 +94,9 @@ export default async function PaginaCurso({ params }) {
             <span aria-current="page">{curso.nombre}</span>
           </nav>
 
-          <p className={estilos.meta}>
-            {[duracion, curso.cursada, curso.modalidad]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
+          {/* Acá iba una línea con duración, cursada y modalidad. Se
+              quitó: son los mismos tres datos que la ficha de abajo
+              muestra con su etiqueta, donde se leen mejor. */}
 
           <h1 className={estilos.titulo}>{curso.nombre}</h1>
           <p className={estilos.subtitulo}>{curso.subtitulo}</p>
@@ -154,6 +158,26 @@ export default async function PaginaCurso({ params }) {
         </div>
       </section>
 
+      {/* ---------- Lo que incluye la cursada ----------
+          Va acá arriba, antes del temario: es lo que responde "¿qué me
+          llevo además de las clases?", y más abajo se lo perdía quien no
+          scrolleaba. El préstamo de equipos es de los argumentos más
+          fuertes que tienen.
+
+          Fondo oscuro y disposición de bento, igual que en la portada:
+          además de verse mejor, corta entre el encabezado y el temario. */}
+      <section className={estilos.franjaOscura} data-tono="oscuro">
+        <div className="contenedor">
+          <TituloSeccion
+            eyebrow="Incluido en la cursada"
+            titulo="Mucho más que una clase"
+            bajada="Nuestra propuesta incluye lo necesario para que tu única preocupación sea aprender."
+            className={estilos.tituloSuelto}
+          />
+          <Beneficios items={beneficios} />
+        </div>
+      </section>
+
       {/* ---------- Temario ---------- */}
       {tieneTemario && (
         <section className={`contenedor ${estilos.seccion}`}>
@@ -208,25 +232,13 @@ export default async function PaginaCurso({ params }) {
 
       <MiniGaleria claves={mini} />
 
-      {/* ---------- Beneficios ---------- */}
-      <section className={`contenedor ${estilos.seccion}`}>
-        <TituloSeccion
-          eyebrow="Incluido en la cursada"
-          titulo="Mucho más que una clase"
-          bajada="Nuestra propuesta incluye lo necesario para que tu única preocupación sea aprender."
-          className={estilos.tituloSuelto}
-        />
-        <Beneficios items={beneficios.slice(0, 4)} columnas={4} />
-      </section>
-
       {/*
         Horarios sobre fondo oscuro. Es la sección donde se decide —qué día
         y a qué hora se puede cursar— y el cambio de fondo la separa del
         resto en lugar de dejarla como un bloque más.
       */}
       {filas.length > 0 && (
-        <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
-          <div className="contenedor">
+        <section className={`contenedor ${estilos.seccion}`}>
           <div className={estilos.horarios}>
             <TituloSeccion
               eyebrow="Cursada"
@@ -244,14 +256,16 @@ export default async function PaginaCurso({ params }) {
               </Boton>
             </div>
           </div>
-          </div>
         </section>
       )}
 
       {/* ---------- Certificación ---------- */}
       {curso.certificacion && (
-        <section className={`contenedor ${estilos.seccion}`}>
-          <div className={estilos.certificacion}>
+        <section
+          className={hayHorarios ? estilos.franjaOscura : estilos.seccion}
+          data-tono={hayHorarios ? "oscuro" : undefined}
+        >
+          <div className={`contenedor ${estilos.certificacion}`}>
             <TituloSeccion eyebrow="Al finalizar" titulo="Certificación" />
             <p className={estilos.certificacionTexto}>{curso.certificacion}</p>
             {/* Sin enlace a /terminos: los Términos no son públicos. Se

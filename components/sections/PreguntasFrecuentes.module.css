@@ -43,8 +43,13 @@
   display: none;
 }
 
-.pregunta:hover {
-  color: var(--celeste-hover);
+/* Solo donde hay mouse de verdad. En una pantalla táctil el navegador
+   simula el hover al tocar y lo deja pegado: la pregunta quedaba
+   celeste después de abrirla. */
+@media (hover: hover) {
+  .pregunta:hover {
+    color: var(--celeste-hover);
+  }
 }
 
 .pregunta:focus-visible {
@@ -115,4 +120,49 @@
 .verTodas:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* ---------- Respuesta con estructura ----------
+   Solo la del certificado la usa: tiene dos bloques de condiciones. Las
+   demás siguen siendo un párrafo suelto. */
+.bloque {
+  margin-top: var(--e-5);
+}
+
+.bloqueTitulo {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chico);
+  letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.condiciones {
+  margin: var(--e-3) 0 0;
+  padding: 0;
+  counter-reset: condicion;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+}
+
+.condiciones li {
+  position: relative;
+  padding-left: var(--e-6);
+  counter-increment: condicion;
+}
+
+.condiciones li::before {
+  content: counter(condicion) ".";
+  position: absolute;
+  left: 0;
+  font-weight: var(--peso-bold);
+  color: var(--celeste);
+  font-variant-numeric: tabular-nums;
+}
+
+.nota {
+  margin-top: var(--e-3);
+  font-style: italic;
+  font-size: var(--t-menor);
 }

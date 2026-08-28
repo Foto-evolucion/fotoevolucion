@@ -97,3 +97,21 @@ export const site = {
  * Si falta, los botones de WhatsApp caen a /contacto en vez de romperse.
  */
 export const whatsappNumero = process.env.NEXT_PUBLIC_WHATSAPP || "";
+
+/**
+ * Enlace para "cómo llego": abre la ubicación en Google Maps y, en el
+ * celular, directamente la app.
+ *
+ * Se arma desde la dirección ya cargada, con el formato oficial de
+ * Maps, que está documentado y no caduca. Los enlaces que uno copia de
+ * la barra del navegador traen parámetros de sesión (`entry`, `g_ep`)
+ * que dejan de servir con el tiempo.
+ *
+ * Distinto de `site.mapa`, que apunta a la ficha del negocio con el
+ * panel de reseñas abierto y lo usan las opiniones.
+ */
+export const comoLlegar = () => {
+  const { calle, localidad, provincia } = site.direccion;
+  const destino = encodeURIComponent(`${calle}, ${localidad}, ${provincia}`);
+  return `https://www.google.com/maps/search/?api=1&query=${destino}`;
+};

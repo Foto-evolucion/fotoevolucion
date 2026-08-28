@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { navegacion, legales, secundarios } from "@/content/navigation";
-import { site, aniosTrayectoria } from "@/content/site";
+import { site, aniosTrayectoria, comoLlegar } from "@/content/site";
 import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
 import {
   IconoWhatsApp,
@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/Iconos";
 import Logo from "./Logo";
 import estilos from "./Footer.module.css";
+import EnlaceWhatsAppPie from "./EnlaceWhatsAppPie";
 
 /**
  * Footer único para todas las rutas.
@@ -71,15 +72,9 @@ export default function Footer() {
             <ul className={estilos.lista}>
               {hayWhatsApp && (
                 <li>
-                  <a
-                    className={estilos.enlaceIcono}
-                    href={linkWhatsApp(mensajes.general)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <IconoWhatsApp size={17} />
-                    Consultar por WhatsApp
-                  </a>
+                  {/* Componente aparte porque necesita leer la ruta para
+                      armar el mensaje, y el pie es de servidor. */}
+                  <EnlaceWhatsAppPie className={estilos.enlaceIcono} />
                 </li>
               )}
               {emailCargado && (
@@ -91,12 +86,21 @@ export default function Footer() {
                 </li>
               )}
               <li>
-                <Link className={estilos.enlaceIcono} href="/contacto">
+                {/* Abre Google Maps y no /contacto: quien toca una
+                    dirección quiere ver dónde queda o cómo llegar, no
+                    ir a un formulario. /contacto sigue en la columna
+                    de navegación y en la navbar. */}
+                <a
+                  className={estilos.enlaceIcono}
+                  href={comoLlegar()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <IconoUbicacion size={17} />
                   {calleCargada
                     ? `${direccion.calle}, ${direccion.localidad}`
                     : `${direccion.localidad}, ${direccion.provincia}`}
-                </Link>
+                </a>
               </li>
             </ul>
             <p className={estilos.nota}>{direccion.accesibilidad}</p>

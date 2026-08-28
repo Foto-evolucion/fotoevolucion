@@ -4,6 +4,7 @@ import Reveal from "@/components/ui/Reveal";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import { grupos, staffPorGrupo } from "@/content/personas";
 import estilos from "./staff.module.css";
+import { mensajes } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "Equipo docente",
@@ -75,6 +76,7 @@ export default function PaginaStaff() {
       </section>
 
       <FranjaCTA
+        mensaje={mensajes.cierreStaff}
         tono="claro"
         bajada="Vení a conocerlos: escribinos y coordinamos una visita a la escuela."
       />

@@ -17,6 +17,7 @@ import CarruselResenias from "@/components/people/CarruselResenias";
 import { reseñasVisibles, hayReseñas } from "@/content/reviews";
 import { aniosTrayectoria, site } from "@/content/site";
 import estilos from "./page.module.css";
+import { mensajes } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "Escuela de Fotografía en Castelar | Foto Evolución",
@@ -228,6 +229,7 @@ export default function Home() {
       )}
 
       <FranjaCTA
+        mensaje={mensajes.cierrePortada}
         tono="claro"
         bajada="Contanos qué te interesa y te ayudamos a elegir por dónde empezar."
       />

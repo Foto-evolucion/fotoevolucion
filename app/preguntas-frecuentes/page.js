@@ -5,6 +5,7 @@ import FranjaCTA from "@/components/sections/FranjaCTA";
 import { faq, migas } from "@/lib/structured-data";
 import { site } from "@/content/site";
 import estilos from "./preguntas.module.css";
+import { mensajes } from "@/lib/whatsapp";
 
 /**
  * Preguntas frecuentes.
@@ -36,17 +37,18 @@ export default function PaginaPreguntas() {
         ])}
       />
 
-      <section className={`contenedor ${estilos.hero}`}>
-        <p className={estilos.eyebrow}>Antes de empezar</p>
-        <h1 className={estilos.titulo}>Preguntas frecuentes</h1>
-        <p className={estilos.bajada}>
-          Las dudas que más nos llegan de quienes están por empezar a estudiar
-          fotografía. Si la tuya no está acá, escribinos y te la respondemos.
-        </p>
-      </section>
-
+      {/* El encabezado va DENTRO de la franja oscura, igual que en
+          /cursos: antes vivía afuera sobre fondo claro y las dos
+          secciones de preguntas se veían distintas. Además dejaba la
+          franja arrancando con 128px vacíos. */}
       <section className={estilos.franjaOscura} data-tono="oscuro">
-        <PreguntasFrecuentes titulo="" bajada="" sinEncabezado sinRelleno />
+        <PreguntasFrecuentes
+          bajada="Las dudas que más nos llegan de quienes están por empezar a estudiar fotografía. Si la tuya no está acá, escribinos y te la respondemos."
+          nivelTitulo="h1"
+          tamanoTitulo="grande"
+          grupo="faq-completa"
+          sinRelleno
+        />
       </section>
 
       <section className={`contenedor ${estilos.cierre}`}>
@@ -64,6 +66,7 @@ export default function PaginaPreguntas() {
       </section>
 
       <FranjaCTA
+        mensaje={mensajes.cierreFaq}
         titulo="¿Empezamos?"
         tono="claro"
         bajada="Si tu duda no estaba en la lista, escribinos y te la respondemos."

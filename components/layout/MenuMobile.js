@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { navegacion, esRutaActiva } from "@/content/navigation";
-import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
+import { linkWhatsApp, mensajes, mensajeDesde } from "@/lib/whatsapp";
 import { IconoMenu, IconoCerrar, IconoWhatsApp } from "@/components/ui/Iconos";
 import estilos from "./MenuMobile.module.css";
 
@@ -140,7 +140,7 @@ export default function MenuMobile({ ruta, abierto, setAbierto }) {
 
         <a
           className={estilos.cta}
-          href={linkWhatsApp(mensajes.general)}
+          href={linkWhatsApp(mensajeDesde(ruta))}
           target="_blank"
           rel="noopener noreferrer"
         >

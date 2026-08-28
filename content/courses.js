@@ -20,7 +20,7 @@ export const cursos = [
     eyebrow: "Nivel inicial",
     duracion: "9 meses",
     duracionNota: "Programa completo",
-    modalidad: "Presencial en Castelar",
+    modalidad: "Presencial",
     cursada: "Una vez por semana, 3 horas",
     requisito: null,
     imagen: "cursoInicial",
@@ -44,10 +44,10 @@ export const cursos = [
   {
     slug: "profesional",
     nombre: "Curso Profesional",
-    subtitulo: "Especialización y flujo de trabajo profesional",
+    subtitulo: "Dominio y Producción",
     eyebrow: "Nivel profesional",
     duracion: "10 meses",
-    modalidad: "Presencial en Castelar",
+    modalidad: "Presencial",
     cursada: "Una vez por semana, 3 horas",
     /* Se muestra como aviso destacado antes del temario. */
     requisito: "Curso Inicial completo",
