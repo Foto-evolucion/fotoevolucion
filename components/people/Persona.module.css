@@ -146,7 +146,16 @@
   gap: var(--e-2);
 }
 
+/* Los nombres y los roles ocupan una o dos líneas según el largo, y eso
+   corría el usuario y la bio a alturas distintas en cada tarjeta: la
+   grilla se veía desprolija aunque las tarjetas midieran lo mismo.
+
+   Reservando el alto de dos líneas en los dos, todo lo que va abajo
+   arranca a la misma altura en las seis. `lh` es exactamente el alto de
+   una línea de ese elemento, así que no hay que calcular nada a mano ni
+   volver acá si cambia el tamaño de la tipografía. */
 .nombre {
+  min-height: 2lh;
   font-weight: var(--peso-bold);
   font-size: var(--t-h3);
   letter-spacing: var(--track-titulo);
@@ -155,6 +164,7 @@
 }
 
 .especialidad {
+  min-height: 2lh;
   font-size: var(--t-menor);
   font-weight: var(--peso-bold);
   letter-spacing: var(--track-etiqueta);
@@ -188,6 +198,13 @@
   gap: var(--e-3);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* La del director es de doble ancho: ahí nada se parte en dos líneas y
+   el alto reservado sobraría. */
+.destacada .nombre,
+.destacada .especialidad {
+  min-height: 0;
 }
 
 /* La ficha del director ocupa más lugar en desktop. */
