@@ -36,7 +36,7 @@ export default function PaginaCarrera() {
       <DatosEstructurados datos={carreraCompleta()} />
 
       <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ nombre: "Carrera", href: "/carrera" }]} />
+        <Migas items={[{ href: "/carrera" }]} />
 
         <div className={estilos.heroTexto}>
           <p className={estilos.meta}>

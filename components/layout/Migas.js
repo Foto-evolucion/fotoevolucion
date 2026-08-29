@@ -1,6 +1,7 @@
 import Link from "next/link";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { migas as migasJsonLd } from "@/lib/structured-data";
+import { etiquetaDeRuta } from "@/content/navigation";
 import estilos from "./Migas.module.css";
 
 /**
@@ -20,13 +21,21 @@ import estilos from "./Migas.module.css";
  * donde ya estás no lleva a ningún lado.
  *
  * No se usa en la portada: ahí no hay rastro que mostrar.
+ *
+ * Cada tramo se pasa como { href } y el nombre sale de la navegación,
+ * para que el menú y la miga digan lo mismo. Solo hace falta escribir el
+ * nombre a mano cuando la ruta no está en ningún menú, como las páginas
+ * de cada curso.
  */
 export default function Migas({ items }) {
   if (!items?.length) return null;
 
   /* "Inicio" va siempre primero. Google lo pide para armar la jerarquía
      completa, y en pantalla da la salida más útil de cualquier página. */
-  const ruta = [{ nombre: "Inicio", href: "/" }, ...items];
+  const ruta = [{ href: "/" }, ...items].map((item) => ({
+    href: item.href,
+    nombre: item.nombre ?? etiquetaDeRuta(item.href) ?? item.href,
+  }));
   const ultimo = ruta.length - 1;
 
   return (

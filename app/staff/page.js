@@ -23,7 +23,7 @@ export default function PaginaStaff() {
       <DatosEstructurados datos={equipoDocente()} />
 
       <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ nombre: "Equipo", href: "/staff" }]} />
+        <Migas items={[{ href: "/staff" }]} />
 
         <TituloSeccion
           eyebrow="Equipo"

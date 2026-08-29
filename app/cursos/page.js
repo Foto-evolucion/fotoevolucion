@@ -30,7 +30,7 @@ export default function PaginaCursos() {
       <DatosEstructurados datos={listaCursos()} />
 
       <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ nombre: "Cursos", href: "/cursos" }]} />
+        <Migas items={[{ href: "/cursos" }]} />
 
         <TituloSeccion
           eyebrow="Formación"

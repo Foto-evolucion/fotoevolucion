@@ -34,7 +34,7 @@ export default function PaginaPreguntas() {
       <DatosEstructurados
         datos={migas([
           { nombre: "Inicio", href: "/" },
-          { nombre: "Preguntas frecuentes", href: "/preguntas-frecuentes" },
+          { href: "/preguntas-frecuentes" },
         ])}
       />
 
@@ -53,7 +53,7 @@ export default function PaginaPreguntas() {
       </section>
 
       <section className={`contenedor ${estilos.cierre}`}>
-        <Migas items={[{ nombre: "Preguntas frecuentes", href: "/preguntas-frecuentes" }]} />
+        <Migas items={[{ href: "/preguntas-frecuentes" }]} />
 
         <h2 className={estilos.cierreTitulo}>¿Te quedó alguna duda?</h2>
         <p className={estilos.cierreTexto}>

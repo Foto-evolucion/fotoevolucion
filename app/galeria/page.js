@@ -18,7 +18,7 @@ export default function PaginaGaleria() {
   return (
     <>
       <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ nombre: "Galería", href: "/galeria" }]} />
+        <Migas items={[{ href: "/galeria" }]} />
 
         <TituloSeccion
           eyebrow="Galería"

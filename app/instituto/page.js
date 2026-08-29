@@ -23,7 +23,7 @@ export default function PaginaInstituto() {
   return (
     <>
       <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ nombre: "Instituto", href: "/instituto" }]} />
+        <Migas items={[{ href: "/instituto" }]} />
 
         <h1 className={estilos.titulo}>
           Una escuela con historia, experiencia y una mirada propia

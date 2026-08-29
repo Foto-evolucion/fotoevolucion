@@ -21,7 +21,7 @@ export default function PaginaContacto() {
   return (
     <>
       <section className={`contenedor ${estilos.seccion}`}>
-        <Migas items={[{ nombre: "Contacto", href: "/contacto" }]} />
+        <Migas items={[{ href: "/contacto" }]} />
 
         <div className={estilos.grilla}>
           <div className={estilos.info}>

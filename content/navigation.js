@@ -65,3 +65,18 @@ export function esRutaActiva(href, rutaActual) {
   if (href === "/") return rutaActual === "/";
   return rutaActual === href || rutaActual.startsWith(`${href}/`);
 }
+
+/**
+ * El nombre con el que el sitio llama a una ruta.
+ *
+ * Lo usan las migas de pan para no repetir los nombres a mano: si el
+ * menú dice "Staff" y la miga dice "Equipo", la persona siente que son
+ * dos lugares distintos. Ya pasó una vez.
+ *
+ * Devuelve null si la ruta no está en ningún menú —las páginas de cada
+ * curso, por ejemplo—, y ahí quien la use pasa el nombre a mano.
+ */
+export function etiquetaDeRuta(href) {
+  const todas = [...navegacion, ...secundarios, ...legales];
+  return todas.find((item) => item.href === href)?.etiqueta ?? null;
+}

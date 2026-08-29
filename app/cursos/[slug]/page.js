@@ -94,7 +94,7 @@ export default async function PaginaCurso({ params }) {
         <div className={estilos.heroTexto}>
           <Migas
             items={[
-              { nombre: "Cursos", href: "/cursos" },
+              { href: "/cursos" },
               { nombre: curso.nombre, href: `/cursos/${curso.slug}` },
             ]}
           />

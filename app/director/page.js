@@ -21,7 +21,7 @@ export default function PaginaDirector() {
   return (
     <>
       <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ nombre: "Equipo", href: "/staff" }, { nombre: "Omar Perera", href: "/director" }]} />
+        <Migas items={[{ href: "/staff" }, { href: "/director" }]} />
 
         <div className={estilos.heroTexto}>
           <p className={estilos.rol}>{director.rol}</p>

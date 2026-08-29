@@ -20,7 +20,7 @@ export default function PaginaWorkshops() {
   return (
     <>
       <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ nombre: "Workshops", href: "/workshops" }]} />
+        <Migas items={[{ href: "/workshops" }]} />
 
         <TituloSeccion
           eyebrow="Complementarios"
