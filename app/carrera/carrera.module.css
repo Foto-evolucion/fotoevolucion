@@ -3,7 +3,7 @@
   gap: var(--e-7);
   grid-template-columns: 1fr;
   align-items: center;
-  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--seccion);
+  padding-block: var(--tope-pagina-amplio) var(--seccion);
 }
 
 .heroTexto {

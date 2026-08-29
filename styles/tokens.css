@@ -85,6 +85,27 @@
   --margen: clamp(1.25rem, 4vw, 2.5rem);
   --alto-nav: 4.5rem;
 
+  /* Aire desde el borde de la página hasta el primer contenido.
+
+     La navbar flota a 16px del borde y mide unos 64, así que ocupa 80.
+
+     Hay dos valores porque hay dos tipos de encabezado:
+
+     `--tope-pagina` es el de la mayoría, donde arriba solo hay texto.
+     Ahí el aire de más se lee como vacío y obliga a scrollear para
+     saber de qué trata la página.
+
+     `--tope-pagina-amplio` es para los encabezados que tienen una foto
+     al lado del título —las páginas de curso, la carrera y la del
+     director—. Ahí la imagen ocupa esa franja desde el borde, así que
+     el espacio se justifica y achicarlo apretaría la foto contra la
+     navbar.
+
+     La portada no usa ninguno: su hero ocupa la pantalla entera y
+     centra el contenido. */
+  --tope-pagina: calc(var(--alto-nav) + var(--e-6));
+  --tope-pagina-amplio: calc(var(--alto-nav) + var(--e-8));
+
   /* ---------- FORMA ------------------------------------------
      La curvatura es parte de la identidad: el isotipo es un
      cuadrado redondeado de radio generoso (medido sobre el

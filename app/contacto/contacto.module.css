@@ -1,5 +1,5 @@
 .seccion {
-  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--seccion);
+  padding-block: var(--tope-pagina) var(--seccion);
 }
 
 .grilla {

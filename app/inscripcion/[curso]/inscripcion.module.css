@@ -1,5 +1,5 @@
 .pagina {
-  padding-block: calc(var(--alto-nav) + var(--seccion)) var(--seccion-amplia);
+  padding-block: var(--tope-pagina) var(--seccion-amplia);
   max-width: 52rem;
 }
 
