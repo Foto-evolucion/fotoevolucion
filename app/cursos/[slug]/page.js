@@ -21,9 +21,10 @@ import { beneficios } from "@/content/beneficios";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import { site } from "@/content/site";
 import DatosEstructurados from "@/components/DatosEstructurados";
-import { curso as cursoJsonLd, migas } from "@/lib/structured-data";
+import { curso as cursoJsonLd } from "@/lib/structured-data";
 import { contarTemas } from "@/content/temarios";
 import estilos from "./curso.module.css";
+import Migas from "@/components/layout/Migas";
 
 /** Genera las páginas de curso en el build: se sirven como estáticas. */
 export function generateStaticParams() {
@@ -87,22 +88,16 @@ export default async function PaginaCurso({ params }) {
   return (
     <>
       <DatosEstructurados datos={cursoJsonLd(curso)} />
-      <DatosEstructurados
-        datos={migas([
-          { nombre: "Inicio", href: "/" },
-          { nombre: "Cursos", href: "/cursos" },
-          { nombre: curso.nombre, href: `/cursos/${curso.slug}` },
-        ])}
-      />
 
       {/* ---------- Hero ---------- */}
       <section className={`contenedor ${estilos.hero}`}>
         <div className={estilos.heroTexto}>
-          <nav aria-label="Migas de pan" className={estilos.migas}>
-            <Link href="/cursos">Cursos</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{curso.nombre}</span>
-          </nav>
+          <Migas
+            items={[
+              { nombre: "Cursos", href: "/cursos" },
+              { nombre: curso.nombre, href: `/cursos/${curso.slug}` },
+            ]}
+          />
 
           {/* Acá iba una línea con duración, cursada y modalidad. Se
               quitó: son los mismos tres datos que la ficha de abajo

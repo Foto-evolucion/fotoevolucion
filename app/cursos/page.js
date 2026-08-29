@@ -12,6 +12,7 @@ import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { listaCursos } from "@/lib/structured-data";
 import estilos from "./cursos.module.css";
+import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "Cursos de Fotografía en Castelar",
@@ -29,6 +30,8 @@ export default function PaginaCursos() {
       <DatosEstructurados datos={listaCursos()} />
 
       <section className={`contenedor ${estilos.hero}`}>
+        <Migas items={[{ nombre: "Cursos", href: "/cursos" }]} />
+
         <TituloSeccion
           eyebrow="Formación"
           titulo="Nuestros cursos"

@@ -1,0 +1,55 @@
+/* Toma el mismo tratamiento que tenía el rastro de la página de curso,
+   para que no se note el cambio: etiqueta chica en mayúsculas, del color
+   del texto secundario, que se invierte solo en las franjas oscuras. */
+.migas {
+  /* Varios encabezados son grillas de dos columnas —texto y foto—. Sin
+     esto el rastro se metería como una celda más y correría todo. Ocupa
+     el ancho completo y las columnas siguen abajo, como estaban.
+     En los encabezados que no son grilla, la regla no hace nada. */
+  grid-column: 1 / -1;
+  /* Separación del título, como la de un eyebrow. Donde el contenedor
+     ya tiene `gap` se suma a él, y ahí conviene que sea chica. */
+  margin-bottom: var(--e-4);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+  margin: 0;
+}
+
+.migas li {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+/* La página actual, sin enlace: se distingue por el color, no por el
+   subrayado, que la haría parecer clickeable. */
+.migas [aria-current="page"] {
+  color: var(--texto);
+}
+
+.separador {
+  color: var(--texto-suave);
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .migas a:hover {
+    color: var(--celeste);
+  }
+}
+
+.migas a:focus-visible {
+  outline: 2px solid var(--celeste);
+  outline-offset: 3px;
+  border-radius: var(--radio-chico);
+}

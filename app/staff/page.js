@@ -8,6 +8,7 @@ import estilos from "./staff.module.css";
 import { mensajes } from "@/lib/whatsapp";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { equipoDocente } from "@/lib/structured-data";
+import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "Equipo docente",
@@ -22,6 +23,8 @@ export default function PaginaStaff() {
       <DatosEstructurados datos={equipoDocente()} />
 
       <section className={`contenedor ${estilos.hero}`}>
+        <Migas items={[{ nombre: "Equipo", href: "/staff" }]} />
+
         <TituloSeccion
           eyebrow="Equipo"
           titulo="Las personas detrás de cada clase"

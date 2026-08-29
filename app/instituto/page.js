@@ -8,6 +8,7 @@ import { beneficios, metodologia } from "@/content/beneficios";
 import { aniosTrayectoria } from "@/content/site";
 import estilos from "./instituto.module.css";
 import { mensajes } from "@/lib/whatsapp";
+import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "El Instituto",
@@ -22,6 +23,8 @@ export default function PaginaInstituto() {
   return (
     <>
       <section className={`contenedor ${estilos.hero}`}>
+        <Migas items={[{ nombre: "Instituto", href: "/instituto" }]} />
+
         <h1 className={estilos.titulo}>
           Una escuela con historia, experiencia y una mirada propia
         </h1>

@@ -5,6 +5,7 @@ import FranjaCTA from "@/components/sections/FranjaCTA";
 import { galeria } from "@/content/imagenes";
 import estilos from "./galeria.module.css";
 import { mensajes } from "@/lib/whatsapp";
+import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "Galería de trabajos",
@@ -17,6 +18,8 @@ export default function PaginaGaleria() {
   return (
     <>
       <section className={`contenedor ${estilos.hero}`}>
+        <Migas items={[{ nombre: "Galería", href: "/galeria" }]} />
+
         <TituloSeccion
           eyebrow="Galería"
           titulo="Una mirada que evoluciona"

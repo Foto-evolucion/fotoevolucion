@@ -7,6 +7,7 @@ import { director } from "@/content/personas";
 import { aniosTrayectoria } from "@/content/site";
 import estilos from "./director.module.css";
 import { mensajes } from "@/lib/whatsapp";
+import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: `${director.nombre}, director`,
@@ -20,6 +21,8 @@ export default function PaginaDirector() {
   return (
     <>
       <section className={`contenedor ${estilos.hero}`}>
+        <Migas items={[{ nombre: "Equipo", href: "/staff" }, { nombre: "Omar Perera", href: "/director" }]} />
+
         <div className={estilos.heroTexto}>
           <p className={estilos.rol}>{director.rol}</p>
           <h1 className={estilos.titulo}>{director.nombre}</h1>

@@ -17,6 +17,7 @@ import { carreraCompleta } from "@/lib/structured-data";
 import estilos from "./carrera.module.css";
 import Beneficios from "@/components/sections/Beneficios";
 import { beneficios } from "@/content/beneficios";
+import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "Carrera de Fotografía en Castelar",
@@ -35,6 +36,8 @@ export default function PaginaCarrera() {
       <DatosEstructurados datos={carreraCompleta()} />
 
       <section className={`contenedor ${estilos.hero}`}>
+        <Migas items={[{ nombre: "Carrera", href: "/carrera" }]} />
+
         <div className={estilos.heroTexto}>
           <p className={estilos.meta}>
             {carrera.eyebrow} · {carrera.duracion}

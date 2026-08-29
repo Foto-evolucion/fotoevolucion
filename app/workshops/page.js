@@ -7,6 +7,7 @@ import FranjaCTA from "@/components/sections/FranjaCTA";
 import { workshops, hayWorkshops } from "@/content/workshops";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import estilos from "./workshops.module.css";
+import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "Workshops y seminarios",
@@ -19,6 +20,8 @@ export default function PaginaWorkshops() {
   return (
     <>
       <section className={`contenedor ${estilos.hero}`}>
+        <Migas items={[{ nombre: "Workshops", href: "/workshops" }]} />
+
         <TituloSeccion
           eyebrow="Complementarios"
           titulo="Workshops y seminarios"

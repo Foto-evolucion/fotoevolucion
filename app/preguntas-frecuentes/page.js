@@ -6,6 +6,7 @@ import { faq, migas } from "@/lib/structured-data";
 import { site } from "@/content/site";
 import estilos from "./preguntas.module.css";
 import { mensajes } from "@/lib/whatsapp";
+import Migas from "@/components/layout/Migas";
 
 /**
  * Preguntas frecuentes.
@@ -52,6 +53,8 @@ export default function PaginaPreguntas() {
       </section>
 
       <section className={`contenedor ${estilos.cierre}`}>
+        <Migas items={[{ nombre: "Preguntas frecuentes", href: "/preguntas-frecuentes" }]} />
+
         <h2 className={estilos.cierreTitulo}>¿Te quedó alguna duda?</h2>
         <p className={estilos.cierreTexto}>
           Escribinos por WhatsApp y te respondemos. También podés ver el

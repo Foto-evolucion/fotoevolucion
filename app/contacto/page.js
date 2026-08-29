@@ -5,6 +5,7 @@ import { IconoWhatsApp, IconoMail, IconoUbicacion } from "@/components/ui/Iconos
 import { site } from "@/content/site";
 import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
 import estilos from "./contacto.module.css";
+import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "Contacto",
@@ -20,6 +21,8 @@ export default function PaginaContacto() {
   return (
     <>
       <section className={`contenedor ${estilos.seccion}`}>
+        <Migas items={[{ nombre: "Contacto", href: "/contacto" }]} />
+
         <div className={estilos.grilla}>
           <div className={estilos.info}>
             <TituloSeccion
