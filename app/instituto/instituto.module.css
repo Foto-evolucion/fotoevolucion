@@ -2,7 +2,18 @@
   display: flex;
   flex-direction: column;
   gap: var(--e-7);
-  padding-block: var(--tope-pagina) var(--e-8);
+  /* Sin relleno abajo: la sección siguiente ya abre con el suyo, y los
+     dos sumados dejaban un hueco enorme entre el título de la página y
+     el primer contenido. Ahora el aire lo define un solo lado. */
+  padding-block: var(--tope-pagina) 0;
+}
+
+/* Lo que sigue al encabezado abre más apretado que el resto de las
+   secciones: recién pasamos el título de la página, no hace falta el
+   aire completo que separa dos bloques de contenido distintos.
+   Sin esto el hueco variaba entre 48 y 128px según la página. */
+.hero + * {
+  padding-top: var(--e-8);
 }
 
 .titulo {
