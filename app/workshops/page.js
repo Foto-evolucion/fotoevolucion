@@ -8,6 +8,8 @@ import { workshops, hayWorkshops } from "@/content/workshops";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import estilos from "./workshops.module.css";
 import Migas from "@/components/layout/Migas";
+import DatosEstructurados from "@/components/DatosEstructurados";
+import { listaWorkshops } from "@/lib/structured-data";
 
 export const metadata = {
   title: "Workshops y seminarios",
@@ -19,6 +21,8 @@ export const metadata = {
 export default function PaginaWorkshops() {
   return (
     <>
+      <DatosEstructurados datos={listaWorkshops()} />
+
       <section className={`contenedor ${estilos.hero}`}>
         <Migas items={[{ href: "/workshops" }]} />
 
@@ -36,7 +40,10 @@ export default function PaginaWorkshops() {
           <ul className={estilos.lista}>
             {workshops.map((taller, indice) => (
               <Reveal as="li" key={taller.slug} demora={indice * 80}>
-                <article className={estilos.taller}>
+                {/* El id le da dirección propia a cada taller —/workshops#…—
+                      aunque no tenga página propia. Es la URL que
+                      declaran sus datos estructurados. */}
+                  <article className={estilos.taller} id={taller.slug}>
                   {taller.imagen && (
                     <Figura
                       clave={taller.imagen}

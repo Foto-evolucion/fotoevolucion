@@ -8,6 +8,8 @@ import { aniosTrayectoria } from "@/content/site";
 import estilos from "./director.module.css";
 import { mensajes } from "@/lib/whatsapp";
 import Migas from "@/components/layout/Migas";
+import DatosEstructurados from "@/components/DatosEstructurados";
+import { fichaDirector } from "@/lib/structured-data";
 
 export const metadata = {
   title: `${director.nombre}, director`,
@@ -20,6 +22,8 @@ export default function PaginaDirector() {
 
   return (
     <>
+      <DatosEstructurados datos={fichaDirector()} />
+
       <section className={`contenedor ${estilos.hero}`}>
         <Migas items={[{ href: "/staff" }, { href: "/director" }]} />
 
