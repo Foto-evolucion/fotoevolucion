@@ -36,9 +36,19 @@ export async function generateMetadata({ params }) {
   if (!curso) return {};
 
   const duracion = valorPublicable(curso.duracion);
-  const descripcion = `${curso.resumen} ${
-    duracion ? `Duración: ${duracion}.` : ""
-  } Presencial en Castelar, zona oeste del Gran Buenos Aires.`.trim();
+
+  /* Google recorta la descripción cerca de los 155 caracteres. Antes se
+     concatenaba el resumen entero y quedaban 224: la frase que importa
+     —dónde y cuánto dura— se cortaba justo. Ahora va la primera oración
+     del resumen y después los datos. */
+  const primeraOracion = curso.resumen.split(". ")[0] + ".";
+  const descripcion = [
+    primeraOracion,
+    duracion ? `Duración: ${duracion}.` : "",
+    "Presencial en Castelar, zona oeste del Gran Buenos Aires.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return {
     title: `${curso.nombre} en Castelar`,

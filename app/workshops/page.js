@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Figura from "@/components/ui/Figura";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import Reveal from "@/components/ui/Reveal";
@@ -93,8 +94,16 @@ export default function PaginaWorkshops() {
         </p>
         <p>
           No hace falta tener formación previa ni equipo propio, y se dictan en
-          la misma sede de Castelar donde funcionan los cursos regulares.
-          Escribinos por WhatsApp para consultar las próximas fechas.
+          la misma sede de Castelar donde funcionan{" "}
+          <Link className={estilos.enlace} href="/cursos">
+            los cursos regulares
+          </Link>
+          . Si buscás una formación más larga, la{" "}
+          <Link className={estilos.enlace} href="/carrera">
+            Carrera de Fotografía
+          </Link>{" "}
+          son dos años. Escribinos por WhatsApp para consultar las próximas
+          fechas.
         </p>
         </div>
       </section>

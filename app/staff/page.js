@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Persona from "@/components/people/Persona";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import Reveal from "@/components/ui/Reveal";
@@ -5,6 +6,8 @@ import FranjaCTA from "@/components/sections/FranjaCTA";
 import { grupos, staffPorGrupo } from "@/content/personas";
 import estilos from "./staff.module.css";
 import { mensajes } from "@/lib/whatsapp";
+import DatosEstructurados from "@/components/DatosEstructurados";
+import { equipoDocente } from "@/lib/structured-data";
 
 export const metadata = {
   title: "Equipo docente",
@@ -16,6 +19,8 @@ export const metadata = {
 export default function PaginaStaff() {
   return (
     <>
+      <DatosEstructurados datos={equipoDocente()} />
+
       <section className={`contenedor ${estilos.hero}`}>
         <TituloSeccion
           eyebrow="Equipo"
@@ -70,7 +75,15 @@ export default function PaginaStaff() {
         <p>
           Los grupos son reducidos justamente para que esto sea posible. Cada
           alumno recibe devoluciones sobre sus propios trabajos, clase a clase,
-          y no una corrección general para todos.
+          y no una corrección general para todos. El resultado se puede ver en{" "}
+          <Link className={estilos.enlace} href="/galeria">
+            la galería de trabajos de alumnos
+          </Link>
+          , y el detalle de cada nivel en{" "}
+          <Link className={estilos.enlace} href="/cursos">
+            nuestros cursos
+          </Link>
+          .
         </p>
         </div>
       </section>

@@ -48,6 +48,25 @@ export const director = {
  * `bio` es opcional y hoy no la tiene nadie: si la escuela quiere sumar una
  * reseña breve de cada docente, se agrega el campo y aparece sola.
  */
+/**
+ * PENDIENTE_CLIENTE — la bio de cada docente.
+ *
+ * La ficha ya está preparada: con solo agregar `bio: "..."` a una
+ * persona, el texto aparece bajo su usuario de Instagram. No hay que
+ * tocar ningún componente.
+ *
+ * Formato esperado: dos o tres oraciones, de 200 a 350 caracteres. Qué
+ * fotografía, desde cuándo, y qué da en la escuela. Ejemplo de la
+ * forma, no del contenido:
+ *
+ *   bio: "Fotógrafa de eventos sociales desde hace doce años. Trabajó
+ *         en casamientos y producciones para marcas. En la escuela da
+ *         las clases de retrato y de iluminación con flash."
+ *
+ * Importa para buscadores: /staff tiene hoy 151 palabras y no puede
+ * competir por "profesores de fotografía en zona oeste". Con seis bios
+ * pasa a ser una página con contenido propio.
+ */
 export const staff = [
   /* El orden y la especialidad de cada uno los definió la escuela: van
      numerados en el nombre de archivo de su foto. */

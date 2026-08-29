@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Galeria from "@/components/media/Galeria";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import FranjaCTA from "@/components/sections/FranjaCTA";
@@ -50,7 +51,21 @@ export default function PaginaGaleria() {
             No son trabajos de alumnos avanzados seleccionados para la vidriera:
             son los ejercicios que hace cualquiera que cursa. Es la forma más
             honesta de mostrar qué se aprende acá, en Castelar y para toda la
-            zona oeste del Gran Buenos Aires.
+            zona oeste del Gran Buenos Aires: llegan alumnos de Morón,
+            Ituzaingó, Haedo y Ramos Mejía. Podés ver el programa completo en
+            el{" "}
+            <Link className={estilos.enlace} href="/cursos/inicial">
+              Curso Inicial
+            </Link>{" "}
+            y el{" "}
+            <Link className={estilos.enlace} href="/cursos/profesional">
+              Curso Profesional
+            </Link>
+            , o conocer a{" "}
+            <Link className={estilos.enlace} href="/staff">
+              los docentes que las corrigen
+            </Link>
+            .
           </p>
         </div>
       </section>

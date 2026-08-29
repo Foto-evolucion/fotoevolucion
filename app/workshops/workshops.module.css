@@ -138,3 +138,18 @@
 .franjaOscura {
   padding-block: var(--seccion);
 }
+
+/* Enlace dentro de un párrafo. Subrayado y no solo de otro color: sobre
+   fondo oscuro el celeste solo no alcanza para leerse como enlace. */
+.enlace {
+  color: var(--celeste);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--vel-rapida) var(--curva);
+}
+
+@media (hover: hover) {
+  .enlace:hover {
+    color: var(--texto);
+  }
+}
