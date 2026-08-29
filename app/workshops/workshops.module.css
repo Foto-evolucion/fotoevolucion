@@ -127,11 +127,14 @@
   flex-direction: column;
   gap: var(--e-4);
   max-width: var(--ancho-texto);
-  margin-top: var(--seccion);
-  /* El padding de abajo separa este bloque de la franja oscura del CTA,
-     que arranca justo después: sin él el texto quedaba pegado al borde. */
-  padding-block: var(--e-7) var(--seccion);
-  border-top: 1px solid var(--linea);
+  /* Sin margen, sin relleno propio y sin línea: vive dentro de una franja
+     oscura que ya aporta su espacio, y el cambio de fondo alcanza para
+     separarlo de lo anterior.
+
+     La línea y el margen venían de cuando este bloque colgaba del
+     contenido de arriba sobre el mismo fondo. Al mudarlo a su propia
+     franja quedaron sumando 192px de aire y una raya suelta en el medio.
+     En /galeria ya se había resuelto así. */
 }
 
 .contexto p {

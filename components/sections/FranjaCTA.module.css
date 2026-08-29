@@ -1,5 +1,8 @@
 .franja {
-  padding-block: var(--seccion-amplia);
+  /* Arriba, el mismo aire que separa cualquier par de secciones: con más
+     quedaba el hueco más grande de todo el sitio. Abajo sí un poco más,
+     porque después viene el pie y conviene que el cierre respire. */
+  padding-block: var(--seccion) var(--seccion-amplia);
 }
 
 /*
