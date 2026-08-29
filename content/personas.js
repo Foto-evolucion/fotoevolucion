@@ -51,6 +51,9 @@ export const director = {
 /**
  * PENDIENTE_CLIENTE — la bio de cada docente.
  *
+ * ⚠️ AHORA TIENEN LOREM IPSUM, solo para ver el diseño. Hay que sacarlo
+ * antes de publicar, o reemplazarlo por las bios reales.
+ *
  * La ficha ya está preparada: con solo agregar `bio: "..."` a una
  * persona, el texto aparece bajo su usuario de Instagram. No hay que
  * tocar ningún componente.
@@ -72,6 +75,9 @@ export const staff = [
      numerados en el nombre de archivo de su foto. */
   {
     nombre: "Omar Perera",
+    /* TEMPORAL: relleno para ver el diseño. Sacar antes de publicar. */
+    bio:
+      "Bio de prueba. Este texto es un relleno temporal para ver cómo queda el diseño. Acá va la descripción real de cada docente cuando la escuela nos la pase: qué fotografía, desde cuándo y qué da en la escuela.",
     instagram: "https://www.instagram.com/omarpereraph",
     especialidad: "Director y fotógrafo profesional",
     imagen: "staffOmarPerera",
@@ -81,6 +87,9 @@ export const staff = [
   },
   {
     nombre: "Pablo Brusco",
+    /* TEMPORAL: relleno para ver el diseño. Sacar antes de publicar. */
+    bio:
+      "Bio de prueba. Texto temporal para ver el diseño. Acá va la descripción real del docente cuando la escuela nos la pase.",
     instagram: "https://www.instagram.com/pablobruscofotografia",
     especialidad: "Profesor",
     imagen: "staffPabloBrusco",
@@ -88,6 +97,9 @@ export const staff = [
   },
   {
     nombre: "Manuel Perera",
+    /* TEMPORAL: relleno para ver el diseño. Sacar antes de publicar. */
+    bio:
+      "Bio de prueba. Este texto es un relleno temporal para ver cómo queda el diseño. Acá va la descripción real de cada docente: qué tipo de fotografía hace y qué da en la escuela.",
     instagram: "https://www.instagram.com/staker.ph",
     especialidad: "Fotógrafo profesional y administrador general",
     imagen: "staffManuelPerera",
@@ -95,6 +107,9 @@ export const staff = [
   },
   {
     nombre: "Soledad Pucciarelli",
+    /* TEMPORAL: relleno para ver el diseño. Sacar antes de publicar. */
+    bio:
+      "Bio de prueba. Texto temporal para ver el diseño, a reemplazar por la descripción real del docente.",
     instagram: "https://www.instagram.com/sole.pucciarelli",
     especialidad: "Fotógrafa de eventos sociales",
     imagen: "staffSoledadPucciarelli",
@@ -102,6 +117,9 @@ export const staff = [
   },
   {
     nombre: "César Llull",
+    /* TEMPORAL: relleno para ver el diseño. Sacar antes de publicar. */
+    bio:
+      "Bio de prueba. Este texto es un relleno temporal para ver cómo queda el diseño. Acá va la descripción real de cada docente cuando la escuela nos la pase.",
     instagram: "https://www.instagram.com/cesarllull",
     especialidad: "Especialista en iluminación",
     imagen: "staffCesarLlull",
@@ -109,6 +127,9 @@ export const staff = [
   },
   {
     nombre: "Paula Olivieri",
+    /* TEMPORAL: relleno para ver el diseño. Sacar antes de publicar. */
+    bio:
+      "Bio de prueba. Texto temporal para ver el diseño. Acá va la descripción real de la docente cuando la escuela nos la pase.",
     /* PENDIENTE_CLIENTE: falta su Instagram. Sin el dato, su ficha
        simplemente no muestra el enlace. */
     especialidad: "Experta en edición",
