@@ -29,9 +29,15 @@ aviso en `content/personas.js`.
 **El cliente ya lo tiene comprado**; falta apuntarlo al sitio, y eso se
 hace más adelante.
 
+Queda una cosa por confirmar: **cuál es exactamente el dominio que
+compraron.** Todo el sitio asume `fotoevolucion.com.ar` —el sitemap,
+las URLs canónicas, los datos estructurados y el remitente de los
+mails—. Si compraron otro, hay que cambiarlo antes de indexar, y son
+varios lugares.
+
 Cuando se asigne: cargar `NEXT_PUBLIC_SITIO` con el dominio real y
 poner `NEXT_PUBLIC_INDEXAR=true`, que es lo que habilita la entrada a
-Google. Hoy todo apunta a `fotoevolucion.com.ar` como supuesto.
+Google.
 
 ### Resend, atado al dominio
 
@@ -57,7 +63,7 @@ ofrecen WhatsApp, así que nada queda roto.
 
 | Qué | Por qué importa |
 | --- | --- |
-| **Bios de los docentes** | /staff tiene 151 palabras y para Google es una página vacía. Ver el punto 1. |
+| **Bios de los docentes** | Sin ellas /staff tiene 151 palabras y para Google es una página vacía. Hoy muestra 327, pero con los textos de prueba del punto 1. |
 | **Foto propia de Omar** | Hoy usa la del equipo. |
 | **Días y horarios del Curso Profesional** | Sin ellos su página no muestra la tabla de cursada, y el formulario pide el horario a mano en vez de ofrecer un desplegable. |
 | **Duración y modalidad de los tres workshops** | Sus fichas no muestran la línea de duración y el botón solo invita a consultar. |
@@ -93,20 +99,22 @@ de curso que hoy usan carrusel. No hace falta pedirlos.)*
 
 ### Preguntas frecuentes: qué se cierra con lo pedido
 
-Quedaban cuatro dudas habituales sin responder. Dos se destraban con
-datos que ya están en el pedido del 29/08 —las fechas de inicio y los
-días del Profesional— y las otras dos las cerró el cliente. Anotadas
-en `content/faq.js`.
-
-**Cerradas por el cliente el 29/08:**
+Eran cuatro dudas habituales sin responder. Dos se destraban con datos
+que ya están en el pedido del 29/08 —las fechas de inicio y los días
+del Profesional— y las otras dos las cerró el cliente ese mismo día:
 
 - **Los precios no se publican.**
 - **El Curso Inicial Avanzado no se publica**, es manejo interno. Ya
   está bien resuelto sin haberlo buscado: su página de inscripción
   existe pero no se indexa ni se enlaza desde ningún lado, así que solo
   llega quien recibe el link de la escuela.
-- **"Especialización" dejaron de darlo.** Fuera de alcance hasta que
-  avisen si vuelve.
+
+Anotadas en `content/faq.js`.
+
+### Especialización, fuera de alcance
+
+Dejaron de darlo. No se toca hasta que avisen si vuelve o si quieren
+armar algo nuevo con eso.
 
 ### Qué diferencia a la Carrera — sin preguntar todavía
 
@@ -151,15 +159,6 @@ El pedido redactado está al final de este documento.
 | **Duplicados en los Términos** | En "Curso inicial" y "Curso inicial avanzado" los puntos 6 y 7 son idénticos; en "Curso profesional", el 16 y el 17. Se muestran tal cual: no corregimos un texto legal por nuestra cuenta. |
 | **Encabezado de los Términos** | Los tres dicen *"completá solo cuando vayas a ¡Realizar el pago!"*, pero la web no procesa pagos. |
 | **Revisión legal** | La política de privacidad describe con exactitud lo que el sitio hace, pero hay datos sensibles de por medio. |
-
----
-
-## 6. Trabajo mío, bloqueado
-
-- **Configurar Resend** — espera el dominio.
-- **Armar el favicon** — espera la camarita plana del diseñador.
-- **Quitar las bios de prueba** — al recibir las reales, o antes si no
-  llegan.
 
 ---
 
