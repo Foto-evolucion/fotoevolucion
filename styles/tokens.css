@@ -76,8 +76,16 @@
   --e-7: 3rem;
   --e-8: 4rem;
   --e-9: 6rem;
-  --seccion: clamp(4rem, 2rem + 8vw, 8rem);
-  --seccion-amplia: clamp(5rem, 2rem + 11vw, 11rem);
+  /* Separación entre secciones. OJO: casi todas las secciones lo usan
+     arriba Y abajo, así que entre dos consecutivas el hueco es el DOBLE
+     de este valor.
+
+     Estaba en 128px por lado, o sea 256px entre secciones: demasiado,
+     y obligaba a scrollear de más en todas las páginas. A 72px el hueco
+     real queda en 144, que sigue separando con claridad sin vaciar la
+     pantalla. */
+  --seccion: clamp(2.5rem, 1.5rem + 4.5vw, 4.5rem);
+  --seccion-amplia: clamp(3.5rem, 2rem + 6vw, 6rem);
 
   /* ---------- ESTRUCTURA -------------------------------------- */
   --ancho: 1200px;
