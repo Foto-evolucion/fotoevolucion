@@ -47,9 +47,19 @@ export default function VolverArriba() {
       onClick={subir}
       aria-label="Volver al principio de la página"
       title="Volver arriba"
-      /* Con el botón oculto no debe recibir foco al tabular. */
-      tabIndex={visible ? 0 : -1}
-      aria-hidden={visible ? undefined : "true"}
+      /* `inert` en vez de tabIndex + aria-hidden.
+
+         Al tocar el botón la página sube, el botón se oculta y le
+         poníamos aria-hidden mientras todavía tenía el foco. El
+         navegador avisa por consola, y con razón: esconder de las
+         tecnologías de asistencia un elemento enfocado deja a la
+         persona sin saber dónde quedó parada.
+
+         `inert` lo saca del árbol de accesibilidad, impide el foco y
+         además suelta el que ya tenía, todo junto. El foco vuelve al
+         documento, que es lo que uno espera después de saltar al
+         principio de la página. */
+      inert={!visible}
     >
       <IconoFlecha className={estilos.flecha} />
     </button>
