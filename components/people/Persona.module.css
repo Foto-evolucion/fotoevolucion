@@ -118,28 +118,6 @@
   El gris da 4.6:1 sobre el fondo claro, que es el mínimo legible; el
   celeste queda para el hover, donde sí tiene que llamar la atención.
 */
-.instagram {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  /*
-    El relleno crece solo hacia abajo. Repartido arriba y abajo, se sumaba
-    al espacio que ya deja el bloque de datos y abría un hueco entre el rol
-    y el usuario. Puesto abajo, el área para tocar con el dedo sigue
-    llegando a los 32px sin separar visualmente las dos líneas.
-  */
-  padding: 1px 0 var(--e-2);
-  font-size: var(--t-menor);
-  color: var(--gris-legible);
-  transition: color var(--vel-rapida) var(--curva);
-}
-
-.instagram:hover {
-  color: var(--celeste-hover);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .datos {
   display: flex;
   flex-direction: column;
@@ -155,6 +133,18 @@
    una línea de ese elemento, así que no hay que calcular nada a mano ni
    volver acá si cambia el tamaño de la tipografía. */
 .nombre {
+  /* El nombre se apoya en la parte de abajo de su caja.
+
+     Reservar dos líneas es lo que mantiene alineadas las seis fichas,
+     pero en las de nombre corto la línea sobrante quedaba DEBAJO del
+     nombre, abriendo un hueco justo antes del rol. Apoyándolo abajo, ese
+     sobrante pasa a estar entre la foto y el nombre, donde ya hay
+     separación y se lee como aire y no como un agujero.
+
+     El rol, en cambio, se queda arriba: si también se apoyara abajo, el
+     hueco volvería al mismo lugar. */
+  display: flex;
+  align-items: flex-end;
   min-height: 2lh;
   line-height: 1.05;
   font-weight: var(--peso-bold);

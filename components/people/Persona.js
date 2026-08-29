@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { imagen } from "@/content/imagenes";
-import { iniciales, ctaDirector, usuarioInstagram } from "@/content/personas";
+import { iniciales, ctaDirector } from "@/content/personas";
 import { IconoInstagram, IconoFlecha } from "@/components/ui/Iconos";
 import estilos from "./Persona.module.css";
 
@@ -62,17 +62,16 @@ export default function Persona({ persona, destacada = false }) {
       className={`${estilos.persona} ${destacada ? estilos.destacada : ""}`}
     >
       {fotoEnlazada ? (
-        /* Va fuera del recorrido con teclado y oculto para lectores de
-           pantalla: el enlace con el usuario, debajo, lleva al mismo lugar
-           y anunciar dos veces el mismo destino solo entorpece. Con el
-           mouse, en cambio, tocar la foto es lo natural. */
+        /* Desde que se quitó la línea con el usuario, la foto es el único
+           acceso al perfil: por eso vuelve al recorrido del teclado y se
+           anuncia. Antes estaba oculta a propósito, porque el enlace de
+           abajo llevaba al mismo lugar y repetirlo entorpecía. */
         <a
           className={`${estilos.marco} ${estilos.marcoEnlace}`}
           href={persona.instagram}
           target="_blank"
           rel="noopener noreferrer"
-          tabIndex={-1}
-          aria-hidden="true"
+          aria-label={`Ver el Instagram de ${persona.nombre}`}
         >
           {retrato}
         </a>
@@ -84,20 +83,6 @@ export default function Persona({ persona, destacada = false }) {
         <h3 className={estilos.nombre}>{persona.nombre}</h3>
         <p className={estilos.especialidad}>{persona.especialidad}</p>
 
-        {/* Solo el usuario, sin ícono: el de Instagram ya aparece sobre la
-            foto al pasar el mouse, y repetirlo acá cargaba de más una
-            línea que solo tiene que decir de qué cuenta se trata. */}
-        {persona.instagram && (
-          <a
-            className={estilos.instagram}
-            href={persona.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Ver el Instagram de ${persona.nombre}`}
-          >
-            {usuarioInstagram(persona.instagram)}
-          </a>
-        )}
         {persona.bio && <p className={estilos.bio}>{persona.bio}</p>}
 
         {persona.enlace && (
