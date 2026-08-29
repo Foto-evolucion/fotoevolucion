@@ -32,7 +32,13 @@ export default function Figura({
 
   const clases = [
     estilos.marco,
-    radio === "grande" ? estilos.radioGrande : estilos.radioNormal,
+    /* "ninguno" para cuando la figura va pegada al borde de una tarjeta
+       que ya recorta: dos radios distintos superpuestos se ven mal. */
+    radio === "grande"
+      ? estilos.radioGrande
+      : radio === "ninguno"
+        ? ""
+        : estilos.radioNormal,
     zoom ? estilos.zoom : "",
     className,
   ]

@@ -38,7 +38,7 @@ export default function PaginaWorkshops() {
                     <Figura
                       clave={taller.imagen}
                       zoom
-                      radio="normal"
+                      radio="ninguno"
                       className={estilos.tallerFoto}
                       sizes="(max-width: 64rem) 100vw, 33vw"
                     />
