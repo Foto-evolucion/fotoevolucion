@@ -7,8 +7,16 @@ import estilos from "./Migas.module.css";
 /**
  * El rastro de navegación: dónde está parada la persona dentro del sitio.
  *
- * Dibuja el rastro visible Y emite el dato que lee Google, desde la misma
- * lista. Antes eran dos cosas separadas —el `<nav>` escrito a mano en la
+ * Por defecto **solo emite el dato que lee Google**, sin dibujar nada.
+ * Con `visible` además muestra el rastro en pantalla.
+ *
+ * Se probó mostrarlo en todas las páginas y no funcionó: la navbar
+ * flotante ya ocupa esa franja y el rastro quedaba apretado contra
+ * ella, con demasiado aire alrededor. Hoy se ve solo en las páginas de
+ * curso, que son las que están a dos niveles de profundidad y donde
+ * realmente ayuda a volver.
+ *
+ * En los dos casos el dato sale de la misma lista. Antes eran dos cosas separadas —el `<nav>` escrito a mano en la
  * página de curso y el helper `migas()` llamado aparte— y con el tiempo
  * eso se desincroniza: alguien cambia un nombre en pantalla y el marcado
  * queda diciendo otra cosa. Con una sola fuente no puede pasar.
@@ -27,7 +35,7 @@ import estilos from "./Migas.module.css";
  * nombre a mano cuando la ruta no está en ningún menú, como las páginas
  * de cada curso.
  */
-export default function Migas({ items }) {
+export default function Migas({ items, visible = false }) {
   if (!items?.length) return null;
 
   /* "Inicio" va siempre primero. Google lo pide para armar la jerarquía
@@ -38,9 +46,13 @@ export default function Migas({ items }) {
   }));
   const ultimo = ruta.length - 1;
 
+  const datos = <DatosEstructurados datos={migasJsonLd(ruta)} />;
+
+  if (!visible) return datos;
+
   return (
     <>
-      <DatosEstructurados datos={migasJsonLd(ruta)} />
+      {datos}
 
       <nav aria-label="Migas de pan" className={estilos.migas}>
         <ol>

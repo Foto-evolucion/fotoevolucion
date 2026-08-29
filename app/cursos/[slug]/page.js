@@ -93,6 +93,7 @@ export default async function PaginaCurso({ params }) {
       <section className={`contenedor ${estilos.hero}`}>
         <div className={estilos.heroTexto}>
           <Migas
+            visible
             items={[
               { href: "/cursos" },
               { nombre: curso.nombre, href: `/cursos/${curso.slug}` },
