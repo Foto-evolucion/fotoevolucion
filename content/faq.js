@@ -112,20 +112,22 @@ export const preguntas = [
 
 
 /*
- * PENDIENTE_CLIENTE — preguntas que la gente hace y que hoy no podemos
- * responder, porque el sitio no tiene esos datos:
+ * PENDIENTE_CLIENTE — dos preguntas que la gente hace y que hoy no
+ * podemos responder, porque falta el dato:
  *
- *   ¿Cuánto sale?           No hay precios cargados. Habría que definir si
- *                           se publican o si se derivan a WhatsApp.
  *   ¿Cuándo empiezan?       Falta la fecha de inicio de cada camada.
  *   ¿Qué días se cursa el
  *   Curso Profesional?      Faltan sus días y horarios.
- *   ¿Puedo entrar con el
- *   ciclo empezado?         Existe el Curso Inicial Avanzado justamente
- *                           para eso, pero no está explicado en el sitio.
  *
- * Son cuatro de las dudas más habituales antes de inscribirse: conviene
- * sumarlas apenas estén los datos.
+ * Resueltas por el cliente el 29/08:
+ *
+ *   Los precios NO se publican. Si más adelante se quiere, alcanza con
+ *   una pregunta que derive a WhatsApp: hoy no hay ninguna sobre
+ *   precios, y "cuánto sale" es la duda más frecuente.
+ *
+ *   El Curso Inicial Avanzado NO se publica: es manejo interno de la
+ *   escuela. Su página de inscripción existe pero no se indexa ni se
+ *   enlaza, así que solo llega quien recibe el link.
  */
 
 export const hayPreguntas = preguntas.length > 0;

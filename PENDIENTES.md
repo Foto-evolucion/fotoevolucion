@@ -24,12 +24,14 @@ aviso en `content/personas.js`.
 
 ## 2. Lo que bloquea el lanzamiento
 
-### El dominio
+### El dominio, sin asignar
 
-Todo apunta a `fotoevolucion.com.ar` como supuesto y ese dominio
-todavía no existe. Al lanzar hay que cargar `NEXT_PUBLIC_SITIO` con el
-dominio real y poner `NEXT_PUBLIC_INDEXAR=true`, que es lo que habilita
-la entrada a Google.
+**El cliente ya lo tiene comprado**; falta apuntarlo al sitio, y eso se
+hace más adelante.
+
+Cuando se asigne: cargar `NEXT_PUBLIC_SITIO` con el dominio real y
+poner `NEXT_PUBLIC_INDEXAR=true`, que es lo que habilita la entrada a
+Google. Hoy todo apunta a `fotoevolucion.com.ar` como supuesto.
 
 ### Resend, atado al dominio
 
@@ -42,7 +44,7 @@ y Resend exige verificar ese dominio con registros DNS. **No es
 problema del Hotmail:** la verificación aplica al remitente, nunca al
 destinatario.
 
-Cuando el dominio exista: crear la cuenta, cargar los DNS que indique, y
+Cuando el dominio esté asignado: crear la cuenta, cargar los DNS que indique, y
 poner `RESEND_API_KEY`, `CONTACTO_DESTINO` e `INSCRIPCION_DESTINO` en
 Vercel. Mientras tanto los formularios muestran un aviso claro y
 ofrecen WhatsApp, así que nada queda roto.
@@ -60,7 +62,6 @@ ofrecen WhatsApp, así que nada queda roto.
 | **Trayectoria de Omar** | Sin ella su página no muestra la sección, y los botones dicen "Conocé al director" en vez de "Conocé su trayectoria". El texto vuelve solo al cargarla. |
 | **Días y horarios del Curso Profesional** | Sin ellos su página no muestra la tabla de cursada, y el formulario pide el horario a mano en vez de ofrecer un desplegable. |
 | **Duración y modalidad de los tres workshops** | Sus fichas no muestran la línea de duración y el botón solo invita a consultar. |
-| **Qué es "especialización"** | Hay una carpeta con ese nombre en el drive y no está claro si es oferta formativa que el sitio no muestra. |
 
 ### Las nueve imágenes que faltan
 
@@ -90,17 +91,27 @@ de curso que hoy usan carrusel. No hace falta pedirlos.)*
 - **Fotos propias de la carrera.** Hoy su carrusel combina material de
   los dos niveles, que es lo más honesto sin fotos propias.
 
-### Cuatro preguntas frecuentes sin responder
+### Dos preguntas frecuentes sin responder
 
 Están anotadas en `content/faq.js`. Son de las dudas más habituales
 antes de inscribirse.
 
 | Pregunta | Qué hace falta |
 | --- | --- |
-| ¿Cuánto sale? | Definir si se publican precios o se derivan a WhatsApp. |
 | ¿Cuándo empiezan las clases? | Fecha de inicio de cada camada. |
 | ¿Qué días se cursa el Profesional? | Mismo dato que falta para su tabla. |
-| ¿Puedo entrar con el ciclo empezado? | El Curso Inicial Avanzado existe para eso y no está explicado en ninguna página pública. Es una ventaja real que nadie ve. |
+
+**Resueltas por el cliente el 29/08:**
+
+- **Los precios no se publican.** Queda pendiente decidir si sumamos
+  una pregunta que diga "consultá por WhatsApp y te pasamos los
+  valores": hoy no hay ninguna, y "cuánto sale" es la duda número uno.
+- **El Curso Inicial Avanzado no se publica**, es manejo interno de la
+  escuela. Ya está bien resuelto: su página de inscripción existe pero
+  no se indexa ni se enlaza desde ningún lado, así que solo llega quien
+  recibe el link de la escuela.
+- **"Especialización" dejaron de darlo.** Fuera de alcance hasta que
+  avisen si vuelve.
 
 ### Qué diferencia a la Carrera
 
