@@ -53,20 +53,22 @@ ofrecen WhatsApp, así que nada queda roto.
 
 ## 3. Falta contenido del cliente
 
-### Ya pedido, esperando respuesta
+### Todo pedido el 29/08, en un solo mensaje
 
-| Qué | Para qué |
+| Qué | Por qué importa |
 | --- | --- |
 | **Bios de los docentes** | /staff tiene 151 palabras y para Google es una página vacía. Ver el punto 1. |
-| **Foto propia de Omar** | Hoy usa la del equipo, que es cuadrada. |
-| **Trayectoria de Omar** | Sin ella su página no muestra la sección, y los botones dicen "Conocé al director" en vez de "Conocé su trayectoria". El texto vuelve solo al cargarla. |
+| **Foto propia de Omar** | Hoy usa la del equipo. |
 | **Días y horarios del Curso Profesional** | Sin ellos su página no muestra la tabla de cursada, y el formulario pide el horario a mano en vez de ofrecer un desplegable. |
 | **Duración y modalidad de los tres workshops** | Sus fichas no muestran la línea de duración y el botón solo invita a consultar. |
+| **Fechas de inicio de cada camada** | Es una de las dos preguntas frecuentes que no podemos responder. |
+| **Que Omar revise las descripciones de los dos cursos** | La del Profesional dice "orientado a quienes buscan convertir la fotografía en su profesión" y **es incorrecta**: el curso no es solo para eso. |
+| **Que Omar valide la agrupación de los temarios** | Los 50 temas son textuales; los cinco bloques de cada curso los armamos nosotros. |
+| **El Instagram de Paula Olivieri** | Los otros cinco están. |
+| **Fotos propias de la carrera** | Hoy su carrusel combina material de los dos niveles, que es lo más honesto sin fotos propias. |
 
-### Las nueve imágenes que faltan
-
-El detalle con carpeta y nombre está en
-[`public/images/README.md`](public/images/README.md).
+**Las nueve imágenes**, con carpeta y nombre en
+[`public/images/README.md`](public/images/README.md):
 
 - **Obra de Omar Perera** — 2 fotos
 - **Instituto** — estudio, aula, archivo: 3 fotos
@@ -75,45 +77,38 @@ El detalle con carpeta y nombre está en
 *(El registro tiene doce huecos, pero tres son respaldos de las fichas
 de curso que hoy usan carrusel. No hace falta pedirlos.)*
 
+### Pedido antes, todavía sin respuesta
+
+- **La trayectoria de Omar.** Sin ella su página no muestra esa
+  sección, y los botones dicen "Conocé al director" en vez de "Conocé
+  su trayectoria". El texto vuelve solo al cargarla.
+
 ### Sin pedir todavía
 
-- **Las descripciones de los dos cursos.** La del Profesional dice
-  "orientado a quienes buscan convertir la fotografía en su profesión"
-  y **es incorrecta**: el curso no es solo para eso. David lo habla con
-  Omar.
-- **Que Omar valide la agrupación de los temarios.** Los 50 temas son
-  textuales; los cinco bloques de cada curso los armamos nosotros.
-- **El Instagram de Paula Olivieri.** Los otros cinco están.
 - **Acortar el rol de Manuel Perera.** "Fotógrafo profesional y
   administrador general" es el único que se parte en dos líneas y
   obliga a reservar el doble de alto en las seis fichas. Con algo tipo
-  "Fotógrafo y administrador" se recuperan unos 20px por tarjeta.
-- **Fotos propias de la carrera.** Hoy su carrusel combina material de
-  los dos niveles, que es lo más honesto sin fotos propias.
+  "Fotógrafo y administrador" se recuperan unos 20px por tarjeta. Es
+  una mejora de diseño, no un bloqueante.
 
-### Dos preguntas frecuentes sin responder
+### Preguntas frecuentes: qué se cierra con lo pedido
 
-Están anotadas en `content/faq.js`. Son de las dudas más habituales
-antes de inscribirse.
+Quedaban cuatro dudas habituales sin responder. Dos se destraban con
+datos que ya están en el pedido del 29/08 —las fechas de inicio y los
+días del Profesional— y las otras dos las cerró el cliente. Anotadas
+en `content/faq.js`.
 
-| Pregunta | Qué hace falta |
-| --- | --- |
-| ¿Cuándo empiezan las clases? | Fecha de inicio de cada camada. |
-| ¿Qué días se cursa el Profesional? | Mismo dato que falta para su tabla. |
+**Cerradas por el cliente el 29/08:**
 
-**Resueltas por el cliente el 29/08:**
-
-- **Los precios no se publican.** Queda pendiente decidir si sumamos
-  una pregunta que diga "consultá por WhatsApp y te pasamos los
-  valores": hoy no hay ninguna, y "cuánto sale" es la duda número uno.
-- **El Curso Inicial Avanzado no se publica**, es manejo interno de la
-  escuela. Ya está bien resuelto: su página de inscripción existe pero
-  no se indexa ni se enlaza desde ningún lado, así que solo llega quien
-  recibe el link de la escuela.
+- **Los precios no se publican.**
+- **El Curso Inicial Avanzado no se publica**, es manejo interno. Ya
+  está bien resuelto sin haberlo buscado: su página de inscripción
+  existe pero no se indexa ni se enlaza desde ningún lado, así que solo
+  llega quien recibe el link de la escuela.
 - **"Especialización" dejaron de darlo.** Fuera de alcance hasta que
   avisen si vuelve.
 
-### Qué diferencia a la Carrera
+### Qué diferencia a la Carrera — sin preguntar todavía
 
 La página mejoró: ahora tiene el mapa de los dos años, que muestra la
 progresión de un nivel al otro. Pero sigue sin haber un argumento
@@ -151,6 +146,7 @@ El pedido redactado está al final de este documento.
 | Decisión | Qué implica |
 | --- | --- |
 | **El gris secundario no pasa contraste** | `--texto-suave` es `#7a848d` y sobre el fondo claro da **3,20:1**, cuando la norma pide 4,5. Lo usan 53 lugares. El primer valor del mismo tono que pasa es `#636b72`, con 4,56:1. *(Ojo: el comentario del código dice que `--gris-legible` da 4,6:1, pero eso está calculado contra blanco puro; contra el fondo real da 4,13 y tampoco pasa.)* |
+| **Sumar una pregunta sobre precios** | Ahora que sabemos que no se publican, conviene una que diga "consultá por WhatsApp y te pasamos los valores". Hoy no hay ninguna, y "cuánto sale" es la duda número uno: mejor responderla derivando que dejarla en silencio. |
 | **Nombrar los partidos vecinos en los textos** | Ituzaingó, Haedo y Ramos Mejía ya están en los datos estructurados, pero Google le da más peso a lo que se lee en la página. Sería una frase honesta, no páginas por localidad. |
 | **Duplicados en los Términos** | En "Curso inicial" y "Curso inicial avanzado" los puntos 6 y 7 son idénticos; en "Curso profesional", el 16 y el 17. Se muestran tal cual: no corregimos un texto legal por nuestra cuenta. |
 | **Encabezado de los Términos** | Los tres dicen *"completá solo cuando vayas a ¡Realizar el pago!"*, pero la web no procesa pagos. |
