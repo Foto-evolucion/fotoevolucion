@@ -128,7 +128,7 @@
     y el usuario. Puesto abajo, el área para tocar con el dedo sigue
     llegando a los 32px sin separar visualmente las dos líneas.
   */
-  padding: 1px 0 var(--e-3);
+  padding: 1px 0 var(--e-2);
   font-size: var(--t-menor);
   color: var(--gris-legible);
   transition: color var(--vel-rapida) var(--curva);
@@ -156,6 +156,7 @@
    volver acá si cambia el tamaño de la tipografía. */
 .nombre {
   min-height: 2lh;
+  line-height: 1.05;
   font-weight: var(--peso-bold);
   font-size: var(--t-h3);
   letter-spacing: var(--track-titulo);
@@ -165,6 +166,7 @@
 
 .especialidad {
   min-height: 2lh;
+  line-height: 1.3;
   font-size: var(--t-menor);
   font-weight: var(--peso-bold);
   letter-spacing: var(--track-etiqueta);
@@ -175,7 +177,6 @@
 /* Aparece solo cuando la persona tiene bio cargada. Ver la nota en
    content/personas.js. */
 .bio {
-  margin-top: var(--e-3);
   max-width: 46ch;
   font-size: var(--t-chico);
   color: var(--texto-suave);
