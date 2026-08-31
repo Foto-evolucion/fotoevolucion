@@ -10,6 +10,19 @@
      otro celeste (ver nota en README), se cambia SOLO acá.      */
   --blanco: #e8ecee;
   --negro: #262b30;
+  /* El celeste marca dos cosas, y solo esas dos:
+
+     Los eyebrow que encabezan una sección ("NIVEL INICIAL", "FORMACIÓN").
+
+     Las etiquetas que nombran un dato: DURACIÓN, CURSADA, MODALIDAD,
+     DIRECCIÓN, ATENCIÓN AL PÚBLICO, WHATSAPP, EMAIL. La etiqueta va en
+     celeste; el valor que la sigue, en el color de texto.
+
+     No lo llevan los botones —su texto contrasta contra el relleno—,
+     ni la navegación, ni los valores en sí (el día, la hora, la fecha,
+     la cantidad de opiniones), ni las etiquetas de los formularios,
+     donde el celeste sobre blanco da muy poco contraste para algo que
+     hay que leer para completar un campo. */
   --celeste: #47aee9;
   --gris: #7a848d;
 
