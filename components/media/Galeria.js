@@ -98,7 +98,7 @@ export default function Galeria({ items, variante }) {
     <>
       <ul
         className={`${estilos.grilla} ${
-          variante === "portada" ? estilos.escalonada : ""
+          variante === "portada" ? estilos.escalonada : estilos.completa
         }`}
       >
         {fotos.map((item, indice) => {

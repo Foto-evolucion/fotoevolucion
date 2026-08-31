@@ -1,7 +1,9 @@
+/* Dos columnas ya en el celular: con una sola, doce fotos verticales
+   daban más de cinco mil píxeles de scroll. */
 .grilla {
   display: grid;
-  gap: var(--e-4);
-  grid-template-columns: 1fr;
+  gap: var(--e-3);
+  grid-template-columns: repeat(2, 1fr);
   margin: 0;
 }
 
@@ -247,12 +249,21 @@
 
 @media (min-width: 48rem) {
   .grilla {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--e-4);
   }
 }
 
 @media (min-width: 64rem) {
-  .grilla {
+  /* La galería completa va de a cuatro: con doce fotos son tres filas
+     justas, y cada foto queda más chica, que es lo que pedía. */
+  .completa {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* La de la portada se queda en tres: son seis fotos, y de a cuatro
+     quedarían dos sueltas en la segunda fila. */
+  .escalonada {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--e-5);
   }
