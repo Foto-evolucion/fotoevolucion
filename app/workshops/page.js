@@ -28,7 +28,7 @@ export default function PaginaWorkshops() {
 
         <TituloSeccion
           eyebrow="Complementarios"
-          titulo="Workshops y seminarios"
+          titulo="Workshops"
           bajada="Propuestas cortas para sumar una habilidad puntual, sin comprometerte con una cursada anual."
           nivel="h1"
           tamano="grande"
