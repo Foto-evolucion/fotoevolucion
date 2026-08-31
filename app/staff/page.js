@@ -26,7 +26,7 @@ export default function PaginaStaff() {
         <Migas items={[{ href: "/staff" }]} />
 
         <TituloSeccion
-          eyebrow="Equipo"
+          eyebrow="Staff"
           titulo="Las personas detrás de cada clase"
           bajada="Fotógrafos en actividad, que enseñan lo que practican y acompañan a cada alumno de cerca."
           nivel="h1"
