@@ -98,7 +98,6 @@
 }
 
 .marcoEnlace:hover .marca {
-  opacity: 1;
   transform: none;
   background-color: var(--celeste);
   color: var(--negro);
@@ -106,7 +105,6 @@
 
 @media (hover: none) {
   .marca {
-    opacity: 0.85;
     transform: none;
   }
 }

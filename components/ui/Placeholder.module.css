@@ -61,7 +61,6 @@
   font-size: var(--t-etiqueta);
   letter-spacing: var(--track-etiqueta);
   color: var(--blanco);
-  opacity: 0.55;
   font-variant-numeric: tabular-nums;
 }
 
@@ -69,7 +68,6 @@
   font-size: var(--t-etiqueta);
   font-style: italic;
   color: var(--blanco);
-  opacity: 0.45;
   max-width: 30ch;
 }
 

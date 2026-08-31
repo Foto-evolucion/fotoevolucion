@@ -39,7 +39,6 @@
 
 .separador {
   color: var(--texto-suave);
-  opacity: 0.6;
 }
 
 @media (hover: hover) {

@@ -25,7 +25,6 @@
   max-width: 34ch;
   font-size: var(--t-chico);
   color: var(--blanco);
-  opacity: 0.72;
 }
 
 .columna {
@@ -53,9 +52,7 @@
 .enlaceIcono {
   font-size: var(--t-chico);
   color: var(--blanco);
-  opacity: 0.72;
-  transition: opacity var(--vel-rapida) var(--curva),
-    color var(--vel-rapida) var(--curva);
+  transition: color var(--vel-rapida) var(--curva);
 }
 
 .enlaceIcono {
@@ -66,14 +63,12 @@
 
 .enlace:hover,
 .enlaceIcono:hover {
-  opacity: 1;
   color: var(--celeste);
 }
 
 .horario {
   font-size: var(--t-chico);
   color: var(--blanco);
-  opacity: 0.85;
 }
 
 .horario strong {
@@ -126,7 +121,6 @@
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
   color: var(--blanco);
-  opacity: 0.62;
 }
 
 .legales {

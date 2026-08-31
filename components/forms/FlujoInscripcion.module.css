@@ -142,8 +142,9 @@
 }
 
 .continuar:disabled {
-  opacity: 0.4;
   cursor: not-allowed;
+  background-color: var(--gris);
+  border-color: var(--gris);
 }
 
 .aceptado {
@@ -276,8 +277,9 @@
 }
 
 .enviar:disabled {
-  opacity: 0.6;
   cursor: progress;
+  background-color: var(--gris);
+  border-color: var(--gris);
 }
 
 .nota {

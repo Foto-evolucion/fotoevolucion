@@ -71,7 +71,6 @@
 }
 
 .fila[data-estado="sin-cupos"] {
-  opacity: 0.55;
 }
 
 .fila[data-estado="sin-cupos"] .estado {

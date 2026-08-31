@@ -50,7 +50,6 @@
 
 .disparador:hover .ampliar,
 .disparador:focus-visible .ampliar {
-  opacity: 1;
   transform: none;
 }
 
@@ -63,7 +62,6 @@
    pero más discreto. */
 @media (hover: none) {
   .ampliar {
-    opacity: 0.85;
     transform: none;
   }
 }
@@ -185,7 +183,6 @@
 }
 
 .visorActiva {
-  opacity: 1;
 }
 
 .pie {
@@ -195,7 +192,6 @@
   text-align: center;
   font-size: var(--t-menor);
   color: var(--blanco);
-  opacity: 0.8;
   max-width: 60ch;
 }
 
@@ -205,7 +201,6 @@
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
   color: var(--celeste);
-  opacity: 1;
 }
 
 .controles {

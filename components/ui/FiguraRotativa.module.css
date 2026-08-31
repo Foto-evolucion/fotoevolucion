@@ -29,7 +29,6 @@
 }
 
 .activa {
-  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,8 +64,7 @@
   width: 8px;
   height: 8px;
   border-radius: var(--radio-pleno);
-  background-color: var(--texto-suave);
-  opacity: 0.5;
+  background-color: var(--gris);
   transition: width var(--vel) var(--curva),
     background-color var(--vel-rapida) var(--curva),
     opacity var(--vel-rapida) var(--curva);
@@ -77,12 +75,10 @@
 .puntoActivo::after {
   width: 20px;
   background-color: var(--celeste);
-  opacity: 1;
 }
 
 @media (hover: hover) {
   .punto:hover::after {
-    opacity: 1;
   }
 }
 

@@ -7,7 +7,7 @@ ARCHIVO Light italic (punteos/ listas)
 
 **PALETA DE COLORES**
 
-Blanco Hex #e8ecee
-Negro Hex #262b30
-Celeste #47aee9 (Detalles 30%)
-Gris Hex #7a848d (bloques de texto con menor importancia sobre blanco)
+Blanco Hex rgb(232, 236, 238)
+Negro Hex rgb(38, 43, 48)
+Celeste rgb(71, 174, 233) (Detalles 30%)
+Gris Hex rgb(122, 132, 141) (bloques de texto con menor importancia sobre blanco)

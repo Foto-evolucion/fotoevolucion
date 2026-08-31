@@ -47,7 +47,6 @@
   max-width: 42ch;
   font-size: var(--t-destacado);
   color: var(--blanco);
-  opacity: 0.82;
   margin-top: calc(var(--e-4) * -1);
 }
 

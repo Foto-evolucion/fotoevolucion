@@ -47,8 +47,9 @@
 }
 
 .enviar:disabled {
-  opacity: 0.6;
   cursor: progress;
+  background-color: var(--gris);
+  border-color: var(--gris);
 }
 
 .alerta {
