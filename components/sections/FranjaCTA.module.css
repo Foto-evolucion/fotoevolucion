@@ -8,16 +8,20 @@
 /*
   Variante clara, para cuando el cierre queda pegado al pie oscuro.
 
-  Va sobre celeste al 12%, el mismo acento que usa la tarjeta de
-  certificación. Resuelve dos cosas de una: separa del bloque de arriba sin
-  necesidad de una línea divisoria, que cortaba de forma brusca, y le
-  devuelve color a un bloque que en blanco quedaba desierto.
+  Fondo neutro: el negro de marca al 6% sobre el blanco, el mismo tono
+  que ya usan las tarjetas y los marcos de imagen del sitio.
 
-  Es el único fondo así de toda la portada, lo que lo vuelve el acento
-  visual del cierre.
+  Antes iba con celeste al 12%. Se quitó porque el brief del cliente
+  reserva el celeste para detalles, y un fondo a todo el ancho no es un
+  detalle: leído como bloque parecía un celeste que no está en la
+  paleta. El acento del cierre lo pone el botón, que sí va en celeste
+  pleno.
+
+  Sigue separando del bloque de arriba sin una línea divisoria, que
+  cortaba de forma brusca.
 */
 .clara {
-  background-color: var(--celeste-tenue);
+  background-color: var(--fondo-alt);
   /* Menos alto: con el fondo marcando el bloque, el espaciado más grande
      del sistema dejaba demasiado aire alrededor de tres elementos. */
   padding-block: var(--seccion);
