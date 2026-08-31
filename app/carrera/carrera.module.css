@@ -9,6 +9,14 @@
   padding-block: var(--tope-pagina-amplio) 0;
 }
 
+/* Salvo cuando lo que sigue cambia de fondo. Ahi el corte se ve, y sin
+   relleno el contenido del encabezado queda apoyado contra el borde: en
+   /carrera la foto tocaba la franja oscura y en /galeria la bajada. El
+   aire de la franja no sirve, porque queda del lado oscuro. */
+.hero:has(+ .franjaOscura) {
+  padding-bottom: var(--e-8);
+}
+
 /* Lo que sigue al encabezado abre más apretado que el resto de las
    secciones: recién pasamos el título de la página, no hace falta el
    aire completo que separa dos bloques de contenido distintos.

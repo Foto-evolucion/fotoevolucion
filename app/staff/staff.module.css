@@ -40,17 +40,20 @@
     gap: var(--e-7);
   }
 
-  /* La ficha del director ocupa dos columnas. */
+  /* La ficha del director ocupa dos columnas: dos tercios de la fila. */
   .destacado {
     grid-column: span 2;
   }
 }
 
-@media (min-width: 64rem) {
-  .grilla {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
+/* Tres columnas y no cuatro, tambien en pantallas grandes.
+
+   El equipo son cinco personas. En cuatro columnas quedaban cuatro
+   arriba y una sola abajo, colgada; en tres quedan tres y dos, que se
+   lee como una fila incompleta y no como alguien olvidado.
+
+   De paso la ficha del director pasa a ocupar dos tercios del ancho en
+   vez de la mitad, que era lo otro que hacia falta. */
 
 /* Texto de contexto: le da a la página algo que decir más allá de las
    imágenes o la grilla, que es lo que un buscador necesita para entender

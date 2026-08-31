@@ -26,12 +26,12 @@
 }
 
 /* La medida va en `ch`, que se mide sobre el tamaño del propio título:
-   así vale igual para uno de 40px que para uno de 60. Dieciocho
+   así vale igual para uno de 40px que para uno de 60. Veintitrés
    caracteres es el ancho donde un título de dos o tres palabras corta
    parejo, y `text-wrap: balance` —que ya está en los encabezados—
    reparte las líneas. */
 .titulo {
-  max-width: 18ch;
+  max-width: 23ch;
   font-weight: var(--peso-bold);
   font-size: var(--t-h2);
   line-height: var(--alto-titulo);

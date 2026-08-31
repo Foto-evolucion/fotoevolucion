@@ -156,7 +156,7 @@ export const ctaDirector = hayTrayectoria
 /** Agrupa el equipo para poder mostrarlo por área. */
 export const grupos = [
   { clave: "direccion", titulo: "Dirección" },
-  { clave: "docentes", titulo: "Cuerpo docente" },
+  { clave: "docentes", titulo: "Equipo" },
 ];
 
 export function staffPorGrupo(clave) {
