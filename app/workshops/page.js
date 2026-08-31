@@ -12,9 +12,9 @@ import DatosEstructurados from "@/components/DatosEstructurados";
 import { listaWorkshops } from "@/lib/structured-data";
 
 export const metadata = {
-  title: "Workshops y seminarios",
+  title: "Workshops",
   description:
-    "Talleres cortos y seminarios de fotografía en Castelar, partido de Morón. Para sumar una habilidad puntual sin comprometerse con una cursada anual.",
+    "Talleres cortos de fotografía en Castelar, partido de Morón. Para sumar una habilidad puntual sin comprometerse con una cursada anual.",
   alternates: { canonical: "/workshops" },
 };
 

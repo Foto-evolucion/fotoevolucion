@@ -139,7 +139,7 @@ export default function PaginaCursos() {
             <TituloSeccion
               eyebrow="Complementarios"
               titulo="También podés seguir aprendiendo"
-              bajada="Talleres cortos y seminarios para potenciar habilidades puntuales."
+              bajada="Talleres cortos para potenciar habilidades puntuales."
             />
             <Boton href="/workshops" variante="contorno">
               Ver todos

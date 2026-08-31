@@ -1,5 +1,5 @@
 /**
- * Workshops, seminarios y propuestas complementarias.
+ * Workshops y propuestas complementarias.
  *
  * Los tres están confirmados por la escuela, que además pasó una foto
  * para cada uno. Los textos son los que mandaron: se transcriben tal
