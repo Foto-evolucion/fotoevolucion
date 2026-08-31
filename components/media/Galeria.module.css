@@ -92,7 +92,7 @@
   border: 1px dashed var(--linea);
   border-radius: var(--radio-grande);
   background-color: var(--fondo-alt);
-  color: var(--gris-legible);
+  color: var(--gris);
 }
 
 .pendienteClave {

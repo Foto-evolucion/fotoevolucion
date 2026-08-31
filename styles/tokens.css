@@ -25,19 +25,6 @@
   --linea: color-mix(in srgb, var(--negro) 14%, transparent);
   --linea-inversa: color-mix(in srgb, var(--blanco) 16%, transparent);
 
-  /* Los dos únicos tonos que no están en la paleta del cliente, y los
-     dos existen por contraste, no por gusto:
-
-     El documento define el gris "para bloques de texto sobre blanco",
-     pero no define ninguno para fondo oscuro. `--gris-claro` cubre ese
-     caso: sobre negro da 7,8:1, mientras que el celeste da 5,8:1 y su
-     diseñadora pidió que el celeste no se use para texto corrido.
-
-     `--gris-legible` es el gris de marca oscurecido para texto chico:
-     el original da 3,2:1 sobre el fondo claro, por debajo del 4,5 que
-     exige la norma. */
-  --gris-legible: #68727b;
-  --gris-claro: #b9c1c7;
 
   /* ---------- SUPERFICIES ------------------------------------
      Roles semánticos. Los componentes usan estos, no los de marca. */
@@ -47,7 +34,7 @@
 
   --texto: var(--negro);
   --texto-suave: var(--gris);
-  --texto-chico: var(--gris-legible);
+  --texto-chico: var(--gris);
   --texto-inverso: var(--blanco);
   --texto-inverso-suave: var(--gris-claro);
 
@@ -171,12 +158,16 @@
   --fondo: var(--negro);
   --fondo-alt: color-mix(in srgb, var(--blanco) 6%, var(--negro));
   --texto: var(--blanco);
-  /* El celeste sobre negro es para DESTACAR, no para el texto
-     corriente: los párrafos van en claro, como en la lámina de
-     marca. El celeste queda para el eyebrow y los bullets, que lo
-     piden explícito. */
-  --texto-suave: var(--gris-claro);
-  --texto-chico: var(--gris-claro);
+  /* Sobre negro no hay gris. La lámina de marca pinta los párrafos en
+     BLANCO y reserva el celeste para destacar una frase; el gris solo
+     aparece en el panel claro, y el .txt lo confirma: "bloques de texto
+     con menor importancia SOBRE BLANCO".
+
+     Antes acá había un gris aclarado inventado por nosotros, para dar
+     jerarquía en oscuro. La lámina muestra que esa jerarquía no existe:
+     en negro va todo en blanco. */
+  --texto-suave: var(--blanco);
+  --texto-chico: var(--blanco);
   --linea: var(--linea-inversa);
   background-color: var(--fondo);
   color: var(--texto);
