@@ -8,22 +8,22 @@
 /*
   Variante clara, para cuando el cierre queda pegado al pie oscuro.
 
-  Fondo neutro: el negro de marca al 6% sobre el blanco, el mismo tono
-  que ya usan las tarjetas y los marcos de imagen del sitio.
+  Sin fondo propio: va sobre el blanco de la página. La lámina de marca
+  tiene dos superficies y nada más —el panel blanco y el panel negro—,
+  así que cualquier tercer tono acá se lee como un color que no existe
+  en la paleta.
 
-  Antes iba con celeste al 12%. Se quitó porque el brief del cliente
-  reserva el celeste para detalles, y un fondo a todo el ancho no es un
-  detalle: leído como bloque parecía un celeste que no está en la
-  paleta. El acento del cierre lo pone el botón, que sí va en celeste
-  pleno.
+  Pasó dos veces: primero con celeste al 12% y después con un gris
+  tenue. Los dos se veían como una franja de otro color contra el fondo
+  de la página.
 
-  Sigue separando del bloque de arriba sin una línea divisoria, que
-  cortaba de forma brusca.
+  Lo que separa este bloque es el aire de arriba y de abajo, y el acento
+  lo pone el botón, que va en celeste pleno. Igual que en el panel claro
+  de la lámina: fondo blanco, detalles en celeste.
 */
 .clara {
-  background-color: var(--fondo-alt);
-  /* Menos alto: con el fondo marcando el bloque, el espaciado más grande
-     del sistema dejaba demasiado aire alrededor de tres elementos. */
+  /* Menos alto que la variante oscura: son tres elementos centrados y
+     el espaciado más grande del sistema dejaba demasiado aire. */
   padding-block: var(--seccion);
 }
 

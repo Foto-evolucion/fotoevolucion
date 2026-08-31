@@ -12,7 +12,7 @@
      tercio, mientras que forzarlas a 3:4 llegaba al 55%. */
   aspect-ratio: 1 / 1;
   border-radius: var(--radio-grande);
-  background-color: var(--fondo-alt);
+  background-color: var(--gris);
 }
 
 /*

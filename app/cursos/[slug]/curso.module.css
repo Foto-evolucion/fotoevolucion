@@ -102,7 +102,6 @@
 .bloque {
   border: 1px solid var(--linea);
   border-radius: var(--radio);
-  background-color: var(--fondo-alt);
   transition: border-color var(--vel-rapida) var(--curva),
     background-color var(--vel-rapida) var(--curva);
 }

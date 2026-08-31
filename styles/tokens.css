@@ -29,7 +29,6 @@
   /* ---------- SUPERFICIES ------------------------------------
      Roles semánticos. Los componentes usan estos, no los de marca. */
   --fondo: var(--blanco);
-  --fondo-alt: color-mix(in srgb, var(--negro) 6%, var(--blanco));
 
   /* Los dos grados de texto que muestra la lámina: el principal en el
      color de la sección, y el de "menor importancia" en gris. En las
@@ -157,7 +156,6 @@
    ------------------------------------------------------------ */
 [data-tono="oscuro"] {
   --fondo: var(--negro);
-  --fondo-alt: color-mix(in srgb, var(--blanco) 6%, var(--negro));
   --texto: var(--blanco);
   /* Sobre negro no hay gris. La lámina de marca pinta los párrafos en
      BLANCO y reserva el celeste para destacar una frase; el gris solo

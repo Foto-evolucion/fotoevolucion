@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  background-color: var(--fondo-alt);
+  background-color: var(--gris);
 }
 
 .radioGrande {

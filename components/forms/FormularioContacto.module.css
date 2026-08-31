@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--e-5);
   padding: var(--e-6);
-  background-color: var(--fondo-alt);
+  border: 1px solid var(--linea);
   border-radius: var(--radio-grande);
 }
 
@@ -74,7 +74,7 @@
   flex-direction: column;
   gap: var(--e-4);
   padding: var(--e-7) var(--e-6);
-  background-color: var(--fondo-alt);
+  border: 1px solid var(--linea);
   border: 1px solid var(--celeste);
   border-radius: var(--radio-grande);
   text-align: center;

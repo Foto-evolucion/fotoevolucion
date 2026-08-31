@@ -15,7 +15,7 @@
   padding: 0;
   overflow: hidden;
   border-radius: var(--radio-grande);
-  background-color: var(--fondo-alt);
+  background-color: var(--gris);
   aspect-ratio: 4 / 5;
   /* `zoom-in` dibuja la lupa del sistema operativo, que cambia de aspecto
      según la máquina y suele verse tosca. Con `pointer` el cursor es el
@@ -91,7 +91,7 @@
   aspect-ratio: 4 / 5;
   border: 1px dashed var(--linea);
   border-radius: var(--radio-grande);
-  background-color: var(--fondo-alt);
+  background-color: var(--gris);
   color: var(--gris);
 }
 
