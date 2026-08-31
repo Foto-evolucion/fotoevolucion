@@ -36,9 +36,12 @@ export const cursos = [
     /* El temario real vive en content/temarios.js, agrupado en
        bloques. Acá solo se referencia. */
     temario: temarioInicial,
-    /* Confirmado en los Términos y Condiciones del curso. */
+    /* Solo qué se obtiene. Las condiciones —asistencia, trabajos
+       aprobados, curso al día— viven en las preguntas frecuentes y en las
+       condiciones de cursada: repetirlas acá recarga la página con letra
+       chica que nadie vino a leer. */
     certificacion:
-      "Al terminar podés solicitar el Certificado de Aprobación del Curso Inicial, cumpliendo con el 80% de asistencia, los trabajos aprobados y el curso al día.",
+      "Al terminar podés solicitar el Certificado de Aprobación del Curso Inicial.",
     terminos: "curso-inicial",
   },
   {
@@ -62,9 +65,12 @@ export const cursos = [
       "Edición profesional y flujo de trabajo",
     ],
     temario: temarioProfesional,
-    /* Confirmado en los Términos y Condiciones del curso. */
+    /* Solo qué se obtiene. Las condiciones —asistencia, trabajos
+       aprobados, curso al día— viven en las preguntas frecuentes y en las
+       condiciones de cursada: repetirlas acá recarga la página con letra
+       chica que nadie vino a leer. */
     certificacion:
-      "Al terminar podés recibir el Diploma de Fotógrafo/a Profesional, cumpliendo con el 80% de asistencia, el curso al día, los trabajos prácticos aprobados y el examen teórico final.",
+      "Al terminar podés recibir el Diploma de Fotógrafo/a Profesional.",
     terminos: "curso-profesional",
   },
 ];
