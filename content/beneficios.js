@@ -32,14 +32,19 @@ export const beneficios = [
       alumno se lleva al terminar.
     */
     acento: true,
-    texto:
-      "Al terminar el Curso Inicial podés solicitar tu Certificado de Aprobación, y al completar el Profesional, el Diploma de Fotógrafo o Fotógrafa Profesional.",
+    /* "Podés solicitar" y no "vas a recibir": las condiciones de cursada
+       piden 80% de asistencia, los trabajos aprobados y el curso al día.
+       Prometerla sin condiciones genera el mismo reclamo que buscábamos
+       evitar en los apuntes. El detalle completo está en las preguntas
+       frecuentes. */
+    texto: "Al terminar tu curso podés solicitar tu certificación.",
   },
   {
     icono: "apuntes",
     titulo: "Apuntes propios",
-    texto:
-      "Material didáctico desarrollado por la escuela para acompañar cada módulo del programa.",
+    /* Sin "cada módulo del programa": prometía apuntes en todos, y si en
+       alguno no los hay queda como incumplimiento. */
+    texto: "Material didáctico desarrollado por la escuela.",
   },
   {
     icono: "seguimiento",
