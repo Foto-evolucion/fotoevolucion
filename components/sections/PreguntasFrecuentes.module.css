@@ -140,7 +140,7 @@
 .respuesta {
   padding: 0 var(--e-6) var(--e-6);
   font-size: var(--t-chico);
-  color: var(--texto-suave);
+  color: var(--texto);
   max-width: 68ch;
 }
 

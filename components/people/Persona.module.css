@@ -169,7 +169,7 @@
 .bio {
   max-width: 46ch;
   font-size: var(--t-chico);
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 .enlace {

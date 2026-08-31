@@ -44,7 +44,7 @@
   font-size: var(--t-etiqueta);
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
-  color: var(--texto-suave);
+  color: var(--texto);
   margin-bottom: var(--e-1);
 }
 

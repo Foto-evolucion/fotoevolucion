@@ -43,7 +43,7 @@
 .descripcion {
   max-width: 52ch;
   font-size: var(--t-destacado);
-  color: var(--texto-suave);
+  color: var(--texto);
   margin-bottom: var(--e-2);
 }
 
@@ -137,7 +137,7 @@
 }
 
 .pasoTexto {
-  color: var(--texto-suave);
+  color: var(--texto);
   max-width: 56ch;
 }
 

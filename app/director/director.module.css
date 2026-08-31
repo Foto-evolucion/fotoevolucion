@@ -41,7 +41,7 @@
 
 .resumen {
   font-size: var(--t-destacado);
-  color: var(--texto-suave);
+  color: var(--texto);
   max-width: 40ch;
 }
 
@@ -67,7 +67,7 @@
 }
 
 .parrafo {
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 .trayectoria {

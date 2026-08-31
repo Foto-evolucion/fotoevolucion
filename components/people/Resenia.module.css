@@ -92,7 +92,7 @@ a.google:hover {
   margin: 0;
   font-size: var(--t-chico);
   font-style: italic;
-  color: var(--texto-suave);
+  color: var(--texto);
   flex-grow: 1;
 
   /* Conserva los saltos de línea que escribió la persona. */

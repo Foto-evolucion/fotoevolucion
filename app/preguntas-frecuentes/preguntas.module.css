@@ -43,7 +43,7 @@
 }
 
 .cierreTexto {
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 .enlace {

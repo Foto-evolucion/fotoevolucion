@@ -43,7 +43,7 @@
 }
 
 .texto p {
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 .texto strong {

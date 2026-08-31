@@ -72,7 +72,7 @@
 }
 
 .parrafo {
-  color: var(--texto-suave);
+  color: var(--texto);
   max-width: 52ch;
 }
 

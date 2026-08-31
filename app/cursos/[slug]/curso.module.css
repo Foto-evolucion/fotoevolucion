@@ -45,7 +45,7 @@
 
 .subtitulo {
   font-size: var(--t-destacado);
-  color: var(--texto-suave);
+  color: var(--texto);
   max-width: 34ch;
 }
 
@@ -246,7 +246,7 @@
 .temaDetalle {
   margin-top: var(--e-1);
   font-size: var(--t-chico);
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 @media (min-width: 48rem) {

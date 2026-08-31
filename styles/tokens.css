@@ -30,10 +30,24 @@
      Roles semánticos. Los componentes usan estos, no los de marca. */
   --fondo: var(--blanco);
 
-  /* Los dos grados de texto que muestra la lámina: el principal en el
-     color de la sección, y el de "menor importancia" en gris. En las
-     franjas oscuras los dos van en blanco, porque ahí la lámina no usa
-     gris. */
+  /* Dos grados de texto, según lo que dice el .txt del cliente:
+     "Gris — bloques de texto con menor importancia sobre blanco".
+
+     --texto        Todo lo que la persona vino a leer: descripciones de
+                    curso, respuestas, reseñas, bios, párrafos de las
+                    páginas, detalles del temario. Negro sobre claro,
+                    blanco sobre oscuro.
+
+     --texto-suave  Solo lo accesorio: bajadas debajo de un título,
+                    notas al pie, texto legal, ayudas de formulario,
+                    migas de pan y metadatos —la hora, la fecha, la
+                    cantidad de opiniones, las etiquetas de la ficha—.
+
+     La duda típica es la bajada de una sección. Va en gris: en la
+     lámina, el párrafo que sigue al TITULO está en gris.
+
+     En las franjas oscuras los dos grados van en blanco, porque ahí la
+     lámina no usa gris en ningún lado. */
   --texto: var(--negro);
   --texto-suave: var(--gris);
   --texto-chico: var(--gris);

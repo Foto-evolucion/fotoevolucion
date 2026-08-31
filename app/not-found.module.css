@@ -26,7 +26,7 @@
 .texto {
   max-width: 48ch;
   font-size: var(--t-destacado);
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 .acciones {

@@ -89,7 +89,7 @@
 }
 
 .exitoTexto {
-  color: var(--texto-suave);
+  color: var(--texto);
   max-width: 40ch;
 }
 
