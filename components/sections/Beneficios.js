@@ -33,9 +33,9 @@ const iconos = {
  *                naturaleza sin tocar la grilla. Admite además una `nota`
  *                bajo el título que explique por qué está separado.
  */
-export default function Beneficios({ items, columnas = 3 }) {
+export default function Beneficios({ items }) {
   return (
-    <ul className={estilos.grilla} data-columnas={columnas}>
+    <ul className={estilos.grilla}>
       {items.map((item, indice) => {
         const Icono = iconos[item.icono] ?? IconoCamara;
 
@@ -49,14 +49,13 @@ export default function Beneficios({ items, columnas = 3 }) {
             <div
               className={[
                 estilos.tarjeta,
-                item.destacado ? estilos.tarjetaDoble : "",
                 item.acento ? estilos.tarjetaAcento : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
             >
               <span className={estilos.icono}>
-                <Icono width={26} height={26} />
+                <Icono width={20} height={20} />
               </span>
               <div className={estilos.cuerpo}>
                 <h3 className={estilos.titulo}>{item.titulo}</h3>

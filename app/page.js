@@ -2,7 +2,6 @@
 import HeroHome from "@/components/sections/HeroHome";
 import Marquee from "@/components/sections/Marquee";
 import BloquePartido from "@/components/sections/BloquePartido";
-import Cita from "@/components/sections/Cita";
 import Beneficios from "@/components/sections/Beneficios";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import TituloSeccion from "@/components/ui/TituloSeccion";
@@ -52,8 +51,21 @@ export default function Home() {
 
       <Marquee />
 
-      {/* ---------- Instituto ---------- */}
+      {/* ---------- Beneficios ---------- */}
       <section className={`contenedor ${estilos.seccion}`}>
+          <TituloSeccion
+            eyebrow="Por qué elegirnos"
+            titulo="Mucho más que aprender fotografía"
+            bajada="Todo lo que necesitás para crecer como fotógrafo, incluido en la cursada."
+            className={estilos.tituloSuelto}
+          />
+          <Beneficios items={beneficios} />
+        
+      </section>
+
+      {/* ---------- Instituto ---------- */}
+      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
+        <div className="contenedor">
         <div className={estilos.instituto}>
           <div className={estilos.institutoTexto}>
             <TituloSeccion
@@ -74,9 +86,9 @@ export default function Home() {
             </p>
           </div>
         </div>
+        </div>
       </section>
 
-      <Cita texto="La fotografía combina técnica, creatividad y sensibilidad. Buscamos que cada alumno desarrolle esas tres cosas para poder contar lo suyo." />
 
       {/*
         Formaciones. Se parte en tres bloques para que el Curso Profesional
@@ -142,21 +154,9 @@ export default function Home() {
         />
       </section>
 
-      {/* ---------- Beneficios ---------- */}
+      {/* ---------- Director ---------- */}
       <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
         <div className="contenedor">
-          <TituloSeccion
-            eyebrow="Por qué elegirnos"
-            titulo="Mucho más que aprender fotografía"
-            bajada="Todo lo que necesitás para crecer como fotógrafo, incluido en la cursada."
-            className={estilos.tituloSuelto}
-          />
-          <Beneficios items={beneficios} columnas={3} />
-        </div>
-      </section>
-
-      {/* ---------- Director ---------- */}
-      <section className={`contenedor ${estilos.seccion}`}>
         <div className={estilos.director}>
           <Reveal className={estilos.directorTexto}>
             <TituloSeccion
@@ -181,11 +181,11 @@ export default function Home() {
             />
           </Reveal>
         </div>
+        </div>
       </section>
 
       {/* ---------- Galería ---------- */}
-      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
-        <div className="contenedor">
+      <section className={`contenedor ${estilos.seccion}`}>
         <div className={estilos.encabezado}>
           <TituloSeccion
             eyebrow="Galería"
@@ -212,12 +212,13 @@ export default function Home() {
             </Reveal>
           ))}
         </ul>
-        </div>
+        
       </section>
 
       {/* ---------- Reseñas ---------- */}
       {hayReseñas && (
-        <section className={`contenedor ${estilos.seccion}`}>
+        <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
+        <div className="contenedor">
           <TituloSeccion
             eyebrow="Testimonios"
             titulo="Lo que dicen nuestros alumnos"
@@ -225,7 +226,8 @@ export default function Home() {
             className={estilos.tituloSuelto}
           />
           <CarruselResenias reseñas={reseñasVisibles} />
-        </section>
+        </div>
+      </section>
       )}
 
       <FranjaCTA

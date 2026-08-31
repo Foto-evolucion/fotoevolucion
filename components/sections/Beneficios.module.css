@@ -1,3 +1,13 @@
+/*
+  Tarjetas acostadas: el ícono al costado y el texto al lado, no debajo.
+
+  Antes iban en vertical, con un ícono de 52px arriba y el título a 28px.
+  Cada tarjeta medía casi el doble de alto y la sección se comía una
+  pantalla entera para decir cinco cosas breves.
+
+  Acostadas caben dos por fila, y como son cinco, la destacada ocupa la
+  fila de arriba entera: 1 + 2 + 2, sin huecos.
+*/
 .grilla {
   display: grid;
   gap: var(--e-4);
@@ -7,17 +17,19 @@
 
 .tarjeta {
   display: flex;
-  flex-direction: column;
-  gap: var(--e-3);
+  align-items: flex-start;
+  gap: var(--e-4);
   height: 100%;
-  padding: var(--e-6);
+  padding: var(--e-5);
   border: 1px solid var(--linea);
-  border-radius: var(--radio-grande);
+  border-radius: var(--radio);
   transition: border-color var(--vel) var(--curva);
 }
 
-.tarjeta:hover {
-  border-color: var(--celeste);
+@media (hover: hover) {
+  .tarjeta:hover {
+    border-color: var(--celeste);
+  }
 }
 
 .icono {
@@ -25,9 +37,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  margin-bottom: var(--e-2);
+  width: 40px;
+  height: 40px;
   border-radius: var(--radio-pleno);
   background-color: var(--celeste-tenue);
   color: var(--celeste);
@@ -36,12 +47,14 @@
 .cuerpo {
   display: flex;
   flex-direction: column;
-  gap: var(--e-3);
+  gap: var(--e-2);
 }
 
+/* Del tamaño de un párrafo, no de un título de sección: son cinco
+   etiquetas cortas, no cinco encabezados. */
 .titulo {
   font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
+  font-size: var(--t-cuerpo);
   letter-spacing: var(--track-titulo);
   text-transform: uppercase;
   color: var(--texto);
@@ -50,6 +63,7 @@
 .texto {
   font-size: var(--t-chico);
   color: var(--texto);
+  max-width: 46ch;
 }
 
 /*
@@ -68,7 +82,6 @@
 }
 
 .nota {
-  margin-top: calc(var(--e-2) * -1);
   font-weight: var(--peso-bold);
   font-size: var(--t-etiqueta);
   letter-spacing: var(--track-etiqueta);
@@ -76,46 +89,13 @@
   color: var(--celeste);
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 48rem) {
   .grilla {
     grid-template-columns: repeat(2, 1fr);
   }
-}
 
-@media (min-width: 48rem) {
-  /* Con dos columnas, la destacada ocupa la fila entera. */
-  .grilla[data-columnas="3"] .doble {
-    grid-column: span 2;
-  }
-}
-
-@media (min-width: 64rem) {
-  .grilla[data-columnas="3"] {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .grilla[data-columnas="4"] {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  /*
-    La tarjeta destacada se acuesta: el ícono pasa al costado en lugar de
-    ir arriba. Con el doble de ancho y el ícono encima, el texto quedaba
-    en una franja finita y sobraba aire abajo.
-  */
-  .tarjetaDoble {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: var(--e-5);
-  }
-
-  .tarjetaDoble .icono {
-    margin-bottom: 0;
-    width: 64px;
-    height: 64px;
-  }
-
-  .tarjetaDoble .texto {
-    max-width: 46ch;
+  /* La destacada ocupa la fila entera, arriba de las otras cuatro. */
+  .doble {
+    grid-column: 1 / -1;
   }
 }

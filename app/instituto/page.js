@@ -121,7 +121,7 @@ export default function PaginaInstituto() {
               titulo="Todo lo que necesitás, incluido"
               className={estilos.tituloEquipo}
             />
-            <Beneficios items={beneficios.slice(0, 3)} columnas={1} />
+            <Beneficios items={beneficios.slice(0, 3)} />
           </div>
 
           <div className={estilos.collage}>
