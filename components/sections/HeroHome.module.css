@@ -8,13 +8,22 @@
      El padding superior es mayor que el inferior a propósito: deja
      lugar a la navbar flotante y empuja el bloque apenas por debajo del
      centro exacto, que es donde el ojo lo lee como centrado. */
-  align-items: center;
+  /* El bloque se apoya arriba, a una distancia proporcional al alto de
+     la ventana, con piso y techo.
+
+     Antes iba centrado, y el centrado se peleaba consigo mismo: en una
+     pantalla de 1080 dejaba 123px de aire muerto bajo la navbar, y en una
+     notebook de 768 el contenido no entraba y se desbordaba hacia arriba,
+     metiéndose debajo de ella.
+
+     Con `clamp` la posición sigue al alto de la ventana: 112px de piso
+     —lo justo para despegarse de la navbar, que ocupa 80—, 16% del alto
+     como referencia, y 190px de techo para que en pantallas muy altas no
+     se vaya al medio. Entre 640 y 1080 de alto, el hueco queda siempre
+     entre 32 y 84px. */
+  align-items: flex-start;
   min-height: 100svh;
-  /* Arriba y abajo lo mismo, para que el centro sea el centro real. Con
-     el relleno superior más grande el bloque caía unos 36px por debajo.
-     El valor deja lugar a la navbar flotante cuando el contenido crece
-     lo suficiente como para llegar. */
-  padding-block: calc(var(--alto-nav) + var(--e-4));
+  padding-block: clamp(7rem, 16vh, 11.875rem) var(--e-8);
   overflow: hidden;
   /* Ocupa todo el ancho de la ventana: va recto, sin redondear. */
 }
@@ -42,7 +51,11 @@
 .titulo {
   max-width: 16ch;
   font-weight: var(--peso-black);
-  font-size: var(--t-hero);
+  /* Limitado también por el alto de la ventana. Sin esto, en una
+     notebook de 720 el título ocupa 248px de los 460 disponibles y
+     expulsa al resto del contenido. En pantallas altas no interviene:
+     9vh de 1080 son 97px, por encima del techo de 88. */
+  font-size: min(var(--t-hero), 9vh);
   line-height: var(--alto-apretado);
   letter-spacing: var(--track-hero);
   text-transform: uppercase;
