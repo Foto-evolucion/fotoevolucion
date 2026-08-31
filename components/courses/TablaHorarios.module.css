@@ -70,9 +70,9 @@
   color: var(--negro);
 }
 
-.fila[data-estado="sin-cupos"] {
-}
-
+/* Sin regla propia: la fila se distingue por su etiqueta, que va tachada
+   y sin relleno. Antes bajaba la opacidad de todo el bloque, y eso
+   rendía tonos que no están en la paleta. */
 .fila[data-estado="sin-cupos"] .estado {
   background-color: transparent;
   border: 1px solid var(--linea);

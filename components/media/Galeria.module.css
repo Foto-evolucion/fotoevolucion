@@ -50,6 +50,7 @@
 
 .disparador:hover .ampliar,
 .disparador:focus-visible .ampliar {
+  opacity: 1;
   transform: none;
 }
 
@@ -183,6 +184,7 @@
 }
 
 .visorActiva {
+  opacity: 1;
 }
 
 .pie {

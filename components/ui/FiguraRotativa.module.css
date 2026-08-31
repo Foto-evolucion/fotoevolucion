@@ -29,6 +29,7 @@
 }
 
 .activa {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -79,6 +80,7 @@
 
 @media (hover: hover) {
   .punto:hover::after {
+    background-color: var(--celeste);
   }
 }
 
