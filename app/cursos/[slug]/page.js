@@ -59,6 +59,23 @@ export async function generateMetadata({ params }) {
       title: `${curso.nombre} | ${site.nombre}`,
       description: descripcion,
       url: `/cursos/${curso.slug}`,
+      /* La imagen va declarada a mano y no la hereda de app/opengraph-image.js.
+
+         Declarar un openGraph propio REEMPLAZA al de arriba en vez de
+         completarlo, asi que estas dos paginas eran las unicas del sitio
+         que se compartian sin vista previa. Y son las que mas se
+         comparten por WhatsApp.
+
+         Cuando lleguen las fotos de cada curso, esto pasa a ser la foto
+         del curso en vez de la generica. Ver content/imagenes.js. */
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: `${curso.nombre} — ${site.nombre}`,
+        },
+      ],
     },
   };
 }

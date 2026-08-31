@@ -11,9 +11,9 @@ import { equipoDocente } from "@/lib/structured-data";
 import Migas from "@/components/layout/Migas";
 
 export const metadata = {
-  title: "Equipo docente",
+  title: "Staff — Profesores de fotografía",
   description:
-    "El equipo docente de Foto Evolución: fotógrafos profesionales en actividad que acompañan a cada alumno durante toda la cursada, en la escuela de Castelar.",
+    "El staff de Foto Evolución: fotógrafos profesionales en actividad que acompañan a cada alumno durante toda la cursada, en la escuela de Castelar.",
   alternates: { canonical: "/staff" },
 };
 

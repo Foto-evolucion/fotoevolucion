@@ -41,5 +41,13 @@ export default function sitemap() {
       changeFrequency: "yearly",
       priority: 0.6,
     },
+    /* La politica si va: cuelga del pie de todas las paginas y se indexa.
+       Los terminos no, que se alcanzan solo por el enlace de la escuela. */
+    {
+      url: `${site.url}/politica-de-privacidad`,
+      lastModified: ahora,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
   ];
 }
