@@ -92,16 +92,21 @@ export const site = {
    *
    * Es el negocio, no la dirección: abre con el nombre, la foto propia,
    * los horarios y las opiniones. Un enlace a la calle sola muestra un
-   * pin genérico sobre el mapa.
+   * pin genérico.
+   *
+   * OJO al editarla: lo que va después de `data=` no es texto libre,
+   * son campos con un contador de cuántos elementos siguen. Recortarle
+   * un pedazo deja el contador mintiendo y Google devuelve un error.
+   * Ya pasó: para el enlace a las opiniones hay una URL completa
+   * aparte, en content/reviews.js, en vez de agregarle un sufijo a
+   * esta.
    *
    * Sin los parámetros de sesión (`entry`, `g_ep`) que Google agrega al
-   * copiar desde el navegador: son efímeros y caducan.
-   *
-   * De acá salen los dos enlaces del sitio: este tal cual para "cómo
-   * llego", y con `!9m1!1b1` al final para abrir directo las opiniones,
-   * que es lo que usa content/reviews.js.
+   * copiar desde el navegador: esos sí se pueden quitar, porque van
+   * después del `?` y no forman parte de la estructura.
    */
-  fichaGoogle: "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6494384,-58.6528533,17z/data=!4m7!3m6!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533",
+  fichaGoogle:
+    "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.649434,-58.6554282,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533!16s%2Fg%2F11b5w1ntrs",
 };
 
 /**

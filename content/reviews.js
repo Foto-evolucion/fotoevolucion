@@ -112,10 +112,11 @@ export const hayReseñas = reseñasVisibles.length > 0;
 export const resumenGoogle = {
   puntuacion: 4.9,
   cantidad: 153,
-  /* La misma ficha que usa el pie, más el sufijo que abre directo la
-     pestaña de opiniones. Se arma desde site para no tener la URL
-     escrita dos veces. */
-  url: `${site.fichaGoogle}!9m1!1b1`,
+  /* URL completa a la pestaña de opiniones, no derivada de
+     site.fichaGoogle: lo que va después de `data=` lleva contadores
+     internos, así que concatenarle un sufijo a otra URL la rompe.
+     Sin los parámetros de sesión que agrega el navegador. */
+  url: "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6494384,-58.6528533,17z/data=!4m7!3m6!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533!9m1!1b1",
 };
 
 export const hayResumen =
