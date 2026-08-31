@@ -30,13 +30,14 @@
      Roles semánticos. Los componentes usan estos, no los de marca. */
   --fondo: var(--blanco);
   --fondo-alt: color-mix(in srgb, var(--negro) 6%, var(--blanco));
-  --fondo-oscuro: var(--negro);
 
+  /* Los dos grados de texto que muestra la lámina: el principal en el
+     color de la sección, y el de "menor importancia" en gris. En las
+     franjas oscuras los dos van en blanco, porque ahí la lámina no usa
+     gris. */
   --texto: var(--negro);
   --texto-suave: var(--gris);
   --texto-chico: var(--gris);
-  --texto-inverso: var(--blanco);
-  --texto-inverso-suave: var(--gris-claro);
 
   /* ---------- TIPOGRAFÍA -------------------------------------
      Una sola familia. El peso hace toda la jerarquía.           */
