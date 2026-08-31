@@ -1,8 +1,13 @@
+/* Sin ancho máximo en el bloque: cada parte tiene su propia medida.
+
+   El tope de 46 caracteres estaba acá y se le aplicaba también al
+   título. Medido sobre el tamaño del cuerpo daba unos 390px, y en esa
+   franja un título de 60px no entra en dos líneas: partía en tres y
+   dejaba la primera palabra sola. */
 .bloque {
   display: flex;
   flex-direction: column;
   gap: var(--e-4);
-  max-width: 46ch;
 }
 
 .centro {
@@ -20,7 +25,13 @@
   color: var(--celeste);
 }
 
+/* La medida va en `ch`, que se mide sobre el tamaño del propio título:
+   así vale igual para uno de 40px que para uno de 60. Dieciocho
+   caracteres es el ancho donde un título de dos o tres palabras corta
+   parejo, y `text-wrap: balance` —que ya está en los encabezados—
+   reparte las líneas. */
 .titulo {
+  max-width: 18ch;
   font-weight: var(--peso-bold);
   font-size: var(--t-h2);
   line-height: var(--alto-titulo);
