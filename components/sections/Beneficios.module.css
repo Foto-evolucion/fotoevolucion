@@ -98,4 +98,12 @@
   .doble {
     grid-column: 1 / -1;
   }
+
+  /* Y su texto usa todo ese ancho. El tope de 46 caracteres tiene sentido
+     en las tarjetas de media fila, pero acá dejaba el texto en una franja
+     angosta y el resto de la fila vacío: cuatro líneas para algo que en el
+     ancho real entra en dos. */
+  .doble .texto {
+    max-width: none;
+  }
 }
