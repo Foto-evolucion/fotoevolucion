@@ -87,9 +87,21 @@ export const site = {
     youtube: "",
   },
 
-  /** Ficha de Google Business. El enlace vive en content/reviews.js. */
-  fichaGoogle:
-    "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6494384,-58.6528533,17z/data=!4m7!3m6!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533!9m1!1b1",
+  /**
+   * Ficha de la escuela en Google Maps.
+   *
+   * Es el negocio, no la dirección: abre con el nombre, la foto propia,
+   * los horarios y las opiniones. Un enlace a la calle sola muestra un
+   * pin genérico sobre el mapa.
+   *
+   * Sin los parámetros de sesión (`entry`, `g_ep`) que Google agrega al
+   * copiar desde el navegador: son efímeros y caducan.
+   *
+   * De acá salen los dos enlaces del sitio: este tal cual para "cómo
+   * llego", y con `!9m1!1b1` al final para abrir directo las opiniones,
+   * que es lo que usa content/reviews.js.
+   */
+  fichaGoogle: "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6494384,-58.6528533,17z/data=!4m7!3m6!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533",
 };
 
 /**
@@ -99,19 +111,11 @@ export const site = {
 export const whatsappNumero = process.env.NEXT_PUBLIC_WHATSAPP || "";
 
 /**
- * Enlace para "cómo llego": abre la ubicación en Google Maps y, en el
- * celular, directamente la app.
+ * Enlace para "cómo llego": abre la ficha de la escuela en Google Maps,
+ * y en el celular directamente la app.
  *
- * Se arma desde la dirección ya cargada, con el formato oficial de
- * Maps, que está documentado y no caduca. Los enlaces que uno copia de
- * la barra del navegador traen parámetros de sesión (`entry`, `g_ep`)
- * que dejan de servir con el tiempo.
- *
- * Distinto de `site.mapa`, que apunta a la ficha del negocio con el
- * panel de reseñas abierto y lo usan las opiniones.
+ * Va a la ficha del negocio y no a la dirección: así aparece con su
+ * nombre, su foto y sus horarios, en vez de un pin genérico sobre la
+ * calle.
  */
-export const comoLlegar = () => {
-  const { calle, localidad, provincia } = site.direccion;
-  const destino = encodeURIComponent(`${calle}, ${localidad}, ${provincia}`);
-  return `https://www.google.com/maps/search/?api=1&query=${destino}`;
-};
+export const comoLlegar = () => site.fichaGoogle;
