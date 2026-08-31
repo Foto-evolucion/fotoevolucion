@@ -1,10 +1,3 @@
-/* El contenedor envuelve la imagen y los puntos. Los puntos NO van
-   dentro de `.marco`: ese recorta con overflow y se los comería. */
-.contenedor {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-4);
-}
 
 .marco {
   position: relative;
@@ -39,22 +32,30 @@
 }
 
 /* ---------- Puntos para recorrer las fotos ----------
-   Siempre visibles: son la única señal de que hay más de una, y en un
-   celular no existe el hover. */
+   Apoyados sobre la propia foto, abajo al centro. Siempre visibles: son
+   la única señal de que hay más de una, y en un celular no hay hover.
+
+   Llevan sombra porque las fotos van de muy claras a muy oscuras: sin
+   ella desaparecen en la mitad de los casos. Es el mismo recurso que
+   usan los indicadores del hero. */
 .puntos {
+  position: absolute;
+  left: 50%;
+  bottom: var(--e-4);
+  transform: translateX(-50%);
+  z-index: 1;
   display: flex;
-  justify-content: center;
   gap: var(--e-1);
 }
 
-/* El punto visible mide 8px, pero el botón mide 32 de alto y 20 de
-   ancho para que sea cómodo de tocar. El área extra es transparente. */
+/* El punto visible mide 8px, pero el botón mide 28 de alto y 20 de ancho
+   para que sea cómodo de tocar. El área extra es transparente. */
 .punto {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 20px;
-  height: 32px;
+  height: 28px;
   padding: 0;
   background: none;
 }
@@ -65,14 +66,14 @@
   width: 8px;
   height: 8px;
   border-radius: var(--radio-pleno);
-  background-color: var(--gris);
+  background-color: var(--blanco);
+  box-shadow: 0 1px 3px rgba(38, 43, 48, 0.6);
   transition: width var(--vel) var(--curva),
-    background-color var(--vel-rapida) var(--curva),
-    opacity var(--vel-rapida) var(--curva);
+    background-color var(--vel-rapida) var(--curva);
 }
 
-/* La activa se estira en vez de solo cambiar de color: se distingue
-   aunque el celeste y el gris se parezcan sobre según qué fondo. */
+/* La activa se estira además de cambiar de color: se distingue aunque el
+   celeste y el blanco se parezcan sobre según qué foto. */
 .puntoActivo::after {
   width: 20px;
   background-color: var(--celeste);

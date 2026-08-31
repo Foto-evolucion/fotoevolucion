@@ -90,7 +90,6 @@ export default function FiguraRotativa({
   const reanudar = () => setPausado(false);
 
   return (
-    <div className={estilos.contenedor}>
     <div
       className={estilos.marco}
       style={{ aspectRatio: proporcion }}
@@ -117,14 +116,9 @@ export default function FiguraRotativa({
           />
         );
       })}
-    </div>
 
       {rota && (
-        <div
-          className={estilos.puntos}
-          onMouseEnter={pausar}
-          onMouseLeave={reanudar}
-        >
+        <div className={estilos.puntos}>
           {disponibles.map((foto, indice) => (
             <button
               key={foto.clave}
