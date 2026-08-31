@@ -136,7 +136,7 @@ export async function POST(request) {
         ${fila("Cursada elegida", cursada)}
       </table>
 
-      <p style="margin:22px 0 0;padding:12px 16px;background:#eef7fd;border-left:3px solid #47aee9;color:#262b30;font-size:13px;">
+      <p style="margin:22px 0 0;padding:12px 16px;background:#e8ecee;border-left:3px solid #47aee9;color:#262b30;font-size:13px;">
         Aceptó los Términos y Condiciones del ${escapar(curso)}<br>
         <span style="color:#7a848d;">el ${escapar(momentoArgentina())}</span>
       </p>

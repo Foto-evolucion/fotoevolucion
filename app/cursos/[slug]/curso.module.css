@@ -150,7 +150,7 @@
 
 .bloque[open] .bloqueNumero {
   background-color: var(--celeste-tenue);
-  color: var(--celeste-hover);
+  color: var(--celeste);
 }
 
 .bloqueNombre {
@@ -163,7 +163,7 @@
 
 @media (hover: hover) {
   .bloqueTitulo:hover .bloqueNombre {
-    color: var(--celeste-hover);
+    color: var(--celeste);
   }
 }
 
@@ -329,7 +329,7 @@
   text-transform: uppercase;
   font-size: var(--t-etiqueta);
   letter-spacing: var(--track-etiqueta);
-  color: var(--celeste-hover);
+  color: var(--celeste);
   margin-right: var(--e-2);
 }
 

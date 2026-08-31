@@ -81,7 +81,7 @@
   height: 30px;
   border-radius: var(--radio-pleno);
   background-color: var(--celeste-tenue);
-  color: var(--celeste-hover);
+  color: var(--celeste);
   font-weight: var(--peso-bold);
   font-size: var(--t-etiqueta);
   font-variant-numeric: tabular-nums;
@@ -157,7 +157,7 @@
   font-size: var(--t-etiqueta);
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
-  color: var(--celeste-hover);
+  color: var(--celeste);
 }
 
 /* ---------- Formulario ---------- */
@@ -222,7 +222,7 @@
 }
 
 .conError {
-  border-color: var(--celeste-hover);
+  border-color: var(--celeste);
 }
 
 .error {
@@ -231,7 +231,7 @@
   gap: var(--e-2);
   font-weight: var(--peso-bold);
   font-size: var(--t-menor);
-  color: var(--celeste-hover);
+  color: var(--celeste);
 }
 
 .trampa {
@@ -247,7 +247,7 @@
 
 .alerta {
   padding: var(--e-4) var(--e-5);
-  border: 1px solid var(--celeste-hover);
+  border: 1px solid var(--celeste);
   border-radius: var(--radio);
   background-color: var(--celeste-tenue);
   font-size: var(--t-chico);

@@ -13,20 +13,36 @@
   --celeste: #47aee9;
   --gris: #7a848d;
 
-  /* Variantes derivadas — nunca colores nuevos, siempre
-     ajustes de luminosidad sobre los cuatro de arriba.          */
-  --celeste-hover: #2f9ad9;
-  --celeste-tenue: rgba(71, 174, 233, 0.12);
-  --negro-suave: #31373d;
-  --gris-legible: #68727b; /* 4.6:1 sobre --blanco, para texto chico */
-  --gris-claro: #b9c1c7; /* 7.4:1 sobre --negro, para texto secundario en oscuro */
-  --linea: rgba(38, 43, 48, 0.14);
-  --linea-inversa: rgba(232, 236, 238, 0.16);
+  /* Derivados. NINGUNO es un tono nuevo: todos son los cuatro de
+     arriba con transparencia, o el gris movido de luminosidad por una
+     razón de contraste que se explica abajo.
+
+     El cliente pidió expresamente que no aparezcan celestes ni blancos
+     que no estén en su paleta. Por eso acá no hay hexadecimales
+     inventados: se usa color-mix sobre los tokens de marca, así queda
+     a la vista que salen de ellos. */
+  --celeste-tenue: color-mix(in srgb, var(--celeste) 12%, transparent);
+  --linea: color-mix(in srgb, var(--negro) 14%, transparent);
+  --linea-inversa: color-mix(in srgb, var(--blanco) 16%, transparent);
+
+  /* Los dos únicos tonos que no están en la paleta del cliente, y los
+     dos existen por contraste, no por gusto:
+
+     El documento define el gris "para bloques de texto sobre blanco",
+     pero no define ninguno para fondo oscuro. `--gris-claro` cubre ese
+     caso: sobre negro da 7,8:1, mientras que el celeste da 5,8:1 y su
+     diseñadora pidió que el celeste no se use para texto corrido.
+
+     `--gris-legible` es el gris de marca oscurecido para texto chico:
+     el original da 3,2:1 sobre el fondo claro, por debajo del 4,5 que
+     exige la norma. */
+  --gris-legible: #68727b;
+  --gris-claro: #b9c1c7;
 
   /* ---------- SUPERFICIES ------------------------------------
      Roles semánticos. Los componentes usan estos, no los de marca. */
   --fondo: var(--blanco);
-  --fondo-alt: #dfe4e7;
+  --fondo-alt: color-mix(in srgb, var(--negro) 6%, var(--blanco));
   --fondo-oscuro: var(--negro);
 
   --texto: var(--negro);
@@ -153,7 +169,7 @@
    ------------------------------------------------------------ */
 [data-tono="oscuro"] {
   --fondo: var(--negro);
-  --fondo-alt: #2f353b;
+  --fondo-alt: color-mix(in srgb, var(--blanco) 6%, var(--negro));
   --texto: var(--blanco);
   /* El celeste sobre negro es para DESTACAR, no para el texto
      corriente: los párrafos van en claro, como en la lámina de

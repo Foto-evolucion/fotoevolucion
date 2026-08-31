@@ -48,7 +48,7 @@
    celeste después de abrirla. */
 @media (hover: hover) {
   .pregunta:hover {
-    color: var(--celeste-hover);
+    color: var(--celeste);
   }
 }
 

@@ -124,15 +124,20 @@ export const hayResumen =
 /**
  * Color de fondo del avatar, derivado del nombre.
  *
- * Siempre el mismo color para la misma persona, y siempre dentro de la
- * paleta: son variaciones de tono sobre el celeste y el negro de la
- * identidad, no colores nuevos.
+ * Siempre el mismo color para la misma persona.
+ *
+ * Son tres y no cinco: antes había dos tonos derivados —un negro más
+ * claro y un celeste más oscuro— que no figuran en la paleta que pasó
+ * el cliente. Ahora se usan únicamente los colores de la identidad, en
+ * las tres combinaciones que dan contraste suficiente entre el fondo y
+ * la inicial.
+ *
+ * Van escritos y no como variables CSS porque se aplican por estilo en
+ * línea desde el componente.
  */
 const TONOS = [
   { fondo: "#262b30", texto: "#47aee9" },
   { fondo: "#47aee9", texto: "#262b30" },
-  { fondo: "#31373d", texto: "#e8ecee" },
-  { fondo: "#2f9ad9", texto: "#e8ecee" },
   { fondo: "#7a848d", texto: "#e8ecee" },
 ];
 

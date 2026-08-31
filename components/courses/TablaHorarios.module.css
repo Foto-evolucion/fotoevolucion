@@ -58,7 +58,7 @@
 */
 .fila[data-estado="disponible"] .estado {
   background-color: var(--celeste-tenue);
-  color: var(--celeste-hover);
+  color: var(--celeste);
 }
 
 .fila[data-estado="pocos-lugares"] {
