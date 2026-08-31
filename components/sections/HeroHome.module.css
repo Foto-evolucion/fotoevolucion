@@ -30,7 +30,10 @@
 
 .eyebrow {
   font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
+  /* Más grande que las etiquetas del resto del sitio: acá acompaña a un
+     título que ocupa media pantalla, y a 11px quedaba perdido. Crece con
+     el ancho, de 11px en mobile a 15 en escritorio. */
+  font-size: clamp(var(--t-etiqueta), 0.55rem + 0.5vw, var(--t-chico));
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
   color: var(--celeste);
