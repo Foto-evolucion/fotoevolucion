@@ -17,6 +17,7 @@ import { reseñasVisibles, hayReseñas } from "@/content/reviews";
 import { aniosTrayectoria, site } from "@/content/site";
 import estilos from "./page.module.css";
 import { mensajes } from "@/lib/whatsapp";
+import Galeria from "@/components/media/Galeria";
 
 export const metadata = {
   title: "Escuela de Fotografía en Castelar | Foto Evolución",
@@ -196,22 +197,10 @@ export default function Home() {
             Ver la galería
           </Boton>
         </div>
-        <ul className={estilos.galeria}>
-          {galeriaPortada.map((item, indice) => (
-            <Reveal
-              as="li"
-              key={item.clave}
-              demora={indice * 70}
-              className={estilos.galeriaItem}
-            >
-              <Figura
-                clave={item.clave}
-                zoom
-                sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 33vw"
-              />
-            </Reveal>
-          ))}
-        </ul>
+        {/* El mismo visor que usa /galeria: al hacer clic la foto se
+            amplía, con flechas de teclado y cierre con Escape. La
+            variante conserva el desfase alternado que tenía acá. */}
+        <Galeria items={galeriaPortada} variante="portada" />
         
       </section>
 

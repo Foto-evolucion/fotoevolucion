@@ -25,8 +25,12 @@ import estilos from "./Galeria.module.css";
  * ocultas. Es lo que hace que pasar de una a otra sea instantáneo: sin
  * eso, cada cambio disparaba la descarga de una imagen grande recién en
  * ese momento y se notaba el tirón.
+ *
+ * `variante="portada"` alterna el desfase vertical de las fotos, que es
+ * el aire editorial que tenía la galería de la Home. Se agregó para que
+ * esa galería también amplíe al hacer clic, sin duplicar el visor.
  */
-export default function Galeria({ items }) {
+export default function Galeria({ items, variante }) {
   const [activa, setActiva] = useState(null);
   const dialogoRef = useRef(null);
 
@@ -92,7 +96,11 @@ export default function Galeria({ items }) {
 
   return (
     <>
-      <ul className={estilos.grilla}>
+      <ul
+        className={`${estilos.grilla} ${
+          variante === "portada" ? estilos.escalonada : ""
+        }`}
+      >
         {fotos.map((item, indice) => {
           const indiceVisor = disponibles.indexOf(item);
 

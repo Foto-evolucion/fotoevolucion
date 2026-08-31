@@ -78,19 +78,6 @@
 
 /* ---------- Galería ---------- */
 
-.galeria {
-  display: grid;
-  gap: var(--e-4);
-  grid-template-columns: 1fr;
-  margin: 0;
-}
-
-@media (min-width: 48rem) {
-  .galeria {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (min-width: 64rem) {
   .encabezado {
     flex-direction: row;
@@ -107,25 +94,5 @@
   .director {
     grid-template-columns: 1fr 1fr;
     gap: var(--e-8);
-  }
-
-  .galeria {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--e-5);
-  }
-
-  /*
-    Desfase alternado, el aire editorial del boceto.
-
-    Va como patrón y no como lista de posiciones: antes decía
-    nth-child(2) y nth-child(4), así que al pasar de cinco fotos a seis la
-    última se quedaba sin regla y quedaba alineada con su vecina.
-
-    Con "even" bajan una sí y una no, lo que arma un damero —alto, bajo,
-    alto en la primera fila; bajo, alto, bajo en la segunda— y sigue
-    funcionando con cualquier cantidad de fotos.
-  */
-  .galeriaItem:nth-child(even) {
-    margin-top: var(--e-8);
   }
 }

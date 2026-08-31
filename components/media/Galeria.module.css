@@ -256,4 +256,16 @@
     grid-template-columns: repeat(3, 1fr);
     gap: var(--e-5);
   }
+
+  /*
+    Desfase alternado, el aire editorial del boceto. Solo en la portada:
+    en la galería completa, con trece fotos, el escalonado dejaría la
+    última fila coja.
+
+    Va como patrón y no como lista de posiciones: si mañana la portada
+    muestra siete fotos en vez de seis, la nueva entra en el ritmo sola.
+  */
+  .escalonada .item:nth-child(even) {
+    margin-top: var(--e-8);
+  }
 }
