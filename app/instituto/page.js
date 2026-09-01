@@ -1,4 +1,6 @@
 import Figura from "@/components/ui/Figura";
+import Archivo from "./Archivo";
+import Collage from "./Collage";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import Reveal from "@/components/ui/Reveal";
 import Beneficios from "@/components/sections/Beneficios";
@@ -61,22 +63,7 @@ export default function PaginaInstituto() {
               colegas.
             </p>
 
-            <div className={estilos.archivo}>
-              <Reveal>
-                <Figura
-                  clave="institutoArchivo1"
-                  zoom
-                  sizes="(max-width: 48rem) 100vw, 30vw"
-                />
-              </Reveal>
-              <Reveal demora={90} className={estilos.archivoDesfase}>
-                <Figura
-                  clave="institutoArchivo2"
-                  zoom
-                  sizes="(max-width: 48rem) 100vw, 30vw"
-                />
-              </Reveal>
-            </div>
+            <Archivo />
           </div>
         </div>
       </section>
@@ -124,18 +111,7 @@ export default function PaginaInstituto() {
             <Beneficios items={beneficios.slice(0, 3)} />
           </div>
 
-          <div className={estilos.collage}>
-            <div className={estilos.collageColumna}>
-              <Figura clave="equipo1" sizes="(max-width: 64rem) 50vw, 22vw" />
-              <Figura clave="equipo2" sizes="(max-width: 64rem) 50vw, 22vw" />
-            </div>
-            <div
-              className={`${estilos.collageColumna} ${estilos.collageDesfase}`}
-            >
-              <Figura clave="equipo3" sizes="(max-width: 64rem) 50vw, 22vw" />
-              <Figura clave="equipo4" sizes="(max-width: 64rem) 50vw, 22vw" />
-            </div>
-          </div>
+          <Collage />
         </div>
       </section>
 

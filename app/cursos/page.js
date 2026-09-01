@@ -1,11 +1,11 @@
 import BloquePartido from "@/components/sections/BloquePartido";
+import Disciplinas from "./Disciplinas";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import Reveal from "@/components/ui/Reveal";
 import Boton from "@/components/ui/Boton";
-import Figura from "@/components/ui/Figura";
 import { cursoPorSlug, carrera, valorPublicable } from "@/content/courses";
-import { disciplinas, rotacionFormaciones } from "@/content/imagenes";
+import { rotacionFormaciones } from "@/content/imagenes";
 import { workshops } from "@/content/workshops";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
 import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes";
@@ -111,24 +111,7 @@ export default function PaginaCursos() {
             className={estilos.tituloDisciplinas}
           />
 
-          <ul className={estilos.tira}>
-            {disciplinas.map((disciplina, indice) => (
-              <Reveal
-                as="li"
-                key={disciplina.etiqueta}
-                demora={indice * 60}
-                className={estilos.disciplina}
-              >
-                <Figura
-                  clave={disciplina.clave}
-                  zoom
-                  radio="normal"
-                  sizes="(max-width: 48rem) 50vw, 20vw"
-                />
-                <p className={estilos.disciplinaNombre}>{disciplina.etiqueta}</p>
-              </Reveal>
-            ))}
-          </ul>
+          <Disciplinas />
         </div>
       </section>
 

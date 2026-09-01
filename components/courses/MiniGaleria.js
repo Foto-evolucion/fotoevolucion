@@ -1,7 +1,9 @@
-import Figura from "@/components/ui/Figura";
+"use client";
+
+import FotoAmpliable from "@/components/media/FotoAmpliable";
+import { useVisor } from "@/components/media/Visor";
 import Reveal from "@/components/ui/Reveal";
 import TituloSeccion from "@/components/ui/TituloSeccion";
-import { imagen } from "@/content/imagenes";
 import estilos from "./MiniGaleria.module.css";
 
 /**
@@ -20,7 +22,7 @@ import estilos from "./MiniGaleria.module.css";
 export default function MiniGaleria({ claves, titulo = "Aprender haciendo" }) {
   if (!claves?.length) return null;
 
-  const fotos = claves.map((clave) => imagen(clave));
+  const { fotos, abrir, visor } = useVisor(claves);
 
   const proporciones = new Set(
     fotos.map((f) => (f.ancho / f.alto).toFixed(2))
@@ -51,14 +53,17 @@ export default function MiniGaleria({ claves, titulo = "Aprender haciendo" }) {
                 indice % 4 === 0 || indice % 4 === 3 ? "ancha" : "cuadrada"
               }
             >
-              <Figura
-                clave={foto.clave}
+              <FotoAmpliable
+                foto={foto}
+                abrir={abrir}
                 sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 33vw"
               />
             </Reveal>
           ))}
         </ul>
       </div>
+
+      {visor}
     </section>
   );
 }
