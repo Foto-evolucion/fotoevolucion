@@ -83,25 +83,20 @@
   transform: scale(1.05);
 }
 
-.pendiente {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--e-2);
-  aspect-ratio: 4 / 5;
-  border: 1px dashed var(--linea);
-  border-radius: var(--radio-grande);
-  background-color: var(--gris);
-  color: var(--gris);
-}
+/*
+  Hueco de una foto que todavia no llego.
 
-.pendienteClave {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
+  La caja solo reserva el lugar: quien dibuja es Placeholder, el mismo
+  que usa Figura, que se posiciona sobre `inset: 0` y pinta su propio
+  fondo. Antes esto tenia su propia version, con la camara en
+  `var(--gris)` sobre un fondo `var(--gris)`: el icono era invisible y
+  solo se leia la clave, encima con un gris que no aparece en ninguna
+  otra parte del sitio.
+*/
+.pendiente {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radio-grande);
 }
 
 /* ---------- Visor ---------- */

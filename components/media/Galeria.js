@@ -6,9 +6,9 @@ import { imagen } from "@/content/imagenes";
 import {
   IconoCerrar,
   IconoFlecha,
-  IconoCamara,
   IconoExpandir,
 } from "@/components/ui/Iconos";
+import Placeholder from "@/components/ui/Placeholder";
 import estilos from "./Galeria.module.css";
 
 /**
@@ -123,8 +123,13 @@ export default function Galeria({ items, variante }) {
             return (
               <li key={item.clave} className={estilos.item}>
                 <div className={estilos.pendiente}>
-                  <IconoCamara />
-                  <span className={estilos.pendienteClave}>{item.clave}</span>
+                  <Placeholder
+                    descripcion={item.alt}
+                    clave={item.clave}
+                    ancho={item.ancho}
+                    alto={item.alto}
+                    nota={item.nota}
+                  />
                 </div>
               </li>
             );
