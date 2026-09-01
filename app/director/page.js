@@ -1,5 +1,5 @@
 import Figura from "@/components/ui/Figura";
-import Reveal from "@/components/ui/Reveal";
+import Galeria from "@/components/media/Galeria";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import { IconoInstagram } from "@/components/ui/Iconos";
 import FranjaCTA from "@/components/sections/FranjaCTA";
@@ -97,17 +97,14 @@ export default function PaginaDirector() {
           bajada="Una selección de trabajos de autoría de Omar Perera."
           className={estilos.tituloSuelto}
         />
-        <ul className={estilos.obras}>
-          {director.obras.map((clave, indice) => (
-            <Reveal as="li" key={clave} demora={indice * 80}>
-              <Figura
-                clave={clave}
-                zoom
-                sizes="(max-width: 48rem) 100vw, 45vw"
-              />
-            </Reveal>
-          ))}
-        </ul>
+        {/* La misma galería que /galeria, con su visor: la obra de un
+            fotógrafo tiene que poder verse en grande, y con figuras
+            sueltas no se ampliaba. La variante la deja en tres columnas
+            fijas, que con seis fotos son dos filas parejas. */}
+        <Galeria
+          items={director.obras.map((clave) => ({ clave }))}
+          variante="obra"
+        />
         </div>
       </section>
 

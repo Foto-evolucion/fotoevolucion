@@ -29,8 +29,27 @@ import estilos from "./Galeria.module.css";
  * `variante="portada"` alterna el desfase vertical de las fotos, que es
  * el aire editorial que tenía la galería de la Home. Se agregó para que
  * esa galería también amplíe al hacer clic, sin duplicar el visor.
+ *
+ * `variante="obra"` es la de /director: tres columnas fijas, sin desfase.
  */
+/*
+  La grilla base ya son dos columnas en celular y tres desde 48rem. Cada
+  variante decide unicamente que pasa de 64rem para arriba.
+*/
+const CLASES_VARIANTE = {
+  /* La portada se queda en tres, con el desfase alternado. */
+  portada: "escalonada",
+  /* La obra del director tambien se queda en tres, sin desfase: son seis
+     fotos y de a cuatro quedarian dos sueltas en la segunda fila. */
+  obra: null,
+};
+
 export default function Galeria({ items, variante }) {
+  /* `completa` sube a cuatro y es lo que se usa cuando no se pide nada. */
+  const nombre =
+    variante in CLASES_VARIANTE ? CLASES_VARIANTE[variante] : "completa";
+  const claseVariante = nombre ? estilos[nombre] : "";
+
   const [activa, setActiva] = useState(null);
   const dialogoRef = useRef(null);
 
@@ -96,11 +115,7 @@ export default function Galeria({ items, variante }) {
 
   return (
     <>
-      <ul
-        className={`${estilos.grilla} ${
-          variante === "portada" ? estilos.escalonada : estilos.completa
-        }`}
-      >
+      <ul className={`${estilos.grilla} ${claseVariante}`}>
         {fotos.map((item, indice) => {
           const indiceVisor = disponibles.indexOf(item);
 

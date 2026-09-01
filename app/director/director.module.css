@@ -98,19 +98,6 @@
   background-color: var(--celeste);
 }
 
-.obras {
-  display: grid;
-  gap: var(--e-5);
-  grid-template-columns: 1fr;
-  margin: 0;
-}
-
-@media (min-width: 48rem) {
-  .obras {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 @media (min-width: 64rem) {
   .hero {
     grid-template-columns: 6fr 6fr;
