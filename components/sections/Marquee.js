@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import estilos from "./Marquee.module.css";
 
 /* Las frases van sueltas, no como una oración ya armada. */
@@ -22,7 +23,12 @@ export default function Marquee({ frases = FRASES, repeticiones = 4 }) {
   const piezas = Array.from({ length: repeticiones }).flatMap((_, vuelta) =>
     frases.map((frase) => (
       <span key={`${vuelta}-${frase}`} className={estilos.pieza}>
-        <span>{frase}</span>
+        {/* El nombre de la escuela va relleno, no en contorno. Se compara
+            contra site.nombre y no contra la primera posición: si mañana
+            se reordenan las frases, el destaque sigue al nombre. */}
+        <span className={frase === site.nombre ? estilos.marca : undefined}>
+          {frase}
+        </span>
         <span className={estilos.separador} aria-hidden="true">
           ·
         </span>
