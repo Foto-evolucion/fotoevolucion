@@ -1,24 +1,35 @@
 # Pendientes
 
-Solo lo que falta. Lo terminado se saca de acá.
+Solo lo que falta. Lo terminado se saca de acá, salvo el registro del
+final, que está para no repetir trabajo ya hecho.
 
-Auditado contra el código, no de memoria. Al 29/08/2026.
+Auditado contra el código, no de memoria. Al 01/09/2026.
 
 **Vista previa:** https://fotoevolucion.vercel.app — publicada y
 navegable, sin indexar en Google hasta el lanzamiento.
 
 ---
 
-## 1. Urgente
+## 1. Antes de publicar
 
-### Las bios de prueba están en producción
+Nada de esto corre: el sitio sale con `noindex, nofollow` en todas las
+páginas y el `robots.txt` bloquea todo, así que hoy es una maqueta que
+solo ve quien tiene el link. Pero ninguna de las dos cosas puede quedar
+así el día que se indexe.
 
-Los seis docentes tienen un texto que empieza con "Bio de prueba".
-Se cargó para ver el diseño y **quedó publicado**.
+### Las bios de prueba
 
-Hay que reemplazarlo por las bios reales o quitarlo. Si pasan varios
-días sin respuesta del cliente, sacarlo igual: está marcado con un
-aviso en `content/personas.js`.
+Los seis docentes tienen un texto que empieza con "Bio de prueba", que
+se cargó para ver el diseño. Hay que reemplazarlo por las bios reales o
+quitarlo. Está marcado con un aviso en `content/personas.js`.
+
+### El CSP está en modo informe
+
+`next.config.mjs` manda `Content-Security-Policy-Report-Only`: avisa en
+la consola del navegador lo que bloquearía, sin bloquear nada. Hay que
+navegar el sitio con la consola abierta, confirmar que no aparecen
+violaciones, y recién ahí cambiar la clave a `Content-Security-Policy` a
+secas. Mientras siga en modo informe no protege de nada.
 
 ---
 
@@ -144,9 +155,11 @@ contar el recorrido, y convendría que sea una sección dentro de
 
 El pedido redactado está al final de este documento.
 
-- **La camarita plana**, para el icono de la pestaña. La que hay es un
-  render 3D con sombra que a 32 píxeles se ensucia. La imagen para
-  compartir por WhatsApp sí está resuelta.
+- **La camarita plana**, para el icono de la pestaña. El 31/08 se puso
+  `Logo.png` recortado, así que hay icono y se ve bien; pero sigue
+  siendo el render 3D, y la sombra y el resplandor a 32 píxeles se
+  convierten en manchas grises. Con una versión plana mejora. La imagen
+  para compartir por WhatsApp sí está resuelta.
 - **Los logos en SVG**, para que se vean nítidos en cualquier pantalla.
 - **Confirmar el celeste.** El documento de paleta dice `#47AEE9` pero
   los archivos usan otros tres valores. Hoy el sitio usa el del
@@ -158,12 +171,55 @@ El pedido redactado está al final de este documento.
 
 | Decisión | Qué implica |
 | --- | --- |
-| **El gris secundario no pasa contraste** | `--texto-suave` es `#7a848d` y sobre el fondo claro da **3,20:1**, cuando la norma pide 4,5. Lo usan 53 lugares. El primer valor del mismo tono que pasa es `#636b72`, con 4,56:1. *(Ojo: el comentario del código dice que `--gris-legible` da 4,6:1, pero eso está calculado contra blanco puro; contra el fondo real da 4,13 y tampoco pasa.)* |
+| **El gris secundario no pasa contraste** | `--texto-suave` es `#7a848d` y sobre el fondo claro da **3,20:1**, cuando la norma pide 4,5. El trabajo de color del 31/08 lo bajó de 53 usos a **24**, porque el texto principal pasó a negro y el gris quedó solo para lo accesorio. El problema sigue, pero afecta menos texto. El primer valor del mismo tono que pasaría es `#636b72`, con 4,56:1 — pero eso es salirse de la paleta del cliente, que fue una instrucción explícita. |
+| **El celeste sobre fondo claro tampoco pasa** | `#47aee9` sobre `#e8ecee` da **2,08:1**. Lo llevan los eyebrows y las etiquetas de dato (DURACIÓN, CURSADA, MODALIDAD), que son chicas y en mayúsculas, así que no entran en la excepción de texto grande. Sobre fondo oscuro no hay problema: ahí da 5,78:1. Es el mismo dilema que el gris: el color es el que pidió el cliente. Vale la pena decidirlo a conciencia y no por omisión. |
 | **Sumar una pregunta sobre precios** | Ahora que sabemos que no se publican, conviene una que diga "consultá por WhatsApp y te pasamos los valores". Hoy no hay ninguna, y "cuánto sale" es la duda número uno: mejor responderla derivando que dejarla en silencio. |
 | **Nombrar los partidos vecinos en los textos** | Ituzaingó, Haedo y Ramos Mejía ya están en los datos estructurados, pero Google le da más peso a lo que se lee en la página. Sería una frase honesta, no páginas por localidad. |
 | **Duplicados en los Términos** | En "Curso inicial" y "Curso inicial avanzado" los puntos 6 y 7 son idénticos; en "Curso profesional", el 16 y el 17. Se muestran tal cual: no corregimos un texto legal por nuestra cuenta. |
 | **Encabezado de los Términos** | Los tres dicen *"completá solo cuando vayas a ¡Realizar el pago!"*, pero la web no procesa pagos. |
 | **Revisión legal** | La política de privacidad describe con exactitud lo que el sitio hace, pero hay datos sensibles de por medio. |
+
+---
+
+## 6. Deuda técnica
+
+Nada de esto rompe el sitio hoy. Está anotado para que no se pierda.
+
+| Qué | Estado |
+| --- | --- |
+| **Dos vulnerabilidades en PostCSS** | Entra como dependencia de Next 15.5.24. En la práctica no afectan: son sobre procesar CSS controlado por un atacante, y acá el único CSS que se procesa es el nuestro, en tiempo de compilación. Corregirlas exige subir a Next 16, que es cambio mayor. |
+| **El límite por IP es en memoria** | En Vercel cada instancia serverless tiene la suya, así que el límite es por instancia y se reinicia en cada despliegue. Alcanza para el volumen de una escuela. Si llega spam en serio, se reemplaza por Upstash sin tocar a quien lo llama. Documentado en `lib/rate-limit.js`. |
+| **`heroFoto` no tiene regla** | En `app/director/page.js` se usa `estilos.heroFoto` y esa clase no existe en el CSS. Puede ser un envoltorio que nunca necesitó estilo, o —como pasó con `directorFoto` en la portada— otro pedazo del boceto que se perdió en la migración. Sin revisar. |
+| **`script-src` lleva `'unsafe-inline'`** | Es la parte floja del CSP. Firmarlo con un nonce obliga a renderizar las páginas en cada visita en lugar de servirlas desde el CDN, y para 18 páginas fijas sin contenido de usuarios ese cambio cuesta más de lo que cubre. Anotado como decisión tomada, no como olvido. La explicación completa está en `next.config.mjs`. |
+
+---
+
+## 7. Qué se hizo el 31/08 y el 01/09
+
+Cuarenta commits. Resumido, para no repetir trabajo:
+
+- **La paleta.** El sitio quedó con los cuatro colores del cliente y
+  ninguno más: se eliminaron los grises y celestes inventados, las
+  opacidades que hacían rendir un color distinto del declarado, y los
+  tokens sin uso. El celeste marca dos cosas y solo dos: los eyebrows y
+  las etiquetas que nombran un dato.
+- **El hero.** Velo más oscuro, los puntos del carrusel dentro de la
+  foto, y reposicionado para que entre de 640 a 1080 de alto.
+- **La portada.** Se sacó la sección de la cita, subieron Instituto y
+  "Por qué elegirnos", y las tarjetas de beneficios pasaron a formato
+  acostado.
+- **Las galerías.** La de la portada amplía al hacer clic; `/galeria`
+  pasó a cuatro por fila; la obra del director usa el mismo componente,
+  en dos filas de tres, y ocupa 56% menos de alto.
+- **Los títulos de sección.** El tope de ancho estaba pensado para la
+  bajada y partía los títulos en tres renglones.
+- **Las miniaturas del director** volvieron del boceto, con placeholder
+  hasta que lleguen las fotos.
+- **SEO.** La sección se llama Staff en todos lados, las páginas de
+  curso tienen imagen de vista previa, la política entró al sitemap.
+- **Seguridad.** La dirección de correo salió de todo lo que se sirve al
+  navegador —HTML, payload de React, bundles y JSON-LD—, y se sumaron
+  CSP y HSTS.
 
 ---
 
