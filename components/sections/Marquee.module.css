@@ -1,8 +1,13 @@
 .cinta {
   overflow: hidden;
   padding-block: var(--e-5);
-  border-block: 1px solid var(--linea);
-  /* Franja a todo el ancho: va recta, sin redondear. */
+  /* Franja a todo el ancho: va recta, sin redondear.
+
+     Las dos lineas van a 2px. A 1px, con el gris al 14% que usa el resto
+     del sitio para separar bloques, la franja se leia como un corte
+     cualquiera; al doble se lee como una pieza con marco propio, que es
+     lo que es. */
+  border-block: 2px solid var(--linea);
 }
 
 .pista {
