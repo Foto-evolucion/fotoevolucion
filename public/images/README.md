@@ -61,20 +61,24 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 
 | Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
 | --- | --- | --- | --- | --- |
-| `staff/01-Omar-Perera.jpg` | `directorRetrato` | 1027×1027 | Cargada | Retrato del director. Ideal vertical 4:5; hoy usa el del equipo. |
-| `director/directorobra1.jpg` | `directorObra1` | 800×1000 | Falta | Obra del director. Miniatura flotante. |
-| `director/directorobra2.jpg` | `directorObra2` | 800×1000 | Falta | Obra del director. Miniatura flotante. |
+| `staff/01-omar-perera.jpg` | `directorRetrato` | 1000×1000 | Cargada | Retrato del director. Ideal vertical 4:5; hoy usa el del equipo. |
+| `director/directorobra1.jpg` | `directorObra1` | 800×1000 | Falta | Obra del director. Va en "Obra propia" y además asoma en una esquina del retrato, en la portada. |
+| `director/directorobra2.jpg` | `directorObra2` | 800×1000 | Falta | Obra del director. Va en "Obra propia" y además asoma en una esquina del retrato, en la portada. |
+| `director/directorobra3.jpg` | `directorObra3` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |
+| `director/directorobra4.jpg` | `directorObra4` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |
+| `director/directorobra5.jpg` | `directorObra5` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |
+| `director/directorobra6.jpg` | `directorObra6` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |
 
 ### Retratos del equipo
 
 | Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
 | --- | --- | --- | --- | --- |
-| `staff/01-Omar-Perera.jpg` | `staffOmarPerera` | 1027×1027 | Cargada | Retrato del equipo. Cuadrada 1:1. |
-| `staff/02-Pablo-Brusco.jpg` | `staffPabloBrusco` | 1200×800 | Cargada | Retrato del equipo. Cuadrada 1:1. |
-| `staff/03-Soledad-Pucciarelli.jpg` | `staffSoledadPucciarelli` | 1083×720 | Cargada | Retrato del equipo. Cuadrada 1:1. |
-| `staff/04-Cesar-Llull.jpg` | `staffCesarLlull` | 1200×1200 | Cargada | Retrato del equipo. Cuadrada 1:1. |
-| `staff/05-Paula-Olivieri.jpg` | `staffPaulaOlivieri` | 1200×1074 | Cargada | Retrato del equipo. Cuadrada 1:1. |
-| `staff/06-Manuel-Perera.jpg` | `staffManuelPerera` | 960×1200 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/01-omar-perera.jpg` | `staffOmarPerera` | 1000×1000 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/02-pablo-brusco.jpg` | `staffPabloBrusco` | 1000×1000 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/03-manuel-perera.jpg` | `staffManuelPerera` | 1000×1000 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/04-soledad-pucciarelli.jpg` | `staffSoledadPucciarelli` | 1000×1000 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/05-cesar-llull.jpg` | `staffCesarLlull` | 1000×1000 | Cargada | Retrato del equipo. Cuadrada 1:1. |
+| `staff/06-paula-olivieri.jpg` | `staffPaulaOlivieri` | 1000×1000 | Cargada | Retrato del equipo. Cuadrada 1:1. |
 
 ### Instituto
 

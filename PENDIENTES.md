@@ -73,15 +73,20 @@ ofrecen WhatsApp, así que nada queda roto.
 | **El Instagram de Paula Olivieri** | Los otros cinco están. |
 | **Fotos propias de la carrera** | Hoy su carrusel combina material de los dos niveles, que es lo más honesto sin fotos propias. |
 
-**Las nueve imágenes**, con carpeta y nombre en
+**Las trece imágenes**, con carpeta y nombre en
 [`public/images/README.md`](public/images/README.md):
 
-- **Obra de Omar Perera** — 2 fotos
+- **Obra de Omar Perera** — 6 fotos
 - **Instituto** — estudio, aula, archivo: 3 fotos
 - **Equipamiento** — lentes, luces, edición: 4 fotos
 
-*(El registro tiene doce huecos, pero tres son respaldos de las fichas
-de curso que hoy usan carrusel. No hace falta pedirlos.)*
+*(El registro tiene dieciséis huecos, pero tres son respaldos de las
+fichas de curso que hoy usan carrusel. No hace falta pedirlos.)*
+
+*(Las obras de Omar pasaron de dos a seis el 01/09. Con solo dos había
+que repetir las mismas en la portada y en /director. Ahora /director
+muestra las seis y la portada adelanta las dos primeras, asomando en las
+esquinas del retrato.)*
 
 ### Pedido antes, todavía sin respuesta
 

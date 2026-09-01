@@ -34,7 +34,16 @@ export const director = {
    */
   trayectoria: [],
 
-  obras: ["directorObra1", "directorObra2"],
+  /* Las dos primeras son las que asoman en las esquinas del retrato
+     en la portada. Ver app/page.js. */
+  obras: [
+    "directorObra1",
+    "directorObra2",
+    "directorObra3",
+    "directorObra4",
+    "directorObra5",
+    "directorObra6",
+  ],
 };
 
 /**

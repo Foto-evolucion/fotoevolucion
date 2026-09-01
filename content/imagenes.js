@@ -71,13 +71,17 @@ export const imagenes = {
     alt: "Omar Perera, director de Foto Evolución",
     nota: "Retrato del director. Ideal vertical 4:5; hoy usa el del equipo.",
   },
+  /* Las seis obras van completas en "Obra propia" de /director. Las
+     dos primeras salen ademas en la portada, asomando en las esquinas
+     del retrato: la portada adelanta un par y la pagina del director
+     las tiene todas. Por eso el orden importa. */
   directorObra1: {
     carpeta: "director",
     archivo: null,
     ancho: 800,
     alto: 1000,
     alt: "Fotografía de autoría de Omar Perera",
-    nota: "Obra del director. Miniatura flotante.",
+    nota: "Obra del director. Tambien asoma en la portada.",
   },
   directorObra2: {
     carpeta: "director",
@@ -85,7 +89,39 @@ export const imagenes = {
     ancho: 800,
     alto: 1000,
     alt: "Fotografía de autoría de Omar Perera",
-    nota: "Obra del director. Miniatura flotante.",
+    nota: "Obra del director. Tambien asoma en la portada.",
+  },
+  directorObra3: {
+    carpeta: "director",
+    archivo: null,
+    ancho: 800,
+    alto: 1000,
+    alt: "Fotografía de autoría de Omar Perera",
+    nota: "Obra del director. Solo en /director.",
+  },
+  directorObra4: {
+    carpeta: "director",
+    archivo: null,
+    ancho: 800,
+    alto: 1000,
+    alt: "Fotografía de autoría de Omar Perera",
+    nota: "Obra del director. Solo en /director.",
+  },
+  directorObra5: {
+    carpeta: "director",
+    archivo: null,
+    ancho: 800,
+    alto: 1000,
+    alt: "Fotografía de autoría de Omar Perera",
+    nota: "Obra del director. Solo en /director.",
+  },
+  directorObra6: {
+    carpeta: "director",
+    archivo: null,
+    ancho: 800,
+    alto: 1000,
+    alt: "Fotografía de autoría de Omar Perera",
+    nota: "Obra del director. Solo en /director.",
   },
 
   // ---------- Instituto ----------

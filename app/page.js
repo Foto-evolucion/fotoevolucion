@@ -180,6 +180,28 @@ export default function Home() {
               clave={director.imagen}
               sizes="(max-width: 64rem) 100vw, 45vw"
             />
+
+            {/* Dos obras de Omar asomando en las esquinas del retrato.
+
+                Estaban en el boceto original y se habían perdido al pasar
+                el sitio a Next: la clase `directorFoto` seguía acá pero
+                nunca llegó a tener regla en el CSS.
+
+                Son las dos primeras de la selección que /director muestra
+                entera, así que la portada adelanta un par y la página del
+                director las tiene todas. */}
+            {director.obras.slice(0, 2).map((clave, indice) => (
+              <Figura
+                key={clave}
+                clave={clave}
+                zoom
+                radio="normal"
+                sizes="(max-width: 48rem) 1px, 18vw"
+                className={`${estilos.obra} ${
+                  indice === 0 ? estilos.obraArriba : estilos.obraAbajo
+                }`}
+              />
+            ))}
           </Reveal>
         </div>
         </div>

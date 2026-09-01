@@ -76,6 +76,51 @@
   max-width: 52ch;
 }
 
+/*
+  El retrato de Omar, con dos obras suyas asomando en las esquinas.
+
+  Esto venía del boceto y se había perdido en la migración: `directorFoto`
+  se usaba en page.js pero era la única clase de la portada sin regla, así
+  que no hacía nada. El `position: relative` de acá es lo que faltaba.
+
+  El boceto las mostraba en blanco y negro. No se conserva, por la misma
+  razón que en el resto del sitio: es una escuela de fotografía y desaturar
+  una obra arruina justo lo que se está mostrando. El zoom da la misma
+  señal de que responden al mouse. Ver la nota en components/ui/Figura.js.
+*/
+.directorFoto {
+  position: relative;
+}
+
+/* En celular no van: el retrato ocupa el ancho completo y dos miniaturas
+   encima le taparían la cara. */
+.obra {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .obra {
+    display: block;
+    position: absolute;
+    width: 38%;
+    box-shadow: 0 14px 34px rgba(38, 43, 48, 0.45);
+  }
+
+  /* El voladizo es corto a propósito. El cuerpo de la página recorta el
+     desborde horizontal, así que una miniatura que sobresalga más que el
+     margen de página se vería cortada entre 1200 y 1280 de ancho, que es
+     donde el contenedor ya llegó a su tope y el margen es el mínimo. */
+  .obraArriba {
+    top: calc(-1 * var(--e-6));
+    right: calc(-1 * var(--e-5));
+  }
+
+  .obraAbajo {
+    bottom: calc(-1 * var(--e-6));
+    left: calc(-1 * var(--e-5));
+  }
+}
+
 /* ---------- Galería ---------- */
 
 @media (min-width: 64rem) {
