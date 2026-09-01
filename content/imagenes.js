@@ -68,7 +68,12 @@ export const imagenes = {
     archivo: "01-omar-perera.jpg",
     ancho: 1000,
     alto: 1000,
-    alt: "Omar Perera, director de Foto Evolución",
+    /* Mismo patron que el resto del equipo: "Nombre, Rol". Persona.js
+       lo arma con `${nombre}, ${especialidad}` y esta es la misma foto,
+       asi que con otro texto la misma cara tenia dos descripciones.
+       Si cambia la especialidad de Omar en content/personas.js, hay que
+       tocar esto tambien. */
+    alt: "Omar Perera, Director y fotógrafo profesional",
     nota: "Retrato del director. Ideal vertical 4:5; hoy usa el del equipo.",
   },
   /* Las seis obras van completas en "Obra propia" de /director. Las
@@ -190,7 +195,7 @@ export const imagenes = {
     archivo: "01-edicion.jpg",
     ancho: 1600,
     alto: 1280,
-    alt: "La misma fotografía de un edificio antiguo en el campo, partida al medio: a la izquierda el cielo editado, con nubes anaranjadas; a la derecha la captura original, de cielo celeste plano",
+    alt: "Un edificio antiguo partido al medio: a la izquierda el cielo editado con nubes naranjas, a la derecha la toma original",
   },
   workshopMovil: {
     carpeta: "workshops",
@@ -204,7 +209,7 @@ export const imagenes = {
     archivo: "03-emprendedores.jpg",
     ancho: 1600,
     alto: 1280,
-    alt: "Dos personas fotografían productos en un estudio: una con cámara réflex sobre una mesa de madera con pastelería, otra con el celular sobre artículos de cosmética",
+    alt: "Dos personas fotografían productos en un estudio: una con réflex sobre pastelería, otra con el celular sobre cosmética",
   },
 };
 
