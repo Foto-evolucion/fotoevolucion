@@ -126,11 +126,12 @@
   .directorFoto .obra {
     display: block;
     position: absolute;
-    width: 42%;
-    /* 12rem son los 192px del boceto. El porcentaje manda en pantallas
+    /* Más chicas que los 192px del boceto: asomando apenas, acompañan el
+       retrato en vez de competirle. El porcentaje manda en pantallas
        chicas y el tope evita que crezcan de más en las grandes. */
-    max-width: 12rem;
-    box-shadow: 0 14px 34px rgba(38, 43, 48, 0.45);
+    width: 34%;
+    max-width: 10rem;
+    box-shadow: 0 10px 26px rgba(38, 43, 48, 0.4);
   }
 
   /* El voladizo es de 32px y no de los 40 del boceto porque el cuerpo de
