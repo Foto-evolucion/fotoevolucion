@@ -61,10 +61,26 @@ export default function Galeria({ items, variante }) {
     dialogoRef.current?.showModal();
   };
 
+
   const cerrar = useCallback(() => {
     dialogoRef.current?.close();
     setActiva(null);
   }, []);
+
+  /* Cierra al tocar fuera de la foto.
+
+     El contenedor de adentro ocupa toda la pantalla, asi que no alcanza
+     con poner el cierre en el <dialog>: el clic nunca le llegaba. Lo que
+     distingue "fuera" de "sobre la foto" es donde nacio el evento. Si
+     nacio en el elemento que tiene el handler, el clic cayo en el vacio
+     alrededor; si nacio en la imagen, el pie o un boton, el target es
+     otro y no se cierra. */
+  const clicAlFondo = useCallback(
+    (evento) => {
+      if (evento.target === evento.currentTarget) cerrar();
+    },
+    [cerrar]
+  );
 
   const mover = useCallback(
     (delta) => {
@@ -165,11 +181,11 @@ export default function Galeria({ items, variante }) {
         })}
       </ul>
 
-      <dialog ref={dialogoRef} className={estilos.visor} onClick={cerrar}>
+      <dialog ref={dialogoRef} className={estilos.visor} onClick={clicAlFondo}>
         {foto && (
           <div
             className={estilos.visorCuerpo}
-            onClick={(evento) => evento.stopPropagation()}
+            onClick={clicAlFondo}
           >
             <button
               type="button"
