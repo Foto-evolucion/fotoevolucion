@@ -1,8 +1,9 @@
 import TituloSeccion from "@/components/ui/TituloSeccion";
+import Mail from "@/components/ui/Mail";
 import FormularioContacto from "@/components/forms/FormularioContacto";
 import Ubicacion from "@/components/sections/Ubicacion";
 import { IconoWhatsApp, IconoMail, IconoUbicacion } from "@/components/ui/Iconos";
-import { site } from "@/content/site";
+import { site, emailPartes } from "@/content/site";
 import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
 import estilos from "./contacto.module.css";
 import Migas from "@/components/layout/Migas";
@@ -63,9 +64,7 @@ export default function PaginaContacto() {
                   </span>
                   <div>
                     <h2 className={estilos.canalTitulo}>Email</h2>
-                    <a className={estilos.canalEnlace} href={`mailto:${email}`}>
-                      {email}
-                    </a>
+                    <Mail {...emailPartes} className={estilos.canalEnlace} />
                   </div>
                 </li>
               )}

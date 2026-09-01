@@ -43,6 +43,15 @@ export const aniosTrayectoria = () => {
  */
 export const ANIO_FUNDACION = ENSENANDO_DESDE;
 
+/*
+ * La direccion de correo, partida en dos.
+ *
+ * Ver components/ui/Mail.js: entre las dos partes no hay ninguna arroba
+ * hasta que el navegador las junta, asi que el patron que buscan los
+ * cosechadores no existe en nada de lo que se sirve.
+ */
+const CORREO = { usuario: "foto-escuela", dominio: "hotmail.com" };
+
 export const site = {
   nombre: "Foto Evolución",
   nombreLargo: "Foto Evolución — Escuela de Fotografía",
@@ -70,7 +79,11 @@ export const site = {
     accesibilidad: "El instituto está en un primer piso, con acceso por escalera.",
   },
 
-  email: "foto-escuela@hotmail.com",
+  /* Se arma con las dos partes de arriba. No va escrita entera a
+     proposito: este archivo lo importan componentes que corren en el
+     navegador, asi que la direccion terminaba en los bundles de
+     JavaScript, donde un cosechador la levanta igual que del HTML. */
+  email: `${CORREO.usuario}@${CORREO.dominio}`,
 
   /** Confirmado en los Términos y Condiciones. */
   atencion: {
@@ -124,3 +137,7 @@ export const whatsappNumero = process.env.NEXT_PUBLIC_WHATSAPP || "";
  * calle.
  */
 export const comoLlegar = () => site.fichaGoogle;
+
+/* Lo que se dibuja en pantalla. `site.email` queda para el servidor, que
+   lo necesita entero para saber a donde mandar los formularios. */
+export const emailPartes = CORREO;

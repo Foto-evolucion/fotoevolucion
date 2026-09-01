@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import Mail from "@/components/ui/Mail";
+import { site, emailPartes } from "@/content/site";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import estilos from "./privacidad.module.css";
 
@@ -25,7 +26,7 @@ export default function PaginaPrivacidad() {
   const { direccion } = site;
 
   const contacto = emailCargado ? (
-    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <Mail {...emailPartes} />
   ) : (
     <Link href="/contacto">los canales de contacto del sitio</Link>
   );

@@ -1,0 +1,18 @@
+/* Sin esto las dos partes se separarían si el renglón corta justo en el
+   medio, y la dirección quedaría partida en dos líneas. */
+.direccion {
+  white-space: nowrap;
+}
+
+/*
+  La arroba la pone el CSS y no el HTML. Es lo único que hace falta para
+  que el patrón `algo@algo.algo` no exista en el código de la página: los
+  cosechadores buscan la arroba con texto pegado a los dos lados.
+
+  Se dibuja igual para quien mira y para los lectores de pantalla, que
+  leen el contenido generado. Lo que no arrastra es el copiar y pegar:
+  copiando queda la dirección sin arroba.
+*/
+.dominio::before {
+  content: "@";
+}

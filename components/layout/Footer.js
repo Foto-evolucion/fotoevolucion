@@ -1,6 +1,12 @@
 import Link from "next/link";
+import Mail from "@/components/ui/Mail";
 import { navegacion, legales, secundarios } from "@/content/navigation";
-import { site, aniosTrayectoria, comoLlegar } from "@/content/site";
+import {
+  site,
+  aniosTrayectoria,
+  comoLlegar,
+  emailPartes,
+} from "@/content/site";
 import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
 import {
   IconoWhatsApp,
@@ -79,10 +85,9 @@ export default function Footer() {
               )}
               {emailCargado && (
                 <li>
-                  <a className={estilos.enlaceIcono} href={`mailto:${email}`}>
+                  <Mail {...emailPartes} className={estilos.enlaceIcono}>
                     <IconoMail size={17} />
-                    {email}
-                  </a>
+                  </Mail>
                 </li>
               )}
               <li>
