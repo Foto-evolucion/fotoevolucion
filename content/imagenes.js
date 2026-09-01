@@ -431,16 +431,17 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
       archivo: foto.archivo,
       ancho: foto.ancho,
       alto: foto.alto,
-      /* Cada foto describe lo suyo y cierra igual que las de /galeria,
-         para que las dos galerias se lean con el mismo patron.
+      /* Cada foto describe lo suyo y nada mas. Antes esto era una
+         plantilla y las seis de cada curso salian con el mismo texto:
+         para un lector de pantalla eran la misma foto repetida seis
+         veces, y desde que se amplian, el pie del visor tampoco cambiaba
+         al pasar de una a otra.
 
-         Antes esto era una plantilla y las seis fotos de cada curso
-         salian con el mismo texto: para un lector de pantalla eran la
-         misma foto repetida seis veces, y desde que se amplian, el pie
-         del visor tampoco cambiaba al pasar de una a otra. */
-      alt:
-        foto.alt ??
-        `${foto.descripcion} — trabajo de alumnos del Curso ${nombreCurso}`,
+         Sin cierre del tipo "trabajo de alumnos del Curso Inicial": la
+         seccion ya dice de que curso son y quien las hizo, asi que
+         repetirlo en cada foto solo alarga lo que el lector de pantalla
+         tiene que decir antes de llegar a lo que se ve. */
+      alt: foto.alt ?? foto.descripcion,
       nota: `Mini galería del Curso ${nombreCurso}.`,
     };
     return clave;
