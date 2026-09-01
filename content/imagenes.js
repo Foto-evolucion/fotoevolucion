@@ -342,36 +342,42 @@ export const miniGalerias = {
   inicial: [
     {
       archivo: "01-Avanzado.jpg",
+      titulo: "Retrato grupal en estudio",
       ancho: 1080,
       alto: 1080,
       descripcion: "Tres mujeres con antorchas encendidas y humo azul",
     },
     {
       archivo: "02-Avanzado.jpg",
+      titulo: "Fotografía de producto",
       ancho: 1080,
       alto: 1080,
       descripcion: "Reloj de bolsillo dorado suspendido sobre fondo negro",
     },
     {
       archivo: "03-Avanzado.jpg",
+      titulo: "Retrato en blanco y negro",
       ancho: 1080,
       alto: 1080,
       descripcion: "Retrato en blanco y negro de un hombre al volante, con los faros de un auto detrás",
     },
     {
       archivo: "04-Avanzado.jpg",
+      titulo: "Fotografía nocturna",
       ancho: 1080,
       alto: 1080,
       descripcion: "Foto nocturna de una ciudad reflejada en el agua",
     },
     {
       archivo: "05-Avanzado.jpg",
+      titulo: "Fotografía macro",
       ancho: 1080,
       alto: 1080,
       descripcion: "Fotografía macro de dos mariquitas sobre el zarcillo de una planta",
     },
     {
       archivo: "06-Avanzado.jpg",
+      titulo: "Retrato conceptual",
       ancho: 1080,
       alto: 1080,
       descripcion: "Retrato del rostro de un hombre entre llamas de un diario quemándose",
@@ -380,24 +386,28 @@ export const miniGalerias = {
   profesional: [
     {
       archivo: "01-Profesional.jpg",
+      titulo: "Retrato de autor",
       ancho: 2048,
       alto: 2048,
       descripcion: "Retrato de un hombre con los ojos tapados y una rosa en la boca",
     },
     {
       archivo: "02-Profesional.jpg",
+      titulo: "Fotografía gastronómica",
       ancho: 1080,
       alto: 1080,
       descripcion: "Alfajores de chocolate suspendidos junto a una copa y una botella",
     },
     {
       archivo: "03-Profesional.jpg",
+      titulo: "Retrato de estudio",
       ancho: 1050,
       alto: 1050,
       descripcion: "Retrato de un hombre mayor con bombín, anteojos y una cámara antigua",
     },
     {
       archivo: "04-Profesional.jpg",
+      titulo: "Salida de práctica",
       ancho: 1080,
       alto: 1080,
       /* No es un trabajo de alumno sino una foto de la clase, asi que
@@ -406,12 +416,14 @@ export const miniGalerias = {
     },
     {
       archivo: "05-Profesional.jpg",
+      titulo: "Retrato con iluminación creativa",
       ancho: 2048,
       alto: 2048,
       descripcion: "Retrato de un joven con luces en un frasco sobre su cabeza",
     },
     {
       archivo: "06-Profesional.jpg",
+      titulo: "Retrato en clave baja",
       ancho: 1080,
       alto: 1080,
       descripcion: "Retrato de estudio de una joven modelando",
@@ -441,6 +453,11 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
          seccion ya dice de que curso son y quien las hizo, asi que
          repetirlo en cada foto solo alarga lo que el lector de pantalla
          tiene que decir antes de llegar a lo que se ve. */
+      /* El titulo va al pie de la vista ampliada; el alt describe lo
+         que se ve y solo lo oye quien no ve la foto. Si los dos
+         dijeran lo mismo, un lector de pantalla leeria la descripcion
+         dos veces: una por la imagen y otra por el pie. */
+      titulo: foto.titulo,
       alt: foto.alt ?? foto.descripcion,
       nota: `Mini galería del Curso ${nombreCurso}.`,
     };
