@@ -17,15 +17,23 @@ import estilos from "./FotoAmpliable.module.css";
  * ampliar, y un botón que no hace nada confunde a quien navega con
  * teclado.
  */
-export default function FotoAmpliable({ foto, abrir, ...propsFigura }) {
+export default function FotoAmpliable({
+  foto,
+  abrir,
+  className = "",
+  ...propsFigura
+}) {
+  /* Sin foto no hay boton, asi que la clase de quien llama tiene que ir
+     igual a algun lado: se la queda la figura, que pasa a ser el elemento
+     de la grilla. Importa donde la grilla posiciona a sus hijos. */
   if (foto.pendiente) {
-    return <Figura clave={foto.clave} {...propsFigura} />;
+    return <Figura clave={foto.clave} className={className} {...propsFigura} />;
   }
 
   return (
     <button
       type="button"
-      className={estilos.disparador}
+      className={`${estilos.disparador} ${className}`.trim()}
       onClick={() => abrir(foto)}
       aria-label={`Ampliar: ${foto.alt}`}
     >

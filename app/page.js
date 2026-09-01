@@ -1,5 +1,6 @@
 
 import HeroHome from "@/components/sections/HeroHome";
+import ObrasDelDirector from "./ObrasDelDirector";
 import Marquee from "@/components/sections/Marquee";
 import BloquePartido from "@/components/sections/BloquePartido";
 import Beneficios from "@/components/sections/Beneficios";
@@ -190,18 +191,7 @@ export default function Home() {
                 Son las dos primeras de la selección que /director muestra
                 entera, así que la portada adelanta un par y la página del
                 director las tiene todas. */}
-            {director.obras.slice(0, 2).map((clave, indice) => (
-              <Figura
-                key={clave}
-                clave={clave}
-                zoom
-                radio="normal"
-                sizes="(max-width: 48rem) 1px, 18vw"
-                className={`${estilos.obra} ${
-                  indice === 0 ? estilos.obraArriba : estilos.obraAbajo
-                }`}
-              />
-            ))}
+            <ObrasDelDirector claves={director.obras.slice(0, 2)} />
           </Reveal>
         </div>
         </div>
