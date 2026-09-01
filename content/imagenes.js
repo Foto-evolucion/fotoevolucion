@@ -335,20 +335,82 @@ for (const [clave, datos] of Object.entries(staffRetratos)) {
  */
 export const miniGalerias = {
   inicial: [
-    { archivo: "01-Avanzado.jpg", ancho: 1080, alto: 1080 },
-    { archivo: "02-Avanzado.jpg", ancho: 1080, alto: 1080 },
-    { archivo: "03-Avanzado.jpg", ancho: 1080, alto: 1080 },
-    { archivo: "04-Avanzado.jpg", ancho: 1080, alto: 1080 },
-    { archivo: "05-Avanzado.jpg", ancho: 1080, alto: 1080 },
-    { archivo: "06-Avanzado.jpg", ancho: 1080, alto: 1080 },
+    {
+      archivo: "01-Avanzado.jpg",
+      ancho: 1080,
+      alto: 1080,
+      descripcion: "Tres mujeres con antorchas encendidas y humo azul",
+    },
+    {
+      archivo: "02-Avanzado.jpg",
+      ancho: 1080,
+      alto: 1080,
+      descripcion: "Reloj de bolsillo dorado suspendido sobre fondo negro",
+    },
+    {
+      archivo: "03-Avanzado.jpg",
+      ancho: 1080,
+      alto: 1080,
+      descripcion: "Retrato en blanco y negro de un hombre al volante, con los faros de un auto detrás",
+    },
+    {
+      archivo: "04-Avanzado.jpg",
+      ancho: 1080,
+      alto: 1080,
+      descripcion: "Foto nocturna de una ciudad reflejada en el agua",
+    },
+    {
+      archivo: "05-Avanzado.jpg",
+      ancho: 1080,
+      alto: 1080,
+      descripcion: "Fotografía macro de dos mariquitas sobre el zarcillo de una planta",
+    },
+    {
+      archivo: "06-Avanzado.jpg",
+      ancho: 1080,
+      alto: 1080,
+      descripcion: "Retrato del rostro de un hombre entre llamas de un diario quemándose",
+    },
   ],
   profesional: [
-    { archivo: "01-Profesional.jpg", ancho: 2048, alto: 2048 },
-    { archivo: "02-Profesional.jpg", ancho: 1080, alto: 1080 },
-    { archivo: "03-Profesional.jpg", ancho: 1050, alto: 1050 },
-    { archivo: "04-Profesional.jpg", ancho: 1080, alto: 1080 },
-    { archivo: "05-Profesional.jpg", ancho: 2048, alto: 2048 },
-    { archivo: "06-Profesional.jpg", ancho: 1080, alto: 1080 },
+    {
+      archivo: "01-Profesional.jpg",
+      ancho: 2048,
+      alto: 2048,
+      descripcion: "Retrato de un hombre con los ojos tapados y una rosa en la boca",
+    },
+    {
+      archivo: "02-Profesional.jpg",
+      ancho: 1080,
+      alto: 1080,
+      descripcion: "Alfajores de chocolate suspendidos junto a una copa y una botella",
+    },
+    {
+      archivo: "03-Profesional.jpg",
+      ancho: 1050,
+      alto: 1050,
+      descripcion: "Retrato de un hombre mayor con bombín, anteojos y una cámara antigua",
+    },
+    {
+      archivo: "04-Profesional.jpg",
+      ancho: 1080,
+      alto: 1080,
+      /* No es un trabajo de alumno sino una foto de la clase, asi que
+         no lleva el cierre comun: trae su alt entero. */
+      alt: "Alumnos fotografiando a una modelo durante una salida del Curso Profesional",
+    },
+    {
+      archivo: "05-Profesional.jpg",
+      ancho: 2048,
+      alto: 2048,
+      descripcion: "Retrato de un joven con luces en un frasco sobre su cabeza",
+    },
+    {
+      archivo: "06-Profesional.jpg",
+      ancho: 1080,
+      alto: 1080,
+      descripcion: "Retrato de estudio de una joven modelando",
+    },
   ],
 };
 
@@ -364,7 +426,16 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
       archivo: foto.archivo,
       ancho: foto.ancho,
       alto: foto.alto,
-      alt: `Trabajo realizado durante el Curso ${nombreCurso}`,
+      /* Cada foto describe lo suyo y cierra igual que las de /galeria,
+         para que las dos galerias se lean con el mismo patron.
+
+         Antes esto era una plantilla y las seis fotos de cada curso
+         salian con el mismo texto: para un lector de pantalla eran la
+         misma foto repetida seis veces, y desde que se amplian, el pie
+         del visor tampoco cambiaba al pasar de una a otra. */
+      alt:
+        foto.alt ??
+        `${foto.descripcion} — trabajo de alumnos del Curso ${nombreCurso}`,
       nota: `Mini galería del Curso ${nombreCurso}.`,
     };
     return clave;
