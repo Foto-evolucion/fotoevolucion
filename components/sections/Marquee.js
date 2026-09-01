@@ -23,7 +23,9 @@ export default function Marquee({ frases = FRASES, repeticiones = 4 }) {
     frases.map((frase) => (
       <span key={`${vuelta}-${frase}`} className={estilos.pieza}>
         <span>{frase}</span>
-        <span aria-hidden="true">·</span>
+        <span className={estilos.separador} aria-hidden="true">
+          ·
+        </span>
       </span>
     ))
   );

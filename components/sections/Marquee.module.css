@@ -37,9 +37,28 @@
   line-height: 1.15;
   white-space: nowrap;
 
-  /* Texto en contorno, como en el boceto. */
+  /* Texto en contorno, como en el boceto.
+
+     El grosor va en `em` y no en px: 1,5px fijos pesan mucho más sobre
+     una letra de 24px que sobre una de 44, así que en celular la cinta se
+     veía más maciza que en escritorio. Con 0,045em el trazo es el mismo
+     en proporción, y en escritorio queda en 2px, que es la presencia que
+     buscábamos. */
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--negro);
+  -webkit-text-stroke: 0.045em var(--negro);
+}
+
+/*
+  El separador es lo único con color de la cinta.
+
+  Va relleno y no en contorno porque es un punto de pocos píxeles: con el
+  trazo hueco quedaría un anillo casi invisible. El celeste da el acento
+  de marca sin llevarse las palabras, que es lo que pasaba pintando la
+  cinta entera.
+*/
+.separador {
+  color: var(--celeste);
+  -webkit-text-stroke: 0;
 }
 
 @keyframes correr {
