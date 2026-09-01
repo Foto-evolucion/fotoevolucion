@@ -92,32 +92,59 @@
   position: relative;
 }
 
-/* En celular no van: el retrato ocupa el ancho completo y dos miniaturas
-   encima le taparían la cara. */
-.obra {
+/*
+  Dos obras de Omar asomando en las esquinas del retrato.
+
+  Geometría tomada del boceto (_bocetos/01-FotoEvolucion - Home.html): 192px
+  de ancho, proporción 4:5, una arriba a la derecha y otra abajo a la
+  izquierda, sobresaliendo del marco, ocultas donde no hay lugar.
+
+  Lo único que no se copia es el blanco y negro. El sitio no desatura las
+  obras a propósito: es una escuela de fotografía y desaturar el trabajo
+  arruina justo lo que se muestra. El zoom da la misma señal de que
+  responden al mouse. Ver la nota en components/ui/Figura.js.
+*/
+
+/* Los dos nombres de clase delante NO son decorativos.
+
+   Figura ya define `position: relative` y `width: 100%` en su propio
+   `.marco`, con un solo nombre de clase, y su hoja se carga después que
+   esta. Con la misma especificidad gana la última, así que con `.obra`
+   suelto las miniaturas volvían al flujo normal y a ancho completo, que
+   es lo que rompía la sección. Con el padre delante, esto gana siempre,
+   sin depender del orden en que el bundle arme las hojas. */
+.directorFoto .obra {
   display: none;
 }
 
-@media (min-width: 48rem) {
-  .obra {
+/* Desde 64rem, que es donde el bloque pasa a dos columnas: es la
+   composición que dibuja el boceto. Por debajo el retrato ocupa el ancho
+   entero, y ahí las miniaturas taparían la cara y no entrarían enteras:
+   a 768 el voladizo se pasa 1px del margen de página y el borde de la
+   ventana las corta. */
+@media (min-width: 64rem) {
+  .directorFoto .obra {
     display: block;
     position: absolute;
-    width: 38%;
+    width: 42%;
+    /* 12rem son los 192px del boceto. El porcentaje manda en pantallas
+       chicas y el tope evita que crezcan de más en las grandes. */
+    max-width: 12rem;
     box-shadow: 0 14px 34px rgba(38, 43, 48, 0.45);
   }
 
-  /* El voladizo es corto a propósito. El cuerpo de la página recorta el
-     desborde horizontal, así que una miniatura que sobresalga más que el
-     margen de página se vería cortada entre 1200 y 1280 de ancho, que es
-     donde el contenedor ya llegó a su tope y el margen es el mínimo. */
-  .obraArriba {
+  /* El voladizo es de 32px y no de los 40 del boceto porque el cuerpo de
+     la página recorta el desborde horizontal: con 40 la miniatura queda
+     justo pegada al borde de la ventana entre 1024 y 1200 de ancho, que
+     es donde el contenedor ya llegó a su tope. Con 32 quedan 8px. */
+  .directorFoto .obraArriba {
     top: calc(-1 * var(--e-6));
-    right: calc(-1 * var(--e-5));
+    right: calc(-1 * var(--e-6));
   }
 
-  .obraAbajo {
+  .directorFoto .obraAbajo {
     bottom: calc(-1 * var(--e-6));
-    left: calc(-1 * var(--e-5));
+    left: calc(-1 * var(--e-6));
   }
 }
 
