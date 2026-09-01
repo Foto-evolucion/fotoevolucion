@@ -126,8 +126,10 @@ export default function PaginaPrivacidad() {
 
         <h2>Servicios de terceros</h2>
         <p>
-          La página de contacto muestra un mapa provisto por Google Maps, que
-          puede recoger datos según sus propias políticas. El botón de WhatsApp
+          Las páginas de contacto y de instituto muestran un mapa provisto
+          por Google Maps, que puede recoger datos según sus propias
+            políticas. El mapa se carga recién cuando llegás a esa parte de la
+            página, no antes. El botón de WhatsApp
           te lleva a esa aplicación, que también tiene las suyas. Fuera de eso,
           el sitio <strong>no utiliza cookies de seguimiento, publicidad ni
           herramientas de analítica</strong>.
