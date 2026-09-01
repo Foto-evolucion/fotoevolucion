@@ -63,10 +63,16 @@ const nextConfig = {
             value: "camera=(), microphone=(), geolocation=()",
           },
           {
-            /* Todavía en modo informe: avisa en la consola del navegador lo
-               que bloquearía, sin bloquear nada. Cuando confirmemos que no
-               rompe nada, la clave pasa a "Content-Security-Policy". */
-            key: "Content-Security-Policy-Report-Only",
+            /* Activo. Estuvo en modo informe desde el 01/09 y se confirmó
+               por dos vías: los 368 recursos que piden las 18 páginas
+               entran todos en la lista, y la consola del navegador quedó
+               limpia en el sitio publicado.
+
+               Si algún día hay que agregar un servicio externo —una
+               analítica, un chat, un video incrustado— hay que sumar su
+               dominio a la directiva que corresponda o el navegador lo va
+               a rechazar en silencio. */
+            key: "Content-Security-Policy",
             value: CSP,
           },
           {
