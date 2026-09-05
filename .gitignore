@@ -15,3 +15,6 @@ build/
 # Originales sin optimizar de las fotos: se guardan fuera del repo
 # para no arrastrar decenas de MB en la historia.
 _originales/
+
+# Configuracion local del asistente (Claude Code), especifica de esta maquina
+.claude/settings.local.json
