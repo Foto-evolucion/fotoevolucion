@@ -1,7 +1,16 @@
 import Figura from "@/components/ui/Figura";
 import Galeria from "@/components/media/Galeria";
 import TituloSeccion from "@/components/ui/TituloSeccion";
-import { IconoInstagram } from "@/components/ui/Iconos";
+import Reveal from "@/components/ui/Reveal";
+import {
+  IconoInstagram,
+  IconoApuntes,
+  IconoCertificado,
+  IconoIdea,
+  IconoCamara,
+  IconoSeguimiento,
+  IconoEstrella,
+} from "@/components/ui/Iconos";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import { director } from "@/content/personas";
 import { aniosTrayectoria } from "@/content/site";
@@ -10,6 +19,22 @@ import { mensajes } from "@/lib/whatsapp";
 import Migas from "@/components/layout/Migas";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { fichaDirector } from "@/lib/structured-data";
+
+/**
+ * Un ícono por credencial, en el mismo orden que `director.trayectoria`
+ * en content/personas.js: formación, fundación, mentores, trabajo
+ * publicitario, jurado, reconocimientos. Es posicional a propósito —si
+ * el cliente reordena o suma una línea ahí, hay que revisar esta lista
+ * también.
+ */
+const iconosTrayectoria = [
+  IconoApuntes,
+  IconoCertificado,
+  IconoIdea,
+  IconoCamara,
+  IconoSeguimiento,
+  IconoEstrella,
+];
 
 export const metadata = {
   title: `${director.nombre}, director`,
@@ -57,36 +82,58 @@ export default function PaginaDirector() {
         </div>
       </section>
 
-      {/* ---------- Presentación ---------- */}
+      {/* ---------- Presentación + trayectoria ----------
+          Una sola sección con las dos cosas lado a lado en desktop, en
+          vez de dos apiladas: mismo reparto 6/6 que el hero. La segunda
+          columna solo se arma cuando el cliente confirme las credenciales
+          (ver content/personas.js). */}
       <section className={`contenedor ${estilos.seccion}`}>
-        <div className={estilos.texto}>
-          {director.parrafos.map((parrafo, indice) => (
-            <p
-              key={parrafo}
-              className={indice === 0 ? estilos.destacado : estilos.parrafo}
-            >
-              {parrafo}
-            </p>
-          ))}
+        <div className={tieneTrayectoria ? estilos.presentacion : undefined}>
+          <div className={estilos.texto}>
+            {director.parrafos.map((parrafo, indice) => (
+              <p
+                key={parrafo}
+                className={indice === 0 ? estilos.destacado : estilos.parrafo}
+              >
+                {parrafo}
+              </p>
+            ))}
+          </div>
+
+          {tieneTrayectoria && (
+            <div>
+              <TituloSeccion
+                eyebrow="Trayectoria"
+                titulo="Formación y experiencia"
+                className={estilos.tituloSuelto}
+              />
+              <ul className={estilos.trayectoria}>
+                {director.trayectoria.map((item, indice) => {
+                  const Icono = iconosTrayectoria[indice] ?? IconoCertificado;
+
+                  return (
+                    <Reveal
+                      as="li"
+                      key={item}
+                      demora={indice * 60}
+                      /* Las dos primeras son la única frase corta que
+                         combina bien de a par; de la tercera en adelante
+                         son un párrafo entero y ocupan el ancho completo
+                         (ver la nota en director.module.css). */
+                      className={indice < 2 ? estilos.item : `${estilos.item} ${estilos.itemAncho}`}
+                    >
+                      <span className={estilos.icono}>
+                        <Icono width={18} height={18} />
+                      </span>
+                      <p className={estilos.itemTexto}>{item}</p>
+                    </Reveal>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
-
-      {/* Solo se renderiza cuando el cliente confirme las credenciales.
-          Ver content/personas.js */}
-      {tieneTrayectoria && (
-        <section className={`contenedor ${estilos.seccion}`}>
-          <TituloSeccion
-            eyebrow="Trayectoria"
-            titulo="Formación y experiencia"
-            className={estilos.tituloSuelto}
-          />
-          <ul className={estilos.trayectoria}>
-            {director.trayectoria.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       {/* ---------- Obra ---------- */}
       <section className={estilos.franjaOscura} data-tono="oscuro">

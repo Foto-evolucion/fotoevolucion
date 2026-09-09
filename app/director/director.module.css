@@ -50,7 +50,23 @@
 }
 
 .tituloSuelto {
-  margin-bottom: var(--e-8);
+  margin-bottom: var(--e-6);
+}
+
+/* Presentación y trayectoria comparten una sola sección en vez de dos
+   apiladas: en desktop van lado a lado, mismo reparto 6/6 que el hero,
+   para que la página no sea puro scroll vertical. En mobile caen a una
+   columna, en el mismo orden.
+
+   `align-items: start` es el mismo ajuste que ya usa `.historia` en
+   /instituto: sin él, la columna del texto se estira a la altura de la
+   trayectoria (la más alta de las dos) y el sticky de abajo no tiene
+   nada de dónde despegarse. */
+.presentacion {
+  display: grid;
+  gap: var(--e-8);
+  grid-template-columns: 1fr;
+  align-items: start;
 }
 
 .texto {
@@ -70,38 +86,79 @@
   color: var(--texto);
 }
 
+/* Cada credencial es una tarjeta, no un renglón de lista: mismo patrón
+   que las tarjetas de Beneficios (borde + ícono en círculo celeste-tenue),
+   para que la trayectoria se lea como logros y no como un trámite. */
 .trayectoria {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-4);
-  max-width: var(--ancho-texto);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-3);
   margin: 0;
 }
 
-.trayectoria li {
-  position: relative;
-  padding-left: var(--e-6);
-  padding-bottom: var(--e-4);
-  border-bottom: 1px solid var(--linea);
-  font-style: italic;
-  color: var(--texto);
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-4);
+  padding: var(--e-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  transition: border-color var(--vel) var(--curva);
 }
 
-.trayectoria li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 8px;
-  height: 8px;
+@media (hover: hover) {
+  .item:hover {
+    border-color: var(--celeste);
+  }
+}
+
+/* Las tres primeras credenciales son una frase corta; las otras tres son
+   un párrafo entero (clientes, jurados, premios). De a dos columnas, un
+   párrafo largo queda angosto y se parte en muchas líneas cortas, así que
+   solo las cortas se emparejan (ver `itemAncho` en JS, aplica desde la
+   tercera en adelante) y las largas se quedan con el ancho completo. */
+.itemAncho {
+  grid-column: 1 / -1;
+}
+
+.icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radio-pleno);
-  background-color: var(--celeste);
+  background-color: var(--celeste-tenue);
+  color: var(--celeste);
+}
+
+.itemTexto {
+  color: var(--texto);
 }
 
 @media (min-width: 64rem) {
   .hero {
     grid-template-columns: 6fr 6fr;
     gap: var(--e-8);
+  }
+
+  .presentacion {
+    grid-template-columns: 6fr 6fr;
+    gap: var(--e-8);
+  }
+
+  /* La trayectoria suele ser más alta que la presentación: sin esto, el
+     texto de arriba queda quieto arriba con un hueco enorme debajo
+     mientras se sigue leyendo la columna de al lado. Mismo recurso que
+     `.historiaTitulo` en /instituto. */
+  .texto {
+    position: sticky;
+    top: calc(var(--alto-nav) + var(--e-6));
+  }
+
+  .trayectoria {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
