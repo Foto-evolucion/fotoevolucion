@@ -47,7 +47,7 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
   Curso Profesional además exigen mencionar al autor, así que anotá el nombre
   en el campo `autor` de `content/imagenes.js`.
 
-## Estado: 35 de 44 cargadas
+## Estado: 37 de 44 cargadas
 
 ### Hero de la Home
 
@@ -62,8 +62,8 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 | Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
 | --- | --- | --- | --- | --- |
 | `staff/01-omar-perera.jpg` | `directorRetrato` | 1000×1000 | Cargada | Retrato del director. Ideal vertical 4:5; hoy usa el del equipo. |
-| `director/directorobra1.jpg` | `directorObra1` | 800×1000 | Falta | Obra del director. Va en "Obra propia" y además asoma en una esquina del retrato, en la portada. |
-| `director/directorobra2.jpg` | `directorObra2` | 800×1000 | Falta | Obra del director. Va en "Obra propia" y además asoma en una esquina del retrato, en la portada. |
+| `director/directorobra1.jpg` | `directorObra1` | 800×1000 | Cargada | Obra del director. Va en "Obra propia" y además asoma en una esquina del retrato, en la portada. |
+| `director/directorobra2.jpg` | `directorObra2` | 800×1000 | Cargada | Obra del director. Va en "Obra propia" y además asoma en una esquina del retrato, en la portada. |
 | `director/directorobra3.jpg` | `directorObra3` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |
 | `director/directorobra4.jpg` | `directorObra4` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |
 | `director/directorobra5.jpg` | `directorObra5` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |

@@ -82,18 +82,20 @@ export const imagenes = {
      las tiene todas. Por eso el orden importa. */
   directorObra1: {
     carpeta: "director",
-    archivo: null,
-    ancho: 800,
-    alto: 1000,
-    alt: "Fotografía de autoría de Omar Perera",
+    archivo: "directorobra1.jpg",
+    ancho: 1318,
+    alto: 1600,
+    titulo: "Cobertura de prensa",
+    alt: "Retrato del entonces Príncipe Carlos de Gales, hoy Rey Carlos III, durante una cobertura de prensa en 1999",
     nota: "Obra del director. Tambien asoma en la portada.",
   },
   directorObra2: {
     carpeta: "director",
-    archivo: null,
-    ancho: 800,
-    alto: 1000,
-    alt: "Fotografía de autoría de Omar Perera",
+    archivo: "directorobra2.jpg",
+    ancho: 1169,
+    alto: 1600,
+    titulo: "Fotografía de recitales",
+    alt: "Guitarrista a contraluz sobre el escenario durante un recital, entre haces de luz azul",
     nota: "Obra del director. Tambien asoma en la portada.",
   },
   directorObra3: {
