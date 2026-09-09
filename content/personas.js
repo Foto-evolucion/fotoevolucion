@@ -23,16 +23,19 @@ export const director = {
   ],
 
   /**
-   * PENDIENTE_CLIENTE — verificar textualmente con Omar antes de publicar.
-   *
-   * Los bocetos afirmaban que fue "profesor titular en la Universidad
-   * Nacional de Quilmes" y "docente en la Escuela de Artes Visuales del
-   * Ministerio de Cultura de la Nación". Son credenciales concretas y
-   * verificables por cualquiera, y el brief prohíbe inventar trayectoria,
-   * así que no se publican hasta que él las confirme palabra por palabra
-   * (cargo exacto, institución y período).
+   * Tomado del CV que pasó Omar el 09/09/2026, filtrado a lo que le
+   * interesa a un futuro alumno (no es el CV completo). El CV decía
+   * "desde 1992" para la fundación de la escuela; Omar corrigió a 1991,
+   * que es el mismo dato que ya usa `ENSENANDO_DESDE` en `content/site.js`.
    */
-  trayectoria: [],
+  trayectoria: [
+    "Experto Nacional en Técnicas Fotográficas, Centro Argentino Fotográfico (1989).",
+    "Fundador y director de Foto Evolución desde 1991.",
+    "Formación con referentes del oficio, como José María Mellado.",
+    "Fotógrafo publicitario y de moda: trabajó para Natura Cosméticos, cubrió el lanzamiento internacional de Windows XP y la visita a Metrogas del entonces Príncipe Carlos de Gales, hoy Rey Carlos III.",
+    "Jurado en concursos fotográficos del Instituto Histórico de Morón, la Universidad Tecnológica Nacional y los Torneos Juveniles Bonaerenses.",
+    "Reconocido internacionalmente en los 35Awards (Top 10 Buenos Aires, Top 35 Argentina, 2021-2026), con primeros puestos sostenidos en el certamen Fotógrafos Latinoamericanos entre 2016 y 2026.",
+  ],
 
   /* Las dos primeras son las que asoman en las esquinas del retrato
      en la portada. Ver app/page.js. */
@@ -84,9 +87,9 @@ export const staff = [
      numerados en el nombre de archivo de su foto. */
   {
     nombre: "Omar Perera",
-    /* TEMPORAL: relleno para ver el diseño. Sacar antes de publicar. */
+    /* Tomado del CV que pasó Omar el 09/09/2026, ver la nota en `director.trayectoria`. */
     bio:
-      "Bio de prueba. Este texto es un relleno temporal para ver cómo queda el diseño. Acá va la descripción real de cada docente cuando la escuela nos la pase: qué fotografía, desde cuándo y qué da en la escuela.",
+      "Fotógrafo profesional desde 1989, formado en el Centro Argentino Fotográfico. Fundó Foto Evolución en 1991 y la dirige desde entonces. Fotografió campañas para marcas como Natura Cosméticos y cubrió eventos internacionales como el lanzamiento mundial de Windows XP. Su obra fue reconocida en salones fotográficos nacionales e internacionales.",
     instagram: "https://www.instagram.com/omarpereraph",
     especialidad: "Director y fotógrafo profesional",
     imagen: "staffOmarPerera",
