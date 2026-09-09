@@ -17,7 +17,16 @@
  * otro dominio, ni enviar un formulario a otro lado, ni meter la página
  * en un iframe ajeno, ni inyectar una etiqueta <base> que redirija cada
  * enlace relativo.
+ *
+ * Solo para produccion: el Fast Refresh de `next dev` ejecuta su propio
+ * bundle con `eval()`, y sin 'unsafe-eval' el navegador lo bloquea en
+ * silencio. Ahi nunca hidrata React, asi que todo lo que depende de JS
+ * para mostrarse -como Reveal, que arranca en opacity:0- queda invisible
+ * para siempre. La build de produccion no usa eval, asi que ahi no hace
+ * falta relajar nada.
  */
+const esProduccion = process.env.NODE_ENV === "production";
+
 const CSP = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -30,7 +39,7 @@ const CSP = [
   "img-src 'self' data: blob:",
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${esProduccion ? "" : " 'unsafe-eval'"}`,
   "connect-src 'self'",
   "form-action 'self'",
 ].join("; ");
