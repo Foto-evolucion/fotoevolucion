@@ -7,30 +7,19 @@
 
 export const beneficios = [
   {
-    icono: "camara",
-    titulo: "Préstamo de equipos",
-    /*
-      Ocupa el doble de ancho en la grilla. Es el beneficio que la escuela
-      más destaca —tienen bastante más equipo que la competencia— y además
-      resuelve que cinco tarjetas dejen coja la última fila.
-    */
-    destacado: true,
-    texto:
-      "Cámaras, lentes, flashes, fondos y modificadores a disposición durante las clases. Si todavía no tenés equipo propio, podés cursar sin invertir un peso hasta saber qué necesitás de verdad.",
-  },
-  {
     icono: "certificado",
     titulo: "Certificación",
     nota: "Al finalizar",
     /*
-      Segunda tarjeta y con acento propio. No puede ser doble —dos dobles
-      en una grilla de tres dejan de cerrar la fila— así que se distingue
-      por color: fondo celeste tenue y borde celeste. La nota bajo el
-      título explica por qué está separada, que es lo que el color solo
-      insinúa: las otras
-      son lo que la escuela pone durante la cursada, esta es lo que el
-      alumno se lleva al terminar.
+      Es la principal: ocupa el doble de ancho en la grilla y resuelve
+      que cinco tarjetas dejen coja la última fila (1 doble + 2 + 2, sin
+      huecos). El acento propio (fondo celeste tenue y borde celeste) ya
+      la distinguía antes de ser doble; la nota bajo el título explica
+      por qué está separada del resto: las otras son lo que la escuela
+      pone durante la cursada, esta es lo que el alumno se lleva al
+      terminar.
     */
+    destacado: true,
     acento: true,
     /* "Podés solicitar" y no "vas a recibir": las condiciones de cursada
        piden 80% de asistencia, los trabajos aprobados y el curso al día.
@@ -38,6 +27,20 @@ export const beneficios = [
        evitar en los apuntes. El detalle completo está en las preguntas
        frecuentes. */
     texto: "Al terminar tu curso podés solicitar tu certificación.",
+  },
+  {
+    icono: "camara",
+    titulo: "Préstamo de equipos",
+    texto:
+      "Cámaras, lentes y todo lo necesario para la práctica a disposición durante las clases. Si todavía no tenés equipo propio, podés cursar hasta saber qué necesitás de verdad.",
+  },
+  {
+    /* Sin ícono propio en Iconos.js para "estudio": reusa el de cámara,
+       que es el más cercano de los disponibles. */
+    icono: "camara",
+    titulo: "Estudio equipado",
+    texto:
+      "Tenemos todos los accesorios y equipos necesarios para que pongas en práctica todo lo que aprendés en producciones dinámicas y divertidas, armando de esta forma tu portfolio fotográfico.",
   },
   {
     icono: "apuntes",
@@ -48,15 +51,9 @@ export const beneficios = [
   },
   {
     icono: "seguimiento",
-    titulo: "Seguimiento docente",
+    titulo: "Acompañamiento docente",
     texto:
-      "Correcciones individuales de tus trabajos, clase a clase, para que veas tu progreso.",
-  },
-  {
-    icono: "idea",
-    titulo: "Devoluciones para mejorar",
-    texto:
-      "Feedback constructivo y constante, orientado a que encuentres tu estilo propio.",
+      "Feedback constructivo, orientado a que encuentres tu estilo propio.",
   },
 ];
 
