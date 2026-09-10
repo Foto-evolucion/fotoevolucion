@@ -30,6 +30,19 @@
 
 /* ---------- Instituto ---------- */
 
+/* Mismo look que el eyebrow de TituloSeccion, pero suelto arriba de las
+   dos columnas en vez de adentro de `institutoTexto`: así el título y el
+   párrafo de al lado arrancan a la misma altura entre sí, con el badge
+   flotando por encima de los dos y no pegado a uno solo. */
+.institutoEyebrow {
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+  margin-bottom: var(--e-6);
+}
+
 .instituto {
   display: grid;
   gap: var(--e-7);
@@ -45,7 +58,11 @@
 
 .institutoDetalle {
   display: flex;
-  align-items: center;
+  /* Arranca arriba, a la misma altura que el título de la columna de al
+     lado (el eyebrow ya no vive ahí, ver `.institutoEyebrow`), en vez de
+     centrarse en toda la altura de esa columna y quedar colgado a mitad
+     de camino. */
+  align-items: flex-start;
 }
 
 .destacado {
@@ -159,8 +176,12 @@
     gap: var(--e-7);
   }
 
+  /* 1fr 1fr y no un reparto asimétrico: son las mismas dos columnas
+     parejas que ya usan la grilla de Beneficios arriba y la sección del
+     Director más abajo, así que la línea central de las tres secciones
+     cae en el mismo lugar al bajar por la página. */
   .instituto {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: 1fr 1fr;
     gap: var(--e-8);
   }
 

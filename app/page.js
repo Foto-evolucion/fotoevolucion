@@ -58,7 +58,7 @@ export default function Home() {
           <TituloSeccion
             eyebrow="Por qué elegirnos"
             titulo="Mucho más que aprender fotografía"
-            bajada="Todo lo que necesitás para crecer como fotógrafo, incluido en la cursada."
+            bajada="Todo lo que necesitás para crecer como fotógrafo."
             className={estilos.tituloSuelto}
           />
           <Beneficios items={beneficios} />
@@ -68,10 +68,14 @@ export default function Home() {
       {/* ---------- Instituto ---------- */}
       <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
         <div className="contenedor">
+        {/* El eyebrow va suelto, arriba de las dos columnas: si viviera
+            dentro de `institutoTexto` (como hace TituloSeccion siempre),
+            el título y el párrafo de al lado dejarían de arrancar a la
+            misma altura, porque uno tendría el badge encima y el otro no. */}
+        <p className={estilos.institutoEyebrow}>Instituto</p>
         <div className={estilos.instituto}>
           <div className={estilos.institutoTexto}>
             <TituloSeccion
-              eyebrow="Instituto"
               titulo="Una escuela donde la fotografía se vive"
               bajada={`Con ${aniosTrayectoria()} años de trayectoria, Foto Evolución es un espacio dedicado a enseñar fotografía desde la práctica y el acompañamiento cercano.`}
             />
@@ -84,7 +88,7 @@ export default function Home() {
             <p className={estilos.destacado}>
               No solo enseñamos a manejar una cámara. Formamos fotógrafos con
               mirada propia, capaces de entender la luz, la composición y el
-              lenguaje visual para expresarse con libertad.
+              lenguaje visual para expresarte con libertad.
             </p>
           </div>
         </div>
@@ -102,7 +106,7 @@ export default function Home() {
           <TituloSeccion
             eyebrow="Formación"
             titulo="Encontrá tu camino en la fotografía"
-            bajada="Nuestras formaciones acompañan cada etapa de tu crecimiento, desde la primera cámara hasta el portafolio profesional."
+            bajada="Nuestras formaciones acompañan cada etapa de tu crecimiento, desde cero a profesional."
           />
           <Boton href="/cursos" variante="contorno">
             Ver todos los cursos
@@ -166,7 +170,7 @@ export default function Home() {
               titulo={director.nombre}
               tamano="grande"
             />
-            {director.parrafos.map((parrafo) => (
+            {director.parrafosPortada.map((parrafo) => (
               <p key={parrafo} className={estilos.parrafo}>
                 {parrafo}
               </p>
