@@ -17,9 +17,21 @@ export const director = {
   especialidad: "Director de la escuela y fotógrafo profesional",
   imagen: "directorRetrato",
 
+  /* Introducción de la página /director. No es la misma que la de la
+     portada (ver `parrafosPortada`): acá el lector ya está en la
+     página, así que no lleva ninguna invitación a entrar a ella. */
   parrafos: [
     "Soy Omar Perera, director de Foto Evolución. Dediqué mi vida a la fotografía y a formar a quienes se acercan a ella, y desde hace tres décadas y media enseño en esta escuela de Castelar.",
     "Hoy trabajo junto a un equipo de profesionales que comparten la misma idea: que se aprende fotografía haciendo fotos, con acompañamiento cercano y devoluciones honestas.",
+  ],
+
+  /* Solo para la ficha de la portada (ver app/page.js). El último
+     párrafo invita a entrar a /director, por eso no puede ser el mismo
+     texto que ya usa esa página. */
+  parrafosPortada: [
+    "Desde 1991 capturando imágenes e inspirando a nuevas generaciones de fotógrafos.",
+    "Hoy enseñando junto a un equipo de profesionales que comparten la misma idea: que se aprende fotografía haciendo fotos, con acompañamiento cercano y devoluciones honestas.",
+    "Conocé la visión, experiencia y producciones más destacadas que respaldan nuestra formación académica.",
   ],
 
   /**
