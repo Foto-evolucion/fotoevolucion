@@ -80,15 +80,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--e-4);
-  margin-top: var(--e-4);
-}
-
-.trayectoria {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--blanco);
+  /* Más separación que el resto de los bloques del hero: marca que la
+     calificación es un respaldo aparte, no parte de la fila de botones
+     de arriba. */
+  margin-top: var(--e-6);
 }
 
 /* Sobre la foto del hero, la calificación necesita su propio fondo. */
@@ -101,4 +96,50 @@
 
 .pie :global(strong) {
   color: var(--blanco);
+}
+
+/* En mobile el título sigue angosto a propósito, para que cada línea de
+   texto ("Estudiá fotografía" / "de cero" / "a profesional.") se lea
+   como un bloque compacto. En desktop hay ancho de sobra dentro del
+   contenedor (1200px), así que se libera el límite para que cada una
+   ocupe un solo renglón en vez de partirse en dos por el max-width en
+   ch. Con las tres líneas cortas no hace falta tocar el tamaño de
+   fuente: la más larga ("Estudiá fotografía") entra sola sin problema. */
+@media (min-width: 64rem) {
+  .titulo {
+    max-width: none;
+  }
+
+  /* La calificación queda del mismo ancho que "Conocé nuestros cursos",
+     así termina justo donde arranca el segundo botón, en vez de quedar
+     más angosta y suelta a la izquierda con una línea que no respeta.
+
+     Es una grilla y no dos flex sueltos: la única forma de que el ancho
+     de la columna 1 salga del contenido real del primer botón (no de un
+     número inventado) es que los dos vivan en las mismas columnas.
+     `.acciones` pasa a `display: contents` para que sus dos botones
+     entren directo como celdas de la grilla, uno por columna. */
+  .filaInferior {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: var(--e-4);
+    row-gap: var(--e-6);
+  }
+
+  .acciones {
+    display: contents;
+  }
+
+  .pie {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  /* Se estira para ocupar toda la columna 1, y separa sus dos partes
+     (estrellas | puntuación y reseñas) a los extremos. */
+  .pie > :global(p),
+  .pie > :global(a) {
+    width: 100%;
+    justify-content: space-between;
+  }
 }

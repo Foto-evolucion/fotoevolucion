@@ -45,6 +45,10 @@ a.bloque:hover {
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
   color: var(--texto-suave);
+  /* Sin esto, en pantallas angostas el span se achica (flex-shrink) y el
+     texto se parte en dos líneas en vez de desbordar: la píldora crecía
+     en alto y terminaba más grande que los botones de al lado. */
+  white-space: nowrap;
 }
 
 .compacto {
@@ -54,4 +58,12 @@ a.bloque:hover {
 
 .compacto .puntuacion {
   font-size: var(--t-cuerpo);
+}
+
+/* En compacto, "153 opiniones en Google" es el elemento más ancho de
+   toda la píldora. Encoge de forma fluida en mobile para que la fila
+   entera entre en una sola línea; a partir de ~59rem (943px) ya vale
+   el tamaño normal, sin cambios respecto de antes. */
+.compacto .cantidad {
+  font-size: clamp(0.5625rem, 0.35rem + 0.75vw, var(--t-menor));
 }

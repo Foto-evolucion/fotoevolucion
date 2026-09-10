@@ -2,7 +2,6 @@ import Boton from "@/components/ui/Boton";
 import FondoHero from "./FondoHero";
 import { heroHome, SEGUNDOS_HERO, imagen } from "@/content/imagenes";
 import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
-import { aniosTrayectoria } from "@/content/site";
 import Calificacion from "@/components/people/Calificacion";
 import estilos from "./HeroHome.module.css";
 
@@ -26,13 +25,15 @@ export default function HeroHome() {
 
       <div className={`contenedor ${estilos.contenido}`}>
         <p className={estilos.eyebrow}>
-          Escuela de Fotografía · Castelar, Buenos Aires
+          Inscripciones 2027 abiertas | 52% OFF en la inscripción
         </p>
 
         <h1 className={estilos.titulo}>
-          Aprendé a ver.
+          Estudiá fotografía
           <br />
-          Aprendé a fotografiar.
+          de cero
+          <br />
+          a profesional.
         </h1>
 
         <p className={estilos.bajada}>
@@ -40,24 +41,23 @@ export default function HeroHome() {
           prácticas desde el primer día y grupos reducidos.
         </p>
 
-        <div className={estilos.acciones}>
-          <Boton href="/cursos" tamano="grande">
-            Conocé nuestros cursos
-          </Boton>
-          <Boton
-            href={linkWhatsApp(mensajes.general)}
-            variante="inverso"
-            tamano="grande"
-          >
-            Consultar por WhatsApp
-          </Boton>
-        </div>
+        <div className={estilos.filaInferior}>
+          <div className={estilos.acciones}>
+            <Boton href="/cursos" tamano="grande">
+              Conocé nuestros cursos
+            </Boton>
+            <Boton
+              href={linkWhatsApp(mensajes.general)}
+              variante="inverso"
+              tamano="grande"
+            >
+              Consultar por WhatsApp
+            </Boton>
+          </div>
 
-        <div className={estilos.pie}>
-          <span className={estilos.trayectoria}>
-            {aniosTrayectoria()} años formando fotógrafos en la zona oeste
-          </span>
-          <Calificacion compacto />
+          <div className={estilos.pie}>
+            <Calificacion compacto />
+          </div>
         </div>
       </div>
     </section>
