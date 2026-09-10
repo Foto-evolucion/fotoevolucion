@@ -24,14 +24,17 @@ export const cursos = [
     cursada: "Una vez por semana, 3 horas",
     requisito: null,
     imagen: "cursoInicial",
+    /* Esto es lo que se ve en la home y en la tarjeta de /cursos. También
+       alimenta la meta description de esta página (ver generateMetadata
+       más abajo, que toma la primera oración). */
     resumen:
-      "El punto de partida para quienes quieren dominar su cámara. Un recorrido desde lo técnico hasta lo expresivo, pensado para construir bases sólidas.",
+      "Aprendé desde cero, de manera clara y sencilla, con el Curso Inicial. Vas a aprender las bases fotográficas y las técnicas avanzadas para que tus fotos den un cambio increíble.",
     descripcion:
       "Diseñado para quienes están empezando. Vas a aprender los fundamentos técnicos y creativos necesarios para manejar tu cámara con criterio y empezar a contar historias con imágenes.",
     destacados: [
-      "Manejo de cámara y exposición",
-      "Composición y lenguaje visual",
+      "Manejo de cámara y composición",
       "Introducción al revelado digital",
+      "Aplicación de luz continua y flash",
     ],
     /* El temario real vive en content/temarios.js, agrupado en
        bloques. Acá solo se referencia. */
@@ -56,13 +59,13 @@ export const cursos = [
     requisito: "Curso Inicial completo",
     imagen: "cursoProfesional",
     resumen:
-      "Para quienes ya tienen las bases y buscan especializarse. Técnica avanzada, iluminación de estudio y gestión de proyectos fotográficos.",
+      "Para quienes ya tienen las bases y busquen capturar momentos con total dominio, calidad técnica y creatividad.",
     descripcion:
       "Orientado a quienes buscan convertir la fotografía en su profesión. Se profundiza en técnica, iluminación de estudio y en un flujo de trabajo de alta calidad de punta a punta.",
     destacados: [
-      "Iluminación de estudio avanzada",
-      "Fotografía de producto y moda",
-      "Edición profesional y flujo de trabajo",
+      "Dominio completo de la iluminación",
+      "Edición y postproducción especializada",
+      "Producción y dirección",
     ],
     temario: temarioProfesional,
     /* Solo qué se obtiene. Las condiciones —asistencia, trabajos
@@ -81,13 +84,13 @@ export const carrera = {
   duracion: "2 años",
   imagen: "carrera",
   resumen:
-    "La formación más completa: integra el Curso Inicial y el Profesional en un recorrido de dos años, con desarrollo de portafolio propio.",
+    "Integra el Curso Inicial y Profesional en un recorrido diseñado para desarrollarte desde las bases. Vas a adquirir las herramientas necesarias para resolver con seguridad cualquier desafío fotográfico.",
   descripcion:
     "Un recorrido de dos años que combina teoría, práctica intensiva y acompañamiento para que egreses con un portafolio propio y las herramientas para ejercer.",
   destacados: [
-    "Dominio técnico completo del medio",
-    "Historia y estética de la imagen",
-    "Proyecto final y portafolio profesional",
+    "Dominio técnico completo",
+    "Producción fotográfica integral",
+    "Flujo de postproducción completo",
   ],
 };
 
