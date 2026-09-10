@@ -1,7 +1,7 @@
 import estilos from "./Marquee.module.css";
 
 /* Las frases van sueltas, no como una oración ya armada. */
-const FRASES = ["Foto Evolución", "Castelar", "Aprendé a ver"];
+const FRASES = ["Inscripciones 2027", "52% OFF en la inscripción", "Foto Evolución"];
 
 /**
  * Cinta horizontal infinita en texto de contorno, tomada del boceto de
@@ -10,8 +10,8 @@ const FRASES = ["Foto Evolución", "Castelar", "Aprendé a ver"];
  * La cinta entera queda oculta a los lectores de pantalla: es una franja
  * gráfica, y lo que dice ya está en el hero, en el pie y en los datos de
  * la página, así que no se pierde información. Antes solo se ocultaba la
- * copia duplicada, y quien navega con lector escuchaba "Foto Evolución,
- * Castelar, Aprendé a ver" cuatro veces antes de entrar a la página.
+ * copia duplicada, y quien navega con lector escuchaba las tres frases
+ * cuatro veces antes de entrar a la página.
  *
  * Se puede ocultar sin culpa porque acá no hay nada que reciba foco: son
  * todos `span`, ningún enlace ni botón.
