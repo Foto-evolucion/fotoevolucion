@@ -163,7 +163,10 @@ export default async function PaginaCurso({ params }) {
           </div>
         </div>
 
-        <div className={estilos.heroFoto}>
+        {/* Sin clase: la columna la da el grid de `.hero` por posición, y
+            el aspecto de la foto lo trae `Figura`. Mismo envoltorio que el
+            hero de /carrera. */}
+        <div>
           {rotativas.length > 0 ? (
             <FiguraRotativa
               fotos={rotativas}
