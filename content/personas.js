@@ -19,9 +19,16 @@ export const director = {
 
   /* Introducción de la página /director. No es la misma que la de la
      portada (ver `parrafosPortada`): acá el lector ya está en la
-     página, así que no lleva ninguna invitación a entrar a ella. */
+     página, así que no lleva ninguna invitación a entrar a ella.
+
+     Dice "desde 1991" y no una duración a propósito. El encabezado de la
+     página ya resuelve los años con `aniosTrayectoria()` ("hace 35 años,
+     en Castelar"), así que repetir la duración acá decía lo mismo dos
+     veces en la misma pantalla; una fecha fija aporta el dato en otro
+     registro. Además no envejece: antes decía "tres décadas y media"
+     escrito a mano, que había que acordarse de revisar en 2031. */
   parrafos: [
-    "Soy Omar Perera, director de Foto Evolución. Dediqué mi vida a la fotografía y a formar a quienes se acercan a ella, y desde hace tres décadas y media enseño en esta escuela de Castelar.",
+    "Soy Omar Perera, director de Foto Evolución. Dediqué mi vida a la fotografía y a formar a quienes se acercan a ella, y desde 1991 enseño en esta escuela de Castelar.",
     "Hoy trabajo junto a un equipo de profesionales que comparten la misma idea: que se aprende fotografía haciendo fotos, con acompañamiento cercano y devoluciones honestas.",
   ],
 
