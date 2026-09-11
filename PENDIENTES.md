@@ -3,7 +3,7 @@
 Solo lo que falta. Lo terminado se saca de acá; el historial de lo hecho
 está en los commits.
 
-Auditado contra el código, no de memoria. Al 01/09/2026.
+Auditado contra el código, no de memoria. Al 10/09/2026.
 
 **Vista previa:** https://fotoevolucion.vercel.app — publicada y
 navegable, sin indexar en Google hasta el lanzamiento.
@@ -77,14 +77,23 @@ tiempo de compilación, no de ejecución.
 
 *No depende de los anteriores. Se puede hacer hoy.*
 
-Los seis integrantes del equipo tienen un texto que empieza con "Bio de
+**Cinco** de los seis integrantes tienen un texto que empieza con "Bio de
 prueba", cargado para ver el diseño. Hay que reemplazarlo por las bios
 reales o quitarlo. Está marcado con un aviso en `content/personas.js`.
 
-Hoy `/staff` tiene 424 palabras contando esos textos. Sin ellos baja a
-232, que para Google es una página flaca. **Con las bios reales el
-problema se resuelve solo**; quitarlas sin reemplazo es la salida de
-emergencia si el cliente demora.
+Omar ya no está en esa lista: su bio real se cargó el 09/09 a partir de
+su CV, y son 48 palabras.
+
+Hoy `/staff` tiene **351 palabras de contenido propio** —438 contando la
+navegación y el pie, que se repiten en todas las páginas—. Los cinco
+textos de prueba aportan 125, así que quitarlos sin reemplazo deja la
+página en 226, que para Google es flaca. **Con las bios reales el
+problema se resuelve solo**; sacarlas en seco es la salida de emergencia
+si el cliente demora.
+
+Los números salen de contar el HTML que genera `next build`, no los
+archivos de contenido: así incluyen también el texto que los componentes
+escriben a mano.
 
 ### Paso 6 — Habilitar la entrada a Google
 
@@ -116,7 +125,7 @@ permitir, y las páginas dejan de mandar `noindex, nofollow`. Ver
 
 | Qué | Por qué importa |
 | --- | --- |
-| **Bios de los docentes** | Es el paso 5 del lanzamiento. Sin ellas hay que sacar los textos de prueba y `/staff` queda en 232 palabras. |
+| **Bios de los cinco docentes** | Es el paso 5 del lanzamiento. La de Omar ya está; faltan las otras cinco. Sin ellas hay que sacar los textos de prueba y `/staff` queda en 226 palabras. |
 | **Foto propia de Omar** | Hoy su página usa el retrato del equipo. |
 | **Días y horarios del Curso Profesional** | Sin ellos su página no muestra la tabla de cursada, y el formulario pide el horario a mano en vez de ofrecer un desplegable. |
 | **Duración y modalidad de los tres workshops** | Sus fichas no muestran la línea de duración y el botón solo invita a consultar. |
@@ -126,30 +135,27 @@ permitir, y las páginas dejan de mandar `noindex, nofollow`. Ver
 | **El Instagram de Paula Olivieri** | Los otros cinco están. |
 | **Fotos propias de la carrera** | Hoy su carrusel combina material de los dos niveles, que es lo más honesto sin fotos propias. |
 
-### Las trece imágenes
+### Las once imágenes
 
 Con carpeta y nombre exacto en
 [`public/images/README.md`](public/images/README.md).
 
-- **Obra de Omar Perera** — 6 fotos
+- **Obra de Omar Perera** — 4 fotos
 - **Instituto** — estudio, aula, archivo: 3 fotos
 - **Equipamiento** — lentes, luces, edición: 4 fotos
 
-*El registro tiene dieciséis huecos, pero tres son respaldos de las
-fichas de curso que hoy usan carrusel. No hace falta pedirlos.*
+*El registro tiene catorce huecos, pero tres son respaldos de las fichas
+de curso que hoy usan carrusel. No hace falta pedirlos.*
 
-**Además de las fotos, para las seis obras de Omar hace falta una línea
-de qué es cada una.** Hoy las seis comparten el mismo texto,
-"Fotografía de autoría de Omar Perera". El 01/09 se nombraron una por una
-las doce fotos de los cursos —Fotografía macro, Retrato en clave baja—
-y estas tienen que quedar igual. Alcanza con el nombre corto de la
-disciplina.
+Eran seis obras de Omar: las dos primeras se cargaron el 09/09, así que
+quedan cuatro.
 
-### Pedido antes, todavía sin respuesta
-
-- **La trayectoria de Omar.** Sin ella su página no muestra esa sección,
-  y los botones dicen "Conocé al director" en vez de "Conocé su
-  trayectoria". El texto vuelve solo al cargarla.
+**Además de las fotos, para esas cuatro hace falta una línea de qué es
+cada una.** Hoy las cuatro comparten el mismo texto, "Fotografía de
+autoría de Omar Perera". Las dos que ya están tienen el suyo propio
+—"Cobertura de prensa" y "Fotografía de recitales"—, igual que las doce
+fotos de los cursos, que se nombraron una por una el 01/09. Alcanza con
+el nombre corto de la disciplina.
 
 ### Sin pedir todavía
 
@@ -205,15 +211,15 @@ El mensaje redactado está en el anexo, al final.
 
 | Decisión | Qué implica |
 | --- | --- |
-| **El gris secundario no pasa contraste** | `--texto-suave` es `#7a848d` y sobre el fondo claro da **3,20:1**, cuando la norma pide 4,5. Lo usan **24 reglas en 16 archivos**. El primer valor del mismo tono que pasaría es `#636b72`, con 4,56:1 — pero eso es salirse de la paleta del cliente, que fue una instrucción explícita. |
+| **El gris secundario no pasa contraste** | `--texto-suave` es `#7a848d` y sobre el fondo claro da **3,20:1**, cuando la norma pide 4,5. Lo usan **27 reglas en 16 archivos**. El primer valor del mismo tono que pasaría es `#636b72`, con 4,56:1 — pero eso es salirse de la paleta del cliente, que fue una instrucción explícita. |
 | **El celeste sobre fondo claro tampoco pasa** | `#47aee9` sobre `#e8ecee` da **2,08:1**. Lo llevan los eyebrows y las etiquetas de dato (DURACIÓN, CURSADA, MODALIDAD), que son chicas y en mayúsculas, así que no entran en la excepción de texto grande. Sobre fondo oscuro no hay problema: ahí da 5,78:1. Mismo dilema que el gris: el color es el que pidió el cliente. Conviene decidirlo a conciencia y no por omisión. |
 | **Sumar una pregunta sobre precios** | Ahora que sabemos que no se publican, conviene una que diga "consultá por WhatsApp y te pasamos los valores". Hoy no hay ninguna, y "cuánto sale" es la duda número uno: mejor responderla derivando que dejarla en silencio. |
-| **Nombrar los partidos vecinos en los textos** | Ituzaingó, Haedo y Ramos Mejía ya están en los datos estructurados, pero Google le da más peso a lo que se lee en la página. Sería una frase honesta, no páginas por localidad. |
+| **Nombrar los partidos vecinos en el resto de los textos** | Ituzaingó, Haedo y Ramos Mejía ya están en los datos estructurados y también en el texto visible de `/galeria`. Falta decidir si conviene nombrarlos además en la portada, `/cursos` o `/contacto`. Sería una frase honesta, no páginas por localidad. |
 | **Duplicados en los Términos** | En "Curso inicial" y "Curso inicial avanzado" los puntos 6 y 7 son idénticos; en "Curso profesional", el 16 y el 17. Se muestran tal cual: no corregimos un texto legal por nuestra cuenta. |
 | **Encabezado de los Términos** | Los tres dicen *"completá solo cuando vayas a ¡Realizar el pago!"*, pero la web no procesa pagos. |
 | **Términos en `noindex`, política no** | Los Términos no se indexan y la Política de Privacidad sí. Si los Términos se van a poder leer desde el pie, conviene que Google los vea. Decidir junto con la revisión legal. |
 | **Revisión legal** | La política de privacidad describe con exactitud lo que el sitio hace, pero hay datos sensibles de por medio. |
-| **La especialidad de Omar, escrita de dos formas** | En `content/personas.js` figura como "Director de la escuela y fotógrafo profesional" en el objeto del director y como "Director y fotógrafo profesional" en la ficha del equipo. No rompe nada, pero es la misma persona descripta distinto. |
+| **La especialidad de Omar, escrita de tres formas** | En `content/personas.js` figura como "Director de la escuela y fotógrafo profesional" en el objeto del director y como "Director y fotógrafo profesional" en la ficha del equipo. Hay una **tercera copia** en el `alt` de `directorRetrato`, en `content/imagenes.js`, que repite a mano la segunda y lleva un comentario avisando que hay que cambiar las dos juntas. No rompe nada, pero es la misma persona descripta distinto en tres lugares. Decidida la redacción, conviene que salga de un solo lado. |
 
 ---
 
@@ -223,9 +229,9 @@ Nada de esto rompe el sitio hoy. Está anotado para que no se pierda.
 
 | Qué | Estado |
 | --- | --- |
-| **Dos vulnerabilidades en PostCSS** | Entra como dependencia de Next 15.5.24. En la práctica no afectan: son sobre procesar CSS controlado por un atacante, y acá el único CSS que se procesa es el nuestro, en tiempo de compilación. Corregirlas exige subir a Next 16, que es cambio mayor. Se ve con `npm audit --omit=dev`. |
+| **Dos vulnerabilidades en PostCSS** | Entra como dependencia de Next 15.5.24. Verificado el 10/09 con `npm audit --omit=dev`: las cuenta como 1 alta y 1 moderada, desglosadas en cuatro avisos —uno de XSS al serializar CSS y tres de lectura de archivos `.map` vía `sourceMappingURL` en comentarios—. En la práctica no afectan: todos dependen de procesar CSS controlado por un atacante, y acá el único CSS que se procesa es el nuestro, en tiempo de compilación. Corregirlas exige subir a `next@16.3.4`, que es cambio mayor. |
 | **El límite por IP es en memoria** | En Vercel cada instancia serverless tiene la suya, así que el límite es por instancia y se reinicia en cada despliegue. Alcanza para el volumen de una escuela. Si llega spam en serio, se reemplaza por Upstash sin tocar a quien lo llama. Documentado en `lib/rate-limit.js`. |
-| **`heroFoto` no tiene regla** | En `app/director/page.js` se usa `estilos.heroFoto` y esa clase no existe en el CSS: verificado, cero apariciones en `app/director/director.module.css`. Puede ser un envoltorio que nunca necesitó estilo, o —como pasó con `directorFoto` en la portada— otro pedazo del boceto que se perdió en la migración. Sin revisar. |
+| **`heroFoto` es una clase muerta** | Se usa en **dos** páginas, `app/director/page.js` y `app/cursos/[slug]/page.js`, y no tiene regla en ningún CSS de `app/`. **Revisado el 10/09: es inerte, no un estilo perdido.** El `<div>` es el segundo hijo de `.hero`, que en ≥64rem es un grid de `6fr 6fr`, así que recibe su columna con clase o sin ella; y el estilo de la foto lo trae `Figura` por dentro (`.marco`, el radio y el `object-fit`). No es el caso de `directorFoto`. Sacar el `className` no cambia nada en pantalla, pero toca archivos de vista: queda para cuando se trabaje el visual. |
 | **`script-src` lleva `'unsafe-inline'`** | Es la parte floja del CSP. Firmarlo con un nonce obliga a renderizar las páginas en cada visita en lugar de servirlas desde el CDN, y para 18 páginas fijas sin contenido de usuarios cuesta más de lo que cubre. Decisión tomada, no olvido. Explicación completa en `next.config.mjs` y en `seguridad.local.md`. |
 
 ---

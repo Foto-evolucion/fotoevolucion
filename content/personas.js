@@ -69,14 +69,16 @@ export const director = {
  *
  * `imagen` es la clave en content/imagenes.js.
  * `instagram` es opcional: si falta, la ficha no muestra el enlace.
- * `bio` es opcional y hoy no la tiene nadie: si la escuela quiere sumar una
- * reseña breve de cada docente, se agrega el campo y aparece sola.
+ * `bio` es opcional: si falta, la ficha no la muestra. Hoy la tienen los
+ * seis, pero solo la de Omar es real — ver el aviso de abajo.
  */
 /**
- * PENDIENTE_CLIENTE — la bio de cada docente.
+ * PENDIENTE_CLIENTE — la bio de los cinco docentes.
  *
- * ⚠️ AHORA TIENEN LOREM IPSUM, solo para ver el diseño. Hay que sacarlo
- * antes de publicar, o reemplazarlo por las bios reales.
+ * ⚠️ CINCO TIENEN TEXTO DE RELLENO, puesto solo para ver el diseño: el de
+ * cada uno empieza con "Bio de prueba". Hay que sacarlo antes de
+ * publicar, o reemplazarlo por las bios reales. La de Omar ya es real, se
+ * cargó el 09/09 a partir de su CV.
  *
  * La ficha ya está preparada: con solo agregar `bio: "..."` a una
  * persona, el texto aparece bajo su usuario de Instagram. No hay que
@@ -90,9 +92,11 @@ export const director = {
  *         en casamientos y producciones para marcas. En la escuela da
  *         las clases de retrato y de iluminación con flash."
  *
- * Importa para buscadores: /staff tiene hoy 151 palabras y no puede
- * competir por "profesores de fotografía en zona oeste". Con seis bios
- * pasa a ser una página con contenido propio.
+ * Importa para buscadores: /staff tiene hoy 351 palabras de contenido
+ * propio, y 125 de ellas son los cinco textos de relleno. Sacarlos sin
+ * reemplazo la deja en 226, que no alcanza para competir por "profesores
+ * de fotografía en zona oeste". Con las cinco bios reales pasa a ser una
+ * página con contenido propio de verdad.
  */
 export const staff = [
   /* El orden y la especialidad de cada uno los definió la escuela: van

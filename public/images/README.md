@@ -7,7 +7,9 @@ Las fotos van en subcarpetas, una por área del sitio:
 | `landing/` | Hero de la Home |
 | `cursos/` | Formaciones y mini galerías de cada curso |
 | `instituto/` | Estudio, archivo histórico y equipamiento |
-| `director/` | Retrato y obra de Omar Perera |
+| `director/` | Obra de Omar Perera |
+| `staff/` | Retratos del equipo docente, y hoy también el del director |
+| `workshops/` | Talleres cortos |
 | `galeria/` | Trabajos de alumnos |
 
 ## Cómo cargar una foto
@@ -47,7 +49,13 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
   Curso Profesional además exigen mencionar al autor, así que anotá el nombre
   en el campo `autor` de `content/imagenes.js`.
 
-## Estado: 37 de 44 cargadas
+## Estado: 40 de 51 cargadas
+
+Faltan once, todas del cliente: cuatro obras del director y las siete del
+instituto (estudio, archivo y equipamiento). Las tres claves de respaldo
+de las fichas de curso quedan fuera de esta cuenta, como explica
+`content/imagenes.js`: hoy esas fichas usan carrusel y no hace falta
+pedirlas.
 
 ### Hero de la Home
 
@@ -68,6 +76,13 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 | `director/directorobra4.jpg` | `directorObra4` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |
 | `director/directorobra5.jpg` | `directorObra5` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |
 | `director/directorobra6.jpg` | `directorObra6` | 800×1000 | Falta | Obra del director. Solo en "Obra propia" de /director. |
+
+Las dos que ya están tienen su propio título —"Cobertura de prensa" y
+"Fotografía de recitales"—. **Para las cuatro que faltan hace falta,
+además del archivo, una línea de qué es cada una**: hoy las cuatro
+comparten el texto genérico "Fotografía de autoría de Omar Perera".
+Alcanza con el nombre corto de la disciplina, como en las fotos de los
+cursos.
 
 ### Retratos del equipo
 
@@ -96,6 +111,17 @@ con su nombre y su medida, para que el hueco no pase desapercibido.
 | `instituto/equipo2.jpg` | `equipo2` | 1000×1000 | Falta | Cuadrada. |
 | `instituto/equipo3.jpg` | `equipo3` | 1000×1000 | Falta | Cuadrada. |
 | `instituto/equipo4.jpg` | `equipo4` | 900×1200 | Falta | Vertical 3:4. |
+
+### Workshops
+
+Las tres las pasó la escuela. Son fotos de referencia del tema de cada
+taller, no de una clase suya.
+
+| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+| --- | --- | --- | --- | --- |
+| `workshops/01-edicion.jpg` | `workshopEdicion` | 1600×1280 | Cargada | Apaisada 5:4. Taller de edición. |
+| `workshops/02-fotografia-movil.jpg` | `workshopMovil` | 1600×1280 | Cargada | Apaisada 5:4. Taller de fotografía móvil. |
+| `workshops/03-emprendedores.jpg` | `workshopEmprendedores` | 1600×1280 | Cargada | Apaisada 5:4. Taller para emprendedores. |
 
 ### Trabajos del Curso Inicial
 
