@@ -207,7 +207,7 @@ El mensaje redactado está en el anexo, al final.
 
 ---
 
-## 4. Decisiones de David
+## 4. Decisiones pendientes
 
 | Decisión | Qué implica |
 | --- | --- |
