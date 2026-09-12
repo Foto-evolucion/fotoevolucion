@@ -7,9 +7,9 @@ import { IconoWhatsApp } from "@/components/ui/Iconos";
 import estilos from "./WhatsAppFlotante.module.css";
 
 /* Iman: cuanto se corre el boton hacia el cursor. */
-const RADIO = 70; // desde donde empieza a sentirlo, en px
-const TIRON = 0.12; // que fraccion de la distancia recorre
-const TOPE = 4; // cuanto se corre como maximo
+const RADIO = 90; // desde donde empieza a sentirlo, en px
+const TIRON = 0.35; // cuanto tira, una vez pesada la cercania
+const TOPE = 8; // cuanto se corre como maximo
 
 /**
  * Botón flotante permanente, pedido en el punto 9 del brief.
@@ -61,15 +61,28 @@ export default function WhatsAppFlotante() {
         const caja = nodo.getBoundingClientRect();
         const dx = x - (caja.left + caja.width / 2);
         const dy = y - (caja.top + caja.height / 2);
+        const distancia = Math.hypot(dx, dy);
 
-        if (Math.hypot(dx, dy) > RADIO) {
+        if (distancia > RADIO) {
           nodo.style.setProperty("--iman-x", "0px");
           nodo.style.setProperty("--iman-y", "0px");
           return;
         }
 
+        /* La cercania pesa. Vale 0 justo en el borde del radio y 1 encima
+           del boton, asi que el tiron aparece de a poco al acercarse en
+           lugar de encenderse de golpe al cruzar una linea invisible.
+
+           Antes faltaba esto y el desplazamiento era proporcional a la
+           distancia sola: el boton se corria MAS cuanto mas lejos estaba
+           el mouse, que es al reves de como tira un iman. Y como el tope
+           cortaba enseguida, desde los 33px hacia afuera quedaba clavado
+           en un corrimiento constante, sin gradiente: no se percibia. */
+        const cercania = 1 - distancia / RADIO;
+
         const acotar = (valor) =>
-          Math.max(-TOPE, Math.min(TOPE, valor * TIRON));
+          Math.max(-TOPE, Math.min(TOPE, valor * cercania * TIRON));
+
         nodo.style.setProperty("--iman-x", `${acotar(dx)}px`);
         nodo.style.setProperty("--iman-y", `${acotar(dy)}px`);
       });
