@@ -89,6 +89,69 @@ ol {
   padding: 0;
 }
 
+/* ---------- Barra de desplazamiento -------------------------
+
+   Rige en todo el sitio: la página, el texto de una reseña abierta y los
+   Términos y Condiciones del flujo de inscripción. Dos lugares se apartan
+   a propósito y llevan lo suyo — el carrusel de reseñas, con una barra
+   más fina, y el panel del menú mobile, que la esconde.
+
+   Va por los pseudoelementos de WebKit y NO por `scrollbar-color`, que es
+   la propiedad estándar. Es deliberado, y contra la intuición:
+
+     1. Con `scrollbar-color` o `scrollbar-width` puestas, Chrome descarta
+        los pseudoelementos. No se suman: la que gana es la estándar.
+
+     2. La estándar no tiene estado hover, así que por ahí el celeste al
+        pasar el mouse no existe. Tampoco deja redondear el pulgar, ni
+        sacar las flechitas que Chromium dibuja en Windows arriba y abajo
+        de la barra.
+
+   Por eso la estándar queda aislada abajo, para los motores que no tienen
+   los pseudoelementos —Firefox—: si se declarara suelta, Chrome se
+   quedaría con ella y tiraría todo lo de acá. */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--barra-scroll);
+  border-radius: var(--radio-pleno);
+  /* El borde transparente recortado al contenido es lo que le deja aire
+     alrededor: sin eso el pulgar toca los bordes y se ve pesado. */
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--barra-scroll-activa);
+}
+
+/* Firefox. `selector()` da falso donde los pseudoelementos de arriba no
+   existen, así que este bloque no lo ve ningún navegador que ya esté
+   servido. Acá no hay hover —la propiedad no lo contempla—, así que la
+   barra queda del gris de la paleta y sin el celeste. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--barra-scroll) transparent;
+  }
+
+  /* `scrollbar-color` se hereda ya resuelta: el var() se sustituye una
+     sola vez, arriba de todo. Sin repetirla acá, un área que se desplaza
+     dentro de una franja oscura heredaría el color pensado para el fondo
+     claro. */
+  [data-tono="oscuro"] {
+    scrollbar-color: var(--barra-scroll) transparent;
+  }
+}
+
 /* ---------- Accesibilidad ---------------------------------- */
 
 :focus-visible {

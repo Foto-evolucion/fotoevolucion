@@ -38,6 +38,16 @@
   --linea: color-mix(in srgb, var(--negro) 14%, transparent);
   --linea-inversa: color-mix(in srgb, var(--blanco) 16%, transparent);
 
+  /* Barra de desplazamiento. Es el negro de la paleta rebajado, un paso
+     más marcado que `--linea`: una línea solo divide, y esto además hay
+     que poder agarrarlo con el mouse.
+
+     Al pasar por encima toma el celeste. Es la excepción a la regla de
+     arriba, que lo reserva para eyebrows y etiquetas de dato, y sigue el
+     mismo criterio que `.flecha:hover` en el carrusel: en un control con
+     el que se interactúa, el celeste es la señal de que responde. */
+  --barra-scroll: color-mix(in srgb, var(--negro) 30%, transparent);
+  --barra-scroll-activa: var(--celeste);
 
 
   /* ---------- SUPERFICIES ------------------------------------
@@ -212,6 +222,8 @@
   --texto-suave: var(--blanco);
   --texto-chico: var(--blanco);
   --linea: var(--linea-inversa);
+  /* Sobre negro la barra se da vuelta; el celeste del hover no cambia. */
+  --barra-scroll: color-mix(in srgb, var(--blanco) 30%, transparent);
   background-color: var(--fondo);
   color: var(--texto);
 }
