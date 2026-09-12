@@ -72,17 +72,18 @@
   transform: none;
 }
 
-/* En pantallas táctiles no hay hover: el nombre va siempre visible, sobre
-   un velo más liviano para no apagar la foto. */
-@media (hover: none) {
-  .disparador::after {
-    opacity: 1;
-    background-color: color-mix(in srgb, var(--negro) 35%, transparent);
-  }
+/* En pantalla táctil no hay hover, y el velo con el nombre se quedaba
+   puesto: una foto apagada todo el tiempo, en un sitio donde las fotos son
+   el producto. Acá no se dibuja ninguno de los dos y la foto se ve limpia.
 
+   No se pierde la señal de que se amplían: la bajada de /galeria lo dice
+   con todas las letras —"Tocá una foto para verla en grande"—, y tocar una
+   foto para agrandarla es de lo poco que ya está en los dedos de
+   cualquiera. */
+@media (hover: none) {
+  .disparador::after,
   .rotulo {
-    opacity: 1;
-    transform: none;
+    display: none;
   }
 }
 
