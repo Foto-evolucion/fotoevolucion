@@ -16,15 +16,6 @@
   padding-top: var(--e-8);
 }
 
-.titulo {
-  font-weight: var(--peso-black);
-  font-size: var(--t-h1);
-  line-height: var(--alto-apretado);
-  letter-spacing: var(--track-hero);
-  text-transform: uppercase;
-  max-width: 20ch;
-}
-
 .seccion {
   padding-block: var(--seccion);
 }

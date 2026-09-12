@@ -6,7 +6,7 @@ import Reveal from "@/components/ui/Reveal";
 import Beneficios from "@/components/sections/Beneficios";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import Ubicacion from "@/components/sections/Ubicacion";
-import { beneficios, metodologia } from "@/content/beneficios";
+import { beneficiosEquipamiento, metodologia } from "@/content/beneficios";
 import { aniosTrayectoria } from "@/content/site";
 import estilos from "./instituto.module.css";
 import { mensajes } from "@/lib/whatsapp";
@@ -30,9 +30,22 @@ export default function PaginaInstituto() {
       <section className={`contenedor ${estilos.hero}`}>
         <Migas items={[{ href: "/instituto" }]} />
 
-        <h1 className={estilos.titulo}>
-          Una escuela con historia, experiencia y una mirada propia
-        </h1>
+        {/* Mismo encabezado que el resto de las paginas internas: eyebrow
+            arriba y titulo grande. Antes era un h1 suelto, sin eyebrow, y
+            era la unica interna sin el.
+
+            El titulo decia "Una escuela con historia, experiencia y una
+            mirada propia": 56 caracteres en negra de 60px y mayusculas, que
+            se apilaban en varios renglones y pesaban mas que el contenido.
+            El nuevo es literal de lo que la pagina muestra —el estudio, el
+            aula, el archivo, como son las clases, el equipamiento y donde
+            queda— y conserva la palabra que sirve para buscadores. */}
+        <TituloSeccion
+          eyebrow="El instituto"
+          titulo="La escuela por dentro"
+          nivel="h1"
+          tamano="grande"
+        />
         <Figura clave="institutoEstudio" prioritaria sizes="100vw" />
       </section>
 
@@ -111,7 +124,7 @@ export default function PaginaInstituto() {
               titulo="Todo lo que necesitás, incluido"
               className={estilos.tituloEquipo}
             />
-            <Beneficios items={beneficios.slice(0, 3)} />
+            <Beneficios items={beneficiosEquipamiento} />
           </div>
 
           <Collage />
