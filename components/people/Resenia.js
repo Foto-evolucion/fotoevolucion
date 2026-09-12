@@ -125,7 +125,7 @@ export default function Resenia({ resenia, abierta = false, onAlternar }) {
         {resenia.texto}
       </blockquote>
 
-      {seCorta && (
+      {seCorta ? (
         <button
           type="button"
           className={estilos.leerMas}
@@ -134,6 +134,21 @@ export default function Resenia({ resenia, abierta = false, onAlternar }) {
         >
           {abierta ? "Leer menos" : "Leer más"}
         </button>
+      ) : (
+        /* Una resenia que entra entera no lleva boton, pero su lugar se
+           reserva igual: si no, esa tarjeta cierra antes que las demas y
+           el hueco se lee como si le faltara algo.
+
+           Es el mismo elemento con el mismo texto y las mismas reglas, solo
+           que invisible, para que la caja mida exactamente lo que mediria
+           el boton. Y no depende del largo de las resenias, que lo escribe
+           cada persona en Google y no lo decide la escuela. */
+        <span
+          className={`${estilos.leerMas} ${estilos.leerMasHueco}`}
+          aria-hidden="true"
+        >
+          Leer más
+        </span>
       )}
     </article>
   );

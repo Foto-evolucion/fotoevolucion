@@ -96,7 +96,7 @@ a.google:hover {
      vez y después queda igual de firme, porque abrir una reseña ya no la
      estira. En 6, las tres reseñas largas se desplazan bastante; en 8 o
      10 se lee más de una sola vez, a cambio de una sección más alta. */
-  --lineas: 6;
+  --lineas: 8;
 
   margin: 0;
 
@@ -149,6 +149,13 @@ a.google:hover {
   text-transform: uppercase;
   color: var(--celeste);
   transition: color var(--vel-rapida) var(--curva);
+}
+
+/* Reserva el lugar del boton sin mostrarlo. `visibility` y no `display`
+   justamente para que siga ocupando su alto. */
+.leerMasHueco {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .leerMas:hover {
