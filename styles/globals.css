@@ -64,6 +64,15 @@ button {
 p,
 li {
   overflow-wrap: break-word;
+
+  /* Evita que la ultima linea quede con una palabra sola. El navegador
+     reparte el corte entre los ultimos renglones en vez de dejar la viuda,
+     y no hay que retocar ningun texto a mano: sirve igual para los que
+     escribe la escuela mas adelante.
+
+     Los encabezados ya traen `balance`, que es el equivalente para dos o
+     tres renglones. Donde no se soporte, se ignora y corta como antes. */
+  text-wrap: pretty;
 }
 
 h1,

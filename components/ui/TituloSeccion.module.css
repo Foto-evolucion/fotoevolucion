@@ -10,11 +10,18 @@
   gap: var(--e-4);
 }
 
+/* Sin tope propio, por lo mismo que explica el comentario de arriba: los
+   60 caracteres que habia aca se median sobre el cuerpo del texto y daban
+   unos 583px, y desde ahi apretaban un titulo de 60px. Era el mismo error
+   que ya se habia corregido en la version alineada a la izquierda, pero
+   sobrevivia en la centrada: "Nuestros cursos" necesita 634px y quedaba
+   partido en dos renglones, con "CURSOS" solo abajo.
+
+   Cada parte ya trae su propia medida, y en ch de su propio tamano: el
+   titulo 23ch, la bajada 52ch. */
 .centro {
   align-items: center;
   text-align: center;
-  max-width: 60ch;
-  margin-inline: auto;
 }
 
 .eyebrow {
