@@ -14,8 +14,11 @@ import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "El Instituto",
-  description:
-    "Foto Evolución es una escuela de fotografía en Castelar con tres décadas y media de trayectoria. Clases prácticas, grupos reducidos y estudio equipado.",
+  /* Los años salen de `aniosTrayectoria()`, igual que en el cuerpo de la
+     página. Acá decía "tres décadas y media" escrito a mano: era el único
+     lugar del sitio que había quedado con la trayectoria fija, y en 2031
+     pasaba a ser mentira sin que nadie se enterara. */
+  description: `Foto Evolución es una escuela de fotografía en Castelar con ${aniosTrayectoria()} años de trayectoria. Clases prácticas, grupos reducidos y estudio equipado.`,
   alternates: { canonical: "/instituto" },
 };
 

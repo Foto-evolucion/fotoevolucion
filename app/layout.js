@@ -9,6 +9,27 @@ import DatosEstructurados from "@/components/DatosEstructurados";
 import { escuela } from "@/lib/structured-data";
 import { robotsSegunEntorno } from "@/lib/indexacion";
 
+/**
+ * Las páginas se rehacen, como mucho, una vez por día.
+ *
+ * Están todas prerenderizadas, que es lo que queremos: se sirven armadas
+ * desde el CDN. El problema es que `aniosTrayectoria()` se resuelve al
+ * compilar, así que el "35 años" que aparece en la portada, en el pie, en
+ * /instituto y en /director queda escrito en el HTML. Sin esto, el 1 de
+ * enero de 2027 el sitio seguiría diciendo 35 hasta que alguien lo
+ * desplegara de nuevo.
+ *
+ * No es renderizar en cada visita: la página sigue saliendo del CDN, y
+ * recién cuando la copia cumple un día se regenera en segundo plano. La
+ * primera visita después de ese plazo recibe igual la versión guardada.
+ * O sea que no toca la decisión sobre el CSP explicada en next.config.mjs,
+ * que es sobre renderizado por visita.
+ *
+ * Va en el layout raíz para que alcance a todas las páginas de una: el
+ * dato del pie está en todas.
+ */
+export const revalidate = 86400;
+
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
