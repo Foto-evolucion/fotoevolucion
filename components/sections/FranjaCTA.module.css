@@ -51,7 +51,19 @@
 }
 
 .titulo {
-  max-width: 18ch;
+  /* Veintiséis y no dieciocho: a 18 el titular por defecto —"Tu próxima
+     fotografía empieza acá."— se partía en tres renglones y dejaba
+     "FOTOGRAFÍA" sola en el del medio. A 26 cae en dos, con el nombre
+     entero en el primero.
+
+     La medida va en `ch`, que se mide sobre el tamaño del propio título,
+     así que acompaña sola a la escala fluida: es un tope, no un piso, y
+     en pantallas angostas manda el ancho del contenedor.
+
+     Los cuatro titulares propios que pasan las páginas de carrera, curso,
+     preguntas y workshops caen igual que antes: `text-wrap: balance` ya
+     los repartía, y ninguno llegaba al tope viejo. */
+  max-width: 26ch;
   font-weight: var(--peso-black);
   font-size: var(--t-h1);
   line-height: var(--alto-apretado);

@@ -306,7 +306,6 @@ export default async function PaginaCurso({ params }) {
       )}
 
       <FranjaCTA
-        titulo={`Empezá el ${curso.nombre}`}
         tono="claro"
         bajada="Consultanos por el día y horario que te sirva y te confirmamos el cupo."
         mensaje={mensajes.inscripcion(curso.nombre)}

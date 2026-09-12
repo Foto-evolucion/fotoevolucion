@@ -70,7 +70,6 @@ export default function PaginaPreguntas() {
 
       <FranjaCTA
         mensaje={mensajes.cierreFaq}
-        titulo="¿Empezamos?"
         tono="claro"
         bajada="Si tu duda no estaba en la lista, escribinos y te la respondemos."
         etiqueta="Consultar por WhatsApp"

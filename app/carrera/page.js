@@ -185,7 +185,6 @@ export default function PaginaCarrera() {
       </section>
 
       <FranjaCTA
-        titulo="Empezá la carrera este año"
         tono="claro"
         bajada="Te contamos cómo se organizan los dos años y qué días hay lugar."
         mensaje={mensajes.carrera}
