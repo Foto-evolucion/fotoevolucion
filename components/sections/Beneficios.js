@@ -34,17 +34,28 @@ const iconos = {
  *                bajo el título que explique por qué está separado.
  */
 export default function Beneficios({ items }) {
+  /* Con un numero impar de tarjetas y ninguna destacada, la ultima queda
+     sola en su fila, arrinconada a un costado. Pasa en /instituto, que
+     muestra tres.
+
+     Se ensancha la primera, que es lo mismo que hace la destacada cuando
+     existe: 1 + 2, sin huecos. Donde ya hay una destacada no cambia nada,
+     porque ella sola cierra la grilla. */
+  const hayDestacado = items.some((item) => item.destacado);
+  const ensancharPrimera = !hayDestacado && items.length % 2 === 1;
+
   return (
     <ul className={estilos.grilla}>
       {items.map((item, indice) => {
         const Icono = iconos[item.icono] ?? IconoCamara;
+        const ancha = item.destacado || (ensancharPrimera && indice === 0);
 
         return (
           <Reveal
             as="li"
             key={item.titulo}
             demora={indice * 60}
-            className={item.destacado ? estilos.doble : undefined}
+            className={ancha ? estilos.doble : undefined}
           >
             <div
               className={[
