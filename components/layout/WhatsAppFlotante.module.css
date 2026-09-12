@@ -18,6 +18,17 @@
   min-height: 52px;
   min-width: 52px;
   justify-content: center;
+
+  /* Los dos desplazamientos se suman acá en vez de pelearse por la misma
+     propiedad: el imán escribe --iman-x / --iman-y desde el componente, y
+     el hover solo cambia --elevacion. */
+  transform: translate(
+    var(--iman-x, 0px),
+    calc(var(--iman-y, 0px) + var(--elevacion, 0px))
+  );
+
+  /* La transición es lo que hace que el imán se sienta imán: el botón
+     llega un instante después del cursor en lugar de pegarse a él. */
   transition:
     background-color var(--vel-rapida) var(--curva),
     color var(--vel-rapida) var(--curva),
@@ -27,23 +38,40 @@
 .boton:hover {
   background-color: var(--negro);
   color: var(--blanco);
-  transform: translateY(-2px);
+  --elevacion: -2px;
 }
 
-/*
-  En mobile queda solo el ícono: la etiqueta ocuparía ancho útil y el
-  botón podría taparle contenido al usuario mientras lee.
-*/
-.etiqueta {
-  display: none;
-}
+/* Pulso, de a tandas y no continuo.
 
-@media (min-width: 48rem) {
+   Un pulso y después nueve segundos de silencio. Un latido
+   permanente en una esquina de un sitio de fotografía compite con las
+   fotos, que son el producto, y a los dos minutos o molesta o se vuelve
+   invisible. Así llama la atención cada tanto y se olvida.
+
+   Va por `box-shadow` y no por un pseudoelemento: el anillo crece hacia
+   afuera del botón sin taparlo y sin pelear por el orden de apilado.
+
+   Se detiene al pasar el mouse —ahí ya conseguiste la atención— y no
+   existe para quien pidió menos movimiento. */
+@media (prefers-reduced-motion: no-preference) {
   .boton {
-    padding-inline: var(--e-4) var(--e-5);
+    animation: pulso 9s var(--curva) infinite;
   }
 
-  .etiqueta {
-    display: inline;
+  .boton:hover {
+    animation: none;
+  }
+}
+
+/* El anillo llega hasta 12px. Arriba está el botón de volver arriba, y
+   la separación entre los dos es lo que marca hasta dónde puede crecer
+   sin invadirlo. */
+@keyframes pulso {
+  0% {
+    box-shadow: var(--sombra-alta), 0 0 0 0 var(--celeste);
+  }
+  9%,
+  100% {
+    box-shadow: var(--sombra-alta), 0 0 0 12px transparent;
   }
 }

@@ -1,9 +1,15 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { linkWhatsApp, hayWhatsApp, mensajeDesde } from "@/lib/whatsapp";
 import { IconoWhatsApp } from "@/components/ui/Iconos";
 import estilos from "./WhatsAppFlotante.module.css";
+
+/* Iman: cuanto se corre el boton hacia el cursor. */
+const RADIO = 70; // desde donde empieza a sentirlo, en px
+const TIRON = 0.12; // que fraccion de la distancia recorre
+const TOPE = 4; // cuanto se corre como maximo
 
 /**
  * Botón flotante permanente, pedido en el punto 9 del brief.
@@ -12,17 +18,75 @@ import estilos from "./WhatsAppFlotante.module.css";
  * Si todavía no está cargado el número en el entorno, no se renderiza:
  * es preferible que no aparezca a que aparezca y no lleve a ningún lado.
  *
- * Es de cliente solo para leer la ruta: el mensaje prellenado dice
- * desde qué página escribe la persona, así la escuela sabe qué estuvo
- * mirando antes de consultar.
+ * Es de cliente para leer la ruta y para el imán: el mensaje prellenado
+ * dice desde qué página escribe la persona, así la escuela sabe qué
+ * estuvo mirando antes de consultar.
+ *
+ * Va solo con el ícono. La etiqueta "Consultar" ya estaba oculta en
+ * celular; sacarla también en escritorio deja el botón redondo, igual que
+ * el de volver arriba que tiene justo encima. El nombre accesible lo
+ * sigue dando el `aria-label`.
  */
 export default function WhatsAppFlotante() {
   const ruta = usePathname();
+  const botonRef = useRef(null);
+
+  /* El boton se corre unos pixeles hacia el cursor cuando pasa cerca.
+   *
+   * Escribe dos variables CSS en lugar de tocar `transform` directamente:
+   * asi el hover puede seguir usando su propio desplazamiento sin que uno
+   * pise al otro, porque los dos se suman en la misma regla.
+   *
+   * No corre si no hay mouse -en un celular no hay a que acercarse- ni si
+   * la persona pidio menos movimiento.
+   */
+  useEffect(() => {
+    const nodo = botonRef.current;
+    if (!nodo) return;
+
+    const hayMouse = window.matchMedia("(pointer: fine)").matches;
+    const quiereMovimiento = !window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (!hayMouse || !quiereMovimiento) return;
+
+    let pendiente = null;
+
+    const mover = (evento) => {
+      const x = evento.clientX;
+      const y = evento.clientY;
+      if (pendiente) return; // un calculo por cuadro, no por evento
+      pendiente = requestAnimationFrame(() => {
+        pendiente = null;
+        const caja = nodo.getBoundingClientRect();
+        const dx = x - (caja.left + caja.width / 2);
+        const dy = y - (caja.top + caja.height / 2);
+
+        if (Math.hypot(dx, dy) > RADIO) {
+          nodo.style.setProperty("--iman-x", "0px");
+          nodo.style.setProperty("--iman-y", "0px");
+          return;
+        }
+
+        const acotar = (valor) =>
+          Math.max(-TOPE, Math.min(TOPE, valor * TIRON));
+        nodo.style.setProperty("--iman-x", `${acotar(dx)}px`);
+        nodo.style.setProperty("--iman-y", `${acotar(dy)}px`);
+      });
+    };
+
+    window.addEventListener("pointermove", mover, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", mover);
+      if (pendiente) cancelAnimationFrame(pendiente);
+    };
+  }, []);
 
   if (!hayWhatsApp) return null;
 
   return (
     <a
+      ref={botonRef}
       className={estilos.boton}
       href={linkWhatsApp(mensajeDesde(ruta, "flotante"))}
       target="_blank"
@@ -30,7 +94,6 @@ export default function WhatsAppFlotante() {
       aria-label="Consultar por WhatsApp"
     >
       <IconoWhatsApp size={26} />
-      <span className={estilos.etiqueta}>Consultar</span>
     </a>
   );
 }

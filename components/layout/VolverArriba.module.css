@@ -8,7 +8,11 @@
 .boton {
   position: fixed;
   right: var(--margen);
-  bottom: calc(52px + var(--margen) + var(--e-3));
+  /* Los 52px son el alto del botón de WhatsApp, que va debajo. La
+     separación pasó de --e-3 a --e-5 porque el de WhatsApp late: su
+     anillo crece 12px hacia arriba y con el hueco anterior le pasaba por
+     encima a este. */
+  bottom: calc(52px + var(--margen) + var(--e-5));
   z-index: var(--z-whatsapp);
   display: inline-flex;
   align-items: center;
