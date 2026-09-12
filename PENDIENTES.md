@@ -3,7 +3,7 @@
 Solo lo que falta. Lo terminado se saca de acá; el historial de lo hecho
 está en los commits.
 
-Auditado contra el código, no de memoria. Al 10/09/2026.
+Auditado contra el código, no de memoria. Al 12/09/2026.
 
 **Vista previa:** https://fotoevolucion.vercel.app — publicada y
 navegable, sin indexar en Google hasta el lanzamiento.
@@ -73,9 +73,13 @@ en `.env.example`.
 Después de cargarlas hay que volver a desplegar: las variables se leen en
 tiempo de compilación, no de ejecución.
 
-### Paso 5 — Sacar las bios de prueba
+### Paso 5 — Sacar los textos de prueba
 
 *No depende de los anteriores. Se puede hacer hoy.*
+
+Son dos, y ninguno puede quedar a la vista el día del lanzamiento.
+
+**a) Las bios del staff.**
 
 **Cinco** de los seis integrantes tienen un texto que empieza con "Bio de
 prueba", cargado para ver el diseño. Hay que reemplazarlo por las bios
@@ -94,6 +98,23 @@ si el cliente demora.
 Los números salen de contar el HTML que genera `next build`, no los
 archivos de contenido: así incluyen también el texto que los componentes
 escriben a mano.
+
+**b) El aviso de días y horarios del Curso Profesional.**
+
+La ficha del Profesional muestra la sección "Días y horarios" con un
+recuadro punteado que dice *"Pendiente: faltan los días y horarios de
+este curso"*. **Lo ve cualquiera que entre.**
+
+Está así a propósito: con la sección siempre presente, las dos fichas de
+curso tienen la misma estructura y el fondo de Certificación deja de
+cambiar de una a la otra. Antes la sección aparecía solo si el curso
+tenía horarios, y eso hacía que la página se viera distinta según un dato
+que todavía no llegó.
+
+Si los horarios llegan antes del lanzamiento, el aviso **desaparece
+solo**: alcanza con cargarlos en `content/horarios.js`. Si no llegan, hay
+que reemplazar ese texto por una línea neutra —algo como "consultanos por
+los días disponibles"— antes de abrir el sitio a Google.
 
 ### Paso 6 — Habilitar la entrada a Google
 
@@ -125,9 +146,9 @@ permitir, y las páginas dejan de mandar `noindex, nofollow`. Ver
 
 | Qué | Por qué importa |
 | --- | --- |
-| **Bios de los cinco docentes** | Es el paso 5 del lanzamiento. La de Omar ya está; faltan las otras cinco. Sin ellas hay que sacar los textos de prueba y `/staff` queda en 226 palabras. |
+| **Bios de los cinco docentes** | Es el paso 5a del lanzamiento. La de Omar ya está; faltan las otras cinco. Sin ellas hay que sacar los textos de prueba y `/staff` queda en 226 palabras. |
 | **Foto propia de Omar** | Hoy su página usa el retrato del equipo. |
-| **Días y horarios del Curso Profesional** | Sin ellos su página no muestra la tabla de cursada, y el formulario pide el horario a mano en vez de ofrecer un desplegable. |
+| **Días y horarios del Curso Profesional** | Es el paso 5b del lanzamiento. Sin ellos, su página muestra un aviso de dato pendiente en lugar de la tabla —visible para cualquiera— y el formulario pide el horario a mano en vez de ofrecer un desplegable. |
 | **Duración y modalidad de los tres workshops** | Sus fichas no muestran la línea de duración y el botón solo invita a consultar. |
 | **Fechas de inicio de cada camada** | Es una de las dos preguntas frecuentes que no podemos responder. |
 | **Que Omar revise las descripciones de los dos cursos** | La del Profesional dice "orientado a quienes buscan convertir la fotografía en su profesión" y **es incorrecta**: el curso no es solo para eso. |
@@ -158,6 +179,14 @@ fotos de los cursos, que se nombraron una por una el 01/09. Alcanza con
 el nombre corto de la disciplina.
 
 ### Sin pedir todavía
+
+- **Los textos de WhatsApp de las otras nueve páginas.** El 12/09 pasaron
+  los cinco de la portada y ya están cargados. Pero la barra, el flotante
+  y el pie aparecen en las diez páginas: en el resto siguen con el texto
+  anterior, que dice desde qué página se escribe pero es el mismo para los
+  tres botones. Faltan los de Cursos, Carrera, Workshops, Galería, Staff,
+  Instituto y Contacto. La estructura ya está hecha, es solo cargar los
+  textos.
 
 - **Acortar el rol de Manuel Perera.** "Fotógrafo profesional y
   administrador general" es el único que se parte en dos líneas y obliga
