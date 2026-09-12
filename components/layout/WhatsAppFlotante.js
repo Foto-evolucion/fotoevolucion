@@ -24,7 +24,7 @@ export default function WhatsAppFlotante() {
   return (
     <a
       className={estilos.boton}
-      href={linkWhatsApp(mensajeDesde(ruta))}
+      href={linkWhatsApp(mensajeDesde(ruta, "flotante"))}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Consultar por WhatsApp"

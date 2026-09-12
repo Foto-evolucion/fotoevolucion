@@ -140,7 +140,7 @@ export default function MenuMobile({ ruta, abierto, setAbierto }) {
 
         <a
           className={estilos.cta}
-          href={linkWhatsApp(mensajeDesde(ruta))}
+          href={linkWhatsApp(mensajeDesde(ruta, "barra"))}
           target="_blank"
           rel="noopener noreferrer"
         >

@@ -27,7 +27,7 @@ export default function EnlaceWhatsAppPie({ className }) {
   return (
     <a
       className={className}
-      href={linkWhatsApp(mensajeDesde(ruta))}
+      href={linkWhatsApp(mensajeDesde(ruta, "pie"))}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Escribir por WhatsApp al ${numero}`}

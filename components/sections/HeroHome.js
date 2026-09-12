@@ -47,7 +47,7 @@ export default function HeroHome() {
               Conocé nuestros cursos
             </Boton>
             <Boton
-              href={linkWhatsApp(mensajes.general)}
+              href={linkWhatsApp(mensajes.heroPortada)}
               variante="inverso"
               tamano="grande"
             >

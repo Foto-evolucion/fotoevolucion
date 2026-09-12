@@ -65,7 +65,7 @@ export default function Navbar() {
               en el hero y en las franjas, donde sí hay lugar. */}
           <a
             className={estilos.cta}
-            href={linkWhatsApp(mensajeDesde(ruta))}
+            href={linkWhatsApp(mensajeDesde(ruta, "barra"))}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Consultar por WhatsApp"
