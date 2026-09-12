@@ -53,8 +53,8 @@ export default function Footer() {
           <div className={estilos.marca}>
             <Logo variante="letras" alto={38} />
             <p className={estilos.bajada}>
-              Formación profesional en fotografía en Castelar, zona oeste del
-              Gran Buenos Aires. {aniosTrayectoria()} años enseñando a mirar.
+              Un espacio dedicado a la enseñanza del maravilloso mundo de la
+              fotografía. {aniosTrayectoria()} años enseñando a mirar.
             </p>
           </div>
 
