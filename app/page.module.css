@@ -28,6 +28,19 @@
   margin-bottom: var(--e-8);
 }
 
+/* Igual que `.tituloSuelto` pero con menos aire, para la sección de
+   reseñas.
+
+   Es la única que no arranca con contenido sino con una barra fina —la
+   calificación y las dos flechas—. Con los 64px de `--e-8` quedaban 69px
+   de vacío arriba de esa barra contra 32 abajo, así que la tira flotaba
+   sola en el medio de la nada en vez de leerse como lo que es: el
+   encabezado del carrusel. Igualados los dos lados, la barra se agrupa
+   con las tarjetas. */
+.tituloResenias {
+  margin-bottom: var(--e-6);
+}
+
 /* ---------- Instituto ---------- */
 
 /* Mismo look que el eyebrow de TituloSeccion, pero suelto arriba de las
@@ -174,6 +187,14 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--e-7);
+  }
+
+  /* Sube el botón hasta la última línea de la bajada. Sin esto `flex-end`
+     lo apoya contra el borde de la caja del texto, que termina media
+     interlínea más abajo de lo que se ve, y el botón queda colgando.
+     Ver `--media-linea` en tokens.css. */
+  .encabezadoCta {
+    margin-bottom: var(--media-linea);
   }
 
   /* 1fr 1fr y no un reparto asimétrico: son las mismas dos columnas

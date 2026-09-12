@@ -39,6 +39,7 @@
   --linea-inversa: color-mix(in srgb, var(--blanco) 16%, transparent);
 
 
+
   /* ---------- SUPERFICIES ------------------------------------
      Roles semánticos. Los componentes usan estos, no los de marca. */
   --fondo: var(--blanco);
@@ -89,6 +90,22 @@
   --alto-apretado: 0.94;
   --alto-titulo: 1.12;
   --alto-cuerpo: 1.62;
+
+  /* Media línea: el aire que el interlineado deja debajo del último
+     renglón de un párrafo.
+
+     Hace falta para alinear un botón con el final de un texto.
+     `align-items: flex-end` alinea cajas, no lo que se ve: la caja de un
+     párrafo termina media interlínea más abajo que su última línea,
+     porque el line-height reparte ese aire arriba y abajo de cada
+     renglón. Un botón es una píldora maciza y no lo arrastra, así que
+     apoyado contra ese borde queda colgando por debajo del texto.
+
+     Va medida sobre `--t-chico`, que es el cuerpo de las bajadas, que es
+     donde aparece el problema. Sale de los tokens y no de un número
+     tomado a ojo: si cambia el cuerpo o el interlineado, se recalcula
+     solo. */
+  --media-linea: calc(var(--t-chico) * (var(--alto-cuerpo) - 1) / 2);
 
   --track-hero: -0.03em;
   --track-titulo: -0.018em;

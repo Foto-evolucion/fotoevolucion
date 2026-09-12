@@ -124,7 +124,11 @@ export default function PaginaCursos() {
               titulo="También podés seguir aprendiendo"
               bajada="Talleres cortos para potenciar habilidades puntuales."
             />
-            <Boton href="/workshops" variante="contorno">
+            <Boton
+              href="/workshops"
+              variante="contorno"
+              className={estilos.encabezadoCta}
+            >
               Ver todos
             </Boton>
           </div>

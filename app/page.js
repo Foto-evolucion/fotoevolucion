@@ -108,7 +108,11 @@ export default function Home() {
             titulo="Encontrá tu camino en la fotografía"
             bajada="Nuestras formaciones acompañan cada etapa de tu crecimiento, desde cero a profesional."
           />
-          <Boton href="/cursos" variante="contorno">
+          <Boton
+            href="/cursos"
+            variante="contorno"
+            className={estilos.encabezadoCta}
+          >
             Ver todos los cursos
           </Boton>
         </div>
@@ -207,10 +211,14 @@ export default function Home() {
           <TituloSeccion
             eyebrow="Galería"
             titulo="Una mirada que evoluciona"
-            bajada="Trabajos realizados por nuestros alumnos a lo largo de su formación."
+            bajada="Trabajos de nuestros alumnos durante su formación."
           />
-          <Boton href="/galeria" variante="contorno">
-            Ver la galería
+          <Boton
+            href="/galeria"
+            variante="contorno"
+            className={estilos.encabezadoCta}
+          >
+            Ver galería completa
           </Boton>
         </div>
         {/* El mismo visor que usa /galeria: al hacer clic la foto se
@@ -228,7 +236,7 @@ export default function Home() {
             eyebrow="Testimonios"
             titulo="Lo que dicen nuestros alumnos"
             bajada="Opiniones reales publicadas en Google por quienes pasaron por nuestras aulas."
-            className={estilos.tituloSuelto}
+            className={estilos.tituloResenias}
           />
           <CarruselResenias reseñas={reseñasVisibles} />
         </div>
