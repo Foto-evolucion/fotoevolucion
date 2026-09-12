@@ -13,10 +13,20 @@ import estilos from "./Resenia.module.css";
 /**
  * Una reseña de Google.
  *
- * El texto se recorta a seis líneas y se expande con "Leer más". El botón
- * solo aparece si el texto realmente se está cortando, cosa que se mide
- * después de pintar: una reseña de dos renglones no muestra un botón que
- * no haría nada.
+ * El texto vive en una ventana de lectura de alto fijo. "Leer más" no
+ * estira la tarjeta: convierte esa ventana en un área que se desplaza.
+ *
+ * Es a propósito. Estirándola, la fila entera cambiaba de alto con cada
+ * reseña —de +24px a +292px según cuál—, y la sección se movía una
+ * cantidad distinta cada vez. Con la ventana fija la tarjeta mide siempre
+ * lo mismo, abierta o cerrada, y nada de lo que está más abajo se corre.
+ *
+ * El botón solo aparece si el texto no entra, cosa que se mide después de
+ * pintar: una reseña que entera ocupa menos que la ventana no muestra un
+ * botón que no haría nada.
+ *
+ * Si está desplegada o no lo decide el carrusel, no la tarjeta: así abrir
+ * una cierra la anterior y nunca queda más de una abierta.
  *
  * Se conservan los saltos de línea y los emojis originales.
  *
@@ -35,20 +45,22 @@ import estilos from "./Resenia.module.css";
  * el mismo para la misma persona—, que es exactamente lo que hace Google
  * cuando alguien no tiene foto de perfil.
  */
-export default function Resenia({ resenia }) {
+export default function Resenia({ resenia, abierta = false, onAlternar }) {
   const tono = tonoAvatar(resenia.autor);
   const fecha = fechaLegible(resenia.fecha);
 
   const textoRef = useRef(null);
   const [seCorta, setSeCorta] = useState(false);
-  const [abierta, setAbierta] = useState(false);
 
   useEffect(() => {
     const nodo = textoRef.current;
     if (!nodo) return;
 
+    /* La misma cuenta sirve en los dos estados, porque la caja mide igual
+       en los dos: cerrada el contenido desborda el recorte, abierta
+       desborda la ventana de lectura. Si desborda, hay más para leer, y el
+       botón tiene sentido — abierta, para poder volver a cerrarla. */
     const medir = () => {
-      // Con el recorte aplicado, si el contenido no entra, sobresale.
       setSeCorta(nodo.scrollHeight > nodo.clientHeight + 2);
     };
 
@@ -117,7 +129,8 @@ export default function Resenia({ resenia }) {
         <button
           type="button"
           className={estilos.leerMas}
-          onClick={() => setAbierta((previo) => !previo)}
+          onClick={onAlternar}
+          aria-expanded={abierta}
         >
           {abierta ? "Leer menos" : "Leer más"}
         </button>

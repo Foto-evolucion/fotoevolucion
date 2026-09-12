@@ -18,23 +18,46 @@
 
 .pista {
   display: flex;
+
+  /* Todas a la altura de la más alta: es lo que las deja parejas y con
+     el "Leer más" a la misma línea. No alcanza con que el texto mida lo
+     mismo — lo que las desnivela es la cabecera, porque un nombre largo
+     entra en dos renglones y el resto en uno.
+
+     Ya no hace falta soltarlas al abrir una: con la ventana de lectura
+     fija, desplegar una reseña no cambia el alto de nada. */
+  align-items: stretch;
+
   gap: var(--e-5);
   margin: 0;
   padding-bottom: var(--e-3);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--linea) transparent;
   overscroll-behavior-x: contain;
 }
 
+/* Excepción a la barra global: acá va más fina.
+
+   No es una barra para agarrar, es una línea que muestra cuánto queda de
+   tira; para arrastrar están las flechas y el dedo. Los 10px globales la
+   convertían en un elemento con presencia propia justo debajo de las
+   tarjetas.
+
+   Antes esto no llegaba a aplicarse: la regla traía también
+   `scrollbar-color`, y con la propiedad estándar puesta Chrome descarta
+   los pseudoelementos, así que la barra salía del ancho normal igual. */
 .pista::-webkit-scrollbar {
   height: 4px;
 }
 
 .pista::-webkit-scrollbar-thumb {
-  background-color: var(--linea);
+  background-color: var(--barra-scroll);
   border-radius: var(--radio-pleno);
+  border: 0;
+}
+
+.pista::-webkit-scrollbar-thumb:hover {
+  background-color: var(--barra-scroll-activa);
 }
 
 .item {
@@ -42,7 +65,10 @@
   scroll-snap-align: start;
 }
 
-.pie {
+/* Arriba de las tarjetas: la calificación es el dato que sostiene la
+   sección y se lee antes que los testimonios. Ver el comentario del
+   componente. */
+.barra {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

@@ -16,11 +16,28 @@ import estilos from "./CarruselResenias.module.css";
  *
  * Las flechas desplazan de a una tarjeta. En mobile la tira ya se arrastra
  * con el dedo, así que ahí las flechas se ocultan.
+ *
+ * La barra con la calificación y las flechas va ARRIBA de las tarjetas, no
+ * abajo. El 4,9 sobre 153 opiniones es el dato más fuerte de la sección y
+ * tiene que leerse antes que los testimonios, que son su desarrollo. De
+ * paso ordena el recorrido: primero el respaldo, después las voces.
+ *
+ * Va primero en el marcado y no movida con `order` en el CSS: así el
+ * teclado y los lectores de pantalla recorren lo mismo que se ve, y las
+ * flechas quedan al alcance sin tabular antes por las seis tarjetas.
+ *
+ * Cuál reseña está desplegada se lleva acá y no dentro de cada tarjeta:
+ * es lo que permite que abrir una cierre la anterior. Con el estado
+ * repartido en las tarjetas cada una solo sabe de sí misma, y se podían
+ * terminar abriendo las seis a la vez.
  */
 export default function CarruselResenias({ reseñas }) {
   const pistaRef = useRef(null);
   const [alInicio, setAlInicio] = useState(true);
   const [alFinal, setAlFinal] = useState(false);
+
+  /* La reseña desplegada, por id. En null no hay ninguna abierta. */
+  const [abierta, setAbierta] = useState(null);
 
   const revisarBordes = () => {
     const pista = pistaRef.current;
@@ -51,21 +68,7 @@ export default function CarruselResenias({ reseñas }) {
         </p>
       )}
 
-      <ul
-        ref={pistaRef}
-        className={estilos.pista}
-        onScroll={revisarBordes}
-        tabIndex={0}
-        aria-label="Reseñas de alumnos"
-      >
-        {reseñas.map((resenia) => (
-          <li key={`${resenia.autor}-${resenia.fecha}`} className={estilos.item}>
-            <Resenia resenia={resenia} />
-          </li>
-        ))}
-      </ul>
-
-      <div className={estilos.pie}>
+      <div className={estilos.barra}>
         <Calificacion />
 
         <div className={estilos.controles}>
@@ -89,6 +92,30 @@ export default function CarruselResenias({ reseñas }) {
           </button>
         </div>
       </div>
+
+      <ul
+        ref={pistaRef}
+        className={estilos.pista}
+        onScroll={revisarBordes}
+        tabIndex={0}
+        aria-label="Reseñas de alumnos"
+      >
+        {reseñas.map((resenia) => {
+          const id = `${resenia.autor}-${resenia.fecha}`;
+
+          return (
+            <li key={id} className={estilos.item}>
+              <Resenia
+                resenia={resenia}
+                abierta={abierta === id}
+                onAlternar={() =>
+                  setAbierta((previa) => (previa === id ? null : id))
+                }
+              />
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

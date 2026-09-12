@@ -89,31 +89,59 @@ a.google:hover {
 }
 
 .texto {
+  /* Ventana de lectura, en renglones.
+
+     Es el número que fija el alto de la tarjeta, y lo único que hay que
+     tocar para dar más o menos aire: la sección crece o se achica una
+     vez y después queda igual de firme, porque abrir una reseña ya no la
+     estira. En 6, las tres reseñas largas se desplazan bastante; en 8 o
+     10 se lee más de una sola vez, a cambio de una sección más alta. */
+  --lineas: 6;
+
   margin: 0;
+
+  /* Alto fijo, sacado de los mismos tokens que el texto, para que entren
+     exactamente `--lineas` renglones sin cortar el último por la mitad. */
+  height: calc(var(--lineas) * var(--alto-cuerpo) * var(--t-chico));
+
   font-size: var(--t-chico);
   font-style: italic;
   color: var(--texto);
-  flex-grow: 1;
 
   /* Conserva los saltos de línea que escribió la persona. */
   white-space: pre-line;
 
-  /* Recorte a seis líneas. El botón "Leer más" lo quita. */
+  /* Recorte al alto de la ventana, con puntos suspensivos. "Leer más" lo
+     quita y deja el texto entero, que pasa a desplazarse dentro de la
+     misma caja en vez de estirarla. */
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 6;
-  line-clamp: 6;
+  -webkit-line-clamp: var(--lineas);
+  line-clamp: var(--lineas);
   overflow: hidden;
 }
 
 .abierta {
   -webkit-line-clamp: unset;
   line-clamp: unset;
-  overflow: visible;
+
+  /* Sin `overscroll-behavior: contain` a propósito: al llegar al final
+     del texto la rueda sigue moviendo la página, en vez de dejarla
+     trabada debajo del cursor. */
+  /* La barra la pone globals.css. Declarar acá `scrollbar-color` la
+     dejaría sin efecto: con la propiedad estándar puesta, Chrome descarta
+     los pseudoelementos de WebKit con los que está hecha. */
+  overflow-y: auto;
 }
 
 .leerMas {
   align-self: flex-start;
+
+  /* Empuja el botón al pie de la tarjeta. Antes ese trabajo lo hacía un
+     `flex-grow` en el texto, que además estiraba la caja del recorte y
+     falseaba la medición: con la caja más alta que el texto, la cuenta
+     daba "no se corta" y el botón desaparecía sin motivo. */
+  margin-top: auto;
   padding: 0;
   font-weight: var(--peso-bold);
   font-size: var(--t-etiqueta);
