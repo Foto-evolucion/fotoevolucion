@@ -210,9 +210,9 @@ export default async function PaginaCurso({ params }) {
           <div className={estilos.temarioGrilla}>
             <TituloSeccion
               titulo="¿Qué vas a aprender?"
-              bajada={`${contarTemas(curso.temario)} temas repartidos en ${
-                curso.temario.length
-              } bloques, de la técnica a la mirada.`}
+              bajada={`${curso.temarioResumen}, en ${contarTemas(
+                curso.temario
+              )} temas.`}
             />
 
             {/* Agrupado en bloques y no como lista corrida: son treinta
@@ -258,39 +258,58 @@ export default async function PaginaCurso({ params }) {
 
       <MiniGaleria claves={mini} />
 
-      {/*
-        Horarios sobre fondo oscuro. Es la sección donde se decide —qué día
-        y a qué hora se puede cursar— y el cambio de fondo la separa del
-        resto en lugar de dejarla como un bloque más.
+      {/* ---------- Días y horarios ----------
+        La sección va siempre, tenga o no la tabla cargada.
+
+        Antes aparecía solo si el curso tenía horarios, y eso arrastraba dos
+        problemas: las dos fichas quedaban con estructuras distintas, y el
+        fondo de Certificación —que alternaba con lo que tuviera encima—
+        cambiaba de una a la otra. Peor todavía, ese fondo dependía de un
+        dato que falta: el día que lleguen los horarios del Profesional, la
+        página se habría dado vuelta sola.
+
+        Con la sección siempre presente, las dos fichas se ven iguales y lo
+        único que cambia cuando llegue el dato es esta tabla.
       */}
-      {filas.length > 0 && (
-        <section className={`contenedor ${estilos.seccion}`}>
-          <div className={estilos.horarios}>
-            <TituloSeccion
-              eyebrow="Cursada"
-              titulo="Días y horarios"
-              bajada="La disponibilidad la actualiza la escuela. Consultanos para confirmar el cupo del día que te sirva."
-              alineado="centro"
-            />
+      <section className={`contenedor ${estilos.seccion}`}>
+        <div className={estilos.horarios}>
+          <TituloSeccion
+            eyebrow="Cursada"
+            titulo="Días y horarios"
+            bajada={
+              hayHorarios
+                ? "La disponibilidad la actualiza la escuela. Consultanos para confirmar el cupo del día que te sirva."
+                : "Estamos confirmando los días de la próxima camada. Escribinos y te pasamos las opciones."
+            }
+            alineado="centro"
+          />
+
+          {hayHorarios ? (
             <TablaHorarios filas={filas} />
-            <div className={estilos.horariosCta}>
-              <Boton
-                href={linkWhatsApp(mensajes.inscripcion(curso.nombre))}
-                tamano="grande"
-              >
-                Consultar disponibilidad
-              </Boton>
-            </div>
+          ) : (
+            /* PENDIENTE_CLIENTE: los días del Curso Profesional. Va un
+               aviso marcado y no una tabla vacía, para que el hueco se vea
+               en la maqueta en lugar de pasar desapercibido. Es el mismo
+               criterio que usan los huecos de imagen. */
+            <p className={estilos.horariosPendiente}>
+              Pendiente: faltan los días y horarios de este curso
+            </p>
+          )}
+
+          <div className={estilos.horariosCta}>
+            <Boton
+              href={linkWhatsApp(mensajes.inscripcion(curso.nombre))}
+              tamano="grande"
+            >
+              Consultar disponibilidad
+            </Boton>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* ---------- Certificación ---------- */}
       {curso.certificacion && (
-        <section
-          className={hayHorarios ? estilos.franjaOscura : estilos.seccion}
-          data-tono={hayHorarios ? "oscuro" : undefined}
-        >
+        <section className={estilos.franjaOscura} data-tono="oscuro">
           <div className={`contenedor ${estilos.certificacion}`}>
             <TituloSeccion eyebrow="Al finalizar" titulo="Certificación" />
             <p className={estilos.certificacionTexto}>{curso.certificacion}</p>

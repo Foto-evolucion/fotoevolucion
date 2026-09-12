@@ -276,13 +276,39 @@
   justify-content: center;
 }
 
+/* Aviso de dato pendiente, en lugar de la tabla.
+
+   Mismo lenguaje que el aviso de reseñas de ejemplo: borde punteado en
+   celeste. Se lee como "esto todavía no está" y no como una parte
+   terminada del sitio, que es justo lo que se busca mientras falte el
+   dato. Desaparece solo al cargar los horarios en content/horarios.js. */
+.horariosPendiente {
+  align-self: center;
+  padding: var(--e-4) var(--e-6);
+  border: 1px dashed var(--celeste);
+  border-radius: var(--radio-pleno);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--celeste);
+  text-align: center;
+}
+
 /* ---------- Certificación ---------- */
 
+/* La clase va sobre el .contenedor, que ya centra, asi que este tope lo
+   deja como una columna angosta en medio de la franja. Con el texto
+   alineado a la izquierda adentro quedaba flotando al 37% del ancho, con
+   vacio a los dos lados. Centrado acompana a Dias y horarios, que esta
+   justo arriba, y al cierre que viene abajo. */
 .certificacion {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--e-4);
   max-width: 60ch;
+  text-align: center;
 }
 
 .certificacionTexto {

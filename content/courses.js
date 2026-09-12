@@ -39,6 +39,10 @@ export const cursos = [
     /* El temario real vive en content/temarios.js, agrupado en
        bloques. Acá solo se referencia. */
     temario: temarioInicial,
+    /* Encabeza el temario. Nombra los bloques reales del curso, que es lo
+       que diferencia a uno del otro: antes los dos cursos decian la misma
+       frase y solo cambiaba el numero de temas. */
+    temarioResumen: "Técnica, luz, composición y revelado",
     /* Solo qué se obtiene. Las condiciones —asistencia, trabajos
        aprobados, curso al día— viven en las preguntas frecuentes y en las
        condiciones de cursada: repetirlas acá recarga la página con letra
@@ -68,6 +72,7 @@ export const cursos = [
       "Producción y dirección",
     ],
     temario: temarioProfesional,
+    temarioResumen: "Estudio, retrato, publicidad y posproducción",
     /* Solo qué se obtiene. Las condiciones —asistencia, trabajos
        aprobados, curso al día— viven en las preguntas frecuentes y en las
        condiciones de cursada: repetirlas acá recarga la página con letra
