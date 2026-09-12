@@ -165,9 +165,24 @@
 
   .metodologiaEncabezado {
     flex-direction: row;
-    align-items: flex-end;
     justify-content: space-between;
     gap: var(--e-8);
+
+    /* Los dos lados apoyan en el mismo renglon, no en el mismo borde.
+
+       Aca no van un texto y un boton sino dos textos de cuerpos muy
+       distintos, y `flex-end` alinea cajas: la del titulo va con
+       interlineado 0.94, mas apretado que las letras, asi que los trazos
+       le sobran por abajo; la de la bajada va con 1.62 y le sobra aire.
+       Alineadas por el borde, la bajada quedaba unos 7px por encima de
+       la linea de base del titulo.
+
+       `last baseline` alinea la ultima linea de cada uno, que es lo que
+       el ojo lee como "estan a la misma altura". La declaracion de arriba
+       queda de respaldo: donde no se entienda la de abajo, se ignora y
+       vale flex-end, que es como venia. */
+    align-items: flex-end;
+    align-items: last baseline;
   }
 
   .pasos {
