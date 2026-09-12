@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { IconoEstrella, IconoGoogle } from "@/components/ui/Iconos";
 import {
   tonoAvatar,
@@ -69,6 +69,26 @@ export default function Resenia({ resenia, abierta = false, onAlternar }) {
     observador.observe(nodo);
     return () => observador.disconnect();
   }, [resenia.texto]);
+
+  /* Al cerrarla, el texto vuelve al principio.
+   *
+   * Abierta, la caja se desplaza por dentro. Al cerrarla vuelve el recorte
+   * pero la posicion de desplazamiento no se reinicia sola, asi que la
+   * tarjeta quedaba mostrando el medio de la resenia en lugar de sus
+   * primeras lineas: parecia que el boton no habia hecho nada.
+   *
+   * Va en un efecto y no en el clic porque cerrarse no siempre es cosa
+   * suya: abrir otra resenia cierra esta, y por ahi no pasa ningun clic.
+   *
+   * Y es de layout para que ocurra antes de que el navegador pinte. Con un
+   * efecto comun se alcanza a ver un cuadro con el texto corrido antes de
+   * que salte al principio.
+   */
+  useLayoutEffect(() => {
+    if (!abierta && textoRef.current) {
+      textoRef.current.scrollTop = 0;
+    }
+  }, [abierta]);
 
   return (
     <article className={estilos.tarjeta}>
