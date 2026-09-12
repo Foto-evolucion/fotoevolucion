@@ -1,6 +1,6 @@
 /*
   El disparador no impone proporción ni fondo: envuelve a la figura, que
-  ya trae los suyos. Solo aporta el área clickeable y la lupa.
+  ya trae los suyos. Solo aporta el área clickeable, el velo y el nombre.
 */
 .disparador {
   position: relative;
@@ -9,51 +9,70 @@
   padding: 0;
   border: 0;
   background: none;
-  /* `zoom-in` dibuja la lupa del sistema operativo, que cambia de aspecto
-     según la máquina. Con `pointer` el cursor es el mismo en todos lados
-     y la señal de "esto se amplía" la da el indicador de la esquina. */
+  overflow: hidden;
   cursor: pointer;
+  border-radius: var(--radio-grande);
 }
 
-/* Mismo indicador que la galería, para que la señal sea una sola en todo
-   el sitio. */
-.ampliar {
+/* ---------- Velo y nombre de la foto ----------
+
+   El mismo trato que la galería, para que la señal sea una sola en todo
+   el sitio. Reemplazan al ícono de expandir de la esquina: eso decía
+   "esto se amplía", que ahora lo dice el cursor, y el nombre agrega qué
+   es la foto. */
+
+.disparador::after {
+  content: "";
   position: absolute;
-  right: var(--e-4);
-  bottom: var(--e-4);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radio-pleno);
-  background-color: rgba(38, 43, 48, 0.72);
-  color: var(--blanco);
+  inset: 0;
+  background-color: color-mix(in srgb, var(--negro) 55%, transparent);
   opacity: 0;
-  transform: translateY(6px);
-  transition:
-    opacity var(--vel) var(--curva),
-    transform var(--vel) var(--curva),
-    background-color var(--vel-rapida) var(--curva);
+  transition: opacity var(--vel) var(--curva);
   pointer-events: none;
 }
 
-.disparador:hover .ampliar,
-.disparador:focus-visible .ampliar {
+.rotulo {
+  position: absolute;
+  inset-inline: var(--e-4);
+  bottom: var(--e-5);
+  z-index: 1;
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--blanco);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--vel) var(--curva),
+    transform var(--vel) var(--curva);
+  pointer-events: none;
+}
+
+.disparador:hover::after,
+.disparador:focus-visible::after,
+.disparador:hover .rotulo,
+.disparador:focus-visible .rotulo {
   opacity: 1;
+}
+
+.disparador:hover .rotulo,
+.disparador:focus-visible .rotulo {
   transform: none;
 }
 
-.disparador:hover .ampliar {
-  background-color: var(--celeste);
-  color: var(--negro);
-}
-
-/* En pantalla táctil no hay hover: queda visible pero tenue, que es la
-   única forma de avisar que la foto se amplía. */
+/* En pantalla táctil no hay hover ni cursor propio: el nombre va siempre
+   visible sobre un velo más liviano, que es la única forma de avisar que
+   la foto se amplía. */
 @media (hover: none) {
-  .ampliar {
-    opacity: 0.75;
+  .disparador::after {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--negro) 35%, transparent);
+  }
+
+  .rotulo {
+    opacity: 1;
     transform: none;
   }
 }

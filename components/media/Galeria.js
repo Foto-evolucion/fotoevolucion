@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { IconoExpandir } from "@/components/ui/Iconos";
 import Placeholder from "@/components/ui/Placeholder";
 import { useVisor } from "./Visor";
 import estilos from "./Galeria.module.css";
@@ -76,11 +75,18 @@ export default function Galeria({ items, variante }) {
                   priority={indice < 3}
                 />
 
-                {/* Indicador propio en vez del cursor de lupa del sistema,
-                    que cambia de aspecto según el sistema operativo. */}
-                <span className={estilos.ampliar} aria-hidden="true">
-                  <IconoExpandir width={20} height={20} />
-                </span>
+                {/* El nombre de la foto, sobre el velo que aparece al pasar
+                    por encima. Reemplazó al ícono de expandir de la esquina:
+                    dice qué es la foto además de que se amplía, que es más
+                    útil en una galería de trabajos.
+
+                    Decorativo para lectores de pantalla: el botón ya se
+                    anuncia con "Ampliar: " y el texto alternativo. */}
+                {foto.titulo && (
+                  <span className={estilos.rotulo} aria-hidden="true">
+                    {foto.titulo}
+                  </span>
+                )}
               </button>
             </li>
           );

@@ -19,52 +19,69 @@
   border-radius: var(--radio-grande);
   background-color: var(--gris);
   aspect-ratio: 4 / 5;
-  /* `zoom-in` dibuja la lupa del sistema operativo, que cambia de aspecto
-     según la máquina y suele verse tosca. Con `pointer` el cursor es el
-     mismo en todos lados y la señal de "esto se amplía" la da el
-     indicador de la esquina. */
-  cursor: pointer;
   position: relative;
+  cursor: pointer;
 }
 
-/* ---------- Indicador de ampliar ---------- */
+/* ---------- Velo y nombre de la foto ----------
 
-.ampliar {
+   Reemplazan al ícono de expandir que estaba en la esquina. Ese decía
+   "esto se amplía"; el nombre dice además qué es, que en una galería de
+   trabajos es lo que la persona quiere saber.
+
+   El velo es el negro de la paleta con transparencia, nada nuevo. */
+
+.disparador::after {
+  content: "";
   position: absolute;
-  right: var(--e-4);
-  bottom: var(--e-4);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radio-pleno);
-  background-color: rgba(38, 43, 48, 0.72);
-  color: var(--blanco);
+  inset: 0;
+  background-color: color-mix(in srgb, var(--negro) 55%, transparent);
   opacity: 0;
-  transform: translateY(6px);
-  transition:
-    opacity var(--vel) var(--curva),
-    transform var(--vel) var(--curva),
-    background-color var(--vel-rapida) var(--curva);
+  transition: opacity var(--vel) var(--curva);
   pointer-events: none;
 }
 
-.disparador:hover .ampliar,
-.disparador:focus-visible .ampliar {
+.rotulo {
+  position: absolute;
+  inset-inline: var(--e-4);
+  bottom: var(--e-5);
+  z-index: 1;
+  font-weight: var(--peso-bold);
+  font-size: var(--t-etiqueta);
+  letter-spacing: var(--track-etiqueta);
+  text-transform: uppercase;
+  color: var(--blanco);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--vel) var(--curva),
+    transform var(--vel) var(--curva);
+  pointer-events: none;
+}
+
+.disparador:hover::after,
+.disparador:focus-visible::after,
+.disparador:hover .rotulo,
+.disparador:focus-visible .rotulo {
   opacity: 1;
+}
+
+.disparador:hover .rotulo,
+.disparador:focus-visible .rotulo {
   transform: none;
 }
 
-.disparador:hover .ampliar {
-  background-color: var(--celeste);
-  color: var(--negro);
-}
-
-/* En pantallas táctiles no hay hover: el indicador queda siempre visible
-   pero más discreto. */
+/* En pantallas táctiles no hay hover: el nombre va siempre visible, sobre
+   un velo más liviano para no apagar la foto. */
 @media (hover: none) {
-  .ampliar {
+  .disparador::after {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--negro) 35%, transparent);
+  }
+
+  .rotulo {
+    opacity: 1;
     transform: none;
   }
 }

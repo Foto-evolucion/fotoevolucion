@@ -1,7 +1,7 @@
 "use client";
 
 import Figura from "@/components/ui/Figura";
-import { IconoExpandir } from "@/components/ui/Iconos";
+import { imagen } from "@/content/imagenes";
 import estilos from "./FotoAmpliable.module.css";
 
 /**
@@ -30,6 +30,10 @@ export default function FotoAmpliable({
     return <Figura clave={foto.clave} className={className} {...propsFigura} />;
   }
 
+  /* El titulo no viaja en `foto`: quien llama pasa lo que necesita para
+     ampliar, asi que se busca por clave en el registro. */
+  const titulo = imagen(foto.clave).titulo;
+
   return (
     <button
       type="button"
@@ -39,11 +43,14 @@ export default function FotoAmpliable({
     >
       <Figura clave={foto.clave} {...propsFigura} />
 
-      {/* Indicador propio en vez del cursor de lupa del sistema, que
-          cambia de aspecto según la máquina y suele verse tosco. */}
-      <span className={estilos.ampliar} aria-hidden="true">
-        <IconoExpandir width={20} height={20} />
-      </span>
+      {/* Mismo trato que la galería: velo al pasar por encima y, si la
+          foto tiene nombre, el nombre. El ícono de expandir de la esquina
+          se fue: lo reemplazó el cursor del sitio, que ya dice "Ver". */}
+      {titulo && (
+        <span className={estilos.rotulo} aria-hidden="true">
+          {titulo}
+        </span>
+      )}
     </button>
   );
 }
