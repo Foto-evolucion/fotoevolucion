@@ -622,6 +622,18 @@ export const disciplinas = [
     clave: clavesMiniGaleria.profesional[3],
     alt: "Salida fotográfica grupal con modelo en exteriores",
   },
+  /* Son seis y no cinco por la grilla: cinco no se divide por dos ni por
+     tres, así que en celular quedaban 2 + 2 + 1 y la última colgaba sola.
+     Seis cierra parejo en dos, tres y seis columnas.
+
+     Se eligió nocturna porque es la única de las fotos libres que muestra
+     algo que las otras cinco no: de las siete disponibles, cinco son
+     retratos. Y es una práctica real de los dos temarios. */
+  {
+    etiqueta: "Nocturna",
+    clave: clavesMiniGaleria.inicial[3],
+    alt: "Fotografía nocturna de una ciudad reflejada en el agua",
+  },
 ];
 
 /**

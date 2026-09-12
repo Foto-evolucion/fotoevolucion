@@ -33,7 +33,7 @@ export default function Disciplinas() {
               abrir={abrir}
               zoom
               radio="normal"
-              sizes="(max-width: 48rem) 50vw, 20vw"
+              sizes="(max-width: 48rem) 50vw, 17vw"
             />
             <p className={estilos.disciplinaNombre}>{disciplina.etiqueta}</p>
           </Reveal>
