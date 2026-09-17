@@ -29,11 +29,13 @@ export default function HeroHome() {
         </p>
 
         <h1 className={estilos.titulo}>
-          Estudiá fotografía
+          Aprendé
+          <br />
+          fotografía
           <br />
           de cero
           <br />
-          a profesional.
+          a profesional
         </h1>
 
         <p className={estilos.bajada}>

@@ -23,7 +23,7 @@ import Migas from "@/components/layout/Migas";
 export const metadata = {
   title: "Preguntas frecuentes sobre los cursos",
   description:
-    "Dudas habituales antes de estudiar fotografía: si hace falta cámara propia, cuánto duran los cursos, qué certificado se recibe y cómo inscribirse.",
+    "Dudas habituales antes de aprender fotografía: si hace falta cámara propia, cuánto duran los cursos, qué certificado se recibe y cómo inscribirse.",
   alternates: { canonical: "/preguntas-frecuentes" },
 };
 
@@ -44,7 +44,7 @@ export default function PaginaPreguntas() {
           franja arrancando con 128px vacíos. */}
       <section className={estilos.franjaOscura} data-tono="oscuro">
         <PreguntasFrecuentes
-          bajada="Las dudas que más nos llegan de quienes están por empezar a estudiar fotografía. Si la tuya no está acá, escribinos y te la respondemos."
+          bajada="Las dudas que más nos llegan de quienes están por empezar a aprender fotografía. Si la tuya no está acá, escribinos y te la respondemos."
           nivelTitulo="h1"
           tamanoTitulo="grande"
           grupo="faq-completa"

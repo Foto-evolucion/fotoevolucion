@@ -1,7 +1,7 @@
 import estilos from "./Marquee.module.css";
 
 /* Las frases van sueltas, no como una oración ya armada. */
-const FRASES = ["Inscripciones 2027", "52% OFF en la inscripción", "Foto Evolución"];
+const FRASES = ["Inscripciones 2027", "52% OFF en la inscripción"];
 
 /**
  * Cinta horizontal infinita en texto de contorno, tomada del boceto de
@@ -26,7 +26,14 @@ const FRASES = ["Inscripciones 2027", "52% OFF en la inscripción", "Foto Evoluc
  * que el de los puntos de adentro, porque uno era relleno de la pieza y
  * los otros un espacio de texto. Ahora todos los huecos son el mismo.
  */
-export default function Marquee({ frases = FRASES, repeticiones = 4 }) {
+/*
+  Seis vueltas con dos frases dan las mismas doce piezas que antes daban
+  cuatro con tres. Importa por la velocidad: la animación recorre el ancho
+  de un grupo en un tiempo fijo, así que con menos piezas la cinta andaría
+  más lenta, y además en pantallas anchas podría quedar corta para cubrir
+  el bucle sin costura.
+*/
+export default function Marquee({ frases = FRASES, repeticiones = 6 }) {
   const piezas = Array.from({ length: repeticiones }).flatMap((_, vuelta) =>
     frases.map((frase) => (
       <span key={`${vuelta}-${frase}`} className={estilos.pieza}>

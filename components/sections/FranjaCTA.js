@@ -19,7 +19,7 @@ import estilos from "./FranjaCTA.module.css";
  * tiene que guiar la vista.
  */
 export default function FranjaCTA({
-  titulo = "Tu próxima fotografía empieza acá.",
+  titulo = "Tu próxima fotografía empieza acá",
   bajada,
   mensaje = mensajes.general,
   etiqueta = "Consultar por WhatsApp",

@@ -55,7 +55,13 @@
      notebook de 720 el título ocupa 248px de los 460 disponibles y
      expulsa al resto del contenido. En pantallas altas no interviene:
      9vh de 1080 son 97px, por encima del techo de 88. */
-  font-size: min(var(--t-hero), 9vh);
+  /* Y por el ancho, en celulares chicos. El titulo va en cuatro renglones
+     fijos y el mas largo es "a profesional": a 44px mide 341px, y en una
+     pantalla de 360 -muchos Android- quedan 320 utiles, asi que se partia
+     y dejaba la "A" sola en un quinto renglon. 11vw es el tamano con el
+     que ese renglon entra desde 320px de pantalla. En escritorio no
+     interviene: 11vw de 1440 son 158px, muy por encima del techo. */
+  font-size: min(var(--t-hero), 9vh, 11vw);
   line-height: var(--alto-apretado);
   letter-spacing: var(--track-hero);
   text-transform: uppercase;
@@ -68,11 +74,31 @@
   color: var(--blanco);
 }
 
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e-4);
+/*
+  Los dos botones y la calificación comparten una grilla en todos los
+  anchos, para que la calificación nunca se salga de la línea de los
+  botones.
+
+  Angosto, una sola columna: los tres apilados y del mismo ancho. Antes
+  cada uno tomaba el suyo y quedaban tres largos distintos.
+
+  `.acciones` pasa a `display: contents` para que sus dos botones entren
+  directo como celdas: es la única forma de que el ancho de la columna
+  salga del contenido real de los botones y no de un número inventado.
+*/
+.filaInferior {
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  row-gap: var(--e-4);
   margin-top: var(--e-2);
+}
+
+.acciones {
+  display: contents;
+}
+
+.acciones > * {
+  width: 100%;
 }
 
 .pie {
@@ -80,10 +106,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--e-4);
-  /* Más separación que el resto de los bloques del hero: marca que la
-     calificación es un respaldo aparte, no parte de la fila de botones
-     de arriba. */
-  margin-top: var(--e-6);
+  /* Suma al hueco de la grilla: marca que la calificación es un respaldo
+     aparte, no un tercer botón. */
+  margin-top: var(--e-4);
 }
 
 /* Sobre la foto del hero, la calificación necesita su propio fondo. */
@@ -98,48 +123,45 @@
   color: var(--blanco);
 }
 
-/* En mobile el título sigue angosto a propósito, para que cada línea de
-   texto ("Estudiá fotografía" / "de cero" / "a profesional.") se lea
-   como un bloque compacto. En desktop hay ancho de sobra dentro del
-   contenedor (1200px), así que se libera el límite para que cada una
-   ocupe un solo renglón en vez de partirse en dos por el max-width en
-   ch. Con las tres líneas cortas no hace falta tocar el tamaño de
-   fuente: la más larga ("Estudiá fotografía") entra sola sin problema. */
-@media (min-width: 64rem) {
-  .titulo {
-    max-width: none;
-  }
+/* La calificación ocupa todo el ancho de su columna y separa sus dos
+   partes (estrellas | puntuación y reseñas) a los extremos. */
+.pie > :global(p),
+.pie > :global(a) {
+  width: 100%;
+  justify-content: space-between;
+}
 
-  /* La calificación queda del mismo ancho que "Conocé nuestros cursos",
-     así termina justo donde arranca el segundo botón, en vez de quedar
-     más angosta y suelta a la izquierda con una línea que no respeta.
+/*
+  Desde que los dos botones entran lado a lado: dos columnas, y la
+  calificación en la primera, del mismo ancho que "Conocé nuestros
+  cursos". Así termina justo donde arranca el segundo botón.
 
-     Es una grilla y no dos flex sueltos: la única forma de que el ancho
-     de la columna 1 salga del contenido real del primer botón (no de un
-     número inventado) es que los dos vivan en las mismas columnas.
-     `.acciones` pasa a `display: contents` para que sus dos botones
-     entren directo como celdas de la grilla, uno por columna. */
+  Antes esto recién arrancaba en 64rem, y entre ~800 y 1024px los botones
+  ya iban uno al lado del otro pero la calificación volvía a su ancho
+  propio y cruzaba la división entre los dos.
+
+  52rem sale de medir: los dos botones y su hueco suman unos 725px, y a 832px
+  de pantalla el contenedor deja unos 760 útiles. Por debajo se apilan, porque
+  las columnas `max-content` no se parten solas y desbordarían.
+*/
+@media (min-width: 52rem) {
   .filaInferior {
-    display: grid;
     grid-template-columns: max-content max-content;
     column-gap: var(--e-4);
     row-gap: var(--e-6);
-  }
-
-  .acciones {
-    display: contents;
   }
 
   .pie {
     grid-column: 1;
     margin-top: 0;
   }
+}
 
-  /* Se estira para ocupar toda la columna 1, y separa sus dos partes
-     (estrellas | puntuación y reseñas) a los extremos. */
-  .pie > :global(p),
-  .pie > :global(a) {
-    width: 100%;
-    justify-content: space-between;
+/* En escritorio se libera el tope del título: hay ancho de sobra y cada
+   uno de los cuatro renglones entra solo. En celular el tope en ch lo
+   mantiene como un bloque compacto. */
+@media (min-width: 64rem) {
+  .titulo {
+    max-width: none;
   }
 }
