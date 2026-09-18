@@ -52,7 +52,7 @@ export default function PaginaCursos() {
           eyebrow={inicial.eyebrow}
           duracion={valorPublicable(inicial.duracion)}
           titulo={inicial.nombre}
-          descripcion={inicial.descripcion}
+          descripcion={inicial.resumen}
           puntos={inicial.destacados}
           imagen={inicial.imagen}
           imagenes={rotacionFormaciones.inicial}
@@ -71,7 +71,7 @@ export default function PaginaCursos() {
             eyebrow={profesional.eyebrow}
             duracion={valorPublicable(profesional.duracion)}
             titulo={profesional.nombre}
-            descripcion={profesional.descripcion}
+            descripcion={profesional.resumen}
             puntos={profesional.destacados}
             imagen={profesional.imagen}
             imagenes={rotacionFormaciones.profesional}
@@ -91,7 +91,7 @@ export default function PaginaCursos() {
           eyebrow={carrera.eyebrow}
           duracion={carrera.duracion}
           titulo={carrera.nombre}
-          descripcion={carrera.descripcion}
+          descripcion={carrera.resumen}
           puntos={carrera.destacados}
           imagen={carrera.imagen}
           imagenes={rotacionFormaciones.carrera}
@@ -106,13 +106,16 @@ export default function PaginaCursos() {
         <div className="contenedor">
           <TituloSeccion
             titulo="Aprender haciendo"
-            bajada="Las disciplinas que practicamos en la escuela, con ejercicios reales y salidas de campo."
+            bajada="Ejercicios realizados por los alumnos de nuestros cursos."
             alineado="centro"
             className={estilos.tituloDisciplinas}
           />
-
-          <Disciplinas />
         </div>
+
+        {/* Fuera del contenedor: el carrusel se mide contra la pantalla
+            entera, así las fotos de los extremos se van por el borde en
+            vez de terminar todas dentro de una caja de 1200px. */}
+        <Disciplinas />
       </section>
 
       {/* ---------- Workshops ---------- */}

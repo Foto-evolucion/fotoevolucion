@@ -123,7 +123,7 @@ export default async function PaginaCurso({ params }) {
 
           <h1 className={estilos.titulo}>{curso.nombre}</h1>
           <p className={estilos.subtitulo}>{curso.subtitulo}</p>
-          <p className={estilos.descripcion}>{curso.descripcion}</p>
+          <p className={estilos.descripcion}>{curso.resumen}</p>
 
           <dl className={estilos.ficha}>
             <div>

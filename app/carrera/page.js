@@ -43,7 +43,7 @@ export default function PaginaCarrera() {
             {carrera.eyebrow} · {carrera.duracion}
           </p>
           <h1 className={estilos.titulo}>{carrera.nombre}</h1>
-          <p className={estilos.descripcion}>{carrera.descripcion}</p>
+          <p className={estilos.descripcion}>{carrera.resumen}</p>
           <Boton href={linkWhatsApp(mensajes.carrera)} tamano="grande">
             Consultar por WhatsApp
           </Boton>

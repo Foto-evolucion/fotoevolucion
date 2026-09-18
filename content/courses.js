@@ -24,13 +24,13 @@ export const cursos = [
     cursada: "Una vez por semana, 3 horas",
     requisito: null,
     imagen: "cursoInicial",
-    /* Esto es lo que se ve en la home y en la tarjeta de /cursos. También
-       alimenta la meta description de esta página (ver generateMetadata
-       más abajo, que toma la primera oración). */
+    /* El único texto descriptivo del curso: se usa igual en la home, en
+       /cursos, en la ficha del curso y en el mapa de la carrera. Antes
+       convivía con un campo "descripcion" aparte y cada página contaba
+       el curso con otras palabras. También alimenta la meta description
+       de la página del curso, que toma la primera oración. */
     resumen:
       "Aprendé desde cero, de manera clara y sencilla, con el Curso Inicial. Vas a aprender las bases fotográficas y las técnicas avanzadas para que tus fotos den un cambio increíble.",
-    descripcion:
-      "Diseñado para quienes están empezando. Vas a aprender los fundamentos técnicos y creativos necesarios para manejar tu cámara con criterio y empezar a contar historias con imágenes.",
     destacados: [
       "Manejo de cámara y composición",
       "Introducción al revelado digital",
@@ -64,8 +64,6 @@ export const cursos = [
     imagen: "cursoProfesional",
     resumen:
       "Para quienes ya tienen las bases y busquen capturar momentos con total dominio, calidad técnica y creatividad.",
-    descripcion:
-      "Orientado a quienes buscan convertir la fotografía en su profesión. Se profundiza en técnica, iluminación de estudio y en un flujo de trabajo de alta calidad de punta a punta.",
     destacados: [
       "Dominio completo de la iluminación",
       "Edición y postproducción especializada",
@@ -90,8 +88,6 @@ export const carrera = {
   imagen: "carrera",
   resumen:
     "Integra el Curso Inicial y Profesional en un recorrido diseñado para desarrollarte desde las bases. Vas a adquirir las herramientas necesarias para resolver con seguridad cualquier desafío fotográfico.",
-  descripcion:
-    "Un recorrido de dos años que combina teoría, práctica intensiva y acompañamiento para que egreses con un portafolio propio y las herramientas para ejercer.",
   destacados: [
     "Dominio técnico completo",
     "Producción fotográfica integral",
