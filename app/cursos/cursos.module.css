@@ -47,28 +47,6 @@
   margin-bottom: var(--e-8);
 }
 
-.tira {
-  display: grid;
-  gap: var(--e-4);
-  grid-template-columns: repeat(2, 1fr);
-  margin: 0;
-}
-
-.disciplina {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-3);
-}
-
-.disciplinaNombre {
-  text-align: center;
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-}
-
 /* ---------- Workshops ---------- */
 
 .workshops {
@@ -137,16 +115,6 @@
      portada. Ver `--media-linea` en tokens.css. */
   .encabezadoCta {
     margin-bottom: var(--media-linea);
-  }
-
-  .tira {
-    grid-template-columns: repeat(6, 1fr);
-    gap: var(--e-5);
-  }
-
-  /* Desfase alternado, como en el boceto. */
-  .disciplina:nth-child(even) {
-    margin-top: var(--e-7);
   }
 
   .workshops {
