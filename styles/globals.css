@@ -59,6 +59,25 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+  /* La etiqueta de un boton no es texto para leer ni para copiar, es la
+     parte de adentro de algo que se toca. Sin esto, al apretarlo el
+     navegador empieza una seleccion y pinta un rectangulo sobre el boton
+     —que ademas ignora los bordes redondeados, asi que un boton redondo
+     se marca como un cuadrado. Se nota sobre todo en los que se aprietan
+     varias veces seguidas: el de volver arriba, las flechas de los
+     carruseles. */
+  user-select: none;
+  /* Y el recuadro gris que el navegador dibuja al tocar en pantalla
+     tactil, que es el mismo efecto por otra via. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Se aprietan para abrir y cerrar, igual que un botón: el texto de la
+   pregunta o del bloque del temario no se selecciona al hacerlo. Lo que
+   se despliega debajo sí, que es lo que alguien querría copiar. */
+summary {
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 p,

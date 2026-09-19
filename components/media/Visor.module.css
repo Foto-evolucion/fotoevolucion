@@ -32,6 +32,12 @@
   width: 100%;
   height: 100%;
   padding: var(--margen);
+  /* Nada de esto es texto para leer con calma: es el nombre de la foto,
+     el contador y las flechas. Al pasar de una foto a otra con clics
+     seguidos, el segundo clic caia como doble clic sobre el contador, lo
+     seleccionaba y el navegador abria su panel de seleccion encima del
+     visor. */
+  user-select: none;
 }
 
 .cerrar {

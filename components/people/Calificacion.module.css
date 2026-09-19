@@ -1,4 +1,8 @@
 .bloque {
+  /* Es un botón, aunque sea un enlace: no se selecciona al apretarlo.
+     Ver la regla de los <button> en globals.css. */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
   display: inline-flex;
   align-items: center;
   gap: var(--e-4);
