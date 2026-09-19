@@ -13,19 +13,19 @@
 export const workshops = [
   {
     slug: "fotografia-movil",
-    nombre: "Fotografía móvil",
+    nombre: "Fotografía con celular",
     imagen: "workshopMovil",
     resumen:
-      "Para vos que te la pasás tomando fotos con tu “Cámara de Bolsillo”. Que te gusta la Fotografía pero no diste tus primeros pasos y no pudiste acceder a una cámara.",
+      "Para vos que te la pasás tomando fotos con tu “Cámara de Bolsillo”. Que te gusta la Fotografía, pero no diste tus primeros pasos.",
     duracion: "",
     contenidos: [],
   },
   {
     slug: "edicion-fotografica-profesional",
-    nombre: "Edición fotográfica profesional desde cero",
+    nombre: "Edición fotográfica profesional",
     imagen: "workshopEdicion",
     resumen:
-      "Llevá tus fotos al siguiente nivel aprendiendo las técnicas de los mejores programas de edición (Camera Raw, Lightroom y Photoshop).",
+      "Llevá tus fotos al siguiente nivel aprendiendo las técnicas de edición en Camera Raw, Lightroom y Photoshop.",
     duracion: "",
     contenidos: [],
   },

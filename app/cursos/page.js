@@ -7,7 +7,7 @@ import Boton from "@/components/ui/Boton";
 import { cursoPorSlug, carrera, valorPublicable } from "@/content/courses";
 import { rotacionFormaciones } from "@/content/imagenes";
 import { workshops } from "@/content/workshops";
-import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
+import { mensajes } from "@/lib/whatsapp";
 import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { listaCursos } from "@/lib/structured-data";
@@ -123,8 +123,8 @@ export default function PaginaCursos() {
         <section className={`contenedor ${estilos.seccion}`}>
           <div className={estilos.encabezado}>
             <TituloSeccion
-              eyebrow="Complementarios"
-              titulo="También podés seguir aprendiendo"
+              eyebrow="Workshops y más"
+              titulo="Otras experiencias"
               bajada="Talleres cortos para potenciar habilidades puntuales."
             />
             <Boton
@@ -132,7 +132,7 @@ export default function PaginaCursos() {
               variante="contorno"
               className={estilos.encabezadoCta}
             >
-              Ver todos
+              Todos los workshops
             </Boton>
           </div>
 
@@ -142,14 +142,17 @@ export default function PaginaCursos() {
                 <article className={estilos.taller}>
                   <h3 className={estilos.tallerTitulo}>{taller.nombre}</h3>
                   <p className={estilos.tallerTexto}>{taller.resumen}</p>
-                  <a
-                    className={estilos.tallerEnlace}
-                    href={linkWhatsApp(mensajes.workshop(taller.nombre))}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  {/* Los talleres no tienen página propia, pero sí
+                      dirección: /workshops le deja a cada uno un ancla
+                      con su nombre, y ahí están la foto, el detalle y el
+                      botón para consultar fechas. */}
+                  <Boton
+                    href={`/workshops#${taller.slug}`}
+                    variante="contorno"
+                    className={estilos.tallerCta}
                   >
-                    Consultar fechas →
-                  </a>
+                    Ver detalles del curso
+                  </Boton>
                 </article>
               </Reveal>
             ))}

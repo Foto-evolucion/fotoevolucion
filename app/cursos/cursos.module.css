@@ -53,13 +53,34 @@
   display: grid;
   gap: var(--e-4);
   grid-template-columns: 1fr;
+  /* Título, texto y botón. El del medio se estira para que el botón
+     quede al pie en las tres. */
+  grid-template-rows: auto 1fr auto;
   margin: 0;
 }
 
+/*
+  Las tres tarjetas comparten renglones: título, texto y botón arrancan a
+  la misma altura en las tres, aunque los títulos midan una línea o
+  cuatro. Antes cada tarjeta se ordenaba por su cuenta y los párrafos
+  empezaban a tres alturas distintas.
+
+  Eso lo hace `subgrid`: la lista define los tres renglones y cada
+  tarjeta los toma prestados en vez de inventar los suyos. Es la única
+  forma de alinearlos sin fijar a mano un alto para los títulos, que es
+  un número que se rompe solo apenas alguien escribe uno más largo.
+
+  El hueco entre renglones sale del de la lista, que es el mismo que
+  tenían las tarjetas por dentro.
+*/
+.workshops li,
 .taller {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-4);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+}
+
+.taller {
   height: 100%;
   padding: var(--e-6);
   border: 1px solid var(--linea);
@@ -81,20 +102,13 @@
 .tallerTexto {
   font-size: var(--t-chico);
   color: var(--texto);
-  flex-grow: 1;
 }
 
-.tallerEnlace {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-}
-
-.tallerEnlace:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* Al pie de su renglón y no estirado a lo ancho de la tarjeta: es un
+   botón, no una franja. */
+.tallerCta {
+  align-self: end;
+  justify-self: start;
 }
 
 @media (min-width: 48rem) {
