@@ -108,6 +108,7 @@ export default function Disciplinas() {
 
   const [{ ancho, hueco }, setMedidas] = useState({ ancho: 300, hueco: 15 });
   const arrastre = useRef(null);
+  const rielRef = useRef(null);
 
   /* El ancho del casillero de cada foto. Las fotos después se corren
      dentro del suyo para quedar pegadas entre sí; el casillero solo
@@ -122,9 +123,27 @@ export default function Disciplinas() {
      adelantada ni quedándose atrás. */
   const pasoEnPixeles = puntos[1];
 
+  /* Hasta dónde llega la última foto que se ve. Se lo pasamos al CSS para
+     que las flechas se apoyen ahí: es el mismo número que las ubica, y no
+     una copia escrita a mano que se desactualiza sola. */
+  const bordeTira = puntos[VISIBLES] + (escalaA(VISIBLES) * ancho) / 2;
+
   const posicion = giro + corrido;
 
+  /* Cuál de las seis disciplinas quedó al frente. */
+  const alCentro =
+    ((Math.round(posicion) % disciplinas.length) + disciplinas.length) %
+    disciplinas.length;
+
   const mover = useCallback((pasos) => setGiro((previo) => previo + pasos), []);
+
+  /* Ir a una disciplina puntual, por el camino más corto: de la última a
+     la primera se avanza uno, no se retroceden cinco. */
+  const irA = (indice) => {
+    const vuelta = disciplinas.length;
+    const bruta = (((indice - alCentro) % vuelta) + vuelta) % vuelta;
+    mover(bruta > vuelta / 2 ? bruta - vuelta : bruta);
+  };
 
   useEffect(() => {
     const recalcular = () => setMedidas(medidas(window.innerWidth));
@@ -133,17 +152,21 @@ export default function Disciplinas() {
     return () => window.removeEventListener("resize", recalcular);
   }, []);
 
-  /* El salto invisible. Corre la tira una vuelta entera, que la deja
-     dibujada igual que antes, y así el recorrido nunca se aleja del
-     centro ni se queda sin fotos de reserva a los costados.
+  /* El salto invisible: corre el recorrido vueltas enteras hasta dejarlo
+     cerca de cero. Como el patrón se repite cada seis fotos, la tira
+     queda dibujada igual que antes, y así nunca se aleja tanto del centro
+     como para quedarse sin fotos de reserva a los costados. */
+  const normalizar = (valor) =>
+    valor - Math.round(valor / disciplinas.length) * disciplinas.length;
 
-     Se hace al terminar la transición y con un cuadro sin transición en
-     el medio: si no, la tira haría el camino de vuelta a la vista. */
-  const alTerminar = () => {
-    const vuelta = disciplinas.length;
-    if (Math.abs(giro) < vuelta) return;
+  /* Al terminar la animación, con un cuadro sin transición en el medio:
+     si no, la tira haría a la vista el camino que acaba de hacer. */
+  const alTerminar = (evento) => {
+    /* Las fotos también animan lo suyo y su aviso sube hasta acá. */
+    if (evento.target !== rielRef.current) return;
+    if (Math.abs(giro) < disciplinas.length) return;
     setSinTransicion(true);
-    setGiro((previo) => previo - Math.sign(previo) * vuelta);
+    setGiro(normalizar);
   };
 
   useEffect(() => {
@@ -167,9 +190,32 @@ export default function Disciplinas() {
      El gesto no se borra al soltar: el clic llega después, y necesita
      saber si hubo arrastre para no tomarlo como un clic sobre la foto.
      Se reinicia al empezar el siguiente. */
+  /* Dónde está dibujada la tira ahora mismo, contada en fotos. Durante
+     una animación devuelve el punto exacto por el que va pasando, no el
+     de llegada. */
+  const posicionDibujada = () => {
+    const nodo = rielRef.current;
+    const dibujado = nodo && getComputedStyle(nodo).transform;
+    if (!dibujado || dibujado === "none") return null;
+    return -new DOMMatrixReadOnly(dibujado).m41 / paso - BASE;
+  };
+
   const alEmpezarArrastre = (evento) => {
     /* Solo el botón principal del mouse. */
     if (evento.button !== 0) return;
+
+    /* Dos cosas antes de empezar, las dos invisibles porque el arrastre
+       apaga la transición en este mismo cuadro:
+
+       Se toma la tira donde está dibujada y no donde iba a llegar, así
+       agarrarla en movimiento la frena ahí, como cualquier cosa que se
+       agarra, en vez de pegar un salto hasta el final del camino.
+
+       Y se normaliza el recorrido. Hace falta acá porque apagar la
+       transición cancela el aviso de que terminó, que es el que
+       normalmente dispara el salto invisible: sin esto, a fuerza de
+       tirones encadenados el recorrido se alejaba sin volver nunca. */
+    setGiro((previo) => normalizar(posicionDibujada() ?? previo));
 
     arrastre.current = {
       x: evento.clientX,
@@ -254,7 +300,11 @@ export default function Disciplinas() {
       /* Las medidas viven acá arriba y no en la escena porque las flechas,
          que quedan por fuera, las necesitan para centrarse sobre las
          fotos. */
-      style={{ "--ancho-foto": `${ancho}px`, "--hueco": `${hueco}px` }}
+      style={{
+        "--ancho-foto": `${ancho}px`,
+        "--hueco": `${hueco}px`,
+        "--borde-tira": `${Math.round(bordeTira)}px`,
+      }}
     >
       <div
         className={estilos.escena}
@@ -268,6 +318,7 @@ export default function Disciplinas() {
       >
         <ul
           className={estilos.riel}
+          ref={rielRef}
           style={{
             transform: `translate3d(${-(BASE + posicion) * paso}px, 0, 0)`,
             /* Mientras dura el gesto no hay transición: la tira tiene que
@@ -310,10 +361,7 @@ export default function Disciplinas() {
                 key={lugar}
                 className={estilos.pieza}
                 style={{
-                  transform: `translateX(${Math.round(corrimiento)}px) scale(${escala.toFixed(3)})`,
-                  /* Apagadas de a poco según se alejan del centro. Es
-                     brillo y no color: las fotos no se desaturan. */
-                  "--brillo": Math.max(0.55, 1 - 0.18 * lejos).toFixed(3),
+                  transform: `translateX(${Math.round(corrimiento)}px)`,
                   opacity: opacidad,
                   pointerEvents: activa ? undefined : "none",
                   /* La más cercana al centro, siempre encima. */
@@ -322,29 +370,51 @@ export default function Disciplinas() {
                 data-frente={alFrente || undefined}
                 aria-hidden={activa ? undefined : true}
               >
-                <button
-                  type="button"
-                  className={estilos.disparador}
-                  tabIndex={activa ? 0 : -1}
-                  onClick={() => {
-                    /* Si el clic fue el final de un arrastre, no cuenta. */
-                    if (arrastre.current?.movido) return;
-                    abrir(fotos[indice]);
-                  }}
-                  aria-label={`Ampliar: ${disciplina.alt}`}
-                >
-                  <Figura
-                    clave={disciplina.clave}
-                    zoom
-                    radio="normal"
-                    className={estilos.figura}
-                    /* El ancho al que se DIBUJA la foto, que no es el del
-                       hueco: las seis son cuadradas y el hueco es 4:5, así
-                       que al recortar, la imagen se agranda hasta taparlo
-                       y termina midiendo lo que mide el alto. */
-                    sizes="(max-width: 48rem) 63vw, 380px"
-                  />
-                </button>
+                {/* El hueco mide siempre lo que la foto más grande, y la
+                    foto se achica adentro. Así los nombres quedan todos a
+                    la misma altura en vez de subir con su foto. */}
+                <div className={estilos.hueco}>
+                  <button
+                    type="button"
+                    className={estilos.disparador}
+                    style={{
+                      transform: `scale(${escala.toFixed(3)})`,
+                      /* Apagadas de a poco según se alejan del centro. Es
+                         brillo y no color: las fotos no se desaturan. */
+                      "--brillo": Math.max(0.55, 1 - 0.18 * lejos).toFixed(3),
+                    }}
+                    tabIndex={activa ? 0 : -1}
+                    onClick={() => {
+                      /* Si el clic fue el final de un arrastre, no cuenta. */
+                      if (arrastre.current?.movido) return;
+                      abrir(fotos[indice]);
+                    }}
+                    /* Con el teclado, la foto enfocada se viene al centro:
+                       si no, el recorrido con Tab deja el foco en algo
+                       chico y apagado contra el borde. Solo con el
+                       teclado: con el mouse, el clic ya hace lo suyo y
+                       mover la tira además sería de más. */
+                    onFocus={(evento) => {
+                      if (!evento.target.matches(":focus-visible")) return;
+                      const pasos = Math.round(distancia);
+                      if (pasos) mover(pasos);
+                    }}
+                    aria-label={`Ampliar: ${disciplina.alt}`}
+                  >
+                    <Figura
+                      clave={disciplina.clave}
+                      zoom
+                      radio="normal"
+                      className={estilos.figura}
+                      /* El ancho al que se DIBUJA la foto, que no es el
+                         del hueco: las seis son cuadradas y el hueco es
+                         4:5, así que al recortar, la imagen se agranda
+                         hasta taparlo y termina midiendo lo que mide el
+                         alto. */
+                      sizes="(max-width: 48rem) 63vw, 380px"
+                    />
+                  </button>
+                </div>
 
                 <p className={estilos.nombre}>{disciplina.etiqueta}</p>
               </li>
@@ -363,9 +433,28 @@ export default function Disciplinas() {
           <IconoFlecha aria-hidden="true" />
         </button>
 
+        {/* Los puntos dicen cuántas disciplinas hay y en cuál se está
+            parado, que con la vuelta infinita no se deduce de ninguna
+            otra cosa. Son los mismos que ya recorren las fotos de las
+            formaciones, más arriba en esta misma página. */}
+        <div className={estilos.puntos}>
+          {disciplinas.map((disciplina, indice) => (
+            <button
+              key={disciplina.etiqueta}
+              type="button"
+              className={`${estilos.punto} ${
+                indice === alCentro ? estilos.puntoActivo : ""
+              }`}
+              onClick={() => irA(indice)}
+              aria-label={`Ver ${disciplina.etiqueta}`}
+              aria-current={indice === alCentro ? "true" : undefined}
+            />
+          ))}
+        </div>
+
         <button
           type="button"
-          className={estilos.flecha}
+          className={`${estilos.flecha} ${estilos.flechaDerecha}`}
           onClick={() => mover(1)}
           aria-label="Ver las disciplinas siguientes"
         >

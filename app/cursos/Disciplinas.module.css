@@ -70,10 +70,10 @@
 .riel {
   position: relative;
   display: flex;
-  /* Las fotas de los costados se achican con una escala, que no cambia el
-     lugar que ocupan: todas guardan el mismo casillero y quedan
-     centradas dentro del suyo. */
-  align-items: center;
+  /* Las fotos de los costados se achican con una escala, que no cambia
+     el lugar que ocupan: todas guardan el mismo casillero y se corren
+     dentro del suyo hasta quedar pegadas a su vecina. */
+  align-items: flex-start;
   gap: var(--hueco);
   margin: 0;
   /* Arranca en el medio de la pantalla: el recorrido cuenta fotos desde
@@ -81,9 +81,6 @@
   padding: 0 0 0 calc(50% - var(--ancho-foto) / 2);
   list-style: none;
   transition: transform var(--vel-lenta) var(--curva);
-  /* El navegador la trata como una capa aparte y no vuelve a dibujar la
-     sección entera en cada cuadro del arrastre. */
-  will-change: transform;
 }
 
 .pieza {
@@ -92,19 +89,40 @@
   display: flex;
   flex-direction: column;
   gap: var(--e-3);
-  /* El componente calcula cuánto se achica y se corre cada una según a
-     cuántos lugares está del centro. Va acá y no en la foto sola para que
-     el nombre la acompañe. */
+  /* El componente la corre dentro de su casillero según a cuántos
+     lugares del centro esté. */
   transition:
     transform var(--vel-lenta) var(--curva),
     opacity var(--vel-lenta) var(--curva);
 }
 
+/*
+  El lugar de la foto: mide siempre lo que la más grande, y la foto se
+  achica adentro sin mover nada.
+
+  Es lo que deja todos los nombres a la misma altura. Cuando la escala
+  iba en la pieza entera, el nombre se achicaba y subía con su foto, y
+  los seis formaban una escalerita.
+*/
+.hueco {
+  display: flex;
+  align-items: center;
+  height: calc(var(--ancho-foto) * 1.25);
+}
+
 /* Durante el arrastre las medidas ya vienen calculadas cuadro a cuadro:
    una transición encima las dejaría corriendo atrás de la tira. */
 .escena[data-arrastrando] .riel,
-.escena[data-arrastrando] .pieza {
+.escena[data-arrastrando] .pieza,
+.escena[data-arrastrando] .disparador {
   transition: none;
+}
+
+/* Solo mientras se arrastra: el navegador la trata como una capa aparte
+   y no vuelve a dibujar la sección entera en cada cuadro. Dejarlo puesto
+   siempre es tener una capa reservada sin motivo. */
+.escena[data-arrastrando] .riel {
+  will-change: transform;
 }
 
 .disparador {
@@ -133,7 +151,9 @@
      centro; el componente calcula cuánto. Es brillo y no color: las fotos
      no se desaturan. */
   filter: brightness(var(--brillo, 1));
-  transition: filter var(--vel-lenta) var(--curva);
+  transition:
+    filter var(--vel-lenta) var(--curva),
+    transform var(--vel-lenta) var(--curva);
 }
 
 /* La figura trae su propia proporción; acá manda la del disparador, así
@@ -181,6 +201,55 @@
   gap: var(--e-4);
 }
 
+/* Los mismos puntos que recorren las fotos de las formaciones, más
+   arriba en esta página. Sobre la franja no hace falta la sombra que
+   llevan allá, donde van apoyados sobre la foto. */
+.puntos {
+  display: flex;
+  gap: var(--e-1);
+}
+
+/* El punto visible mide 8px, pero el botón mide 28 de alto y 20 de ancho
+   para que sea cómodo de tocar. El área extra es transparente. */
+.punto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.punto::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radio-pleno);
+  background-color: var(--texto);
+  opacity: 0.4;
+  transition:
+    width var(--vel) var(--curva),
+    opacity var(--vel-rapida) var(--curva),
+    background-color var(--vel-rapida) var(--curva);
+}
+
+/* El activo se estira además de cambiar de color, igual que allá. */
+.puntoActivo::after {
+  width: 20px;
+  background-color: var(--celeste);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .punto:hover::after {
+    background-color: var(--celeste);
+    opacity: 1;
+  }
+}
+
 .flecha {
   display: inline-flex;
   align-items: center;
@@ -217,32 +286,40 @@
   fotos de las puntas. Ahí van abajo, como en celular.
 */
 @media (min-width: 85rem) {
-  .barra {
+  /* Las flechas salen de la barra y se van a los costados; los puntos se
+     quedan donde estaban, centrados debajo de la tira. */
+  .flecha {
     position: absolute;
-    /* Sobre el centro de las fotos, que es el ancho por 1.25 (la
+    /* A la altura del centro de las fotos: el ancho por 1.25 (la
        proporción 4:5) dividido dos. */
     top: calc(var(--ancho-foto) * 0.625);
-    left: 0;
-    right: 0;
-    justify-content: space-between;
-    /* Justo por fuera de la última foto y no en el borde del contenedor:
-       la tira lo desborda, así que el borde del contenedor cae sobre una
-       foto. 2.15 anchos es donde termina la de la punta, con aire.
-
-       El tope es el margen de la página: en la pantalla más angosta de
-       este rango, esa cuenta se iría fuera de cuadro. */
-    padding-inline: max(var(--margen), calc(50% - var(--ancho-foto) * 2.15));
-    /* Solo los botones reciben el clic: el medio de la barra queda libre
-       para arrastrar la tira. */
-    pointer-events: none;
-  }
-
-  .flecha {
-    pointer-events: auto;
     transform: translateY(-50%);
   }
 
+  /*
+    Apoyadas justo por fuera de la última foto, y no en el borde del
+    contenedor: la tira lo desborda, así que ese borde cae sobre una foto.
+
+    La variable --borde-tira la calcula el componente, que es el que sabe dónde
+    termina la última: si acá hubiera un número escrito a mano, cambiar
+    la curva de achicado correría las fotos y dejaría las flechas encima
+    sin que nada avise.
+
+    El tope es el margen de la página: en la pantalla más angosta de este
+    rango, esa cuenta se iría fuera de cuadro.
+  */
   .flechaIzquierda {
+    left: max(
+      var(--margen),
+      calc(50% - var(--borde-tira) - var(--e-7) - 44px)
+    );
     transform: translateY(-50%) rotate(180deg);
+  }
+
+  .flechaDerecha {
+    right: max(
+      var(--margen),
+      calc(50% - var(--borde-tira) - var(--e-7) - 44px)
+    );
   }
 }
