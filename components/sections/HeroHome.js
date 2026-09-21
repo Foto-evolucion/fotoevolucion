@@ -39,8 +39,8 @@ export default function HeroHome() {
         </h1>
 
         <p className={estilos.bajada}>
-          Formación profesional en fotografía en Castelar, con clases
-          prácticas desde el primer día y grupos reducidos.
+          La escuela de fotografía más completa, con estudio totalmente
+          equipado y amplio recorrido enseñando.
         </p>
 
         <div className={estilos.filaInferior}>

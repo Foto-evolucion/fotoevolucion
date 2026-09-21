@@ -69,7 +69,12 @@
 }
 
 .bajada {
-  max-width: 46ch;
+  /* 48ch y no 46: la bajada entra en dos renglones y el corte cae donde
+     la escribió la escuela, después de "totalmente". Medido con su
+     tipografía, esa primera línea pide 47,2ch; con 46 el corte se
+     adelantaba una palabra. Hasta 53ch sigue cortando igual, así que hay
+     margen de sobra para retocar el texto sin que se desarme. */
+  max-width: 48ch;
   font-size: var(--t-destacado);
   color: var(--blanco);
 }
