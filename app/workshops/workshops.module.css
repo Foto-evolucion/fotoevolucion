@@ -30,6 +30,12 @@
   align-items: stretch;
   gap: var(--e-5);
   height: 100%;
+  /* Cada ficha es el destino de su propio enlace —/workshops#taller—, y
+     la barra de arriba es fija: sin esto el navegador la deja pegada al
+     borde de la ventana y la barra le come los primeros cien píxeles, que
+     son justo la mitad de la foto. Es el mismo tope que usan los
+     documentos de /terminos, que son las otras anclas del sitio. */
+  scroll-margin-top: var(--tope-pagina);
   /* Sin padding arriba: la foto llega al borde de la tarjeta. El aire
      lo ponen el texto y el botón, cada uno con el suyo. */
   padding-bottom: var(--e-6);

@@ -25,6 +25,7 @@ export default function Reveal({
 }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
+  const [sinAnimacion, setSinAnimacion] = useState(false);
 
   useEffect(() => {
     const nodo = ref.current;
@@ -33,6 +34,22 @@ export default function Reveal({
     // Si el navegador no lo soporta, se muestra sin animar.
     if (typeof IntersectionObserver === "undefined") {
       setVisible(true);
+      return;
+    }
+
+    /* Si adentro está el destino del enlace con el que llegaron, aparece
+       ya puesto, sin animar.
+
+       Animarlo lo corre unos píxeles hacia abajo justo mientras el
+       navegador calcula dónde frenar, así que el ancla terminaba más
+       arriba de lo debido: la barra fija le quedaba casi encima. Cuánto,
+       dependía de la demora de cada pieza, así que el error cambiaba de
+       una a otra. */
+    const buscado = decodeURIComponent(window.location.hash.slice(1));
+    const destino = buscado && document.getElementById(buscado);
+    if (destino && (nodo === destino || nodo.contains(destino))) {
+      setVisible(true);
+      setSinAnimacion(true);
       return;
     }
 
@@ -53,7 +70,9 @@ export default function Reveal({
   return (
     <Etiqueta
       ref={ref}
-      className={`${estilos.reveal} ${visible ? estilos.visible : ""} ${className}`}
+      className={`${estilos.reveal} ${visible ? estilos.visible : ""} ${
+        sinAnimacion ? estilos.sinAnimacion : ""
+      } ${className}`}
       style={demora ? { transitionDelay: `${demora}ms` } : undefined}
       {...props}
     >

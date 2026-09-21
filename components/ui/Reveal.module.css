@@ -11,6 +11,14 @@
   transform: none;
 }
 
+/* El destino del enlace con almohadilla aparece ya puesto, sin animar.
+   Si anima, sus 18px de desplazamiento entran en la cuenta del salto: el
+   navegador frena con la pieza a mitad de camino y la ficha queda más
+   arriba de lo debido, con la barra fija encima. */
+.sinAnimacion {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;

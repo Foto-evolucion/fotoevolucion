@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppFlotante from "@/components/layout/WhatsAppFlotante";
 import VolverArriba from "@/components/layout/VolverArriba";
+import AjusteAncla from "@/components/layout/AjusteAncla";
 import { site } from "@/content/site";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { escuela } from "@/lib/structured-data";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }) {
         </a>
         <Navbar />
         <main id="contenido">{children}</main>
+        <AjusteAncla />
         <Footer />
         <WhatsAppFlotante />
         <VolverArriba />
