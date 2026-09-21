@@ -110,11 +110,24 @@
   height: calc(var(--ancho-foto) * 1.25);
 }
 
-/* Durante el arrastre las medidas ya vienen calculadas cuadro a cuadro:
-   una transición encima las dejaría corriendo atrás de la tira. */
+/*
+  Sin transiciones en dos momentos.
+
+  Durante el arrastre, porque las medidas ya vienen calculadas cuadro a
+  cuadro y una transición encima las dejaría corriendo atrás de la tira.
+
+  Y en el cuadro del salto invisible, el que corre la tira una vuelta
+  entera para que el recorrido no se aleje del centro. Ese salto mueve el
+  riel y además le cambia el lugar a cada foto en la cuenta: si eso se
+  anima, se ve a las seis achicarse y volver a crecer, que es justo la
+  vuelta que no se tiene que notar.
+*/
 .escena[data-arrastrando] .riel,
 .escena[data-arrastrando] .pieza,
-.escena[data-arrastrando] .disparador {
+.escena[data-arrastrando] .disparador,
+.escena[data-sin-transicion] .riel,
+.escena[data-sin-transicion] .pieza,
+.escena[data-sin-transicion] .disparador {
   transition: none;
 }
 
@@ -199,55 +212,6 @@
   align-items: center;
   justify-content: center;
   gap: var(--e-4);
-}
-
-/* Los mismos puntos que recorren las fotos de las formaciones, más
-   arriba en esta página. Sobre la franja no hace falta la sombra que
-   llevan allá, donde van apoyados sobre la foto. */
-.puntos {
-  display: flex;
-  gap: var(--e-1);
-}
-
-/* El punto visible mide 8px, pero el botón mide 28 de alto y 20 de ancho
-   para que sea cómodo de tocar. El área extra es transparente. */
-.punto {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 28px;
-  padding: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.punto::after {
-  content: "";
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radio-pleno);
-  background-color: var(--texto);
-  opacity: 0.4;
-  transition:
-    width var(--vel) var(--curva),
-    opacity var(--vel-rapida) var(--curva),
-    background-color var(--vel-rapida) var(--curva);
-}
-
-/* El activo se estira además de cambiar de color, igual que allá. */
-.puntoActivo::after {
-  width: 20px;
-  background-color: var(--celeste);
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .punto:hover::after {
-    background-color: var(--celeste);
-    opacity: 1;
-  }
 }
 
 .flecha {

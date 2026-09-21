@@ -130,20 +130,7 @@ export default function Disciplinas() {
 
   const posicion = giro + corrido;
 
-  /* Cuál de las seis disciplinas quedó al frente. */
-  const alCentro =
-    ((Math.round(posicion) % disciplinas.length) + disciplinas.length) %
-    disciplinas.length;
-
   const mover = useCallback((pasos) => setGiro((previo) => previo + pasos), []);
-
-  /* Ir a una disciplina puntual, por el camino más corto: de la última a
-     la primera se avanza uno, no se retroceden cinco. */
-  const irA = (indice) => {
-    const vuelta = disciplinas.length;
-    const bruta = (((indice - alCentro) % vuelta) + vuelta) % vuelta;
-    mover(bruta > vuelta / 2 ? bruta - vuelta : bruta);
-  };
 
   useEffect(() => {
     const recalcular = () => setMedidas(medidas(window.innerWidth));
@@ -169,10 +156,20 @@ export default function Disciplinas() {
     setGiro(normalizar);
   };
 
+  /* Dos cuadros y no uno: el primero corre antes de que el navegador
+     pinte, así que devolver ahí la transición la haría arrancar desde la
+     posición vieja y el salto se vería igual. Recién en el segundo ya
+     está dibujado el lugar nuevo y no hay nada que animar. */
   useEffect(() => {
     if (!sinTransicion) return;
-    const cuadro = requestAnimationFrame(() => setSinTransicion(false));
-    return () => cancelAnimationFrame(cuadro);
+    let segundo;
+    const primero = requestAnimationFrame(() => {
+      segundo = requestAnimationFrame(() => setSinTransicion(false));
+    });
+    return () => {
+      cancelAnimationFrame(primero);
+      cancelAnimationFrame(segundo);
+    };
   }, [sinTransicion]);
 
   /* Las flechas del teclado mueven la tira solo cuando el foco está
@@ -309,6 +306,11 @@ export default function Disciplinas() {
       <div
         className={estilos.escena}
         data-arrastrando={arrastrando || undefined}
+        /* El cuadro del salto invisible. Apaga las transiciones de todo lo
+           de adentro, no solo la del riel: al reacomodar el recorrido,
+           cada foto cambia de lugar en la cuenta, y si esas animan se ve
+           a las seis achicarse y volver a crecer. */
+        data-sin-transicion={sinTransicion || undefined}
         onKeyDown={alPresionar}
         onPointerDown={alEmpezarArrastre}
         onDragStart={(evento) => evento.preventDefault()}
@@ -432,25 +434,6 @@ export default function Disciplinas() {
         >
           <IconoFlecha aria-hidden="true" />
         </button>
-
-        {/* Los puntos dicen cuántas disciplinas hay y en cuál se está
-            parado, que con la vuelta infinita no se deduce de ninguna
-            otra cosa. Son los mismos que ya recorren las fotos de las
-            formaciones, más arriba en esta misma página. */}
-        <div className={estilos.puntos}>
-          {disciplinas.map((disciplina, indice) => (
-            <button
-              key={disciplina.etiqueta}
-              type="button"
-              className={`${estilos.punto} ${
-                indice === alCentro ? estilos.puntoActivo : ""
-              }`}
-              onClick={() => irA(indice)}
-              aria-label={`Ver ${disciplina.etiqueta}`}
-              aria-current={indice === alCentro ? "true" : undefined}
-            />
-          ))}
-        </div>
 
         <button
           type="button"
