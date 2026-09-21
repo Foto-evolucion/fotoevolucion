@@ -1,6 +1,7 @@
 import Reveal from "@/components/ui/Reveal";
 import {
   IconoCamara,
+  IconoEstudio,
   IconoApuntes,
   IconoSeguimiento,
   IconoIdea,
@@ -10,6 +11,7 @@ import estilos from "./Beneficios.module.css";
 
 const iconos = {
   camara: IconoCamara,
+  estudio: IconoEstudio,
   apuntes: IconoApuntes,
   seguimiento: IconoSeguimiento,
   idea: IconoIdea,

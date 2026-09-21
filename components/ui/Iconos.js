@@ -67,6 +67,28 @@ export function IconoCamara(props) {
   );
 }
 
+/**
+ * Dos luces de estudio de perfil: el foco con su cono a la izquierda y el
+ * softbox con su barril a la derecha, cada uno en su trípode.
+ *
+ * Los pies son una V y no tres patas: a 20px, que es como se ve en la
+ * tarjeta, el tercer apoyo se empasta con el pie y queda un borrón.
+ */
+export function IconoEstudio(props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="3.6" cy="7" r="1.5" />
+      <path d="M5.1 7 9.4 3.6v6.8z" />
+      <path d="M3.6 8.5v8" />
+      <path d="M1.6 20.4 3.6 16.5l2 3.9" />
+      <rect x="15" y="3.4" width="6.8" height="7.2" rx="1.1" />
+      <path d="M15 5.6a1.7 1.7 0 0 0 0 3.4" />
+      <path d="M14.2 9v7.5" />
+      <path d="M12.2 20.4 14.2 16.5l2 3.9" />
+    </svg>
+  );
+}
+
 export function IconoApuntes(props) {
   return (
     <svg {...base} {...props}>

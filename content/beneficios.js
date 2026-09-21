@@ -38,9 +38,7 @@ export const beneficios = [
       "Cámaras y lentes a disposición durante las clases. Podés cursar sin tener equipo propio.",
   },
   {
-    /* Sin ícono propio en Iconos.js para "estudio": reusa el de cámara,
-       que es el más cercano de los disponibles. */
-    icono: "camara",
+    icono: "estudio",
     titulo: "Estudio equipado",
     equipamiento: 3,
     texto:
