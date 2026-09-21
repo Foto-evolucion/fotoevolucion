@@ -250,8 +250,9 @@
   fotos de las puntas. Ahí van abajo, como en celular.
 */
 @media (min-width: 85rem) {
-  /* Las flechas salen de la barra y se van a los costados; los puntos se
-     quedan donde estaban, centrados debajo de la tira. */
+  /* Las flechas salen de la barra y se van a los costados. La barra
+     queda vacía, y eso es a propósito: su hueco es el aire entre los
+     nombres y lo que sigue, que es el mismo en todos los anchos. */
   .flecha {
     position: absolute;
     /* A la altura del centro de las fotos: el ancho por 1.25 (la

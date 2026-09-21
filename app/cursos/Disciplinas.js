@@ -11,11 +11,11 @@ import estilos from "./Disciplinas.module.css";
 /*
   Las disciplinas, en una tira que se arrastra.
 
-  Antes esto era un anillo en tres dimensiones. Se cambió: con la franja
-  oscura y varias fotos de fondo negro, el arco dejaba mucho aire vacío a
-  los costados y las de los extremos, giradas, se leían achatadas. La tira
-  derecha ocupa todo el ancho de la sección y muestra las fotos de frente,
-  que en un sitio de fotografía importa más que el efecto.
+  Derecha y no curvada, que fue lo primero que se probó: sobre la franja
+  oscura, y con varias fotos de fondo negro, el arco dejaba mucho aire
+  vacío a los costados y las de los extremos, giradas, se leían
+  achatadas. Así ocupa todo el ancho y las muestra de frente, que en un
+  sitio de fotografía importa más que el efecto.
 
   La vuelta es infinita: la tira repite las seis fotos varias veces, y
   cuando el recorrido llega a una vuelta entera se la corre un período
@@ -103,7 +103,8 @@ export default function Disciplinas() {
   const [corrido, setCorrido] = useState(0);
   const [arrastrando, setArrastrando] = useState(false);
 
-  /* Para el salto invisible: un cuadro sin transición. */
+  /* Mientras dura el salto invisible: apaga las transiciones de la tira y
+     de las fotos, que se mueven las dos en ese momento. */
   const [sinTransicion, setSinTransicion] = useState(false);
 
   const [{ ancho, hueco }, setMedidas] = useState({ ancho: 300, hueco: 15 });
