@@ -38,27 +38,36 @@ export const beneficios = [
       "Cámaras y lentes a disposición durante las clases. Podés cursar sin tener equipo propio.",
   },
   {
+    icono: "apuntes",
+    titulo: "Apuntes propios",
+    equipamiento: 1,
+    /* Dice qué es el material, no cuánto hay ni cuándo se entrega: los
+       alumnos después piden los apuntes de todo, siempre. Por eso no dice
+       "cada módulo del programa", que prometía apuntes en todos, ni
+       "siempre a mano" ni "lo que ves en clase". "Apoyo teórico de las
+       clases prácticas" deja claro que lo principal es la clase. */
+    texto:
+      "Material didáctico desarrollado por la escuela a partir de la experiencia de sus docentes, como apoyo teórico de las clases prácticas.",
+    /* En /instituto va primero y ocupa la fila entera, y está elegida
+       para eso por ser la más corta: ahí sigue la versión breve. */
+    textoBreve: "Material didáctico desarrollado por la escuela.",
+  },
+  {
     icono: "estudio",
     titulo: "Estudio equipado",
     equipamiento: 3,
     texto:
-      "Tenemos todos los accesorios y equipos necesarios para que pongas en práctica todo lo que aprendés en producciones dinámicas y divertidas, armando de esta forma tu portfolio fotográfico.",
+      "Tenemos todos los accesorios y equipos necesarios para que pongas en práctica lo que aprendés en producciones dinámicas y divertidas, armando así tu portfolio fotográfico.",
     textoBreve:
       "Todos los accesorios y equipos para producir en estudio y armar tu portfolio.",
   },
   {
-    icono: "apuntes",
-    titulo: "Apuntes propios",
-    equipamiento: 1,
-    /* Sin "cada módulo del programa": prometía apuntes en todos, y si en
-       alguno no los hay queda como incumplimiento. */
-    texto: "Material didáctico desarrollado por la escuela.",
-  },
-  {
     icono: "seguimiento",
     titulo: "Acompañamiento docente",
+    /* "En las prácticas" y no "en cada práctica": la misma cautela que
+       los apuntes, no prometer lo que no se puede garantizar siempre. */
     texto:
-      "Feedback constructivo, orientado a que encuentres tu estilo propio.",
+      "Feedback constructivo, orientado a que encuentres tu estilo propio. Te acompañamos en las prácticas para que avances con seguridad.",
   },
 ];
 
@@ -79,16 +88,16 @@ export const beneficios = [
  * "Apuntes propios" va primero porque es el de texto mas corto, y la
  * primera tarjeta es la que ocupa la fila entera: ahi su texto entra en un
  * renglon. En una tarjeta angosta, al lado de "Estudio equipado" —que
- * tiene ocho—, quedaba media tarjeta vacia.
+ * tiene varias veces mas texto—, quedaba media tarjeta vacia.
  */
 export const beneficiosEquipamiento = beneficios
   .filter((beneficio) => beneficio.equipamiento)
   .sort((a, b) => a.equipamiento - b.equipamiento)
   /* Con `textoBreve`, ahi va esa version en lugar de la larga. En
      /instituto las tarjetas comparten la fila con el collage, asi que
-     entran en una columna angosta: los textos de la portada, de ocho
-     renglones, se leian como un choclo. La version larga sigue intacta
-     para el resto del sitio. */
+     entran en una columna angosta: los textos de la portada, largos
+     para ese ancho, se leian como un choclo. La version larga sigue
+     intacta para el resto del sitio. */
   .map(({ textoBreve, ...beneficio }) =>
     textoBreve ? { ...beneficio, texto: textoBreve } : beneficio
   );
