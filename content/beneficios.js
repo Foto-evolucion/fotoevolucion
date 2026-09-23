@@ -45,9 +45,9 @@ export const beneficios = [
        alumnos después piden los apuntes de todo, siempre. Por eso no dice
        "cada módulo del programa", que prometía apuntes en todos, ni
        "siempre a mano" ni "lo que ves en clase". "Apoyo teórico de las
-       clases prácticas" deja claro que lo principal es la clase. */
+       clases" deja claro que el material acompaña, no reemplaza. */
     texto:
-      "Material didáctico desarrollado por la escuela a partir de la experiencia de sus docentes, como apoyo teórico de las clases prácticas.",
+      "Material didáctico desarrollado por la escuela a partir de la experiencia de sus docentes, como apoyo teórico de las clases.",
     /* En /instituto va primero y ocupa la fila entera, y está elegida
        para eso por ser la más corta: ahí sigue la versión breve. */
     textoBreve: "Material didáctico desarrollado por la escuela.",
@@ -64,10 +64,10 @@ export const beneficios = [
   {
     icono: "seguimiento",
     titulo: "Acompañamiento docente",
-    /* "En las prácticas" y no "en cada práctica": la misma cautela que
-       los apuntes, no prometer lo que no se puede garantizar siempre. */
+    /* "En las clases" y no "en cada clase": la misma cautela que los
+       apuntes, no prometer lo que no se puede garantizar siempre. */
     texto:
-      "Feedback constructivo, orientado a que encuentres tu estilo propio. Te acompañamos en las prácticas para que avances con seguridad.",
+      "Feedback constructivo, orientado a que encuentres tu estilo propio. Te acompañamos en las clases para que avances con seguridad.",
   },
 ];
 
