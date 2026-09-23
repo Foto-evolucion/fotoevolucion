@@ -59,24 +59,37 @@ export const site = {
      estructurados. Bajo los 160 caracteres, que es lo que Google llega a
      mostrar antes de cortar. */
   descripcion:
-    "Escuela de fotografía en Castelar, zona oeste del Gran Buenos Aires. Curso Inicial, Profesional y Carrera, con clases prácticas y grupos reducidos.",
+    "Escuela de fotografía en Morón, zona oeste del Gran Buenos Aires. Curso Inicial, Profesional y Carrera, con clases prácticas y grupos reducidos.",
 
   // PENDIENTE_CLIENTE: dominio definitivo
   url: process.env.NEXT_PUBLIC_SITIO || "https://www.fotoevolucion.com.ar",
 
   direccion: {
-    calle: "Gdor. Inocencio Arias 3148",
-    localidad: "Castelar",
+    calle: "República Oriental del Uruguay 27",
+    localidad: "Morón",
     partido: "Morón",
     provincia: "Buenos Aires",
     pais: "Argentina",
-    codigoPostal: "B1712CDT",
-    /* Coordenadas exactas del local, tomadas de la ficha de Google.
-       Centran el mapa en la puerta y no en el centro del barrio. */
-    lat: -34.6494384,
-    lng: -58.6528533,
-    /** Dato de accesibilidad: se comunica en Contacto y junto al mapa. */
-    accesibilidad: "El instituto está en un primer piso, con acceso por escalera.",
+    codigoPostal: "B1708JFA",
+    /* Coordenadas del domicilio, para centrar el mapa en la puerta y no
+       en el centro del barrio. Salen del pin de la dirección en Google
+       Maps: en esas URL el punto real va al final, en `!3d` y `!4d`; el
+       par que sigue a la arroba es solo el centro del encuadre.
+
+       Son las de la dirección, no las de la ficha de la escuela, que
+       todavía está en el domicilio anterior porque Google pide verificar
+       el nuevo antes de moverla. Cuando esté mudada conviene retomarlas
+       de ahí: la ficha puede tener el pin corrido a la entrada. */
+    lat: -34.6486826,
+    lng: -58.6174784,
+    /** Dato de accesibilidad: se comunica en Contacto, en el pie, junto
+        al mapa y en las preguntas frecuentes. Vacío no se muestra en
+        ninguno de los cuatro.
+
+        PENDIENTE_CLIENTE: en qué piso está el local nuevo y cómo se
+        accede. El anterior era un primer piso por escalera; repetirlo
+        sin confirmar sería inventar un dato del local nuevo. */
+    accesibilidad: "",
   },
 
   /* Se arma con las dos partes de arriba. No va escrita entera a
@@ -118,6 +131,14 @@ export const site = {
    * copiar desde el navegador: esos sí se pueden quitar, porque van
    * después del `?` y no forman parte de la estructura.
    */
+  /* Apunta a la ficha del negocio, no a una dirección, así que sigue
+     sirviendo después de la mudanza: cuando la escuela la actualice,
+     este mismo enlace va a mostrar el domicilio nuevo. Las coordenadas
+     que trae en el medio son las del local anterior y solo deciden
+     dónde se centra el mapa al abrirlo.
+
+     PENDIENTE_CLIENTE: volver a copiar el enlace desde la ficha ya
+     mudada, para que también el centrado sea el correcto. */
   fichaGoogle:
     "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.649434,-58.6554282,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533!16s%2Fg%2F11b5w1ntrs",
 };

@@ -21,7 +21,7 @@ import { mensajes } from "@/lib/whatsapp";
 import Galeria from "@/components/media/Galeria";
 
 export const metadata = {
-  title: "Escuela de Fotografía en Castelar | Foto Evolución",
+  title: "Escuela de Fotografía en Morón | Foto Evolución",
   description: site.descripcion,
   alternates: { canonical: "/" },
 };

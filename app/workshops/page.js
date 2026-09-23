@@ -14,7 +14,7 @@ import { listaWorkshops } from "@/lib/structured-data";
 export const metadata = {
   title: "Workshops",
   description:
-    "Talleres cortos de fotografía en Castelar, partido de Morón. Para sumar una habilidad puntual sin comprometerse con una cursada anual.",
+    "Talleres cortos de fotografía en Morón, zona oeste. Para sumar una habilidad puntual sin comprometerse con una cursada anual.",
   alternates: { canonical: "/workshops" },
 };
 
@@ -104,7 +104,7 @@ export default function PaginaWorkshops() {
         </p>
         <p>
           No hace falta tener formación previa ni equipo propio, y se dictan en
-          la misma sede de Castelar donde funcionan{" "}
+          la misma sede de Morón donde funcionan{" "}
           <Link className={estilos.enlace} href="/cursos">
             los cursos regulares
           </Link>

@@ -20,9 +20,9 @@ import { beneficios } from "@/content/beneficios";
 import Migas from "@/components/layout/Migas";
 
 export const metadata = {
-  title: "Carrera de Fotografía en Castelar",
+  title: "Carrera de Fotografía en Morón",
   description:
-    "Carrera de Fotografía de dos años en Castelar: el Curso Inicial y el Curso Profesional integrados en un recorrido completo, con portafolio profesional al egresar.",
+    "Carrera de Fotografía de dos años en Morón: el Curso Inicial y el Curso Profesional integrados en un recorrido completo, con portafolio profesional al egresar.",
   alternates: { canonical: "/carrera" },
 };
 

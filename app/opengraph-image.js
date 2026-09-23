@@ -18,7 +18,7 @@ import { site } from "@/content/site";
  * Se genera en el build, no en cada visita.
  */
 
-export const alt = `${site.nombre} — Escuela de Fotografía en Castelar`;
+export const alt = `${site.nombre} — Escuela de Fotografía en Morón`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -74,7 +74,7 @@ export default async function Imagen() {
             color: "rgba(232,236,238,0.7)",
           }}
         >
-          Castelar · Buenos Aires
+          Morón, Buenos Aires
         </div>
       </div>
     ),

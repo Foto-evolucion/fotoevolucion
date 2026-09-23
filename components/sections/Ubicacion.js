@@ -42,7 +42,9 @@ export default function Ubicacion({ compacto = false, tono = "claro" }) {
         <TituloSeccion
           eyebrow="Ubicación"
           titulo={`${direccion.localidad}, ${direccion.provincia}`}
-          bajada="Estamos a pocas cuadras de la estación, en pleno centro de Castelar."
+          /* Sin nombrar la localidad: el título de acá arriba ya la dice,
+             y la ficha de abajo la repite con la dirección completa. */
+          bajada="Estamos a una cuadra y media de la estación."
           className={estilos.titulo}
         />
       )}
@@ -58,15 +60,19 @@ export default function Ubicacion({ compacto = false, tono = "claro" }) {
             </p>
           </div>
 
-          <div className={estilos.aviso}>
-            <span className={estilos.avisoIcono}>
-              <IconoEscalera width={22} height={22} />
-            </span>
-            <div>
-              <h3 className={estilos.avisoTitulo}>Cómo se accede</h3>
-              <p className={estilos.avisoTexto}>{direccion.accesibilidad}</p>
+          {/* El aviso entero se va si el dato no está cargado: un
+              "Cómo se accede" sin respuesta no informa nada. */}
+          {direccion.accesibilidad && (
+            <div className={estilos.aviso}>
+              <span className={estilos.avisoIcono}>
+                <IconoEscalera width={22} height={22} />
+              </span>
+              <div>
+                <h3 className={estilos.avisoTitulo}>Cómo se accede</h3>
+                <p className={estilos.avisoTexto}>{direccion.accesibilidad}</p>
+              </div>
             </div>
-          </div>
+          )}
 
           <div className={estilos.dato}>
             <h3 className={estilos.datoTitulo}>Atención al público</h3>

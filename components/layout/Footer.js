@@ -108,7 +108,9 @@ export default function Footer() {
                 </a>
               </li>
             </ul>
-            <p className={estilos.nota}>{direccion.accesibilidad}</p>
+            {direccion.accesibilidad && (
+              <p className={estilos.nota}>{direccion.accesibilidad}</p>
+            )}
           </div>
 
           <div className={estilos.columna}>
@@ -147,7 +149,8 @@ export default function Footer() {
 
         <div className={estilos.legal}>
           <p>
-            © {anio} {site.nombre}. Castelar, Buenos Aires.
+            © {anio} {site.nombre}. {direccion.localidad},{" "}
+            {direccion.provincia}.
           </p>
           <ul className={estilos.legales}>
             {legales.map(({ href, etiqueta }) => (

@@ -18,7 +18,7 @@ export const metadata = {
      página. Acá decía "tres décadas y media" escrito a mano: era el único
      lugar del sitio que había quedado con la trayectoria fija, y en 2031
      pasaba a ser mentira sin que nadie se enterara. */
-  description: `Foto Evolución es una escuela de fotografía en Castelar con ${aniosTrayectoria()} años de trayectoria. Clases prácticas, grupos reducidos y estudio equipado.`,
+  description: `Foto Evolución es una escuela de fotografía en Morón con ${aniosTrayectoria()} años de trayectoria. Clases prácticas, grupos reducidos y estudio equipado.`,
   alternates: { canonical: "/instituto" },
 };
 
@@ -69,7 +69,7 @@ export default function PaginaInstituto() {
             <p className={estilos.parrafo}>
               Bajo la dirección de Omar Perera, la escuela se consolidó como un
               lugar de referencia para formarse en fotografía en la zona de
-              Castelar y alrededores.
+              Morón y alrededores.
             </p>
 
             <p className={estilos.parrafo}>

@@ -12,7 +12,7 @@ import Migas from "@/components/layout/Migas";
  * Preguntas frecuentes.
  *
  * Tiene página propia porque responde a búsquedas distintas de las de
- * /cursos: quien busca "curso de fotografía en Castelar" y quien busca
+ * /cursos: quien busca "curso de fotografía en Morón" y quien busca
  * "¿hace falta cámara para estudiar fotografía?" están en momentos
  * diferentes. Con una sola página, /cursos competía consigo misma.
  *

@@ -41,18 +41,33 @@ export async function generateMetadata({ params }) {
   /* Google recorta la descripción cerca de los 155 caracteres. Antes se
      concatenaba el resumen entero y quedaban 224: la frase que importa
      —dónde y cuánto dura— se cortaba justo. Ahora va la primera oración
-     del resumen y después los datos. */
-  const primeraOracion = curso.resumen.split(". ")[0] + ".";
-  const descripcion = [
-    primeraOracion,
-    duracion ? `Duración: ${duracion}.` : "",
-    "Presencial en Castelar, zona oeste del Gran Buenos Aires.",
-  ]
-    .filter(Boolean)
-    .join(" ");
+     del resumen y después los datos.
+
+     El punto se saca antes de volver a ponerlo: cuando el resumen es de
+     una sola oración no hay ". " por donde cortar, así que el texto viene
+     entero y con su punto, y quedaba uno doble. */
+  const hastaElPrimerPunto = curso.resumen.split(". ")[0];
+  const primeraOracion = hastaElPrimerPunto.endsWith(".")
+    ? hastaElPrimerPunto
+    : `${hastaElPrimerPunto}.`;
+  /* La ubicación va al final y es lo primero que se pierde si la
+     descripción se pasa de largo, que es justo lo que no queremos: es la
+     parte que compite en las búsquedas por zona. Así que cuando no
+     entra, se acorta ella en vez de quedar cortada por Google.
+
+     El resumen del Curso Profesional es de una sola oración de 109
+     caracteres y obliga a la versión corta; el del Inicial entra con la
+     larga. */
+  const armar = (ubicacion) =>
+    [primeraOracion, duracion ? `Duración: ${duracion}.` : "", ubicacion]
+      .filter(Boolean)
+      .join(" ");
+
+  const conZona = armar("Presencial en Morón, zona oeste.");
+  const descripcion = conZona.length <= 155 ? conZona : armar("Presencial en Morón.");
 
   return {
-    title: `${curso.nombre} en Castelar`,
+    title: `${curso.nombre} en Morón`,
     description: descripcion,
     alternates: { canonical: `/cursos/${curso.slug}` },
     openGraph: {

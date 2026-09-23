@@ -10,7 +10,7 @@ import Migas from "@/components/layout/Migas";
 export const metadata = {
   title: "Galería de trabajos",
   description:
-    "Trabajos de alumnos: retrato, macro, producto, iluminación de estudio y nocturna. Escuela de fotografía en Castelar, zona oeste del Gran Buenos Aires.",
+    "Trabajos de alumnos: retrato, macro, producto, iluminación de estudio y nocturna. Escuela de fotografía en Morón, zona oeste del Gran Buenos Aires.",
   alternates: { canonical: "/galeria" },
 };
 
@@ -57,9 +57,9 @@ export default function PaginaGaleria() {
         <p>
           No son trabajos de alumnos avanzados seleccionados para la vidriera:
           son los ejercicios que hace cualquiera que cursa. Es la forma más
-          honesta de mostrar qué se aprende acá, en Castelar y para toda la zona
-          oeste del Gran Buenos Aires: llegan alumnos de Morón, Ituzaingó, Haedo
-          y Ramos Mejía. Podés ver el programa completo en el{" "}
+          honesta de mostrar qué se aprende acá, en Morón y para toda la zona
+          oeste del Gran Buenos Aires: llegan alumnos de Castelar, Ituzaingó,
+          Haedo y Ramos Mejía. Podés ver el programa completo en el{" "}
           <Link className={estilos.enlace} href="/cursos/inicial">
             Curso Inicial
           </Link>{" "}

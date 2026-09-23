@@ -34,7 +34,7 @@ export const revalidate = 86400;
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.nombre} | Escuela de Fotografía en Castelar`,
+    default: `${site.nombre} | Escuela de Fotografía en Morón`,
     template: `%s | ${site.nombre}`,
   },
   description: site.descripcion,
@@ -42,7 +42,7 @@ export const metadata = {
     type: "website",
     locale: "es_AR",
     siteName: site.nombre,
-    title: `${site.nombre} | Escuela de Fotografía en Castelar`,
+    title: `${site.nombre} | Escuela de Fotografía en Morón`,
     description: site.descripcion,
   },
   /* Apagado por defecto: solo se indexa cuando NEXT_PUBLIC_INDEXAR

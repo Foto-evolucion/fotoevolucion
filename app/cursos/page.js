@@ -15,9 +15,9 @@ import estilos from "./cursos.module.css";
 import Migas from "@/components/layout/Migas";
 
 export const metadata = {
-  title: "Cursos de Fotografía en Castelar",
+  title: "Cursos de Fotografía en Morón",
   description:
-    "Curso Inicial, Profesional y Carrera de Fotografía en Castelar, partido de Morón. Clases presenciales, grupos reducidos y préstamo de equipos.",
+    "Curso Inicial, Profesional y Carrera de Fotografía en Morón, zona oeste del Gran Buenos Aires. Clases presenciales y grupos reducidos.",
   alternates: { canonical: "/cursos" },
 };
 

@@ -13,7 +13,7 @@ import Migas from "@/components/layout/Migas";
 export const metadata = {
   title: "Staff — Profesores de fotografía",
   description:
-    "El staff de Foto Evolución: fotógrafos profesionales en actividad que acompañan a cada alumno durante toda la cursada, en la escuela de Castelar.",
+    "El staff de Foto Evolución: fotógrafos profesionales en actividad que acompañan a cada alumno durante toda la cursada, en la escuela de Morón.",
   alternates: { canonical: "/staff" },
 };
 

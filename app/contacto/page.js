@@ -11,7 +11,7 @@ import Migas from "@/components/layout/Migas";
 export const metadata = {
   title: "Contacto",
   description:
-    "Consultá por los cursos de fotografía. Estamos en Gdor. Inocencio Arias 3148, Castelar, partido de Morón. Lunes a jueves de 16:30 a 20:30.",
+    "Escuela de fotografía en Morón: República Oriental del Uruguay 27, a una cuadra y media de la estación. Lunes a jueves de 16:30 a 20:30.",
   alternates: { canonical: "/contacto" },
 };
 
@@ -78,7 +78,11 @@ export default function PaginaContacto() {
                   <p className={estilos.canalTexto}>
                     {direccion.localidad}, {direccion.provincia}
                   </p>
-                  <p className={estilos.canalNota}>{direccion.accesibilidad}</p>
+                  {direccion.accesibilidad && (
+                    <p className={estilos.canalNota}>
+                      {direccion.accesibilidad}
+                    </p>
+                  )}
                 </div>
               </li>
             </ul>

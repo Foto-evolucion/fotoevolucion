@@ -38,7 +38,7 @@ const iconosTrayectoria = [
 
 export const metadata = {
   title: `${director.nombre}, director`,
-  description: `${director.nombre} enseña fotografía desde hace ${aniosTrayectoria()} años y dirige Foto Evolución, la escuela de fotografía de Castelar, en la zona oeste del Gran Buenos Aires.`,
+  description: `${director.nombre} enseña fotografía desde hace ${aniosTrayectoria()} años y dirige Foto Evolución, la escuela de fotografía de Morón, en la zona oeste del Gran Buenos Aires.`,
   alternates: { canonical: "/director" },
 };
 
@@ -57,7 +57,7 @@ export default function PaginaDirector() {
           <h1 className={estilos.titulo}>{director.nombre}</h1>
           <p className={estilos.resumen}>
             Dirige Foto Evolución desde su fundación, hace {aniosTrayectoria()}{" "}
-            años, en Castelar.
+            años, en Morón.
           </p>
 
           {director.instagram && (

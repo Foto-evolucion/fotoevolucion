@@ -96,7 +96,24 @@ export const preguntas = [
   },
   {
     pregunta: "¿Dónde queda la escuela?",
-    respuesta: `Estamos en ${site.direccion.calle}, ${site.direccion.localidad}, partido de ${site.direccion.partido}, provincia de ${site.direccion.provincia}. ${site.direccion.accesibilidad} Atendemos ${site.atencion.dias.toLowerCase()} de ${site.atencion.horario}.`,
+    /* La nota de accesibilidad se suma solo si está cargada: sin el
+       filtro, cuando falta queda un espacio doble en mitad de la
+       respuesta. */
+    respuesta: [
+      /* El partido se nombra solo si es otro que la localidad: con la
+         escuela en Morón, "Morón, partido de Morón" sobra. */
+      [
+        `Estamos en ${site.direccion.calle}, ${site.direccion.localidad}`,
+        site.direccion.partido !== site.direccion.localidad
+          ? `, partido de ${site.direccion.partido}`
+          : "",
+        `, provincia de ${site.direccion.provincia}.`,
+      ].join(""),
+      site.direccion.accesibilidad,
+      `Atendemos ${site.atencion.dias.toLowerCase()} de ${site.atencion.horario}.`,
+    ]
+      .filter(Boolean)
+      .join(" "),
   },
   {
     pregunta: "¿Las clases son presenciales?",
