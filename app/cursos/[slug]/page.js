@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import Figura from "@/components/ui/Figura";
 import FiguraRotativa from "@/components/ui/FiguraRotativa";
 import Boton from "@/components/ui/Boton";

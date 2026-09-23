@@ -7,9 +7,8 @@ import {
   comoLlegar,
   emailPartes,
 } from "@/content/site";
-import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
+import { hayWhatsApp } from "@/lib/whatsapp";
 import {
-  IconoWhatsApp,
   IconoUbicacion,
   IconoMail,
   IconoInstagram,

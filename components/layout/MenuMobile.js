@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { navegacion, esRutaActiva } from "@/content/navigation";
-import { linkWhatsApp, mensajes, mensajeDesde } from "@/lib/whatsapp";
+import { linkWhatsApp, mensajeDesde } from "@/lib/whatsapp";
 import { IconoMenu, IconoCerrar, IconoWhatsApp } from "@/components/ui/Iconos";
 import estilos from "./MenuMobile.module.css";
 
