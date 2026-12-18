@@ -115,8 +115,12 @@ export const resumenGoogle = {
   /* URL completa a la pestaña de opiniones, no derivada de
      site.fichaGoogle: lo que va después de `data=` lleva contadores
      internos, así que concatenarle un sufijo a otra URL la rompe.
-     Sin los parámetros de sesión que agrega el navegador. */
-  url: "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6494384,-58.6528533,17z/data=!4m7!3m6!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533!9m1!1b1",
+     Sin los parámetros de sesión que agrega el navegador.
+
+     Las coordenadas son las de Morón, igual que en site.fichaGoogle: el
+     identificador del lugar es el mismo, y lo único que cambian es
+     dónde se centra el mapa al abrirlo. */
+  url: "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6486826,-58.6200533,17z/data=!4m8!3m7!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6486826!4d-58.6174784!9m1!1b1!16s%2Fg%2F11b5w1ntrs",
 };
 
 export const hayResumen =

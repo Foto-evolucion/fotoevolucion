@@ -86,10 +86,10 @@ export const site = {
         al mapa y en las preguntas frecuentes. Vacío no se muestra en
         ninguno de los cuatro.
 
-        PENDIENTE_CLIENTE: en qué piso está el local nuevo y cómo se
-        accede. El anterior era un primer piso por escalera; repetirlo
-        sin confirmar sería inventar un dato del local nuevo. */
-    accesibilidad: "",
+        Confirmado por la escuela el 2026-12-18: el local nuevo también
+        es un primer piso por escalera. Estuvo vacío un tiempo justamente
+        para no dar por hecho que se repetía el del domicilio anterior. */
+    accesibilidad: "1er piso por escalera",
   },
 
   /* Se arma con las dos partes de arriba. No va escrita entera a
@@ -133,14 +133,16 @@ export const site = {
    */
   /* Apunta a la ficha del negocio, no a una dirección, así que sigue
      sirviendo después de la mudanza: cuando la escuela la actualice,
-     este mismo enlace va a mostrar el domicilio nuevo. Las coordenadas
-     que trae en el medio son las del local anterior y solo deciden
-     dónde se centra el mapa al abrirlo.
+     este mismo enlace va a mostrar el domicilio nuevo.
 
-     PENDIENTE_CLIENTE: volver a copiar el enlace desde la ficha ya
-     mudada, para que también el centrado sea el correcto. */
+     Las coordenadas son las de Morón, no las que venían con el enlace
+     copiado de la ficha: deciden dónde se centra el mapa al abrirlo, y
+     así el enlace deja a la persona en la cuadra correcta aunque la
+     ficha todavía diga el domicilio anterior. El identificador del
+     lugar, que es lo que la hace aparecer con su nombre, sus fotos y
+     sus opiniones, no cambia. */
   fichaGoogle:
-    "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.649434,-58.6554282,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6494384!4d-58.6528533!16s%2Fg%2F11b5w1ntrs",
+    "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6486826,-58.6200533,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6486826!4d-58.6174784!16s%2Fg%2F11b5w1ntrs",
 };
 
 /**
