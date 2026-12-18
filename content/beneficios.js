@@ -3,6 +3,18 @@
  *
  * Aparecían tres veces entre los bocetos (Home, Curso Inicial e
  * Instituto) con textos levemente distintos. Acá quedan unificados.
+ *
+ * Campos que usa la rueda de la portada:
+ *   nota   el momento de la cursada al que corresponde. Va arriba del
+ *          título, en celeste.
+ *   fondo  la clave de la foto que se ve detrás, en blanco y negro y
+ *          muy tenue, mientras ese beneficio está elegido.
+ *
+ * PENDIENTE_CLIENTE (18/12/2026): el diseño de diciembre trae otros
+ * textos para "Apuntes propios" y otro nombre para el quinto —
+ * "Acompañante docente"—, y los ordena distinto. Pero la escuela
+ * corrigió esos textos y fijó este orden en septiembre, así que hasta
+ * que contesten queda lo suyo, que es posterior. Ver PENDIENTES.md.
  */
 
 export const beneficios = [
@@ -10,6 +22,7 @@ export const beneficios = [
     icono: "certificado",
     titulo: "Certificación",
     nota: "Al finalizar",
+    fondo: "beneficioCertificacion",
     /*
       Es la principal: ocupa el doble de ancho en la grilla y resuelve
       que cinco tarjetas dejen coja la última fila (1 doble + 2 + 2, sin
@@ -31,6 +44,8 @@ export const beneficios = [
   {
     icono: "camara",
     titulo: "Préstamo de equipos",
+    nota: "Para practicar",
+    fondo: "beneficioPrestamo",
     equipamiento: 2,
     texto:
       "Cámaras, lentes y todo lo necesario para la práctica a disposición durante las clases. Si todavía no tenés equipo propio, podés cursar hasta saber qué necesitás de verdad.",
@@ -40,6 +55,8 @@ export const beneficios = [
   {
     icono: "apuntes",
     titulo: "Apuntes propios",
+    nota: "Para estudiar",
+    fondo: "beneficioApuntes",
     equipamiento: 1,
     /* Dice qué es el material, no cuánto hay ni cuándo se entrega: los
        alumnos después piden los apuntes de todo, siempre. Por eso no dice
@@ -55,6 +72,8 @@ export const beneficios = [
   {
     icono: "estudio",
     titulo: "Estudio equipado",
+    nota: "En cada clase",
+    fondo: "beneficioEstudio",
     equipamiento: 3,
     texto:
       "Tenemos todos los accesorios y equipos necesarios para que pongas en práctica lo que aprendés en producciones dinámicas y divertidas, armando así tu portfolio fotográfico.",
@@ -64,6 +83,8 @@ export const beneficios = [
   {
     icono: "seguimiento",
     titulo: "Acompañamiento docente",
+    nota: "En todo el curso",
+    fondo: "beneficioAcompanamiento",
     /* "En las clases" y no "en cada clase": la misma cautela que los
        apuntes, no prometer lo que no se puede garantizar siempre. */
     texto:

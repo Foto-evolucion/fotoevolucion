@@ -225,6 +225,34 @@ export const imagenes = {
  */
 export const SEGUNDOS_FORMACION = 3.5;
 
+/* ---------- Fondos de la rueda de beneficios ----------
+   Una por beneficio. Se ven detrás de la rueda de la portada, en blanco
+   y negro y al 15% de opacidad, y se cruzan con un fundido a medida que
+   la rueda gira. A esa opacidad lo que importa es la silueta, no el
+   detalle, así que no hacen falta más grandes.
+
+   Vienen del diseño de diciembre de 2026: las eligió la diseñadora. La
+   clave la nombra cada beneficio en content/beneficios.js. */
+const FONDOS_BENEFICIOS = [
+  ["beneficioCertificacion", "certificacion.jpg", 1344, 896],
+  ["beneficioEstudio", "estudio.jpg", 1600, 1280],
+  ["beneficioPrestamo", "prestamo.jpg", 1600, 1066],
+  ["beneficioApuntes", "apuntes.jpg", 1600, 1066],
+  ["beneficioAcompanamiento", "acompanamiento.jpg", 1600, 1066],
+];
+
+for (const [clave, archivo, ancho, alto] of FONDOS_BENEFICIOS) {
+  imagenes[clave] = {
+    carpeta: "beneficios",
+    archivo,
+    ancho,
+    alto,
+    /* Decorativas: el beneficio ya está escrito al lado, en texto. */
+    alt: "",
+    nota: "Fondo de la rueda de beneficios. Se ve en blanco y negro y muy tenue.",
+  };
+}
+
 /**
  * Las tres fotos de hero que tiene la escuela.
  *

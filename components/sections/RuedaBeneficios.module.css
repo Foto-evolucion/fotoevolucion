@@ -1,0 +1,398 @@
+/*
+  La rueda de beneficios.
+
+  Dos versiones del mismo contenido. En pantallas angostas —o si la
+  persona pidió menos movimiento— son una lista de botones con un panel
+  al lado, y la sección mide lo que mide. En pantallas anchas la sección
+  se estira a varias pantallas de alto, el bloque de adentro se queda
+  pegado mientras pasa, y ese recorrido es el que hace girar la rueda.
+
+  Las medidas van en `cqw`, el ancho del contenedor de la rueda: así
+  todo —íconos, tipografías, el arco— escala junto y la composición se
+  mantiene igual de grande en cualquier pantalla. Para eso la rueda
+  declara `container-type: inline-size`.
+*/
+
+/* En angosto la lista va primero y las opiniones después, que es el
+   orden en que se leen. En el marcado están al revés porque en ancho
+   las opiniones viven dentro del bloque pegajoso, junto a la rueda. */
+.seccion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--seccion-corta);
+}
+
+.fijo {
+  position: static;
+  order: 2;
+}
+
+.lista {
+  order: 1;
+}
+
+/* ---------- Las fotos de fondo ----------
+   Una por beneficio, en blanco y negro y muy tenues. El JavaScript las
+   cruza con un fundido según cuál esté elegido. */
+.fondos {
+  display: none;
+}
+
+/* ---------- La rueda ----------
+   Oculta por defecto: manda la lista. */
+.rueda {
+  display: none;
+}
+
+/* ---------- La lista, que es lo que se ve por defecto ---------- */
+.lista {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.lista ul {
+  display: grid;
+  gap: var(--e-2);
+  grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr));
+  margin: 0;
+}
+
+.lista button {
+  width: 100%;
+  text-align: left;
+  padding: var(--e-3) var(--e-5);
+  border-radius: var(--radio-pleno);
+  color: color-mix(in srgb, var(--texto) 45%, transparent);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chico);
+  text-transform: uppercase;
+  transition:
+    background-color var(--vel) var(--curva),
+    color var(--vel) var(--curva);
+}
+
+.lista button[aria-selected="true"] {
+  background-color: color-mix(in srgb, var(--blanco-puro) 10%, transparent);
+  color: var(--texto);
+}
+
+.panelLista {
+  padding: var(--e-6);
+  border-radius: var(--radio);
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--blanco-puro) 14%, transparent),
+    color-mix(in srgb, var(--blanco-puro) 4%, transparent)
+  );
+  border: 1px solid var(--vidrio-borde);
+}
+
+.panelLista small {
+  display: block;
+  color: var(--celeste);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-chico);
+}
+
+.panelLista h2 {
+  font-size: var(--t-h3);
+  margin-block: var(--e-1) var(--e-3);
+  line-height: var(--alto-titulo-suelto);
+}
+
+.panelLista p {
+  margin: 0;
+  font-weight: var(--peso-light);
+}
+
+.opiniones {
+  margin-top: var(--seccion-corta);
+}
+
+/* ============================================================
+   Pantallas anchas: aparece la rueda
+   ============================================================ */
+@media (min-width: 60.0625rem) {
+  .lista {
+    display: none;
+  }
+
+  .fondos {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* Las fotos se desvanecen contra el fondo arriba y abajo, para que
+       no se vea dónde empiezan y dónde terminan. */
+    mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-image: linear-gradient(
+      transparent,
+      #000 18%,
+      #000 82%,
+      transparent
+    );
+  }
+
+  .fondos img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    filter: grayscale(1);
+  }
+
+  .rueda {
+    display: block;
+    position: relative;
+    /* Lo que hace que `cqw` signifique algo acá adentro. */
+    container-type: inline-size;
+    width: min(100%, 1920px);
+    margin-inline: auto;
+    aspect-ratio: 1920 / 683;
+    overflow: hidden;
+  }
+
+  .rueda svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .arco {
+    fill: none;
+    stroke: var(--blanco-puro);
+    stroke-width: 2;
+  }
+
+  .punto circle {
+    fill: var(--blanco-puro);
+  }
+
+  /* El elegido deja de ser un punto y pasa a ser una barrita celeste. */
+  .punto rect {
+    fill: var(--celeste);
+    display: none;
+  }
+
+  .puntoElegido rect {
+    display: block;
+  }
+
+  .puntoElegido circle {
+    display: none;
+  }
+
+  /* Los nombres, alineados en una columna a la izquierda del arco. */
+  .etiqueta {
+    position: absolute;
+    left: 21.8%;
+    translate: -50% -50%;
+    padding: 0.85cqw 1.7cqw;
+    border: 1px solid transparent;
+    border-radius: var(--radio-pleno);
+    color: color-mix(in srgb, var(--blanco-puro) 12%, transparent);
+    font-weight: var(--peso-bold);
+    font-size: 1.2cqw;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      color var(--vel) var(--curva),
+      background-color var(--vel) var(--curva),
+      border-color var(--vel) var(--curva),
+      font-size var(--vel) var(--curva);
+  }
+
+  .etiqueta:hover {
+    color: color-mix(in srgb, var(--blanco-puro) 50%, transparent);
+  }
+
+  .elegida {
+    background-color: color-mix(in srgb, var(--blanco-puro) 8%, transparent);
+    border-color: color-mix(in srgb, var(--blanco-puro) 30%, transparent);
+    color: var(--blanco-puro);
+    font-size: 1.3cqw;
+  }
+
+  /* Las fichas con el ícono, que son las que viajan por el arco. El
+     giro acompaña a la curva; el elegido se endereza y se agranda. */
+  .ficha {
+    position: absolute;
+    translate: -50% -50%;
+    rotate: var(--giro, 0deg);
+    scale: var(--escala, 1);
+    display: grid;
+    place-items: center;
+    width: 4.4cqw;
+    height: 3.3cqw;
+    border-radius: 50%;
+    background-color: var(--gris-claro);
+    color: #2c2c2c;
+    transition:
+      width var(--vel) var(--curva),
+      height var(--vel) var(--curva),
+      background-color var(--vel) var(--curva),
+      color var(--vel) var(--curva),
+      border-radius var(--vel) var(--curva),
+      rotate var(--vel) var(--curva);
+  }
+
+  .ficha svg {
+    position: static;
+    width: 58%;
+    height: 62%;
+    pointer-events: none;
+  }
+
+  .fichaElegida {
+    width: 5.3cqw;
+    height: 3.55cqw;
+    border-radius: 0.7cqw;
+    background-color: #e6f5fc;
+    color: var(--celeste);
+    rotate: 0deg;
+  }
+
+  /* El panel de la derecha. Se sale del borde de la pantalla a
+     propósito: por eso solo tiene redondeadas las esquinas izquierdas y
+     no lleva borde derecho. */
+  .panel {
+    position: absolute;
+    left: 46.3%;
+    top: 6.44%;
+    width: 54.5%;
+    height: 86.4%;
+    border-radius: 15.36cqw 0 0 15.36cqw;
+    border: 1px solid color-mix(in srgb, var(--blanco-puro) 28%, transparent);
+    border-right: 0;
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--blanco-puro) 20%, transparent) 0%,
+      color-mix(in srgb, var(--blanco-puro) 5%, transparent) 55%,
+      color-mix(in srgb, var(--blanco-puro) 12%, transparent) 100%
+    );
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow:
+      0 14px 44px rgba(0, 0, 0, 0.45),
+      inset 2px 2px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* El círculo de vidrio donde se apoya el ícono grande. */
+  .aro {
+    position: absolute;
+    left: 6.36cqw;
+    top: 50%;
+    width: 18cqw;
+    height: 18cqw;
+    translate: 0 -50%;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--blanco-puro) 24%, transparent);
+    background-image: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(0, 0, 0, 0.2)
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .iconoGrande {
+    position: absolute;
+    left: 4.4cqw;
+    top: 50%;
+    width: 11.5cqw;
+    height: 9.3cqw;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    color: var(--celeste);
+  }
+
+  .iconoGrande svg {
+    position: static;
+    width: 100%;
+    height: 100%;
+  }
+
+  .texto {
+    position: absolute;
+    left: calc((100% + 24.4cqw) / 2);
+    top: 50%;
+    width: 21.8cqw;
+    transform: translate(-50%, -50%);
+  }
+
+  .texto small {
+    display: block;
+    color: var(--celeste);
+    font-weight: var(--peso-bold);
+    font-size: 1.67cqw;
+    line-height: 1.2;
+  }
+
+  .texto h2 {
+    font-size: 3.33cqw;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--blanco-puro);
+    margin: 0.4cqw 0 1cqw;
+  }
+
+  .texto p {
+    margin: 0;
+    font-weight: var(--peso-light);
+    font-size: 1.67cqw;
+    line-height: 1.22;
+    max-width: 13em;
+  }
+}
+
+/* ============================================================
+   Y solo si además se puede animar: la sección larga y pegajosa
+   ============================================================ */
+@media (min-width: 60.0625rem) and (prefers-reduced-motion: no-preference) {
+  /* Cuatro pantallas y media de recorrido: es lo que tarda la rueda en
+     dar la vuelta entera y dejarle el lugar a las opiniones. */
+  .seccion {
+    display: block;
+    height: 420vh;
+    padding-block: 0;
+  }
+
+  .fijo {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: grid;
+    align-content: center;
+    /* El bloque entero deja pasar el mouse; solo la rueda lo atiende.
+       Si no, esta capa de 100vh taparía lo que tenga encima o debajo. */
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .rueda {
+    pointer-events: auto;
+    will-change: transform, opacity;
+  }
+
+  /* Las opiniones esperan abajo y suben cuando la rueda se retira. */
+  .opiniones {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    margin-top: 0;
+    pointer-events: auto;
+    will-change: transform;
+  }
+}

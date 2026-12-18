@@ -2,14 +2,14 @@
 import HeroHome from "@/components/sections/HeroHome";
 import ObrasDelDirector from "./ObrasDelDirector";
 import BloquePartido from "@/components/sections/BloquePartido";
-import Beneficios from "@/components/sections/Beneficios";
+import RuedaBeneficios from "@/components/sections/RuedaBeneficios";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import Boton from "@/components/ui/Boton";
 import Figura from "@/components/ui/Figura";
 import Reveal from "@/components/ui/Reveal";
 import { cursoPorSlug, carrera, valorPublicable } from "@/content/courses";
-import { galeria, rotacionFormaciones } from "@/content/imagenes";
+import { galeria, rotacionFormaciones, imagen } from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
 import { director, ctaDirector } from "@/content/personas";
 import CarruselResenias from "@/components/people/CarruselResenias";
@@ -38,6 +38,15 @@ export default function Home() {
   const inicial = cursoPorSlug("inicial");
   const profesional = cursoPorSlug("profesional");
 
+  /* Las fotos de fondo de la rueda se resuelven acá, en el servidor:
+     así el componente no tiene que saber dónde viven los archivos ni
+     cargar el registro entero en el navegador. */
+  const fondosBeneficios = Object.fromEntries(
+    beneficios
+      .filter((beneficio) => beneficio.fondo)
+      .map((beneficio) => [beneficio.fondo, imagen(beneficio.fondo)])
+  );
+
   const galeriaPortada = galeria.slice(
     0,
     Math.min(
@@ -50,17 +59,22 @@ export default function Home() {
     <>
       <HeroHome />
 
-      {/* ---------- Beneficios ---------- */}
-      <section className={`contenedor ${estilos.seccion}`}>
-          <TituloSeccion
-            eyebrow="Por qué elegirnos"
-            titulo="Mucho más que aprender fotografía"
-            bajada="Todo lo que necesitás para crecer como fotógrafo."
-            className={estilos.tituloSuelto}
-          />
-          <Beneficios items={beneficios} />
-        
-      </section>
+      {/*
+        Beneficios y opiniones van juntos y no en dos secciones: en
+        pantallas anchas comparten un mismo tramo de scroll, donde la
+        rueda gira, se retira hacia arriba y le deja el lugar a las
+        opiniones. En pantallas angostas son simplemente una debajo de
+        la otra.
+      */}
+      <RuedaBeneficios items={beneficios} fondos={fondosBeneficios}>
+        {/* El carrusel ya trae arriba la calificación de Google, así que
+            acá no se agrega otra. */}
+        {hayReseñas && (
+          <div className="contenedor">
+            <CarruselResenias reseñas={reseñasVisibles} />
+          </div>
+        )}
+      </RuedaBeneficios>
 
       {/* ---------- Instituto ---------- */}
       <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
@@ -224,21 +238,6 @@ export default function Home() {
         <Galeria items={galeriaPortada} variante="portada" />
         
       </section>
-
-      {/* ---------- Reseñas ---------- */}
-      {hayReseñas && (
-        <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
-        <div className="contenedor">
-          <TituloSeccion
-            eyebrow="Testimonios"
-            titulo="Lo que dicen nuestros alumnos"
-            bajada="Opiniones reales publicadas en Google por quienes pasaron por nuestras aulas."
-            className={estilos.tituloResenias}
-          />
-          <CarruselResenias reseñas={reseñasVisibles} />
-        </div>
-      </section>
-      )}
 
       <FranjaCTA
         mensaje={mensajes.cierrePortada}

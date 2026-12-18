@@ -178,6 +178,25 @@ autoría de Omar Perera". Las dos que ya están tienen el suyo propio
 fotos de los cursos, que se nombraron una por una el 01/09. Alcanza con
 el nombre corto de la disciplina.
 
+### Preguntado, esperando respuesta
+
+- **Qué texto va en dos beneficios.** Preguntado el 18/12/2026. El diseño
+  de diciembre trae, para Apuntes propios, "Material de estudio elaborado
+  por nuestros docentes para cada curso", y para el quinto beneficio
+  "Acompañante docente: un docente que te guía y te da devoluciones en
+  cada trabajo".
+
+  Pero en septiembre la escuela corrigió justamente esos dos, y lo que
+  está cargado hoy es su corrección: "Material didáctico desarrollado por
+  la escuela a partir de la experiencia de sus docentes, como apoyo
+  teórico de las clases", y "Acompañamiento docente", con otro nombre.
+
+  O sea que el diseño parte de los textos viejos. Hasta que la escuela
+  conteste **queda lo que ellos corrigieron**, que es más nuevo. Si
+  responden que prefieren los del diseño, se cambian en
+  `content/beneficios.js` y nada más: la rueda de la portada los lee de
+  ahí.
+
 ### Sin pedir todavía
 
 - **Los textos de WhatsApp de las otras nueve páginas.** El 12/09 pasaron
