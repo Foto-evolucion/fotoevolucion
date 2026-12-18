@@ -1,66 +1,79 @@
-import Boton from "@/components/ui/Boton";
-import FondoHero from "./FondoHero";
-import { heroHome, SEGUNDOS_HERO, imagen } from "@/content/imagenes";
-import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
-import Calificacion from "@/components/people/Calificacion";
+import Image from "next/image";
+import Link from "next/link";
+import Contador from "@/components/ui/Contador";
+import { imagen } from "@/content/imagenes";
+import { site, aniosTrayectoria } from "@/content/site";
 import estilos from "./HeroHome.module.css";
 
 /**
- * Hero de la Home.
+ * Hero de la portada.
  *
- * Este componente corre en el servidor: el titular, la bajada y los
- * botones salen como HTML estático, así que se pintan de inmediato y los
- * buscadores los leen sin ejecutar JavaScript.
+ * Corre en el servidor: el titular, la bajada y los botones salen como
+ * HTML estático, así que se pintan de inmediato y los buscadores los
+ * leen sin ejecutar JavaScript. Lo único con JavaScript son las dos
+ * cifras de abajo, que suben como un rodillo al aparecer.
  *
- * Lo único interactivo es el fondo, aislado en FondoHero.
+ * La foto es una sola y fija. Antes rotaba entre tres con un fundido;
+ * el diseño de diciembre de 2026 usa este tríptico quieto, que es la
+ * segunda de aquellas tres. Las otras dos siguen cargadas en el
+ * registro de imágenes por si la escuela quiere cambiarla.
  */
 export default function HeroHome() {
-  /* Se resuelven acá, en el servidor, para que FondoHero no tenga que
-     saber dónde viven los archivos ni cargar el registro completo. */
-  const fotos = heroHome.map((item) => imagen(item.clave));
+  const foto = imagen("heroHome2");
+  const { promocion, alumnos } = site;
 
   return (
     <section className={estilos.hero}>
-      <FondoHero fotos={fotos} segundos={SEGUNDOS_HERO} />
+      {/* `fill` + `priority`: es la imagen más grande de la primera
+          pantalla, o sea la que define el LCP. */}
+      <Image
+        className={estilos.foto}
+        src={foto.src}
+        alt=""
+        fill
+        sizes="100vw"
+        priority
+      />
 
       <div className={`contenedor ${estilos.contenido}`}>
-        <p className={estilos.eyebrow}>
-          Inscripciones 2027 abiertas | 52% OFF en la inscripción
-        </p>
-
         <h1 className={estilos.titulo}>
-          Aprendé
-          <br />
-          fotografía
-          <br />
-          de cero
-          <br />
-          a profesional
+          Aprendé fotografía
+          {/* El corte solo en pantallas anchas: en mobile el texto se
+              acomoda solo y un salto fijo dejaría un renglón suelto. */}
+          <br className={estilos.corte} /> de cero a profesional
         </h1>
 
         <p className={estilos.bajada}>
-          La escuela de fotografía más completa, con estudio totalmente
-          equipado y amplio recorrido enseñando.
+          La escuela de fotografía más completa, con estudio
+          <br className={estilos.corte} /> totalmente equipado y amplio
+          recorrido enseñando.
         </p>
 
-        <div className={estilos.filaInferior}>
-          <div className={estilos.acciones}>
-            <Boton href="/cursos" tamano="grande">
-              Conocé nuestros cursos
-            </Boton>
-            <Boton
-              href={linkWhatsApp(mensajes.heroPortada)}
-              variante="inverso"
-              tamano="grande"
+        <div className={estilos.acciones}>
+          {promocion.etiqueta && (
+            <Link
+              className={`${estilos.boton} ${estilos.promo}`}
+              href={promocion.href}
             >
-              Consultar por WhatsApp
-            </Boton>
-          </div>
-
-          <div className={estilos.pie}>
-            <Calificacion compacto />
-          </div>
+              {promocion.etiqueta}
+            </Link>
+          )}
+          <Link className={`${estilos.boton} ${estilos.secundario}`} href="/cursos">
+            Nuestros cursos
+          </Link>
         </div>
+
+        <ul className={estilos.cifras}>
+          <li>
+            <Contador hasta={aniosTrayectoria()} />
+            <span>Años</span>
+          </li>
+          <li className={estilos.division} aria-hidden="true" />
+          <li>
+            <Contador hasta={alumnos} desde={1000} paso={1000} prefijo="+ " />
+            <span>Alumnos</span>
+          </li>
+        </ul>
       </div>
     </section>
   );

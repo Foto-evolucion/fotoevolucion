@@ -1,7 +1,6 @@
 
 import HeroHome from "@/components/sections/HeroHome";
 import ObrasDelDirector from "./ObrasDelDirector";
-import Marquee from "@/components/sections/Marquee";
 import BloquePartido from "@/components/sections/BloquePartido";
 import Beneficios from "@/components/sections/Beneficios";
 import FranjaCTA from "@/components/sections/FranjaCTA";
@@ -50,8 +49,6 @@ export default function Home() {
   return (
     <>
       <HeroHome />
-
-      <Marquee />
 
       {/* ---------- Beneficios ---------- */}
       <section className={`contenedor ${estilos.seccion}`}>

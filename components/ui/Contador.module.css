@@ -1,0 +1,44 @@
+/*
+  El rodillo. Todo se mide en `em` para que siga al tamaño de letra que
+  le dé quien lo usa: 1.08em es el alto de cada renglón, y es el mismo
+  número que usa el salto de la columna en el componente.
+*/
+
+.cifra {
+  display: block;
+  font-weight: var(--peso-light);
+  line-height: 1.08;
+  white-space: nowrap;
+}
+
+/* La ventana de un renglón: lo que sobresale de la columna queda
+   escondido. El ancho se fija en `ch` desde el componente para que la
+   cifra no se mueva mientras pasan números de distinto ancho. */
+.ventana {
+  display: inline-block;
+  vertical-align: top;
+  height: 1.08em;
+  overflow: hidden;
+  /* Todas las cifras con el mismo ancho: sin esto el rodillo se
+     ensancha y se angosta a cada paso. */
+  font-variant-numeric: tabular-nums;
+}
+
+.columna {
+  display: block;
+  transform: translateY(0);
+  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.columna em {
+  display: block;
+  height: 1.08em;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .columna {
+    transition: none;
+  }
+}

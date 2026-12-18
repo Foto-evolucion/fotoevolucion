@@ -105,6 +105,25 @@ export const site = {
     nota: "También durante el horario de cada curso.",
   },
 
+  /** Cantidad de alumnos que pasaron por la escuela, para la cifra del
+      hero. Los años de trayectoria no están acá porque se calculan
+      solos, con `aniosTrayectoria()`.
+
+      El número viene del diseño de diciembre de 2026. Es una afirmación
+      pública y envejece: conviene repasarla con la escuela cada tanto. */
+  alumnos: 6000,
+
+  /** La promoción vigente, que en el diseño nuevo es el botón celeste
+      del hero —antes era la marquesina de arriba de todo—.
+
+      Con `etiqueta` vacía el botón no aparece y el hero queda con un
+      solo llamado a la acción. Es el lugar donde tocar el porcentaje
+      cuando la escuela lo cambie: no está escrito en ningún componente. */
+  promocion: {
+    etiqueta: "Aprovechá 56% off en la inscripción",
+    href: "/cursos/inicial",
+  },
+
   redes: {
     instagram: "https://www.instagram.com/fotoevolucion/",
     facebook: "https://www.facebook.com/Fotoevolucion",

@@ -216,22 +216,6 @@ export const imagenes = {
 };
 
 /**
- * Fondo del hero de la Home.
- *
- * Si hay una sola imagen, se muestra fija. Si hay varias, rotan con un
- * fundido cada `SEGUNDOS_HERO` segundos.
- *
- * Todas necesitan la misma proporción apaisada y una zona despejada a la
- * izquierda, donde va el titular. Conviene que tengan luz parecida entre
- * sí: si una es muy clara y otra muy oscura, el fundido se nota como un
- * parpadeo.
- *
- * La primera es el LCP de la página, así que se carga con prioridad.
- * Poner más de cuatro o cinco empieza a pesar sin que nadie las vea.
- */
-export const SEGUNDOS_HERO = 6;
-
-/**
  * Ritmo del carrusel de cada bloque de formación.
  *
  * Va más rápido que el del hero a propósito: son imágenes chicas, dentro
@@ -241,6 +225,17 @@ export const SEGUNDOS_HERO = 6;
  */
 export const SEGUNDOS_FORMACION = 3.5;
 
+/**
+ * Las tres fotos de hero que tiene la escuela.
+ *
+ * El diseño de diciembre de 2026 muestra una sola y quieta: la segunda,
+ * el tríptico de retratos. Antes rotaban las tres con un fundido, y eso
+ * ya no está. Las otras dos quedan cargadas porque son fotos propias y
+ * cambiar cuál se ve es editar una línea en HeroHome.
+ *
+ * Todas comparten la proporción apaisada. La que esté en uso es el LCP
+ * de la portada, así que se carga con prioridad.
+ */
 export const heroHome = [
   {
     clave: "heroHome1",

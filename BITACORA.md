@@ -27,7 +27,7 @@ Todo el trabajo va en la rama `rediseno`. El estado anterior quedó en el tag
 | 1 | Desarmar la maqueta en piezas legibles | hecha |
 | 2 | Tokens, paleta y estilos base | hecha |
 | 3 | Layout: navbar, pie, WhatsApp flotante | hecha |
-| 4 | Home | pendiente |
+| 4 | Home | **en curso** — hero hecho |
 | 5 | Cursos y sus tres fichas | pendiente |
 | 6 | Carrera, Workshops, Instituto | pendiente |
 | 7 | Galería, Staff, Omar Perera | pendiente |
@@ -224,6 +224,36 @@ y como variante `letrasClaras` del componente. Llega ya recortada al dibujo
 (717×200 sin margen transparente), así que no lleva la corrección de margen que
 necesitan las otras dos.
 
+### 2026-12-18 — Etapa 4a: el hero de la portada
+
+Las medidas salen del diseño: alto `clamp(560px, 47.5vw, 912px)`, los dos
+botones con sus anchos exactos, y las cifras ancladas abajo a la izquierda en
+escritorio, centradas debajo de los botones en mobile.
+
+**Lo que se fue:**
+
+- **La marquesina** de arriba ("Inscripciones 2027 | 52% OFF"). La promoción
+  pasó a ser el botón celeste del hero. `components/sections/Marquee.js` se
+  borró.
+- **La rotación del hero.** Antes las tres fotos de `landing/` se turnaban con
+  un fundido cada 6 segundos; el diseño usa una sola y quieta, la segunda —el
+  tríptico de retratos—. `FondoHero.js` y `SEGUNDOS_HERO` se borraron. Las
+  tres fotos siguen en el registro: cambiar cuál se ve es una línea.
+
+**Lo que se sumó a `content/site.js`**, para que no quede escrito dentro de un
+componente:
+
+- `promocion`, con la etiqueta y el destino del botón celeste. Es donde se
+  toca el porcentaje cuando la escuela lo cambie, y con la etiqueta vacía el
+  botón desaparece.
+- `alumnos: 6000`, la cifra del hero. Los años no están: se calculan solos.
+
+**El rodillo de las cifras** quedó como componente aparte,
+`components/ui/Contador.js`: una columna con todos los valores que se desplaza
+de una sola vez, en vez de un número que se incrementa por temporizador. El
+navegador lo resuelve en el compositor, así que no hay un repintado por cuadro.
+Respeta `prefers-reduced-motion` mostrando el valor final de entrada.
+
 ---
 
 ## Lo que la maqueta aporta sobre los datos de la escuela
@@ -231,10 +261,9 @@ necesitan las otras dos.
 Dos cosas que conviene mirar antes de usarlas:
 
 - **"1er piso por escalera".** La maqueta lo pone en el pie, junto a la
-  dirección. Es justo el dato que teníamos como `PENDIENTE_CLIENTE` en
-  `content/site.js`. **No se cargó**: la misma maqueta copió el mapa viejo, así
-  que es igual de probable que haya copiado también el piso del sitio anterior.
-  Hay que confirmarlo con la escuela antes de publicarlo.
+  dirección, y era justo el dato que teníamos como `PENDIENTE_CLIENTE`.
+  **Confirmado por la escuela el 2026-12-18** y ya cargado: aparece en el pie,
+  en Contacto, junto al mapa y en las preguntas frecuentes.
 - **El mapa de la maqueta apunta a Castelar.** Su `iframe` lleva las
   coordenadas `-34.6494, -58.6531`, que son las del domicilio anterior; el pie
   del sitio usa las de Morón. El enlace "ver más opiniones", en cambio, sí
@@ -246,6 +275,46 @@ Dos cosas que conviene mirar antes de usarlas:
 ## Bugs y correcciones
 
 Orden: el más reciente arriba.
+
+### El contador del hero no arrancaba nunca
+
+*2026-12-18, etapa 4.* Las dos cifras del hero se quedaban en su primer
+valor: "0 Años" y "+ 1000 Alumnos".
+
+**Causa:** el contador es un rodillo —una columna con todos los valores, uno
+debajo del otro, dentro de una ventana de un renglón de alto— y el
+`IntersectionObserver` estaba mirando **la columna**. Con treinta y seis
+valores a 3rem, la columna mide casi 1900 px de alto, así que el umbral de 40%
+exigía casi 750 px suyos dentro de la pantalla y nunca se cumplía. La ventana,
+en cambio, mide un renglón.
+
+**Arreglo:** observar la ventana. Vale como regla: un
+`IntersectionObserver` con umbral mide la caja del elemento, no la parte que
+se ve. Sobre algo recortado por `overflow: hidden`, hay que observar el
+recorte, no el contenido.
+
+### El "+" se iba a un renglón propio encima del número
+
+*2026-12-18, etapa 4.* En el contador de alumnos el signo quedaba flotando
+arriba del 6000. Resistió ponerle `inline-flex` al contenedor, `flex: none` a
+las piezas y `white-space: nowrap` en dos niveles.
+
+**Arreglo:** dejar de tener dos cajas. El prefijo ahora va dentro de cada
+renglón del rodillo, que es texto fijo y se ve quieto igual mientras el número
+gira. Dos cajas que tienen que ir juntas sí o sí es más frágil que una sola
+caja con todo adentro.
+
+### `next build` rompe el servidor de desarrollo que esté corriendo
+
+*2026-12-18, etapa 4.* Después de compilar, el sitio en `localhost` empezó a
+devolver error 500: `Cannot find module './611.js'`.
+
+**Causa:** `next build` y `next dev` escriben los dos en `.next`. La
+compilación le pisó al servidor los fragmentos que tenía abiertos.
+
+**Arreglo:** frenar el servidor, borrar `.next` y volver a levantarlo. Y de
+acá en más, no compilar con el servidor de desarrollo prendido: para saber si
+algo rompe, alcanza con que `next dev` lo compile.
 
 ### El extractor se comía todo el texto anterior a cada SVG en línea
 
