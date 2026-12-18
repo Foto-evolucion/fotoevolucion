@@ -27,7 +27,7 @@ Todo el trabajo va en la rama `rediseno`. El estado anterior quedó en el tag
 | 1 | Desarmar la maqueta en piezas legibles | hecha |
 | 2 | Tokens, paleta y estilos base | hecha |
 | 3 | Layout: navbar, pie, WhatsApp flotante | hecha |
-| 4 | Home | **en curso** — hero hecho |
+| 4 | Home | **en curso** — hero y rueda armados, **pendiente ajustarlos a las medidas reales** (ver `_diseno-nuevo/MEDIDAS.md`) |
 | 5 | Cursos y sus tres fichas | pendiente |
 | 6 | Carrera, Workshops, Instituto | pendiente |
 | 7 | Galería, Staff, Omar Perera | pendiente |
@@ -275,6 +275,29 @@ Dos cosas que conviene mirar antes de usarlas:
 ## Bugs y correcciones
 
 Orden: el más reciente arriba.
+
+### Todo el sitio quedó un 16% más grande que el diseño
+
+*2026-12-18, etapa 4.* La navegación, los títulos, los botones y el panel de
+la rueda se veían claramente más grandes que en la maqueta.
+
+**Causa:** el diseño está dibujado sobre un lienzo de 1920 px y se muestra al
+**86%**. Ese 86% lo metí adentro de la unidad `--u` dando por hecho que con eso
+quedaba aplicado en todos lados. No es así: las tipografías del diseño se
+declaran con `clamp(…vw…)`, y un `clamp` en `vw` se resuelve contra el ancho de
+la ventana sin pasar por `--u` ni por ninguna variable. O sea que las medidas
+sí entraron al 86% y los textos no.
+
+**Arreglo:** pendiente. El 86% tiene que aplicarse también a la escala
+tipográfica. Los valores contra los que comprobarlo están medidos en
+`_diseno-nuevo/MEDIDAS.md`.
+
+**La lección, que es la que importa:** este trabajo es copiar un diseño, no
+interpretarlo. Armé la rueda leyendo el CSS y mirando una captura, y di por
+buena la primera versión sin comparar número contra número. El CSS de la
+maqueta tiene capas de correcciones encimadas, así que leerlo no alcanza:
+hay que **medir lo que termina aplicándose** y contrastar pieza por pieza.
+El procedimiento quedó escrito en `_diseno-nuevo/MEDIDAS.md`.
 
 ### El contador del hero no arrancaba nunca
 
