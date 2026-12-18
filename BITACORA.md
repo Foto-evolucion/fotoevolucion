@@ -26,7 +26,7 @@ Todo el trabajo va en la rama `rediseno`. El estado anterior quedó en el tag
 | 0 | Rama y tag | hecha |
 | 1 | Desarmar la maqueta en piezas legibles | hecha |
 | 2 | Tokens, paleta y estilos base | hecha |
-| 3 | Layout: navbar, pie, WhatsApp flotante | pendiente |
+| 3 | Layout: navbar, pie, WhatsApp flotante | hecha |
 | 4 | Home | pendiente |
 | 5 | Cursos y sus tres fichas | pendiente |
 | 6 | Carrera, Workshops, Instituto | pendiente |
@@ -178,6 +178,68 @@ no volver a averiguarlas:
 bloque aparte porque los usan las páginas que todavía no se rehicieron (42 usos
 en 20 archivos). Un `var()` sin valor no cae en un color por defecto: deja la
 propiedad inválida. Se borran en la etapa 10.
+
+### 2026-12-18 — Node y cómo se verifica ahora
+
+Node no estaba instalado en la máquina. Se instaló el LTS con winget
+(`winget install OpenJS.NodeJS.LTS`, quedó v26.15.1 con npm 11.21.3) y el
+proyecto compila. Desde acá cada etapa se verifica contra el sitio real
+corriendo en `localhost:3000`, con el mismo truco de capturas que se usó para
+la maqueta.
+
+### 2026-12-18 — Etapa 3: encabezado, pie y flotante
+
+**Encabezado.** Píldora de vidrio flotante, más ancha que el contenido (1684
+del lienzo contra 1437), con el menú en mayúsculas y el ítem activo en negrita
+con subrayado celeste. Dos detalles que vale la pena conservar:
+
+- El ítem activo pasa a peso 900, y en negrita ocupa más ancho: sin
+  precaución, la barra entera se corre un par de píxeles al cambiar de página.
+  Se evita con un pseudoelemento `::before` que repite la etiqueta en el peso
+  grueso, invisible y con `height: 0`, reservando el ancho mayor de antemano.
+- Contacto, el último ítem, va siempre en celeste y en negrita: es el llamado
+  a la acción de la barra.
+
+El botón de WhatsApp que la barra tenía a la derecha se fue: el diseño nuevo
+no lo lleva ahí. El flotante se queda.
+
+**Los dos tonos de la barra.** La barra flota por encima de todas las páginas
+y vive fuera de ellas, así que no puede heredar el tono: lo consulta por la
+ruta, en `lib/tono.js`. Sobre oscuro es vidrio claro; sobre `/contacto`, que es
+la única página clara, es vidrio blanco con texto oscuro y el celeste un paso
+más oscuro, que sobre blanco contrasta poco.
+
+`/contacto` recibió su fondo claro en esta etapa, aunque su contenido se rehace
+en la etapa 8: si no, la barra se veía clara sobre una página oscura.
+
+**Pie.** Cuatro columnas como en el diseño: marca con las redes, navegación,
+contacto con el horario debajo, y un mapa. El mapa se arma con las coordenadas
+de `content/site.js`, no con el `embed` de la maqueta: ese apunta a Castelar
+(ver más abajo).
+
+**Logo del pie.** El lockup de letras tiene "FOTO" en celeste y "EVOLUCIÓN" en
+casi negro, y sobre la franja oscura la segunda palabra desaparecía. El diseño
+trae la versión entera en celeste; entró como `public/brand/logo-letras-claras.png`
+y como variante `letrasClaras` del componente. Llega ya recortada al dibujo
+(717×200 sin margen transparente), así que no lleva la corrección de margen que
+necesitan las otras dos.
+
+---
+
+## Lo que la maqueta aporta sobre los datos de la escuela
+
+Dos cosas que conviene mirar antes de usarlas:
+
+- **"1er piso por escalera".** La maqueta lo pone en el pie, junto a la
+  dirección. Es justo el dato que teníamos como `PENDIENTE_CLIENTE` en
+  `content/site.js`. **No se cargó**: la misma maqueta copió el mapa viejo, así
+  que es igual de probable que haya copiado también el piso del sitio anterior.
+  Hay que confirmarlo con la escuela antes de publicarlo.
+- **El mapa de la maqueta apunta a Castelar.** Su `iframe` lleva las
+  coordenadas `-34.6494, -58.6531`, que son las del domicilio anterior; el pie
+  del sitio usa las de Morón. El enlace "ver más opiniones", en cambio, sí
+  tiene las de Morón. Es la misma inconsistencia ya conocida: la ficha de
+  Google sigue registrada en la dirección vieja.
 
 ---
 

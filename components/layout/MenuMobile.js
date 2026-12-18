@@ -25,7 +25,7 @@ import estilos from "./MenuMobile.module.css";
  * atrapado dentro del panel, cierre con Escape, bloqueo del scroll de
  * fondo y devolución del foco al botón que lo abrió.
  */
-export default function MenuMobile({ ruta, abierto, setAbierto }) {
+export default function MenuMobile({ ruta, abierto, setAbierto, claro = false }) {
   const panelRef = useRef(null);
   const botonRef = useRef(null);
 
@@ -156,7 +156,7 @@ export default function MenuMobile({ ruta, abierto, setAbierto }) {
       <button
         ref={botonRef}
         type="button"
-        className={estilos.disparador}
+        className={`${estilos.disparador} ${claro ? estilos.disparadorClaro : ""}`}
         onClick={() => setAbierto(true)}
         aria-expanded={abierto}
         aria-controls="menu-mobile"

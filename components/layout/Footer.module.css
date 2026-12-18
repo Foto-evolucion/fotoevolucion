@@ -1,36 +1,66 @@
 /*
-  Sin margen exterior. El margen que tenía dejaba ver el fondo del body
-  entre el pie y la sección anterior, y con el cierre en celeste esa franja
-  gris quedaba a la vista. El espacio lo aporta el contenido de arriba: el
-  cierre con su propio relleno, y las páginas que no lo tienen con el suyo.
+  Pie del diseño nuevo: cuatro columnas sobre la franja oscura.
+
+  Los anchos son los de la maqueta (1.3 / 0.9 / 1.4 / 1): la marca y los
+  datos de contacto piden más lugar que la lista de enlaces, y el mapa
+  ocupa lo que le quede sin achicar a los demás.
 */
+
 .footer {
-  padding-block: var(--seccion) var(--e-7);
+  background-color: var(--fondo-franja);
+  color: var(--texto);
+  padding-block: calc(var(--u) * 56) calc(var(--u) * 24);
+  font-size: var(--t-menor);
+  line-height: var(--alto-cuerpo);
 }
 
 .grilla {
   display: grid;
-  gap: var(--e-8) var(--e-6);
   grid-template-columns: 1fr;
-  padding-bottom: var(--e-8);
+  gap: var(--e-7);
 }
 
 .marca {
   display: flex;
   flex-direction: column;
-  gap: var(--e-5);
+  align-items: flex-start;
+  gap: var(--e-4);
 }
 
 .bajada {
   max-width: 34ch;
-  font-size: var(--t-chico);
-  color: var(--blanco);
+  color: var(--texto-suave);
+}
+
+.redes {
+  display: flex;
+  gap: var(--e-3);
+  margin: 0;
+}
+
+.red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--celeste);
+  border-radius: var(--radio-pleno);
+  color: var(--celeste);
+  transition:
+    background-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva);
+}
+
+.red:hover {
+  background-color: var(--celeste);
+  color: var(--sobre-celeste);
 }
 
 .columna {
   display: flex;
   flex-direction: column;
-  gap: var(--e-4);
+  gap: var(--e-3);
 }
 
 .titulo {
@@ -39,116 +69,122 @@
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
   color: var(--celeste);
+  line-height: 1.2;
 }
 
 .lista {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-3);
+  display: grid;
+  gap: var(--e-2);
   margin: 0;
 }
 
-.enlace,
-.enlaceIcono {
-  font-size: var(--t-chico);
-  color: var(--blanco);
+.enlace {
   transition: color var(--vel-rapida) var(--curva);
 }
 
-.enlaceIcono {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e-3);
-}
-
-.enlace:hover,
-.enlaceIcono:hover {
+.enlace:hover {
   color: var(--celeste);
 }
 
-.horario {
-  font-size: var(--t-chico);
-  color: var(--blanco);
+/* El ícono no se encoge ni se separa del renglón: queda alineado con la
+   primera línea aunque el texto ocupe dos. */
+.enlaceIcono {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-3);
+  transition: color var(--vel-rapida) var(--curva);
+}
+
+.enlaceIcono svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+a.enlaceIcono:hover {
+  color: var(--celeste);
+}
+
+/* Cómo se entra al local. Va pegado a la dirección y en celeste porque
+   es una aclaración de ese dato, no un dato aparte. */
+.acceso {
+  display: block;
+  margin-top: 2px;
+  color: var(--celeste);
+}
+
+.atencion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  margin-top: var(--e-5);
 }
 
 .horario strong {
-  font-weight: var(--peso-bold);
+  font-weight: var(--peso-medio);
 }
 
 .nota {
-  font-size: var(--t-menor);
-  font-style: italic;
   color: var(--celeste);
-  max-width: 30ch;
 }
 
-.redes {
+.mapa {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--e-3);
-  margin: 0;
-  margin-top: var(--e-2);
+  flex-direction: column;
+  gap: var(--e-2);
 }
 
-.red {
-  /* Es un botón, aunque sea un enlace: no se selecciona al apretarlo.
-     Ver la regla de los <button> en globals.css. */
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--linea-inversa);
-  border-radius: var(--radio-pleno);
-  color: var(--blanco);
-  transition:
-    background-color var(--vel-rapida) var(--curva),
-    border-color var(--vel-rapida) var(--curva),
-    color var(--vel-rapida) var(--curva);
+.mapa iframe {
+  width: 100%;
+  min-height: 230px;
+  flex: 1;
+  border: 0;
+  border-radius: var(--radio-chico);
+  /* Google sirve el mapa en colores claros y acá alrededor todo es
+     oscuro. Bajarle un poco el gris y el contraste lo integra sin
+     volverlo ilegible. */
+  filter: grayscale(0.25) contrast(0.95);
+  background-color: var(--fondo-tarjeta);
 }
 
-.red:hover {
-  background-color: var(--celeste);
-  color: var(--negro);
-  border-color: var(--celeste);
+.verMapa {
+  color: var(--celeste);
+  transition: text-decoration-color var(--vel-rapida) var(--curva);
+}
+
+.verMapa:hover {
+  text-decoration: underline;
 }
 
 .legal {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-between;
   gap: var(--e-4);
-  padding-top: var(--e-6);
-  border-top: 1px solid var(--linea-inversa);
+  margin-top: calc(var(--u) * 60);
   font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--blanco);
+  color: color-mix(in srgb, var(--texto) 73%, transparent);
 }
 
 .legales {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--e-5);
+  gap: var(--e-4);
   margin: 0;
 }
 
+/* ---------- Tablet ---------- */
 @media (min-width: 40rem) {
   .grilla {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .legal {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (min-width: 64rem) {
+/* ---------- Desktop ---------- */
+@media (min-width: 60rem) {
   .grilla {
-    grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
-    gap: var(--e-7);
+    grid-template-columns: 1.3fr 0.9fr 1.4fr 1fr;
+    gap: var(--e-6);
   }
 }

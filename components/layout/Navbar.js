@@ -1,55 +1,61 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navegacion, esRutaActiva } from "@/content/navigation";
-import { linkWhatsApp, mensajeDesde } from "@/lib/whatsapp";
-import { IconoWhatsApp } from "@/components/ui/Iconos";
+import { esRutaClara } from "@/lib/tono";
 import Logo from "./Logo";
 import MenuMobile from "./MenuMobile";
 import estilos from "./Navbar.module.css";
 
 export default function Navbar() {
   const ruta = usePathname();
-  const [scrolleado, setScrolleado] = useState(false);
+  const claro = esRutaClara(ruta);
 
   /* El estado del menú vive acá y no dentro de MenuMobile porque la barra
      también necesita saberlo: con el panel abierto se aparta, en vez de
      quedar debajo de la capa oscura viéndose sucia. */
   const [menuAbierto, setMenuAbierto] = useState(false);
 
-  // La barra pasa a fondo sólido apenas se scrollea, para que el texto
-  // siga legible sobre el hero con imagen.
-  useEffect(() => {
-    const alScrollear = () => setScrolleado(window.scrollY > 24);
-    alScrollear();
-    window.addEventListener("scroll", alScrollear, { passive: true });
-    return () => window.removeEventListener("scroll", alScrollear);
-  }, []);
+  /* El último ítem —Contacto— va siempre en celeste y en negrita, esté o
+     no activo: es el llamado a la acción de la barra. */
+  const ultimo = navegacion.length - 1;
 
   return (
     <header
       className={[
         estilos.header,
-        scrolleado ? estilos.compacto : "",
+        claro ? estilos.claro : "",
         menuAbierto ? estilos.oculto : "",
       ]
         .filter(Boolean)
         .join(" ")}
     >
       <nav className={estilos.barra} aria-label="Navegación principal">
-        <Logo alto={34} prioritaria />
+        <Logo alto={40} fluido prioritaria />
 
         <ul className={estilos.enlaces}>
-          {navegacion.map(({ href, etiqueta }) => {
+          {navegacion.map(({ href, etiqueta }, i) => {
             const activo = esRutaActiva(href, ruta);
             return (
               <li key={href}>
                 <Link
                   href={href}
-                  className={`${estilos.enlace} ${activo ? estilos.activo : ""}`}
+                  className={[
+                    estilos.enlace,
+                    activo ? estilos.activo : "",
+                    i === ultimo ? estilos.destacado : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                   aria-current={activo ? "page" : undefined}
+                  /* El ítem activo se pone en negrita, y en negrita ocupa
+                     más. Sin esto, la barra entera se corre un par de
+                     píxeles al cambiar de página. El pseudoelemento repite
+                     la etiqueta en el peso más grueso, invisible y sin
+                     altura, y así reserva de antemano el ancho mayor. */
+                  data-etiqueta={etiqueta}
                 >
                   {etiqueta}
                 </Link>
@@ -58,27 +64,12 @@ export default function Navbar() {
           })}
         </ul>
 
-        <div className={estilos.acciones}>
-          {/* Dice solo "WhatsApp": el ícono ya explica de qué se trata, y
-              "Consultar por WhatsApp" ocupaba 110px de más en una barra
-              donde el espacio es lo que escasea. El texto completo queda
-              en el hero y en las franjas, donde sí hay lugar. */}
-          <a
-            className={estilos.cta}
-            href={linkWhatsApp(mensajeDesde(ruta, "barra"))}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Consultar por WhatsApp"
-          >
-            <IconoWhatsApp size={17} />
-            <span className={estilos.ctaTexto}>WhatsApp</span>
-          </a>
-          <MenuMobile
-            ruta={ruta}
-            abierto={menuAbierto}
-            setAbierto={setMenuAbierto}
-          />
-        </div>
+        <MenuMobile
+          ruta={ruta}
+          abierto={menuAbierto}
+          setAbierto={setMenuAbierto}
+          claro={claro}
+        />
       </nav>
     </header>
   );

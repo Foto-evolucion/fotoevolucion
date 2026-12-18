@@ -51,7 +51,9 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#262b30",
+  /* El fondo de la portada: es lo que pinta la barra del navegador en
+     mobile, y tiene que ser el mismo con el que arranca el sitio. */
+  themeColor: "#0d1013",
   width: "device-width",
   initialScale: 1,
 };

@@ -12,7 +12,7 @@
   gap: var(--e-3);
   padding: var(--e-3);
   background-color: var(--celeste);
-  color: var(--negro);
+  color: var(--sobre-celeste);
   border-radius: var(--radio-pleno);
   box-shadow: var(--sombra-alta);
   font-weight: var(--peso-bold);
@@ -40,8 +40,8 @@
 }
 
 .boton:hover {
-  background-color: var(--negro);
-  color: var(--blanco);
+  background-color: var(--blanco-puro);
+  color: var(--negro);
   --elevacion: -2px;
 }
 

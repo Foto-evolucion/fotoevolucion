@@ -1,12 +1,19 @@
+/* La hamburguesa va sobre el vidrio de la barra, no sobre la página, así
+   que su color lo manda el tono de la ruta y no el fondo que tenga
+   debajo. Lo decide Navbar y llega como prop. */
 .disparador {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: var(--negro);
+  color: var(--blanco-puro);
   border-radius: var(--radio-pleno);
   transition: background-color var(--vel-rapida) var(--curva);
+}
+
+.disparadorClaro {
+  color: var(--negro);
 }
 
 .disparador:hover {
@@ -148,7 +155,7 @@
   margin-top: auto;
   padding: var(--e-4) var(--e-5);
   background-color: var(--celeste);
-  color: var(--negro);
+  color: var(--sobre-celeste);
   border-radius: var(--radio-pleno);
   font-weight: var(--peso-bold);
   font-size: var(--t-etiqueta);

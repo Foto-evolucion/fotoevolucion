@@ -69,8 +69,14 @@
 
   /* ---------- SUPERFICIES ------------------------------------
      Roles semánticos. Los componentes usan estos, no los de
-     marca. El sitio es OSCURO por defecto: así vienen diez de
-     las once páginas de la maqueta.                            */
+     marca. El sitio es OSCURO por defecto: diez de las once
+     páginas de la maqueta lo son, y /contacto es la única
+     clara.
+
+     Ojo al leer el CSS de la maqueta: las once páginas declaran
+     `background:#e8ecee`, de una versión clara anterior, y
+     después nueve de ellas lo pisan con `.dk`, que gana por
+     especificidad. Lo que vale es lo que se ve.               */
   --fondo: var(--negro-hondo);
   --fondo-franja: var(--negro);
   --fondo-tarjeta: var(--tarjeta);
@@ -172,12 +178,15 @@
   --ancho-texto: 68ch;
   --margen: clamp(1rem, 4vw, 1.5rem);
 
-  /* La barra de navegación flota y es fija, y arriba de ella hay
-     una franja celeste con la promoción vigente. Lo que empieza
-     la página tiene que despejar las dos. */
-  --alto-promo: 34px;
+  /* La barra de navegación flota y es fija: lo que empieza la
+     página tiene que despejarla.
+
+     El diseño nuevo no lleva franja de promoción arriba de todo.
+     La maqueta trae el CSS de una (`.promo`, celeste, 34 px),
+     pero ninguna de sus once páginas la usa: la promoción pasó a
+     ser el botón celeste del hero. */
   --alto-nav: clamp(3.25rem, 4.6vw, 4.5rem);
-  --tope-pagina: calc(var(--alto-promo) + var(--alto-nav) + var(--e-6));
+  --tope-pagina: calc(var(--alto-nav) + var(--e-7));
 
   /* ---------- FORMA ------------------------------------------
      La curvatura sigue siendo parte de la identidad: el isotipo
@@ -201,7 +210,6 @@
   --curva: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   /* ---------- CAPAS -------------------------------------------- */
-  --z-promo: 110;
   --z-nav: 100;
   --z-menu: 200;
   --z-whatsapp: 150;
@@ -209,9 +217,9 @@
 }
 
 /* ------------------------------------------------------------
-   Bloque claro. Es la excepción: /cursos es la única página que
-   la maqueta pinta entera de claro, y alguna sección suelta hace
-   lo mismo dentro de una página oscura.
+   Bloque claro. Es la excepción: /contacto es la única página
+   que la maqueta pinta entera de claro, y alguna sección suelta
+   hace lo mismo dentro de una página oscura.
 
    Invierte los roles semánticos, y todo lo que haya adentro se
    adapta solo sin que el componente sepa dónde está.

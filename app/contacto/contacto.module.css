@@ -1,3 +1,10 @@
+/* El fondo claro de la página entera. Necesita el alto mínimo porque en
+   una pantalla alta el contenido no llega abajo y se vería el oscuro del
+   body asomando entre el formulario y el pie. */
+.pagina {
+  min-height: 100vh;
+}
+
 .seccion {
   padding-block: var(--tope-pagina) var(--seccion);
 }

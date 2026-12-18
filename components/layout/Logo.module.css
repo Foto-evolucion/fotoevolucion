@@ -48,3 +48,16 @@
   margin-left: calc(var(--alto-logo) * (-110 / 202));
   margin-top: calc(var(--alto-logo) * (-68 / 202));
 }
+
+/* Esta versión llega del diseño ya recortada al dibujo, así que no lleva
+   corrección de margen: el archivo mide exactamente lo que se ve. */
+.letrasClaras {
+  /* 717/200 = 3.585 */
+  width: calc(var(--alto-logo) * 3.585);
+}
+
+.letrasClaras .imagen {
+  height: var(--alto-logo);
+  width: auto;
+  max-width: none;
+}

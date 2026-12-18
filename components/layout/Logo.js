@@ -11,7 +11,14 @@ import estilos from "./Logo.module.css";
  * dibujo, así que el recorte se hace por CSS (escala + overflow) en vez
  * de tocar el archivo. Cuando llegue el SVG, se cambia solo el src.
  *
- * variante: "horizontal" (isotipo + letras) | "letras"
+ * variante: "horizontal" (isotipo + letras) | "letras" | "letrasClaras"
+ *   La tercera es el mismo lockup de letras pero entero en celeste, para
+ *   fondos oscuros: en el original "EVOLUCIÓN" va en casi negro y sobre
+ *   la franja del pie no se lee. Viene del diseño de 2026 y ya llega
+ *   recortada, así que no necesita la corrección de margen de las otras.
+ * alto: en píxeles. Con `fluido`, pasa a ser el máximo.
+ * fluido: el logo encoge con la ventana, como el resto del diseño. Lo
+ *   usa el de la barra de navegación.
  * prioritaria: solo para el de la barra de navegación, que es visible al
  *   cargar. El del pie no la lleva: precargarlo hacía que el navegador
  *   descargara con urgencia una imagen que está al final de la página.
@@ -33,26 +40,44 @@ const ARCHIVOS = {
     alto: 310,
     proporcionVisible: 934 / 202,
   },
+  letrasClaras: {
+    src: "/brand/logo-letras-claras.png",
+    ancho: 717,
+    alto: 200,
+    proporcionVisible: 717 / 200,
+  },
 };
 
 export default function Logo({
   variante = "horizontal",
   enlace = true,
   alto = 40,
+  fluido = false,
   prioritaria = false,
 }) {
   const archivo = ARCHIVOS[variante] ?? ARCHIVOS.horizontal;
-  const esHorizontal = variante === "horizontal";
+  const CLASES = {
+    horizontal: estilos.horizontal,
+    letras: estilos.letras,
+    letrasClaras: estilos.letrasClaras,
+  };
+  const clase = CLASES[variante] ?? estilos.horizontal;
 
   /* Ancho real en pantalla. Sin esto Next armaba el srcset a partir del
      ancho intrínseco del PNG y llegaba a servir 1920px para un logo que
      se ve a menos de 200. */
   const anchoMostrado = Math.round(alto * archivo.proporcionVisible);
 
+  /* `alto` es siempre el máximo. Con `fluido`, el logo encoge con la
+     ventana igual que el resto del diseño y `alto` queda como tope; sin
+     él, mide eso y nada más. El srcset se calcula sobre el máximo en los
+     dos casos, que es el tamaño más grande que se va a mostrar. */
+  const altoCss = fluido ? `clamp(29px, 2.1vw, ${alto}px)` : `${alto}px`;
+
   const imagen = (
     <span
-      className={`${estilos.marco} ${esHorizontal ? estilos.horizontal : estilos.letras}`}
-      style={{ "--alto-logo": `${alto}px` }}
+      className={`${estilos.marco} ${clase}`}
+      style={{ "--alto-logo": altoCss }}
     >
       <Image
         src={archivo.src}

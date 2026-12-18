@@ -1,16 +1,23 @@
 /*
-  Barra flotante, heredada de los bocetos.
-  El radio sale del token --radio: si el cliente prefiere volver a la
-  píldora completa del boceto, se cambia ese único valor.
+  Barra flotante del diseño nuevo: una píldora de vidrio que va por
+  encima del contenido, sin fondo propio detrás.
+
+  Dos variantes, porque el sitio tiene dos tonos. Sobre las páginas
+  oscuras el vidrio es claro y translúcido; sobre /contacto, que es la
+  única clara, se da vuelta: vidrio blanco y texto oscuro. Cuál va la
+  decide la ruta, en lib/tono.js.
+
+  La barra es más ancha que el resto del contenido —1684 del lienzo
+  contra 1437— porque el diseño la hace casi tocar los bordes.
 */
 
 .header {
   position: fixed;
-  top: var(--e-4);
-  left: 50%;
-  transform: translateX(-50%);
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
   z-index: var(--z-nav);
-  width: min(calc(100% - var(--margen) * 2), var(--ancho));
+  padding-block: calc(var(--u) * 14);
   transition:
     opacity var(--vel) var(--curva),
     transform var(--vel) var(--curva),
@@ -19,7 +26,7 @@
 
 /*
   Con el menú abierto la barra se aparta. Si se queda, la capa oscura la
-  cubre a medias y la píldora blanca se ve gris y sucia detrás del panel.
+  cubre a medias y la píldora se ve sucia detrás del panel.
 
   Esto solo afecta al header. La capa y el panel del menú se montan en el
   <body> mediante un portal, así que no heredan esta opacidad: si lo
@@ -28,154 +35,130 @@
 .oculto {
   opacity: 0;
   visibility: hidden;
-  transform: translateX(-50%) translateY(-0.75rem);
+  transform: translateY(-0.75rem);
   pointer-events: none;
 }
 
 .barra {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--e-4);
-  min-width: 0;
-  /* Con la barra en píldora el radio ronda los 30px, así que el
-     contenido necesita más aire lateral para no tocar la curva. */
-  padding: var(--e-3) var(--e-4) var(--e-3) var(--e-6);
-  background-color: var(--blanco);
-  border: 1px solid var(--linea);
+  width: min(var(--ancho-encabezado), 100% - var(--margen) * 2);
+  margin-inline: auto;
+  min-height: calc(var(--alto-nav) + var(--e-2));
+  padding: var(--e-2) calc(var(--u) * 22);
+  border: 1px solid var(--vidrio-borde);
   border-radius: var(--radio-pleno);
-  box-shadow: var(--sombra);
-  transition: box-shadow var(--vel) var(--curva);
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--blanco-puro) 14%, transparent),
+    color-mix(in srgb, var(--blanco-puro) 5%, transparent)
+  );
+  /* El desenfoque es lo que hace que esto se lea como vidrio y no como
+     un gris plano: lo que pasa por debajo se adivina. */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--sombra-vidrio);
+  transition:
+    background-image var(--vel) var(--curva),
+    border-color var(--vel) var(--curva);
 }
 
-.compacto .barra {
-  box-shadow: var(--sombra-alta);
+.claro .barra {
+  border-color: color-mix(in srgb, var(--negro) 12%, transparent);
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--blanco-puro) 55%, transparent),
+    color-mix(in srgb, var(--blanco-puro) 25%, transparent)
+  );
+  box-shadow:
+    0 8px 28px rgba(13, 16, 26, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .enlaces {
   display: none;
   align-items: center;
-  gap: clamp(var(--e-2), 1vw, var(--e-4));
+  gap: clamp(0.875rem, 2.2vw, 2.625rem);
   margin: 0;
-  margin-inline-start: auto;
-  /* Puede comprimirse antes que empujar al CTA fuera de la barra. */
   min-width: 0;
 }
 
 .enlace {
   position: relative;
-  display: block;
-  padding-block: var(--e-2);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+  display: inline-block;
+  font-weight: var(--peso-medio);
+  font-size: var(--t-cuerpo);
+  letter-spacing: var(--track-menu);
   text-transform: uppercase;
-  color: var(--gris);
   white-space: nowrap;
+  color: color-mix(in srgb, var(--blanco-puro) 70%, transparent);
   transition: color var(--vel-rapida) var(--curva);
 }
 
-/* Subrayado que barre de izquierda a derecha, como en los bocetos. */
+/* Reserva el ancho que el texto va a ocupar cuando esté en negrita, para
+   que la barra no se mueva al cambiar de página. Invisible y sin altura:
+   solo empuja el ancho. */
+.enlace::before {
+  content: attr(data-etiqueta);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--peso-black);
+  pointer-events: none;
+}
+
+/* Subrayado que barre de izquierda a derecha. Va por fuera de la caja
+   del texto, separado, para que no toque las mayúsculas. */
 .enlace::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: 0;
-  width: 100%;
+  right: 0;
+  bottom: calc(var(--u) * -7);
   height: 2px;
   background-color: var(--celeste);
   transform: scaleX(0);
-  transform-origin: right;
+  transform-origin: left;
   transition: transform var(--vel) var(--curva);
 }
 
-.enlace:hover {
-  color: var(--negro);
+.enlace:hover,
+.activo,
+.destacado {
+  color: var(--celeste);
 }
 
-.enlace:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.activo,
+.destacado {
+  font-weight: var(--peso-black);
 }
 
-.activo {
-  color: var(--negro);
-}
-
+.enlace:hover::after,
 .activo::after {
   transform: scaleX(1);
 }
 
-.acciones {
-  display: flex;
-  align-items: center;
-  gap: var(--e-2);
-  margin-inline-start: auto;
-  /* El CTA y la hamburguesa conservan su tamaño pase lo que pase. */
-  flex-shrink: 0;
-}
-
-.cta {
-  /* Es un botón, aunque sea un enlace: no se selecciona al apretarlo.
-     Ver la regla de los <button> en globals.css. */
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  display: none;
-  align-items: center;
-  gap: var(--e-2);
-  padding: var(--e-3) var(--e-5);
-  flex-shrink: 0;
-  background-color: var(--celeste);
+.claro .enlace {
   color: var(--negro);
-  border-radius: var(--radio-pleno);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  line-height: 1;
-  min-height: 40px;
-  white-space: nowrap;
-  transition: background-color var(--vel-rapida) var(--curva),
-    color var(--vel-rapida) var(--curva);
 }
 
-.ctaTexto {
-  white-space: nowrap;
+/* Sobre el vidrio blanco el celeste de marca pierde contraste, así que
+   acá va un paso más oscuro. Es el mismo celeste con negro encima, no un
+   tono nuevo. */
+.claro .enlace:hover,
+.claro .activo,
+.claro .destacado {
+  color: color-mix(in srgb, var(--celeste) 82%, var(--negro));
 }
 
-.cta:hover {
-  background-color: var(--negro);
-  color: var(--blanco);
-}
-
-/* ---------- Tablet ---------- */
-@media (min-width: 40rem) {
-  .cta {
-    display: inline-flex;
-  }
-
-  .acciones {
-    margin-inline-start: auto;
-  }
-}
-
-/*
-  Desktop: aparece la navegación completa.
-
-  El corte estuvo primero en 1024px y después en 1152px, y en los dos
-  casos el CTA se salía de la píldora. Calcular el ancho exacto que
-  necesitan ocho enlaces resultó poco fiable, así que ahora la barra no
-  puede desbordar por construcción: el CTA dice solo "WhatsApp", los
-  enlaces se comprimen antes que empujarlo, y el logo y las acciones
-  tienen flex-shrink 0. El corte queda en 70rem (1120px), donde sobran
-  unos 66px incluso midiendo los textos con holgura.
-*/
+/* ---------- Desktop ----------
+   El menú completo aparece recién cuando los ocho ítems entran sin
+   apretarse. Debajo de eso manda la hamburguesa. */
 @media (min-width: 70rem) {
   .enlaces {
     display: flex;
-    gap: clamp(var(--e-3), 1.2vw, var(--e-5));
-  }
-
-  .acciones {
-    margin-inline-start: 0;
   }
 }
