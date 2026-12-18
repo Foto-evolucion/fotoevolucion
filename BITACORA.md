@@ -25,7 +25,7 @@ Todo el trabajo va en la rama `rediseno`. El estado anterior quedó en el tag
 |---|---|---|
 | 0 | Rama y tag | hecha |
 | 1 | Desarmar la maqueta en piezas legibles | hecha |
-| 2 | Tokens, paleta y estilos base | pendiente |
+| 2 | Tokens, paleta y estilos base | hecha |
 | 3 | Layout: navbar, pie, WhatsApp flotante | pendiente |
 | 4 | Home | pendiente |
 | 5 | Cursos y sus tres fichas | pendiente |
@@ -113,6 +113,71 @@ Así, en 1920 px cada unidad vale exactamente 1 px y abajo de eso todo encoge en
 proporción. Conviene conservarla: reproduce el diseño tal cual sin tener que
 redondear medidas a ojo. Algunas páginas usan una variante con un ancho base
 distinto (`--u: calc(var(--W)/1348)`, por ejemplo).
+
+### 2026-12-18 — Etapa 2: tokens, paleta y estilos base
+
+**Cómo se ve la maqueta sin leerla.** Chrome en modo headless saca una captura
+por página, pasándole el hash de cada una:
+
+```
+chrome.exe --headless=new --hide-scrollbars --window-size=1600,14000
+           --virtual-time-budget=6000 --screenshot=home.png
+           "file:///…/Pag fotoevolucion.html#/home"
+```
+
+Con la ventana así de alta entra la página entera y además se disparan las
+animaciones que esperan a que la sección aparezca en pantalla. **Tiene que ser
+el HTML original**: la versión desarmada no corre, porque el enrutador lee las
+plantillas del DOM con `getElementById` y al pasarlas a archivos externos
+quedaron vacías.
+
+**La paleta final**, la que de verdad aplican las once páginas:
+
+| Token | Valor | Para qué |
+|---|---|---|
+| `--celeste` | `#47aee9` | el de siempre, sin cambios |
+| `--tinta` | `#002337` | texto sobre claro y sobre el celeste |
+| `--negro-hondo` | `#0d1013` | fondo de la portada |
+| `--negro` | `#262b30` | franjas y páginas interiores, el de siempre |
+| `--tarjeta` | `#49535d` | tarjetas sobre oscuro |
+| `--blanco` | `#e8ecee` | superficie clara, el de siempre |
+| `--blanco-puro` | `#fff` | texto sobre oscuro — **nuevo** |
+| `--gris-claro` | `#d9d9d9` | títulos de sección sobre oscuro |
+
+El sitio pasa a ser **oscuro por defecto**. Diez de las once páginas son
+oscuras; `/cursos` es la única clara (`#e8ecee`, justo el blanco de siempre).
+Por eso el marcador de excepción se da vuelta: antes `[data-tono="oscuro"]`
+marcaba las franjas oscuras de un sitio claro, ahora `[data-tono="claro"]`
+marca lo claro de un sitio oscuro.
+
+**Lo que no cambia:** el celeste, el negro y el blanco de la identidad son los
+mismos de siempre. El único tono nuevo de verdad es el blanco puro del texto.
+
+**La unidad `--u`.** El diseño está dibujado sobre 1920 px y la diseñadora lo
+dejó al 86% (lo resolvió con `zoom:.86` sobre títulos y botones, más un
+`--u: min(.86px, .0448vw)`). Acá el 86% entra una sola vez, en la unidad, en
+vez de arrastrarse como zoom. Una medida de Figma se escribe tal cual:
+`width: calc(var(--u) * 465)`. El contenido mide 1437 de lienzo, que al 86% son
+los 1236 px reales.
+
+**Tipografía.** Archivo para todo, como antes. Dos cosas averiguadas acá, para
+no volver a averiguarlas:
+
+- La maqueta declara **Lexend** para el cuerpo, pero no la carga en ningún
+  lado: el documento solo le pide Archivo a Google Fonts. Donde dice Lexend, la
+  maqueta muestra Arial. La portada —la última página que la diseñadora ajustó
+  contra Figma— corrige eso y pone Archivo también para el cuerpo. Se sigue esa
+  corrección.
+- La maqueta usa `font-stretch:125%` en los títulos, buscando la Archivo
+  ancha. **No hace nada**, ni en la maqueta ni acá: ninguna de las dos carga el
+  eje de ancho de la fuente. Se comprobó midiendo el mismo texto al 100% y al
+  125% con nuestra `archivo-latin.woff2`: 468,8 px los dos. Así que lo que se
+  ve en las capturas es Archivo normal, y no hay nada que replicar.
+
+**Tokens transitorios.** Siete tokens del sistema viejo quedan declarados en un
+bloque aparte porque los usan las páginas que todavía no se rehicieron (42 usos
+en 20 archivos). Un `var()` sin valor no cae en un color por defecto: deja la
+propiedad inválida. Se borran en la etapa 10.
 
 ---
 
@@ -209,6 +274,10 @@ borraba el último carácter.
   largos de git conviene pasarlos con `-F archivo` en vez de `-m`.
 - **Las regex con `Singleline` sobre archivos de varios MB cuelgan.** Para
   recorrer archivos grandes, `IndexOf` en un bucle.
+- **No se le redirige `stderr` a un .exe desde PowerShell 5.1.** Un `2>$null`
+  sobre `chrome.exe` convierte cada línea que Chrome escribe en un error de
+  PowerShell y corta el script, aunque Chrome haya terminado bien. Para llamar
+  a un ejecutable y esperar a que termine: `Start-Process -Wait -NoNewWindow`.
 - **La consola de PowerShell muestra mal los acentos** (`EvoluciÃ³n`). Los
   archivos están bien en UTF-8; es la consola. Para revisar contenido con
   acentos, leer el archivo, no mirar la salida del comando.

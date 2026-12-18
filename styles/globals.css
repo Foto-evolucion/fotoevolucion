@@ -18,6 +18,11 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* El sitio es oscuro. Sin esto, lo que dibuja el navegador por su
+     cuenta —el fondo mientras carga, los campos de formulario, los
+     menús desplegables— sigue viniendo claro y pega un destello blanco
+     en cada carga. */
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {

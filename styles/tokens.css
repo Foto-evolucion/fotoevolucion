@@ -2,128 +2,151 @@
    FOTO EVOLUCIÓN — Sistema de diseño
    Fuente única de verdad. Ningún componente escribe un color,
    un tamaño de fuente ni un espaciado a mano: todo sale de acá.
+
+   Los valores salen de la maqueta que entregó la diseñadora en
+   diciembre de 2026. Esa maqueta arrastra dos paletas: una
+   primera tanteada a ojo y, encima, una capa final rotulada
+   "medidas y colores tomados del CSS de Figma". Acá vale la
+   segunda, que es la que las once páginas aplican de verdad.
    ============================================================ */
 
 :root {
   /* ---------- MARCA ------------------------------------------
-     Los cuatro colores de la identidad. Si el cliente confirma
-     otro celeste (ver nota en README), se cambia SOLO acá.      */
-  --blanco: #e8ecee;
-  --negro: #262b30;
-  /* El celeste marca dos cosas, y solo esas dos:
+     Siete tonos. El celeste y el negro son los mismos de la
+     identidad de siempre; el resto los suma el diseño nuevo.   */
 
-     Los eyebrow que encabezan una sección ("NIVEL INICIAL", "FORMACIÓN").
-
-     Las etiquetas que nombran un dato: DURACIÓN, CURSADA, MODALIDAD,
-     DIRECCIÓN, ATENCIÓN AL PÚBLICO, WHATSAPP, EMAIL. La etiqueta va en
-     celeste; el valor que la sigue, en el color de texto.
-
-     No lo llevan los botones —su texto contrasta contra el relleno—,
-     ni la navegación, ni los valores en sí (el día, la hora, la fecha,
-     la cantidad de opiniones), ni las etiquetas de los formularios,
-     donde el celeste sobre blanco da muy poco contraste para algo que
-     hay que leer para completar un campo. */
+  /* El celeste de la escuela, sin cambios desde la primera
+     versión del sitio. Marca el eyebrow que encabeza una
+     sección, las etiquetas que nombran un dato, el relleno de
+     los botones principales y el estado activo de un control.  */
   --celeste: #47aee9;
+
+  /* El azul casi negro que el diseño pone ENCIMA del celeste:
+     es el color del texto de un botón celeste, y el del texto
+     corrido en las páginas de fondo claro. No es un negro
+     neutro, tira a azul, y eso es a propósito. */
+  --tinta: #002337;
+
+  /* Los dos oscuros. El hondo es el fondo de la portada y de
+     los bloques a sangre; el otro, el de las franjas y el de
+     las páginas interiores. */
+  --negro-hondo: #0d1013;
+  --negro: #262b30;
+
+  /* El gris azulado de las tarjetas sobre fondo oscuro. */
+  --tarjeta: #49535d;
+
+  /* Dos claros, y hacen cosas distintas:
+
+     --blanco      es una SUPERFICIE: el fondo de las páginas
+                   claras, /cursos entre ellas.
+     --blanco-puro es TEXTO: lo que se lee sobre los oscuros.
+
+     El blanco puro es nuevo. La paleta vieja no lo tenía y la
+     regla era no inventar blancos, pero la maqueta lo usa para
+     todo el texto sobre oscuro, así que ahora es de la casa. */
+  --blanco: #e8ecee;
+  --blanco-puro: #fff;
+
+  /* Gris claro: títulos de sección sobre oscuro, cuando el
+     diseño los baja un punto respecto del texto. */
+  --gris-claro: #d9d9d9;
+  /* Gris medio: texto accesorio sobre fondo claro. */
   --gris: #7a848d;
 
-  /* Derivados. NINGUNO es un tono nuevo: todos son los cuatro de
-     arriba con transparencia, o el gris movido de luminosidad por una
-     razón de contraste que se explica abajo.
-
-     El cliente pidió expresamente que no aparezcan celestes ni blancos
-     que no estén en su paleta. Por eso acá no hay hexadecimales
-     inventados: se usa color-mix sobre los tokens de marca, así queda
-     a la vista que salen de ellos. */
+  /* Derivados. Ninguno es un tono nuevo: son los de arriba con
+     transparencia, con color-mix para que se vea de dónde
+     salen. Los de "vidrio" son las tarjetas y la barra de
+     navegación translúcidas del diseño nuevo. */
   --celeste-tenue: color-mix(in srgb, var(--celeste) 12%, transparent);
-  --linea: color-mix(in srgb, var(--negro) 14%, transparent);
-  --linea-inversa: color-mix(in srgb, var(--blanco) 16%, transparent);
+  --linea: color-mix(in srgb, var(--blanco-puro) 18%, transparent);
+  --linea-clara: color-mix(in srgb, var(--tinta) 14%, transparent);
+  --vidrio: color-mix(in srgb, var(--blanco-puro) 10%, transparent);
+  --vidrio-borde: color-mix(in srgb, var(--blanco-puro) 18%, transparent);
 
-  /* Barra de desplazamiento. Es el negro de la paleta rebajado, un paso
-     más marcado que `--linea`: una línea solo divide, y esto además hay
-     que poder agarrarlo con el mouse.
-
-     Al pasar por encima toma el celeste. Es la excepción a la regla de
-     arriba, que lo reserva para eyebrows y etiquetas de dato, y sigue el
-     mismo criterio que `.flecha:hover` en el carrusel: en un control con
-     el que se interactúa, el celeste es la señal de que responde. */
-  --barra-scroll: color-mix(in srgb, var(--negro) 30%, transparent);
+  --barra-scroll: color-mix(in srgb, var(--blanco-puro) 30%, transparent);
   --barra-scroll-activa: var(--celeste);
 
-
   /* ---------- SUPERFICIES ------------------------------------
-     Roles semánticos. Los componentes usan estos, no los de marca. */
-  --fondo: var(--blanco);
+     Roles semánticos. Los componentes usan estos, no los de
+     marca. El sitio es OSCURO por defecto: así vienen diez de
+     las once páginas de la maqueta.                            */
+  --fondo: var(--negro-hondo);
+  --fondo-franja: var(--negro);
+  --fondo-tarjeta: var(--tarjeta);
 
-  /* Dos grados de texto, según lo que dice el .txt del cliente:
-     "Gris — bloques de texto con menor importancia sobre blanco".
+  --texto: var(--blanco-puro);
+  --texto-suave: var(--gris-claro);
+  --texto-titulo: var(--blanco-puro);
 
-     --texto        Todo lo que la persona vino a leer: descripciones de
-                    curso, respuestas, reseñas, bios, párrafos de las
-                    páginas, detalles del temario. Negro sobre claro,
-                    blanco sobre oscuro.
-
-     --texto-suave  Solo lo accesorio: bajadas debajo de un título,
-                    notas al pie, texto legal, ayudas de formulario,
-                    migas de pan y metadatos —la hora, la fecha, la
-                    cantidad de opiniones, las etiquetas de la ficha—.
-
-     La duda típica es la bajada de una sección. Va en gris: en la
-     lámina, el párrafo que sigue al TITULO está en gris.
-
-     En las franjas oscuras los dos grados van en blanco, porque ahí la
-     lámina no usa gris en ningún lado. */
-  --texto: var(--negro);
-  --texto-suave: var(--gris);
-  --texto-chico: var(--gris);
+  /* Qué color lleva el texto que va encima del celeste. Nunca
+     blanco: el celeste es claro y el contraste no alcanza. */
+  --sobre-celeste: var(--tinta);
 
   /* ---------- TIPOGRAFÍA -------------------------------------
-     Una sola familia. El peso hace toda la jerarquía.           */
+     Una sola familia, Archivo, igual que antes.
+
+     La maqueta declara dos: Archivo para los títulos y Lexend
+     para el cuerpo. Pero Lexend no se carga en ningún lado —el
+     documento pide solo Archivo a Google Fonts—, así que nunca
+     se vio: donde dice Lexend, la maqueta muestra Arial. La
+     portada, que es la página que la diseñadora dejó última y
+     ajustó contra Figma, corrige eso y pone Archivo también
+     para el cuerpo. Se sigue esa corrección.                   */
   --fuente: var(--fuente-archivo), "Archivo", system-ui, -apple-system,
     "Segoe UI", sans-serif;
 
   --peso-black: 900;
   --peso-bold: 700;
+  --peso-medio: 500;
   --peso-light: 300;
 
-  /* Escala fluida. Cada paso interpola entre mobile y desktop,
-     así no hacen falta media queries para el tamaño de texto.   */
-  --t-hero: clamp(2.75rem, 1.55rem + 5.1vw, 5.5rem);
-  --t-h1: clamp(2.25rem, 1.5rem + 3.1vw, 3.75rem);
-  --t-h2: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
-  --t-h3: clamp(1.25rem, 1.05rem + 0.95vw, 1.75rem);
-  --t-destacado: clamp(1.15rem, 1rem + 0.85vw, 1.6rem);
-  --t-cuerpo: clamp(1rem, 0.97rem + 0.16vw, 1.0625rem);
-  --t-chico: 0.9375rem;
-  --t-menor: 0.8125rem;
-  --t-etiqueta: 0.6875rem;
+  /* Escala fluida. Los tres valores de cada clamp son los de la
+     maqueta: el del medio es el que manda casi siempre, y los
+     de los extremos lo frenan. Van en rem y no en px para que
+     el tamaño de letra que la persona haya configurado en su
+     navegador siga contando. */
+  --t-hero: clamp(1.875rem, 3.34vw, 4rem); /* 30 → 64 */
+  --t-h1: clamp(1.75rem, 2.87vw, 3.4375rem); /* 28 → 55 */
+  --t-h2: clamp(1.375rem, 2.24vw, 2.6875rem); /* 22 → 43 */
+  --t-h3: clamp(1.125rem, 1.67vw, 2rem); /* 18 → 32 */
+  --t-bajada: clamp(1.0625rem, 1.62vw, 1.9375rem); /* 17 → 31 */
+  --t-destacado: clamp(0.9375rem, 1.25vw, 1.5rem); /* 15 → 24 */
+  --t-cuerpo: clamp(0.9375rem, 1.04vw, 1.25rem); /* 15 → 20 */
+  --t-chico: clamp(0.8125rem, 0.94vw, 1.125rem); /* 13 → 18 */
+  --t-menor: clamp(0.75rem, 0.83vw, 1rem); /* 12 → 16 */
+  --t-etiqueta: clamp(0.6875rem, 0.73vw, 0.875rem); /* 11 → 14 */
 
-  --alto-apretado: 0.94;
-  --alto-titulo: 1.12;
-  --alto-cuerpo: 1.62;
+  --alto-titulo: 1.1;
+  --alto-titulo-suelto: 1.35;
+  --alto-cuerpo: 1.55;
 
-  /* Media línea: el aire que el interlineado deja debajo del último
-     renglón de un párrafo.
+  /* El tracking de los títulos ahora es POSITIVO. Es un cambio
+     respecto del sitio anterior, que los apretaba: el diseño
+     nuevo usa mayúsculas en todos los títulos, y en mayúsculas
+     apretar las letras las empasta. */
+  --track-titulo: 0.04em;
+  --track-menu: 0.15em;
+  --track-etiqueta: 0.14em;
+  --track-eyebrow: 0.3em;
 
-     Hace falta para alinear un botón con el final de un texto.
-     `align-items: flex-end` alinea cajas, no lo que se ve: la caja de un
-     párrafo termina media interlínea más abajo que su última línea,
-     porque el line-height reparte ese aire arriba y abajo de cada
-     renglón. Un botón es una píldora maciza y no lo arrastra, así que
-     apoyado contra ese borde queda colgando por debajo del texto.
+  /* ---------- LA UNIDAD DEL DISEÑO ---------------------------
+     El diseño está dibujado sobre un lienzo de 1920 px y se
+     muestra al 86% —la diseñadora lo achicó al final, con un
+     zoom sobre títulos y botones—. En vez de arrastrar ese zoom,
+     acá entra como unidad: `--u` vale 0,86 px cuando la ventana
+     mide 1920, y encoge en proporción cuando mide menos.
 
-     Va medida sobre `--t-chico`, que es el cuerpo de las bajadas, que es
-     donde aparece el problema. Sale de los tokens y no de un número
-     tomado a ojo: si cambia el cuerpo o el interlineado, se recalcula
-     solo. */
-  --media-linea: calc(var(--t-chico) * (var(--alto-cuerpo) - 1) / 2);
+     Así una medida tomada de Figma se escribe tal cual:
 
-  --track-hero: -0.03em;
-  --track-titulo: -0.018em;
-  --track-etiqueta: 0.16em;
+       width: calc(var(--u) * 465);   / * los 465 px del lienzo * /
+
+     Por encima de 1920 deja de crecer, para que el diseño no se
+     infle en monitores grandes. */
+  --u: min(0.86px, 0.0448vw);
 
   /* ---------- ESPACIADO --------------------------------------
-     Base 4. Los tres últimos son separaciones entre secciones
-     y también se adaptan solos al ancho.                        */
+     Base 4, para lo que no viene medido de Figma.              */
   --e-1: 0.25rem;
   --e-2: 0.5rem;
   --e-3: 0.75rem;
@@ -133,62 +156,43 @@
   --e-7: 3rem;
   --e-8: 4rem;
   --e-9: 6rem;
-  /* Separación entre secciones. OJO: casi todas las secciones lo usan
-     arriba Y abajo, así que entre dos consecutivas el hueco es el DOBLE
-     de este valor.
 
-     Estaba en 128px por lado, o sea 256px entre secciones: demasiado,
-     y obligaba a scrollear de más en todas las páginas. A 72px el hueco
-     real queda en 144, que sigue separando con claridad sin vaciar la
-     pantalla. */
-  --seccion: clamp(2.5rem, 1.5rem + 4.5vw, 4.5rem);
-  --seccion-amplia: clamp(3.5rem, 2rem + 6vw, 6rem);
+  /* Separación entre secciones. OJO: casi todas la usan arriba
+     Y abajo, así que entre dos consecutivas el hueco es el
+     DOBLE de este valor. */
+  --seccion: clamp(3.75rem, 7.4vw, 8.875rem);
+  --seccion-corta: clamp(2.5rem, 4.5vw, 5rem);
 
-  /* ---------- ESTRUCTURA -------------------------------------- */
-  --ancho: 1200px;
+  /* ---------- ESTRUCTURA --------------------------------------
+     El contenido mide 1437 px en el lienzo de Figma, que al 86%
+     son los 1236 px de ancho real. El encabezado va más ancho
+     que el resto: su barra flotante casi toca los bordes. */
+  --ancho: calc(var(--u) * 1437);
+  --ancho-encabezado: calc(var(--u) * 1684);
   --ancho-texto: 68ch;
-  --margen: clamp(1.25rem, 4vw, 2.5rem);
-  --alto-nav: 4.5rem;
+  --margen: clamp(1rem, 4vw, 1.5rem);
 
-  /* Aire desde el borde de la página hasta el primer contenido.
-
-     La navbar flota a 16px del borde y mide unos 64, así que ocupa 80.
-
-     Hay dos valores porque hay dos tipos de encabezado:
-
-     `--tope-pagina` es el de la mayoría, donde arriba solo hay texto.
-     Ahí el aire de más se lee como vacío y obliga a scrollear para
-     saber de qué trata la página.
-
-     `--tope-pagina-amplio` es para los encabezados que tienen una foto
-     al lado del título —las páginas de curso, la carrera y la del
-     director—. Ahí la imagen ocupa esa franja desde el borde, así que
-     el espacio se justifica y achicarlo apretaría la foto contra la
-     navbar.
-
-     La portada no usa ninguno: su hero ocupa la pantalla entera y
-     centra el contenido. */
-  --tope-pagina: calc(var(--alto-nav) + var(--e-6));
-  --tope-pagina-amplio: calc(var(--alto-nav) + var(--e-8));
+  /* La barra de navegación flota y es fija, y arriba de ella hay
+     una franja celeste con la promoción vigente. Lo que empieza
+     la página tiene que despejar las dos. */
+  --alto-promo: 34px;
+  --alto-nav: clamp(3.25rem, 4.6vw, 4.5rem);
+  --tope-pagina: calc(var(--alto-promo) + var(--alto-nav) + var(--e-6));
 
   /* ---------- FORMA ------------------------------------------
-     La curvatura es parte de la identidad: el isotipo es un
-     cuadrado redondeado de radio generoso (medido sobre el
-     archivo: ~22% del lado) y el lente es un círculo perfecto.
-     De ahí salen los dos extremos de la escala.
+     La curvatura sigue siendo parte de la identidad: el isotipo
+     es un cuadrado de radio generoso y el lente un círculo. Las
+     dos reglas de uso de siempre: las franjas a todo el ancho
+     van rectas, y no se anidan superficies redondeadas.        */
+  --radio-pleno: 999px; /* botones, píldoras y etiquetas */
+  --radio-grande: calc(var(--u) * 27); /* fotos y paneles grandes */
+  --radio: calc(var(--u) * 22); /* tarjetas */
+  --radio-chico: calc(var(--u) * 14); /* inputs y detalles */
 
-     "Evitar el exceso" no se resuelve achicando el radio, sino
-     con dos reglas de uso:
-       1. Las franjas a todo el ancho van rectas — no se redondea
-          una sección que toca los bordes de la ventana.
-       2. No se anidan superficies redondeadas dentro de otras.   */
-  --radio-pleno: 999px; /* botones y etiquetas — el lente */
-  --radio-grande: 26px; /* imágenes y superficies — el cuerpo */
-  --radio: 14px; /* tarjetas, inputs, barra de navegación */
-  --radio-chico: 8px; /* detalles y elementos menores */
-
-  --sombra: 0 1px 2px rgba(38, 43, 48, 0.07);
-  --sombra-alta: 0 6px 24px rgba(38, 43, 48, 0.1);
+  --sombra: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --sombra-alta: 0 12px 32px rgba(0, 0, 0, 0.3);
+  --sombra-vidrio: 0 8px 28px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
   /* ---------- MOVIMIENTO -------------------------------------- */
   --vel-rapida: 160ms;
@@ -197,6 +201,7 @@
   --curva: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   /* ---------- CAPAS -------------------------------------------- */
+  --z-promo: 110;
   --z-nav: 100;
   --z-menu: 200;
   --z-whatsapp: 150;
@@ -204,28 +209,69 @@
 }
 
 /* ------------------------------------------------------------
-   Bloque oscuro. Cualquier sección con [data-tono="oscuro"]
-   invierte los roles semánticos, y todo lo que haya adentro se
+   Bloque claro. Es la excepción: /cursos es la única página que
+   la maqueta pinta entera de claro, y alguna sección suelta hace
+   lo mismo dentro de una página oscura.
+
+   Invierte los roles semánticos, y todo lo que haya adentro se
    adapta solo sin que el componente sepa dónde está.
+   ------------------------------------------------------------ */
+[data-tono="claro"] {
+  --fondo: var(--blanco);
+  --fondo-franja: var(--blanco);
+  --texto: var(--tinta);
+  --texto-suave: var(--gris);
+  --texto-titulo: var(--tinta);
+  --linea: var(--linea-clara);
+  --barra-scroll: color-mix(in srgb, var(--tinta) 30%, transparent);
+  background-color: var(--fondo);
+  color: var(--texto);
+  /* Los campos de formulario y los desplegables que dibuja el navegador
+     también se dan vuelta acá adentro. */
+  color-scheme: light;
+}
+
+/* ------------------------------------------------------------
+   TRANSITORIO — se va en la etapa 10.
+
+   El sitio viejo marcaba con [data-tono="oscuro"] las franjas
+   oscuras sobre un sitio claro. Ahora es al revés, y el marcador
+   es "claro". Esto queda mientras las páginas se van pasando al
+   diseño nuevo de a una, para que las que todavía no se tocaron
+   sigan viéndose bien. Cuando no quede ninguna, se borra junto
+   con sus usos.
    ------------------------------------------------------------ */
 [data-tono="oscuro"] {
   --fondo: var(--negro);
-  --texto: var(--blanco);
-  /* Sobre negro no hay gris. La lámina de marca pinta los párrafos en
-     BLANCO y reserva el celeste para destacar una frase; el gris solo
-     aparece en el panel claro, y el .txt lo confirma: "bloques de texto
-     con menor importancia SOBRE BLANCO".
-
-     Antes acá había un gris aclarado inventado por nosotros, para dar
-     jerarquía en oscuro. La lámina muestra que esa jerarquía no existe:
-     en negro va todo en blanco. */
-  --texto-suave: var(--blanco);
-  --texto-chico: var(--blanco);
+  --texto: var(--blanco-puro);
+  --texto-suave: var(--blanco-puro);
+  --texto-chico: var(--blanco-puro);
   --linea: var(--linea-inversa);
-  /* Sobre negro la barra se da vuelta; el celeste del hover no cambia. */
-  --barra-scroll: color-mix(in srgb, var(--blanco) 30%, transparent);
   background-color: var(--fondo);
   color: var(--texto);
+}
+
+/* ------------------------------------------------------------
+   TRANSITORIO — se va en la etapa 10.
+
+   Tokens del sistema anterior que ya no usa ninguna página
+   rehecha, pero sí las que todavía no se tocaron. Un `var()`
+   sin valor no cae en un color por defecto: deja la propiedad
+   inválida, y eso se ve como texto negro sobre negro o como una
+   caja sin borde. Mientras la migración esté a mitad de camino
+   tienen que existir.
+
+   Cuando la última página pase al diseño nuevo, se borran estas
+   diez líneas y se comprueba que ningún .module.css las nombre.
+   ------------------------------------------------------------ */
+:root {
+  --linea-inversa: color-mix(in srgb, var(--blanco-puro) 16%, transparent);
+  --texto-chico: var(--gris);
+  --alto-apretado: 0.94;
+  --media-linea: calc(var(--t-chico) * (var(--alto-cuerpo) - 1) / 2);
+  --track-hero: -0.03em;
+  --seccion-amplia: clamp(3.5rem, 2rem + 6vw, 6rem);
+  --tope-pagina-amplio: calc(var(--alto-nav) + var(--e-8));
 }
 
 @media (prefers-reduced-motion: reduce) {
