@@ -1,0 +1,214 @@
+# Bitácora
+
+Registro histórico del proyecto: qué se hizo, qué se rompió, por qué se rompió y
+cómo se arregló. La idea es que nada se averigüe dos veces.
+
+**Cómo se usa:** cada cambio con sustancia se anota en *Registro*, con fecha.
+Cada bug se anota en *Bugs y correcciones* con su causa raíz, no solo con el
+síntoma: el síntoma no sirve para reconocerlo la próxima vez. Las decisiones que
+cierran una discusión van a *Decisiones*, así no se reabren solas.
+
+---
+
+## Etapas del rediseño
+
+Arrancó el 2026-12-18. La escuela contrató una diseñadora y entregó el diseño
+nuevo como una maqueta HTML. Se reorganiza el proyecto existente en vez de
+arrancar de cero: la maqueta mantiene las mismas páginas, los mismos textos, la
+misma tipografía y casi la misma paleta, así que `content/`, `lib/`, los
+formularios y toda la maquinaria de SEO se conservan y se rehace la capa visual.
+
+Todo el trabajo va en la rama `rediseno`. El estado anterior quedó en el tag
+`v1-antes-del-rediseno`.
+
+| # | Etapa | Estado |
+|---|---|---|
+| 0 | Rama y tag | hecha |
+| 1 | Desarmar la maqueta en piezas legibles | hecha |
+| 2 | Tokens, paleta y estilos base | pendiente |
+| 3 | Layout: navbar, pie, WhatsApp flotante | pendiente |
+| 4 | Home | pendiente |
+| 5 | Cursos y sus tres fichas | pendiente |
+| 6 | Carrera, Workshops, Instituto | pendiente |
+| 7 | Galería, Staff, Omar Perera | pendiente |
+| 8 | Contacto e inscripción | pendiente |
+| 9 | Páginas sin diseño nuevo (FAQ, términos, privacidad, 404) | pendiente |
+| 10 | Limpieza de código muerto y revisión final de SEO | pendiente |
+
+### Cómo se corresponden las páginas
+
+| Maqueta | Ruta del sitio |
+|---|---|
+| `home` | `/` |
+| `cursos` | `/cursos` |
+| `curso-inicial` | `/cursos/curso-inicial` |
+| `curso-profesional` | `/cursos/curso-profesional` |
+| `carrera` | `/carrera` |
+| `workshops` | `/workshops` |
+| `instituto` | `/instituto` |
+| `galeria` | `/galeria` |
+| `staff` | `/staff` |
+| `omar` | `/director` |
+| `contacto` | `/contacto` |
+
+La maqueta no trae diseño para `/inscripcion/[curso]`,
+`/preguntas-frecuentes`, `/terminos`, `/politica-de-privacidad` ni el 404. Esas
+páginas se llevan a la estética nueva en la etapa 9.
+
+---
+
+## Registro
+
+### 2026-12-18 — Etapa 0: rama y tag
+
+- Tag `v1-antes-del-rediseno` sobre el último commit de `main` (`e7cde92`).
+- Rama `rediseno` para todo el trabajo nuevo.
+
+### 2026-12-18 — Etapa 1: desarmado de la maqueta
+
+La entrega es `_diseno-nuevo/Pag fotoevolucion.html`: 12,5 MB en un solo
+archivo. No es código de producción, es una maqueta. Cómo está hecha:
+
+- **Una SPA con rutas por hash.** El `<body>` es solo `<div id="app"></div>`.
+  Todo el marcado vive en bloques `<script type="text/x-tpl" id="tpl-NOMBRE">`
+  y el enrutador los inyecta con `innerHTML` según `location.hash`
+  (`#/cursos`, `#/omar/seccion`). Hay 11 plantillas, una por página.
+- **Un `<style data-pg="NOMBRE">` por página**, más un `global.css` que es una
+  capa de correcciones tardías llena de `!important`.
+- **Un bloque de JS por página** (`js-home-0`, `js-cursos-1`, …), vanilla.
+  **No usa ninguna librería**: ni GSAP ni Tailwind ni jQuery. Lo único externo
+  es Google Fonts (Archivo 300/500/700/900).
+- **203 imágenes incrustadas en base64**, que son 117 archivos distintos y el
+  95% del peso.
+
+Se desarmó en `_diseno-nuevo/extraido/`:
+
+```
+maqueta.html          el documento, ya liviano (2 KB)
+css/global.css        la capa de correcciones con !important
+css/<pagina>.css      un archivo por página
+js/tpl-<pagina>.html  el marcado de cada página
+js/js-<pagina>-N.js   el JS de cada página
+js/enrutador.js       PAGES + el router por hash
+js/arranque.js        arranque
+img/<huella>.<ext>    las 117 imágenes, 5,2 MB en total
+```
+
+Las imágenes salen con el nombre puesto por su huella SHA-256 porque la maqueta
+no les daba ninguno. Van tomando nombre real a medida que entran a `public/`.
+
+Al repo va solo la parte de texto de la extracción. El HTML original y las
+imágenes sueltas están en `.gitignore`: las imágenes entran recién cuando pasan
+a `public/` optimizadas, y no tiene sentido tenerlas dos veces.
+
+**La técnica de medidas de la maqueta.** El diseño está hecho sobre una base de
+1920 px y escala con una unidad propia:
+
+```css
+--u: min(1px, .052083vw)   /* 1/1920 */
+width: calc(var(--u) * 465)
+```
+
+Así, en 1920 px cada unidad vale exactamente 1 px y abajo de eso todo encoge en
+proporción. Conviene conservarla: reproduce el diseño tal cual sin tener que
+redondear medidas a ojo. Algunas páginas usan una variante con un ancho base
+distinto (`--u: calc(var(--W)/1348)`, por ejemplo).
+
+---
+
+## Bugs y correcciones
+
+Orden: el más reciente arriba.
+
+### El extractor se comía todo el texto anterior a cada SVG en línea
+
+*2026-12-18, etapa 1.* El `maqueta.html` salía empezando por la mitad de una
+hoja de estilos, sin `<html>` ni `<head>`, y con fragmentos pegados
+(`url(img/1708d7f72765.pngsvg+xml,%3Csvg…`).
+
+**Causa:** el script separaba las imágenes base64 recorriendo el archivo con
+`IndexOf('data:image/')`. Cuando una de esas URIs **no** era base64 —los SVG en
+línea van como `data:image/svg+xml,%3Csvg…`— el script la salteaba moviendo el
+cursor, pero sin copiar antes el tramo de texto intacto. Resultado: se perdía
+todo lo que iba desde la imagen anterior hasta ese punto.
+
+**Arreglo:** al saltear, copiar el tramo (`Append($html, $pos, ($i+11)-$pos)`)
+antes de mover el cursor. Síntoma que lo delata: el archivo de salida arranca a
+mitad de camino, o aparecen dos cosas pegadas sin separador.
+
+### El carrusel encogía las cinco fotos al cerrar el bucle
+
+*2026-09, "Aprender haciendo".* Al llegar al final del bucle las fotos se
+achicaban a ~132 px y volvían a crecer durante unos 800 ms.
+
+**Causa:** el salto invisible que cierra el bucle desactivaba la transición del
+riel pero no la de las fotos, así que las fotos animaban el reacomodo.
+
+**Arreglo:** el atributo `data-sin-transicion` apaga la transición de `.riel`,
+`.pieza` y `.disparador` a la vez, y se saca después de **dos**
+`requestAnimationFrame` (con uno solo el navegador todavía no aplicó el salto).
+
+### El carrusel saltaba si se lo agarraba a mitad de animación
+
+*2026-09.* **Causa:** `rielRef` estaba declarado pero nunca se le puso
+`ref={rielRef}` al `<ul>`, así que la función que detecta el fin de la
+animación salía siempre por la rama de "no hay elemento".
+
+**Arreglo:** poner el `ref`. Vale como recordatorio: un ref declarado y no
+asignado no rompe nada visible hasta que algo depende de él.
+
+### El ancla dejaba la tarjeta 76 px más arriba de lo debido
+
+*2026-09.* Eran tres causas apiladas, y arreglar una sola no alcanzaba:
+
+1. faltaba `scroll-margin-top` (101 px, la altura de la navbar fija);
+2. `Reveal` entra con un desplazamiento de 18 px que corría el destino;
+3. el router de Next hace su propio salto al hash y pisa el `scroll-margin`.
+
+**Arreglo:** el `scroll-margin-top`; que `Reveal` muestre sin animación lo que
+contiene el hash actual; y `components/layout/AjusteAncla.js`, que rehace el
+salto después de dos `requestAnimationFrame`.
+
+### Una regex se comió la última letra de "Curso Inicial"
+
+*2026-09.* El título quedaba "Curso Inicia.".
+
+**Causa:** el script se había escrito con un heredoc de bash, y el heredoc se
+comió las barras invertidas de la regex: `/\.\s*$/` llegó como `/.s*$/`, que
+borraba el último carácter.
+
+**Arreglo:** la regex se reemplazó por `endsWith(".")`. Y la lección más útil:
+**los scripts se escriben con la herramienta de archivos, no con heredocs.**
+
+---
+
+## Decisiones
+
+- **El sitio se reorganiza, no se rehace.** Ver *Etapas del rediseño*.
+- **Lo que el cliente escribió no se toca.** Títulos y textos propios de la
+  escuela quedan tal cual, aunque convenga al SEO cambiarlos.
+- **Dato sin confirmar no se publica.** Se marca con `PENDIENTE_CLIENTE` y los
+  guardas (`publicable()`, `valorPublicable()`) lo omiten. Nunca se inventa.
+- **La ficha de Google sigue apuntando al domicilio viejo** a propósito, hasta
+  que la escuela verifique el local nuevo ante Google. Es la única
+  inconsistencia que ve un visitante hoy, y está avisada al cliente.
+- **Los comentarios se actualizan en el mismo cambio** que toca el código al que
+  se refieren.
+- **La indexación está apagada** hasta el lanzamiento (`NEXT_PUBLIC_INDEXAR`).
+
+---
+
+## Trampas del entorno
+
+- **Node no está instalado en esta máquina.** El PATH nombra
+  `C:\Program Files\nodejs\` pero la carpeta no existe; sobrevivió el
+  `node_modules` del proyecto. Hasta reinstalarlo no se puede levantar el
+  servidor de desarrollo ni correr nada de npm.
+- **El shell es PowerShell, no bash.** Sin `&&` ni `||`, sin ternarios. Los
+  here-strings `@'…'@` necesitan el cierre en la columna 0, y los mensajes
+  largos de git conviene pasarlos con `-F archivo` en vez de `-m`.
+- **Las regex con `Singleline` sobre archivos de varios MB cuelgan.** Para
+  recorrer archivos grandes, `IndexOf` en un bucle.
+- **La consola de PowerShell muestra mal los acentos** (`EvoluciÃ³n`). Los
+  archivos están bien en UTF-8; es la consola. Para revisar contenido con
+  acentos, leer el archivo, no mirar la salida del comando.

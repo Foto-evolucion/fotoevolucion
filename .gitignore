@@ -16,5 +16,13 @@ build/
 # para no arrastrar decenas de MB en la historia.
 _originales/
 
+# La maqueta de la disenadora: un HTML de 12,5 MB con todo adentro.
+# Al repo va solo lo util como referencia (plantillas, CSS y JS extraidos,
+# en _diseno-nuevo/extraido/). El original y las imagenes sueltas quedan
+# afuera: las imagenes entran al repo recien cuando pasan a public/.
+_diseno-nuevo/*.html
+_diseno-nuevo/extraido/img/
+_diseno-nuevo/extraido/*.csv
+
 # Configuracion local del asistente (Claude Code), especifica de esta maquina
 .claude/settings.local.json
