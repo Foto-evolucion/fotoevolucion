@@ -276,6 +276,26 @@ Dos cosas que conviene mirar antes de usarlas:
 
 Orden: el más reciente arriba.
 
+### Escalón entre las opiniones y "Elegí tu plan"
+
+*2026-12-18, etapa 5.* En la juntura de las dos secciones se veía una línea
+horizontal marcada: la de arriba termina en el gris de las franjas y la de
+abajo empieza en negro.
+
+**Causa, y vale la pena por lo que enseña:** la maqueta tiene el mismo
+escalón, y es un descuido suyo. La diseñadora había escrito el arreglo —hay
+un comentario que dice "Fundido de negro a #262B30 entre las opiniones y
+Elegí tu plan", con su `::before` de 170 px—, y más abajo, en el mismo
+archivo, reusó ese mismo `::before` para poner la foto grupal. La segunda
+regla pisó a la primera y el fundido se perdió.
+
+**Arreglo:** restaurarlo como ella lo quería, pero apilado en el `::after`
+en vez de pelearse por el `::before`.
+
+**La regla:** cuando la maqueta tiene algo que se ve mal, antes de copiarlo
+conviene buscar si en su propio CSS hay un intento anterior de arreglarlo.
+Si lo hay, la intención del diseño es esa, no lo que quedó.
+
 ### Las opiniones quedaban pegadas al pie de la pantalla
 
 *2026-12-18, etapa 5.* Con la rueda ya retirada, el bloque de opiniones

@@ -27,12 +27,24 @@
   pointer-events: none;
 }
 
+/* Dos capas encimadas.
+
+   La de abajo es la del diseño: apaga la foto contra el negro arriba y
+   abajo, para que la sección no tenga bordes.
+
+   La de arriba empalma con la sección anterior, que termina en el gris
+   de las franjas y no en negro: sin ella queda un escalón marcado justo
+   en la juntura. La diseñadora había escrito este mismo fundido —está
+   su comentario en el CSS de la maqueta—, y lo perdió al reusar el
+   mismo pseudoelemento para poner la foto. */
 .seccion::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: linear-gradient(#000, #0000 28%, #0000 72%, #000);
+  background-image:
+    linear-gradient(var(--negro), transparent min(9vw, 170px)),
+    linear-gradient(#000, #0000 28%, #0000 72%, #000);
   pointer-events: none;
 }
 
