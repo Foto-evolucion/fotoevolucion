@@ -1,182 +1,145 @@
 /**
- * Temarios detallados de los dos cursos, pasados por la escuela el
- * 28/08/2026.
+ * Temarios de los dos cursos.
  *
- * Al principio no estaba claro a qué curso correspondía el primero:
- * llegó rotulado como "Curso Inicial" pero abarcaba eventos,
- * e-commerce, nocturna, macro y street, que sonaba a demasiado para un
- * nivel inicial.
+ * Salen del folleto en PDF que pasó la escuela el 19/12/2026 —el mismo
+ * que el sitio ofrece para descargar, ver `temarioPdf` al final—. Los
+ * temas y sus detalles son textuales; solo se normalizó la ortografía y
+ * se pasó a punto final lo que en el folleto venía sin él.
  *
- * Al llegar el del Profesional quedó resuelto: son distintos y
- * progresivos. El Profesional retoma cada tema un escalón más arriba
- * ("Introducción al retrato" -> "Retrato beauty, artístico y
- * expresivo"; "El flash: modos TTL y manual" -> "Flash strobits:
- * profundizaremos... estroboscópico") y suma géneros que el Inicial no
- * toca: bodas, newborn, moda, food styling, boliches. Ningún título se
- * repite entre los dos.
+ * **Reemplazan a los que habían llegado el 28/08/2026**, que tenían
+ * cincuenta temas contra los treinta y seis de ahora. No es que el
+ * folleto resuma: hay temas que ya no están —Foto montaje, Street
+ * Photography, blanco y negro, Newborn, Desnudo artístico, Food
+ * styling, moda y editorial, conceptual, Redes sociales— y dos que
+ * antes no estaban, Creatividad y El ensayo fotográfico. El folleto es
+ * posterior y es el que la escuela reparte, así que es el que vale. Lo
+ * anterior queda en el historial de git, en el commit 69663bc.
  *
- * O sea que la Carrera es, literalmente, los dos temarios juntos.
+ * Los bloques también son del folleto y ya no nuestros: el Inicial
+ * viene partido en "Bases fotográficas" y "Técnicas avanzadas", que son
+ * sus dos niveles reales. **Eso cierra el pendiente de que Omar validara
+ * la agrupación**: la agrupación ahora es suya.
  *
- * ---
- *
- * Los temas vienen agrupados en bloques. Los temas y sus detalles son
- * de la escuela; los bloques los armamos nosotros, porque cincuenta
- * ítems en una lista plana no hay quien los lea.
- *
- * PENDIENTE_CLIENTE: que Omar valide la agrupación. Los temas no se
- * tocaron, solo se ordenaron.
- *
- * Los títulos cortos se derivan del propio texto, que en su mayoría ya
- * venía como "Título: detalle". El detalle respeta lo que redactaron,
- * con la ortografía normalizada.
+ * El Profesional va en un solo bloque, como en el folleto.
  */
 
 export const temarioInicial = [
   {
-    bloque: "Técnica fotográfica",
+    bloque: "Bases fotográficas",
     temas: [
       {
-        tema: "Manejo de la cámara",
-        detalle: "Dominar el manejo de la cámara y sus accesorios.",
-      },
-      {
-        tema: "Tipos de cámaras",
-        detalle: "Reflex, mirrorless y sus diferencias.",
+        tema: "Dominar el manejo de la cámara y sus accesorios",
+        detalle: "",
       },
       {
         tema: "La exposición",
         detalle:
-          "El obturador y su capacidad creativa: congelar y captar el movimiento.",
+          "El obturador y su capacidad creativa: congelar y captar el movimiento. El diafragma y su uso creativo: nitidez y desenfoque. El ISO: cómo dominar el ruido en distintas situaciones de luz, como recitales, obras de teatro y fotografía urbana.",
       },
       {
-        tema: "El diafragma",
-        detalle: "Su uso creativo: nitidez y desenfoque.",
-      },
-      {
-        tema: "El ISO",
+        tema: "Los sensores",
         detalle:
-          "Cómo dominar el ruido en distintas situaciones de luz, como recitales, obras de teatro y fotografía urbana.",
+          "El balance de blanco como recurso creativo y los formatos de archivo .JPG vs .RAW.",
       },
-      {
-        tema: "Sensores y balance de blanco",
-        detalle:
-          "El balance de blanco como recurso creativo. Los formatos de archivo: JPG vs RAW.",
-      },
-      {
-        tema: "Fotometría",
-        detalle:
-          "Modos y tipos de medición. Uso del fotómetro en distintas situaciones de luz.",
-      },
-      {
-        tema: "Cómo enfocar",
-        detalle:
-          "Sistemas de enfoque y su combinación con la zona de enfoque para cada actividad.",
-      },
-      {
-        tema: "Los objetivos",
-        detalle:
-          "Distancia focal fija y zoom: cuándo usar el normal, angulares o teleobjetivos.",
-      },
-    ],
-  },
-  {
-    bloque: "Iluminación",
-    temas: [
       {
         tema: "Propiedades de la luz",
         detalle:
           "Cómo se comporta, qué tipo de luz elegir y manejo de la iluminación.",
       },
       {
-        tema: "Esquemas de iluminación",
-        detalle: "Esquemas con luz continua y flash.",
+        tema: "Edición en Lightroom y Camera RAW",
+        detalle: "Nivel inicial.",
       },
       {
-        tema: "El flash",
-        detalle: "Tipos, modo TTL y manual, posibilidades creativas y uso.",
+        tema: "Tipos de cámaras",
+        detalle: "Réflex, mirrorless y sus diferencias.",
       },
       {
-        tema: "Fotografía en estudio",
-        detalle: "Luz continua, modificadores de luz y producciones geniales.",
+        tema: "Puntos de vista, planos y niveles adecuados",
+        detalle: "",
       },
-    ],
-  },
-  {
-    bloque: "Composición y lenguaje visual",
-    temas: [
       {
-        tema: "Composición",
-        detalle: "El énfasis, el equilibrio y el dinamismo.",
+        tema: "Modos de enfoque",
+        detalle:
+          "Sistemas de enfoque y su combinación con la zona de enfoque para cada actividad.",
       },
-      { tema: "Puntos de vista", detalle: "Planos y niveles adecuados." },
+      {
+        tema: "Fotometría",
+        detalle:
+          "Modos y tipos de medición, uso del fotómetro en distintas situaciones de luz.",
+      },
+      {
+        tema: "Los tipos de objetivos",
+        detalle:
+          "Distancia focal fija y zoom: cuándo usar el normal, los angulares o los teleobjetivos.",
+      },
+      {
+        tema: "Composición fotográfica",
+        detalle:
+          "Formato de la toma (horizontal o vertical), modos de hacer énfasis, equilibrio y dinamismo.",
+      },
+      {
+        tema: "Producciones en estudio equipado",
+        detalle: "",
+      },
+      {
+        tema: "Light Painting",
+        detalle: "Pintado y fisiogramas.",
+      },
+      {
+        tema: "Cómo armar tu portfolio fotográfico para las redes",
+        detalle: "",
+      },
       {
         tema: "Estilos de fotografía",
         detalle:
-          "Bodegón, naturaleza muerta y minimalismo. Conceptos y técnicas.",
-      },
-      { tema: "Light Painting", detalle: "Pintado y fisiogramas increíbles." },
-      {
-        tema: "Foto montaje",
-        detalle: "Foto montaje en cámara y múltiple exposición.",
+          "Bodegón, naturaleza muerta y minimalismo: conceptos y técnicas.",
       },
     ],
   },
   {
-    bloque: "Géneros fotográficos",
+    bloque: "Técnicas avanzadas",
     temas: [
       {
         tema: "Introducción al retrato",
         detalle: "Tipos, esquemas de luz natural y manejo de modelo.",
       },
       {
+        tema: "Creatividad",
+        detalle:
+          "Técnicas para desarrollar la creación y lograr una fotografía creativa; ejercitar y estimular la imaginación.",
+      },
+      {
         tema: "Producciones temáticas",
-        detalle: "Producciones temáticas para una visión creativa.",
+        detalle: "Para una visión creativa.",
       },
       {
-        tema: "Fotografía de eventos",
-        detalle: "Equipos, técnica, marketing, configuración y presupuesto.",
-      },
-      {
-        tema: "Fotografía de producto para e-commerce",
-        detalle:
-          "Estética, fondos, composición, armado e iluminación. Calidad, formatos de entrega y publicación.",
-      },
-      {
-        tema: "Fotografía nocturna de paisaje urbano",
-        detalle:
-          "Saldremos a fotografiar los edificios de la ciudad con todas sus luces. El equipo, su técnica y el objetivo adecuado. La configuración de la cámara, el histograma y la exposición de referencia.",
-      },
-      {
-        tema: "Fotografiar la luna y los fuegos artificiales",
-        detalle: "Qué se necesita y cómo aplicar la técnica.",
+        tema: "El flash",
+        detalle: "Tipos de flashes, modos, posibilidades creativas y su forma de uso.",
       },
       {
         tema: "Macrofotografía",
-        detalle: "Accesorios y aplicación creativa, con práctica en clase.",
-      },
-      { tema: "Street Photography", detalle: "Su técnica y sus conceptos." },
-      {
-        tema: "Fotografía en blanco y negro",
-        detalle:
-          "Aplicación, cómo capturarla y sus características. Edición en Camera Raw.",
-      },
-    ],
-  },
-  {
-    bloque: "Edición y portfolio",
-    temas: [
-      {
-        tema: "Edición en Lightroom y Camera RAW",
-        detalle: "Edición inicial en Lightroom y Camera RAW.",
+        detalle: "Accesorios y aplicación creativa con práctica en clase.",
       },
       {
         tema: "La edición creativa",
         detalle:
-          "Correcciones, entonados y énfasis. Realzar la expresión, transmitir el mensaje y la emoción.",
+          "Correcciones, entonados y énfasis, realzar la expresión, transmitir el mensaje y la emoción.",
       },
       {
-        tema: "Tu portfolio fotográfico",
-        detalle: "Cómo armar tu portfolio fotográfico para las redes.",
+        tema: "Fotografía de eventos",
+        detalle:
+          "Equipos, técnica, preparación, marketing, configuración y presupuesto.",
+      },
+      {
+        tema: "Fotografía nocturna de paisaje urbano",
+        detalle:
+          "Saldremos a fotografiar los edificios de la ciudad con todas sus luces: el equipo necesario, su técnica y el objetivo adecuado, la configuración de la cámara para fotografía de noche, el histograma para medir y la exposición de referencia.",
+      },
+      {
+        tema: "Fotografía de productos para e-commerce",
+        detalle:
+          "Estética, fondos, composición, armado e iluminación, calidad, formatos de entrega y publicación.",
       },
     ],
   },
@@ -184,122 +147,63 @@ export const temarioInicial = [
 
 export const temarioProfesional = [
   {
-    bloque: "Posproducción avanzada",
+    bloque: "Contenidos del Curso Profesional",
     temas: [
       {
-        tema: "Edición en Photoshop y ACR",
+        tema: "Edición en Lightroom y ACR",
         detalle:
-          "Efectos y montajes. Correcciones y color. Selección y recorte. Alisados, Dodge & Burn, clonados. Capas y máscaras.",
+          "Efectos creativos, correcciones y color, selección y recorte, alisados de piel, dodge & burn, clonados, máscaras, intersecar.",
       },
-      {
-        tema: "Photoshop: la edición como estímulo visual",
-        detalle:
-          "Montaje publicitario y artístico. Alisado de piel. Ambientación. Colorización y máscaras.",
-      },
-    ],
-  },
-  {
-    bloque: "Iluminación de estudio y flash",
-    temas: [
-      {
-        tema: "Iluminación de estudio",
-        detalle:
-          "Flashes y modificadores. Iluminación creativa, strobits, artística y comercial.",
-      },
-      {
-        tema: "Iluminación creativa",
-        detalle:
-          "Luz negra, proyección frontal. Luz complementaria de colores. High key.",
-      },
-      {
-        tema: "Flash strobits",
-        detalle:
-          "Profundizaremos en el conocimiento y uso del flash en sus modos TTL y manual, durante el día y la noche. Experimentaremos con el flash estroboscópico y otras técnicas y esquemas con el flash exterior.",
-      },
-      {
-        tema: "Fotografía nocturna de larga exposición",
-        detalle: "Técnica y configuración para la larga exposición nocturna.",
-      },
-    ],
-  },
-  {
-    bloque: "Retrato y dirección de modelos",
-    temas: [
       {
         tema: "Books de modelos y previas",
         detalle:
-          "Iluminación en exterior y en estudio. Book profesional para bailarines, deportistas y actores. Tomas para e-commerce y lookbook.",
-      },
-      {
-        tema: "Cómo dirigir a los modelos",
-        detalle: "Cómo dirigir dinámicamente a los modelos.",
-      },
-      {
-        tema: "Retrato beauty, artístico y expresivo",
-        detalle: "El retrato y el ensayo. El retoque y la posproducción.",
-      },
-      {
-        tema: "Fotografía familiar e infantil",
-        detalle:
-          "Equipo, iluminación y edición. Tipos de fotografía infantil y maternity.",
-      },
-      {
-        tema: "Newborn",
-        detalle:
-          "Los cuidados. Equipo e iluminación. Técnicas de relajación y poses. Accesorios, props, diademas, mantas y wraps. Fondos, puff y cestos.",
-      },
-      {
-        tema: "Desnudo artístico",
-        detalle:
-          "El lenguaje del cuerpo. El acercamiento, la estética, la idea y la iluminación.",
-      },
-    ],
-  },
-  {
-    bloque: "Publicidad, producto y moda",
-    temas: [
-      {
-        tema: "Fotografía publicitaria",
-        detalle:
-          "Iluminación de bebidas, cristalería y metal. Los alimentos y la pastelería.",
+          "Iluminación en exterior y en estudio, polas, composit y book profesional (bailarines, deportistas, actores), tomas para e-commerce y lookbook.",
       },
       {
         tema: "Splash y fotografía ultrarrápida",
         detalle:
-          "Splash publicitario, roturas creativas (globos, lámparas) y salpicaduras para eventos sociales y books. Configuración y técnica.",
+          "Splash publicitario, roturas creativas, salpicaduras para eventos sociales, bares, boliches y books; configuración y técnica.",
       },
-      {
-        tema: "Food styling",
-        detalle: "El arte de hacer las cosas más apetecibles.",
-      },
-      {
-        tema: "Fotografía de moda y editorial",
-        detalle:
-          "Concepto, mood board, paleta de color, casting y esquema de iluminación. Desarrollar una campaña de moda y una tapa editorial.",
-      },
-      {
-        tema: "Fotografía conceptual",
-        detalle:
-          "El poder del lenguaje para crear. El concepto. Preproducción. Esquema de iluminación y edición digital.",
-      },
-    ],
-  },
-  {
-    bloque: "Eventos y gestión profesional",
-    temas: [
       {
         tema: "Fotografía de bodas",
         detalle:
-          "Marketing, presupuestos y tipo de cliente. Equipo, planificación, iluminación con luz natural y flash. La preboda o el pre 15. La edición.",
+          "Marketing, presupuestos y tipo de cliente, equipo, planificación, iluminación con luz natural y flash, la pre boda o el pre 15, la edición.",
+      },
+      {
+        tema: "Dirección de modelos",
+        detalle:
+          "Cómo dirigir a los modelos, el dinamismo en las poses y la forma de trabajar.",
       },
       {
         tema: "Fotografía en boliches",
         detalle:
-          "Seteo y enfoque, iluminar con flash y difusores. Entrega y presupuesto.",
+          "Seteo y enfoque, iluminar con flash y difusores, entrega y presupuesto.",
       },
       {
-        tema: "Redes sociales",
-        detalle: "Creación de un perfil profesional. Publicidad y alcances.",
+        tema: "Fotografía familiar e infantil",
+        detalle:
+          "Equipo, iluminación y edición; tipos de fotografía infantil y maternity.",
+      },
+      {
+        tema: "Fotografía publicitaria",
+        detalle: "Iluminación de bebidas, cristalería y metal.",
+      },
+      {
+        tema: "Fotografía gastronómica",
+        detalle: "Tipos, planos, equipos.",
+      },
+      {
+        tema: "Iluminación profesional",
+        detalle:
+          "Esquemas de iluminación artística, comercial, creativa y strobists.",
+      },
+      {
+        tema: "Retrato beauty, artístico, expresivo",
+        detalle: "La conexión.",
+      },
+      {
+        tema: "El ensayo fotográfico",
+        detalle: "Narrar sin palabras. El retoque y la postproducción, y más.",
       },
     ],
   },
@@ -324,11 +228,6 @@ export const temarioPorCurso = {
  * `nombre` es con el que se guarda en la computadora de quien lo baja,
  * y por eso dice de qué escuela es: en la carpeta de descargas, un
  * "temario.pdf" suelto no se distingue de ningún otro.
- *
- * Cargado el 19/12/2026. Lo que dice el folleto sobre duración,
- * modalidad y turnos coincide con lo que ya estaba en
- * `content/horarios.js` y en `content/courses.js`, salvo los turnos del
- * Profesional, que el folleto tampoco trae.
  */
 export const temarioPdf = {
   ruta: "/descargas/Temario-Carrera-Foto-Evolucion.pdf",

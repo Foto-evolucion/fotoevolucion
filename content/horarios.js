@@ -19,10 +19,12 @@
  *     estado: "pocos-lugares", mensaje: "Quedan 8 cupos" }
  */
 
+/* Los tres textos son los del diseño, que dice "Últimos cupos" y "Cupos
+   completos" donde antes decíamos "Últimos lugares" y "Sin cupos". */
 export const ETIQUETAS = {
   disponible: "Cupos disponibles",
-  "pocos-lugares": "Últimos lugares",
-  "sin-cupos": "Sin cupos",
+  "pocos-lugares": "Últimos cupos",
+  "sin-cupos": "Cupos completos",
 };
 
 export const horarios = {

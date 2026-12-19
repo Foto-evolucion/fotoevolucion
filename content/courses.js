@@ -20,8 +20,11 @@ export const cursos = [
     eyebrow: "Nivel inicial",
     duracion: "9 meses",
     duracionNota: "Programa completo",
-    modalidad: "Presencial",
-    cursada: "Una vez por semana, 3 horas",
+    /* "Presencial en Morón" y no solo "Presencial": es como lo dice el
+       folleto de la escuela y la ficha del diseño, y de paso nombra la
+       ciudad donde hay que ir. */
+    modalidad: "Presencial en Morón",
+    cursada: "Una vez por semana, de 3 horas",
     requisito: null,
     imagen: "cursoInicial",
     /* El único texto descriptivo del curso: se usa igual en la home, en
@@ -36,13 +39,37 @@ export const cursos = [
       "Introducción al revelado digital",
       "Aplicación de luz continua y flash",
     ],
-    /* El temario real vive en content/temarios.js, agrupado en
-       bloques. Acá solo se referencia. */
+    /* El temario completo vive en content/temarios.js. Acá solo se
+       referencia; la ficha del curso no lo lista entero. */
     temario: temarioInicial,
     /* Encabeza el temario. Nombra los bloques reales del curso, que es lo
        que diferencia a uno del otro: antes los dos cursos decian la misma
        frase y solo cambiaba el numero de temas. */
     temarioResumen: "Técnica, luz, composición y revelado",
+    /* Lo que la ficha muestra en pantalla: cinco renglones, no los
+       veinticuatro temas. El detalle está en el PDF que se descarga ahí
+       mismo. Vienen del diseño, y su numeración sigue en el Profesional
+       —del 06 al 10— para que los dos juntos se lean como un solo
+       recorrido. */
+    /* PENDIENTE_CLIENTE: la chapa que el diseño pone sobre la foto.
+       Es un descuento, y los descuentos vencen: hay que confirmar con la
+       escuela que siga vigente antes de publicar. Vaciar este campo la
+       saca de la página sin tocar nada más. */
+    promo: "Aprovechá 56% OFF en la inscripción",
+    temarioBreve: [
+      "Técnica fotográfica",
+      "Iluminación",
+      "Composición y lenguaje visual",
+      "Géneros fotográficos",
+      "Edición y portfolio",
+    ],
+    /* La línea que cierra la pestaña de modalidad. Va partida para que
+       la página resalte el medio sin tener que meter HTML acá. */
+    notaModalidad: {
+      antes: "Al terminar recibís el ",
+      fuerte: "certificado del curso",
+      despues: ".",
+    },
     /* Solo qué se obtiene. Las condiciones —asistencia, trabajos
        aprobados, curso al día— viven en las preguntas frecuentes y en las
        condiciones de cursada: repetirlas acá recarga la página con letra
@@ -54,11 +81,11 @@ export const cursos = [
   {
     slug: "profesional",
     nombre: "Curso Profesional",
-    subtitulo: "Dominio y Producción",
+    subtitulo: "Dominio y producción",
     eyebrow: "Nivel profesional",
     duracion: "10 meses",
-    modalidad: "Presencial",
-    cursada: "Una vez por semana, 3 horas",
+    modalidad: "Presencial en Morón",
+    cursada: "Una vez por semana, de 3 horas",
     /* Se muestra como aviso destacado antes del temario. */
     requisito: "Curso Inicial completo",
     imagen: "cursoProfesional",
@@ -71,6 +98,22 @@ export const cursos = [
     ],
     temario: temarioProfesional,
     temarioResumen: "Estudio, retrato, publicidad y posproducción",
+    /* Sigue la numeración del Inicial, que termina en 05. */
+    temarioBreve: [
+      "Posproducción avanzada",
+      "Iluminación de estudio y flash",
+      "Retrato y dirección de modelos",
+      "Publicidad, producto y moda",
+      "Eventos y gestión profesional",
+    ],
+    temarioDesde: 6,
+    /* El Profesional no lleva chapa de promoción en el diseño. */
+    promo: null,
+    notaModalidad: {
+      antes: "Al terminar recibís el ",
+      fuerte: "diploma de fotógrafo profesional",
+      despues: ".",
+    },
     /* Solo qué se obtiene. Las condiciones —asistencia, trabajos
        aprobados, curso al día— viven en las preguntas frecuentes y en las
        condiciones de cursada: repetirlas acá recarga la página con letra

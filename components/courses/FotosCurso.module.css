@@ -1,0 +1,108 @@
+/*
+  Las fotos del encabezado de una ficha de curso. Medidas del diseño; la
+  unidad `--u` la define la página.
+*/
+
+.marco {
+  position: relative;
+  height: calc(var(--u) * 620);
+  border-radius: calc(var(--u) * 40);
+  overflow: hidden;
+  background-color: var(--gris-claro);
+}
+
+/* Todas apiladas en el mismo lugar y solo una encendida: así el fundido
+   cruza de una a la otra sin que la caja cambie de alto. */
+.marco img,
+.hueco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* Con `.marco` adelante: la regla de arriba alcanza a `img` y pesa más
+   que una clase sola, así que sin esto no se encendía ninguna. */
+.marco .visible {
+  opacity: 1;
+}
+
+/* La chapa de promoción, cruzada sobre la foto. */
+.promo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--u) * 42);
+  height: calc(var(--u) * 42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Celeste con el texto en blanco: la hoja de la página del diseño la
+     pinta al revés y la global la corrige con dos `!important`. */
+  background-color: var(--celeste);
+  color: var(--blanco-puro);
+  font-weight: 600;
+  font-size: calc(var(--u) * 24);
+  text-transform: uppercase;
+}
+
+.puntos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--u) * 14);
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--u) * 10);
+}
+
+.puntos button {
+  width: max(7px, calc(var(--u) * 10));
+  height: max(7px, calc(var(--u) * 10));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-pleno);
+  background-color: rgb(255 255 255 / 0.67);
+  cursor: pointer;
+  transition:
+    width 0.25s,
+    background-color 0.25s;
+}
+
+/* El de la foto que se está viendo se estira: se distingue de un vistazo
+   sin tener que contar desde el principio. */
+.puntos button[aria-current="true"] {
+  width: max(20px, calc(var(--u) * 30));
+  background-color: var(--celeste);
+}
+
+.puntos button:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+@media (max-width: 60rem) {
+  .marco {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .promo {
+    height: 34px;
+    bottom: 34px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marco img,
+  .hueco,
+  .puntos button {
+    transition: none;
+  }
+}

@@ -1,399 +1,484 @@
-.hero {
+/*
+  La ficha de cada curso. Es la página más cargada del sitio: encabezado
+  con foto, lo que viene incluido, los turnos y los datos del curso.
+
+  La unidad es el ancho común del sitio dividido por el lienzo de 1438
+  que usa esta página. El diseño escribe además `min(.84px, .0437vw)` en
+  la hoja de la página, y la hoja global la pisa con `!important`: manda
+  esta.
+*/
+
+.pagina {
+  --u: calc(var(--ancho) / 1438);
+  /* Con piso en píxeles: debajo de cierto ancho el título se metía abajo
+     de la barra flotante. */
+  padding-top: max(calc(var(--u) * 150), 120px);
+  background-color: var(--negro);
+  color: var(--blanco-puro);
+}
+
+.encabezado,
+.datos {
+  width: calc(var(--u) * 1438);
+  margin-inline: auto;
   display: grid;
-  gap: var(--e-7);
-  grid-template-columns: 1fr;
-  align-items: center;
-  padding-block: var(--tope-pagina-amplio) var(--seccion);
+  grid-template-columns: calc(var(--u) * 741) calc(var(--u) * 611);
+  gap: 0 calc(var(--u) * 86);
+  align-items: start;
 }
 
-.heroTexto {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--e-4);
+.datos {
+  margin-top: calc(var(--u) * 40);
 }
 
-.migas {
-  display: flex;
-  gap: var(--e-3);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--texto-suave);
-}
+/* Sin turnos que mostrar, los dos paneles se reparten las mismas dos
+   columnas en las que iban los turnos y los datos. Es la ficha del
+   Curso Profesional. */
 
-.migas a:hover {
-  color: var(--celeste);
-}
+/* ---------- Encabezado ---------- */
 
-.meta {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-}
-
-.titulo {
-  font-weight: var(--peso-black);
-  font-size: var(--t-h1);
-  line-height: var(--alto-apretado);
-  letter-spacing: var(--track-hero);
-  text-transform: uppercase;
+/* El tamaño y el espaciado salen de la hoja global del diseño, que los
+   escribe con `!important` y pisa el `calc(var(--u) * 58)` de la hoja de
+   esta página. Lo mismo que pasa en /staff y en /contacto. */
+.pagina h1 {
+  margin: calc(var(--u) * 34) 0 0;
+  font-size: min(2.87vw, 55px);
+  line-height: 1.1;
 }
 
 .subtitulo {
-  font-size: var(--t-destacado);
-  color: var(--texto);
-  max-width: 34ch;
+  margin: calc(var(--u) * 4) 0 calc(var(--u) * 20) calc(var(--u) * 5);
+  font-size: calc(var(--u) * 33);
+  line-height: 1.2;
 }
 
-.descripcion {
-  max-width: 52ch;
-  color: var(--texto);
+.bajada {
+  margin: 0 0 calc(var(--u) * 56) calc(var(--u) * 5);
+  font-size: calc(var(--u) * 25);
+  line-height: calc(var(--u) * 41);
 }
 
-.acciones {
-  margin-top: var(--e-3);
-}
-
-/* ---------- Secciones ---------- */
-
-.seccion {
-  padding-block: var(--seccion);
-}
-
-/* Franja a todo el ancho sobre fondo oscuro. */
-.franjaOscura {
-  padding-block: var(--seccion);
-}
-
-.tituloSuelto {
-  margin-bottom: var(--e-8);
-}
-
-/* ---------- Temario ---------- */
-
-/* Título arriba y acordeón a todo el ancho. Antes el título ocupaba un
-   tercio y las filas se partían en dos columnas más: cada fila medía un
-   tercio de pantalla, y al desplegarse los temas quedaban en columnas de
-   150px, altísimas. */
-.temarioGrilla {
-  display: grid;
-  gap: var(--e-7);
-  grid-template-columns: 1fr;
-}
-
-/* ---------- Temario agrupado ----------
-   Cada bloque lleva su número, su título y los temas que contiene.
-   Agrupar era necesario: el Inicial tiene treinta temas y el
-   Profesional veinte, y de corrido no se leen. */
-.temario {
-  display: grid;
-  gap: var(--e-4);
-  grid-template-columns: 1fr;
-  margin: 0;
-}
-
-/* Cada bloque es una fila que abre y cierra. Filas chicas y todas
-   iguales: la idea es leer los cinco bloques de un vistazo y abrir el
-   que interese, no que la página quede larga. */
-.bloque {
-  border: 1px solid var(--linea);
-  border-radius: var(--radio);
-  transition: border-color var(--vel-rapida) var(--curva),
-    background-color var(--vel-rapida) var(--curva);
-}
-
-@media (hover: hover) {
-  .bloque:hover {
-    border-color: var(--celeste);
-  }
-}
-
-.bloque[open] {
-  border-color: var(--celeste);
-  background-color: var(--fondo);
-}
-
-.bloqueTitulo {
-  display: flex;
-  align-items: center;
-  gap: var(--e-4);
-  padding: var(--e-4) var(--e-5);
-  cursor: pointer;
-  list-style: none;
-}
-
-.bloqueTitulo::-webkit-details-marker {
-  display: none;
-}
-
-.bloqueTitulo:focus-visible {
-  outline: 2px solid var(--celeste);
-  outline-offset: -2px;
-  border-radius: var(--radio);
-}
-
-/* La posición dentro del programa: "1/5". */
-.bloqueNumero {
-  flex-shrink: 0;
-  padding: var(--e-1) var(--e-3);
-  border-radius: var(--radio-chico);
-  background-color: var(--fondo);
-  font-size: var(--t-menor);
-  color: var(--texto-suave);
-  font-variant-numeric: tabular-nums;
-}
-
-.bloque[open] .bloqueNumero {
-  background-color: var(--celeste-tenue);
-  color: var(--celeste);
-}
-
-.bloqueNombre {
-  flex-grow: 1;
-  font-weight: var(--peso-bold);
-  font-size: var(--t-cuerpo);
-  letter-spacing: 0;
-  transition: color var(--vel-rapida) var(--curva);
-}
-
-@media (hover: hover) {
-  .bloqueTitulo:hover .bloqueNombre {
-    color: var(--celeste);
-  }
-}
-
-/* Señal discreta de que la fila abre. */
-.flecha {
-  position: relative;
-  flex-shrink: 0;
-  width: 16px;
-  height: 16px;
-  transition: transform var(--vel) var(--curva);
-}
-
-.flecha::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 45%;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--texto-suave);
-  border-bottom: 2px solid var(--texto-suave);
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.bloque[open] .flecha {
-  transform: rotate(180deg);
-}
-
-/* Apertura suave. Dos capas, porque <details> abre de golpe:
-
-   1. La altura se anima donde el navegador soporta ::details-content
-      (Chrome y Edge nuevos). Donde no, abre instantáneo.
-   2. El contenido entra con un fundido, que funciona en todos lados y
-      es lo que más suaviza la sensación de golpe. */
-.bloque::details-content {
-  block-size: 0;
-  overflow: hidden;
-  transition: block-size var(--vel) var(--curva),
-    content-visibility var(--vel) var(--curva) allow-discrete;
-}
-
-.bloque[open]::details-content {
-  block-size: auto;
-}
-
-.bloque[open] .temas {
-  animation: aparecer var(--vel-lenta) var(--curva) both;
-}
-
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bloque::details-content {
-    transition: none;
-  }
-
-  .bloque[open] .temas {
-    animation: none;
-  }
-}
-
-.temas {
-  display: grid;
-  gap: var(--e-5) var(--e-6);
-  grid-template-columns: 1fr;
-  margin: 0;
-  padding: var(--e-2) var(--e-5) var(--e-5);
-}
-
-.tema {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-chico);
-  color: var(--texto);
-}
-
-.temaDetalle {
-  margin-top: var(--e-1);
-  font-size: var(--t-chico);
-  color: var(--texto);
-}
-
-@media (min-width: 48rem) {
-  .temas {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 64rem) {
-  .temas {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* ---------- Horarios ---------- */
-
-.horarios {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-7);
-  max-width: 52rem;
-  margin-inline: auto;
-}
-
-.horariosCta {
-  display: flex;
-  justify-content: center;
-}
-
-/* Aviso de dato pendiente, en lugar de la tabla.
-
-   Mismo lenguaje que el aviso de reseñas de ejemplo: borde punteado en
-   celeste. Se lee como "esto todavía no está" y no como una parte
-   terminada del sitio, que es justo lo que se busca mientras falte el
-   dato. Desaparece solo al cargar los horarios en content/horarios.js. */
-.horariosPendiente {
-  align-self: center;
-  padding: var(--e-4) var(--e-6);
-  border: 1px dashed var(--celeste);
-  border-radius: var(--radio-pleno);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-  text-align: center;
-}
-
-/* ---------- Certificación ---------- */
-
-/* La clase va sobre el .contenedor, que ya centra, asi que este tope lo
-   deja como una columna angosta en medio de la franja. Con el texto
-   alineado a la izquierda adentro quedaba flotando al 37% del ancho, con
-   vacio a los dos lados. Centrado acompana a Dias y horarios, que esta
-   justo arriba, y al cierre que viene abajo. */
-.certificacion {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--e-4);
-  max-width: 60ch;
-  text-align: center;
-}
-
-.certificacionTexto {
-  font-size: var(--t-destacado);
-  color: var(--texto);
-}
-
-.legal {
-  font-size: var(--t-menor);
-  font-style: italic;
-  color: var(--texto-suave);
-}
-
-.enlace {
-  color: var(--celeste);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (min-width: 64rem) {
-  .hero {
-    grid-template-columns: 7fr 5fr;
-    gap: var(--e-8);
-  }
-
-}
-
-/* Aviso de requisito previo. Solo aparece en los cursos que lo tienen. */
 .requisito {
-  padding: var(--e-3) var(--e-5);
-  border-left: 3px solid var(--celeste);
-  background-color: var(--celeste-tenue);
-  border-radius: var(--radio-chico);
-  font-size: var(--t-chico);
-  color: var(--texto);
+  /* El borde por fuera de la altura, como en el diseño. */
+  box-sizing: content-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  height: calc(var(--u) * 68);
+  margin: 0 0 calc(var(--u) * 43);
+  border: 1px solid var(--celeste);
+  border-radius: calc(var(--u) * 34);
+  background-color: rgb(255 255 255 / 0.1);
+  font-size: calc(var(--u) * 30);
 }
 
-.requisito strong {
+.requisito b {
   font-weight: var(--peso-bold);
-  text-transform: uppercase;
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+  color: var(--blanco-puro);
+}
+
+/* El dato en celeste y el rótulo en blanco: así se lee primero qué hace
+   falta y después la palabra "requisito". */
+.requisito span {
   color: var(--celeste);
-  margin-right: var(--e-2);
 }
 
-/* Ficha de datos del curso: duración, cursada y modalidad de un vistazo. */
-.ficha {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--e-4);
-  margin: var(--e-3) 0 0;
-  padding: var(--e-5) 0;
-  border-top: 1px solid var(--linea);
-  border-bottom: 1px solid var(--linea);
-  width: 100%;
-}
+/* ---------- Lo que viene incluido ---------- */
 
-.ficha dt {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-  margin-bottom: var(--e-1);
-}
-
-.ficha dd {
+.incluido {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: grid;
+  /* `minmax(0, 1fr)` y no `1fr`: el texto va en una sola línea, y con
+     `1fr` la columna se estira hasta donde haga falta para que entre,
+     desbordando la caja. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--u) * 17) calc(var(--u) * 42);
+}
+
+/* La primera ocupa la fila entera: es la certificación, que es la que
+   más pesa a la hora de decidir. */
+.incluido li:first-child {
+  grid-column: 1 / -1;
+}
+
+.incluido li {
+  /* El borde va por fuera de la altura, como en el diseño: cada chapa
+     mide dos píxeles más de lo que dice el alto. */
+  box-sizing: content-box;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  height: calc(var(--u) * 52);
+  padding: 0 calc(var(--u) * 20);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: calc(var(--u) * 12);
+  background-color: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255 / 0.95);
+  font-weight: 600;
+  /* 17 y no 24, y 0.07em y no 0.14em: la hoja global del diseño los pisa
+     con `!important`. Con los de la hoja de la página el texto no entra en
+     la chapa y se desborda. */
+  font-size: calc(var(--u) * 17);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* Son datos, no botones: que no inviten a tocarlos. */
+  pointer-events: none;
+  user-select: none;
+}
+
+.incluido svg {
+  flex: none;
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  color: var(--celeste);
+  opacity: 0.85;
+}
+
+/* ---------- Turnos ---------- */
+
+.turnos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: calc(var(--u) * 24);
+}
+
+.turno {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 56) calc(var(--u) * 212) 1fr auto;
+  align-items: center;
+  column-gap: calc(var(--u) * 14);
+  height: calc(var(--u) * 100);
+  padding: 0 calc(var(--u) * 24) 0 calc(var(--u) * 22);
+  border-radius: calc(var(--u) * 34);
+  background-color: #454e56;
+  color: var(--blanco-puro);
+}
+
+.reloj {
+  box-sizing: border-box;
+  width: calc(var(--u) * 56);
+  height: calc(var(--u) * 56);
+  padding: calc(var(--u) * 14);
+  border-radius: 50%;
+  background-color: rgb(255 255 255 / 0.08);
+  color: var(--celeste);
+}
+
+.turno > div {
+  display: grid;
+  gap: calc(var(--u) * 5);
+  line-height: 1;
+}
+
+.dia {
   font-weight: var(--peso-bold);
-  font-size: var(--t-chico);
-  color: var(--texto);
+  font-size: calc(var(--u) * 15);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #aab3ba;
 }
 
-.fichaNota {
-  display: block;
-  font-weight: var(--peso-light);
-  font-style: italic;
-  font-size: var(--t-menor);
-  color: var(--texto-suave);
+.hora {
+  font-size: calc(var(--u) * 23);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
-@media (min-width: 40rem) {
-  .ficha {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--e-5);
+.cupo {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 7);
+  padding: calc(var(--u) * 8) calc(var(--u) * 16);
+  border-radius: var(--radio-pleno);
+  background-color: rgb(0 0 0 / 0.15);
+  font-weight: var(--peso-medio);
+  font-size: calc(var(--u) * 15);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.cupo i {
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Los tres estados de cupo. El color no va solo: al lado está el texto
+   que lo dice con todas las letras. */
+.turno[data-estado="disponible"] .cupo {
+  color: #3ecf5a;
+}
+
+.turno[data-estado="pocos-lugares"] .cupo {
+  color: #f0b90b;
+}
+
+.turno[data-estado="sin-cupos"] .cupo {
+  color: #ff6b6b;
+}
+
+.turno a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 148);
+  height: calc(var(--u) * 44);
+  border-radius: var(--radio-pleno);
+  background-color: var(--celeste);
+  color: var(--blanco-puro);
+  font-weight: 600;
+  font-size: calc(var(--u) * 14);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: filter 0.2s;
+}
+
+.turno a:hover {
+  filter: brightness(1.1);
+}
+
+.turno a:focus-visible {
+  outline: 3px solid var(--blanco-puro);
+  outline-offset: 3px;
+}
+
+/* ---------- Lo que va dentro de los paneles ---------- */
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 20);
+  padding: calc(var(--u) * 12) calc(var(--u) * 2);
+  border-bottom: 1px solid var(--linea-clara);
+  font-size: max(13px, calc(var(--u) * 18));
+}
+
+.orden {
+  flex: none;
+  /* El ancho en unidades encoge con la pantalla y en el teléfono deja
+     menos de lo que miden dos cifras: el "01" se partía en dos
+     renglones. El mínimo en píxeles lo evita. */
+  width: max(18px, calc(var(--u) * 24));
+  font-weight: var(--peso-bold);
+  font-size: max(11px, calc(var(--u) * 13));
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--celeste);
+}
+
+.lista b {
+  margin-right: 0.35em;
+  font-weight: var(--peso-bold);
+}
+
+.nota {
+  margin: calc(var(--u) * 24) 0 0;
+  padding: calc(var(--u) * 18) calc(var(--u) * 24);
+  border-left: 4px solid var(--celeste);
+  border-radius: 0 6px 6px 0;
+  background-color: #eaf4fc;
+  font-size: max(13px, calc(var(--u) * 18));
+  line-height: 1.5;
+  color: #4a5560;
+}
+
+.nota b {
+  font-weight: var(--peso-bold);
+  color: var(--negro);
+}
+
+.descargar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--u) * 48);
+  margin-top: calc(var(--u) * 24);
+  padding: 0 calc(var(--u) * 30);
+  border-radius: var(--radio-pleno);
+  background-color: var(--negro);
+  color: var(--blanco-puro);
+  font-weight: var(--peso-bold);
+  font-size: max(11px, calc(var(--u) * 14));
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.12s ease-out;
+}
+
+.descargar:hover {
+  background-color: var(--celeste);
+  color: var(--negro);
+}
+
+.descargar:active {
+  transform: scale(0.97);
+}
+
+.descargar:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+/* ---------- El aviso del pie ---------- */
+
+.aviso {
+  margin: calc(var(--u) * 68) 0 0;
+  padding: calc(var(--u) * 30) 24px;
+  background-color: var(--gris-claro);
+  color: rgb(38 43 48 / 0.7);
+  text-align: center;
+  font-size: calc(var(--u) * 20);
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 60rem) {
+  .pagina {
+    padding-top: 130px;
+  }
+
+  .encabezado,
+  .datos {
+    width: auto;
+    margin-inline: 20px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .datos {
+    margin-top: 32px;
+  }
+
+  /* La foto sube: en una columna, el título y la foto juntos arriba se
+     leen como una tapa. */
+  .encabezado > div:last-child {
+    order: -1;
+  }
+
+  .pagina h1 {
+    margin-top: 6px;
+    font-size: 34px;
+  }
+
+  .subtitulo {
+    margin-left: 0;
+    font-size: 19px;
+  }
+
+  .bajada {
+    margin: 0 0 28px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .requisito {
+    height: 52px;
+    margin-bottom: 22px;
+    border-radius: 26px;
+    font-size: 15px;
+  }
+
+  .incluido {
+    gap: 10px;
+  }
+
+  .incluido li {
+    height: 44px;
+    padding: 0 12px;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .incluido svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .turnos {
+    gap: 14px;
+  }
+
+  .turno {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    grid-template-areas:
+      "reloj texto boton"
+      "reloj cupo boton";
+    row-gap: 8px;
+    column-gap: 12px;
+    height: auto;
+    min-height: 0;
+    padding: 14px 16px;
+    border-radius: 22px;
+  }
+
+  .reloj {
+    grid-area: reloj;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+  }
+
+  .turno > div {
+    grid-area: texto;
+    gap: 4px;
+  }
+
+  .cupo {
+    grid-area: cupo;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  .cupo i {
+    width: 7px;
+    height: 7px;
+  }
+
+  .turno a {
+    grid-area: boton;
+    width: auto;
+    height: 34px;
+    padding: 0 16px;
+    font-size: 11px;
+  }
+
+  .dia {
+    font-size: 10px;
+  }
+
+  .hora {
+    font-size: 17px;
+  }
+
+  .lista li {
+    gap: 12px;
+  }
+
+  .aviso {
+    margin-top: 40px;
+    padding: 22px 18px;
+    font-size: 12px;
   }
 }

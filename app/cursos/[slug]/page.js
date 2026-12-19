@@ -1,29 +1,25 @@
 import { notFound } from "next/navigation";
-import Figura from "@/components/ui/Figura";
-import FiguraRotativa from "@/components/ui/FiguraRotativa";
-import Boton from "@/components/ui/Boton";
-import Reveal from "@/components/ui/Reveal";
-import TituloSeccion from "@/components/ui/TituloSeccion";
-import Beneficios from "@/components/sections/Beneficios";
-import FranjaCTA from "@/components/sections/FranjaCTA";
-import TablaHorarios from "@/components/courses/TablaHorarios";
-import MiniGaleria from "@/components/courses/MiniGaleria";
-import { cursos, cursoPorSlug, valorPublicable } from "@/content/courses";
-import { horariosVisibles } from "@/content/horarios";
-import {
-  clavesMiniGaleria,
-  rotacionFormaciones,
-  imagen,
-  SEGUNDOS_FORMACION,
-} from "@/content/imagenes";
-import { beneficios } from "@/content/beneficios";
-import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
-import { site } from "@/content/site";
-import DatosEstructurados from "@/components/DatosEstructurados";
-import { curso as cursoJsonLd } from "@/lib/structured-data";
-import { contarTemas } from "@/content/temarios";
-import estilos from "./curso.module.css";
 import Migas from "@/components/layout/Migas";
+import DatosEstructurados from "@/components/DatosEstructurados";
+import FotosCurso from "@/components/courses/FotosCurso";
+import PanelCurso from "@/components/courses/PanelCurso";
+import AprenderHaciendo from "@/components/courses/AprenderHaciendo";
+import {
+  IconoCertificado,
+  IconoCamara,
+  IconoEstudio,
+  IconoApuntes,
+  IconoSeguimiento,
+  IconoReloj,
+} from "@/components/ui/Iconos";
+import { cursos, cursoPorSlug, valorPublicable } from "@/content/courses";
+import { horariosVisibles, ETIQUETAS } from "@/content/horarios";
+import { clavesMiniGaleria, rotacionFormaciones, imagen } from "@/content/imagenes";
+import { temarioPdf } from "@/content/temarios";
+import { linkWhatsApp, hayWhatsApp } from "@/lib/whatsapp";
+import { site } from "@/content/site";
+import { curso as cursoJsonLd } from "@/lib/structured-data";
+import estilos from "./curso.module.css";
 
 /** Genera las páginas de curso en el build: se sirven como estáticas. */
 export function generateStaticParams() {
@@ -52,11 +48,7 @@ export async function generateMetadata({ params }) {
   /* La ubicación va al final y es lo primero que se pierde si la
      descripción se pasa de largo, que es justo lo que no queremos: es la
      parte que compite en las búsquedas por zona. Así que cuando no
-     entra, se acorta ella en vez de quedar cortada por Google.
-
-     El resumen del Curso Profesional es de una sola oración de 109
-     caracteres y obliga a la versión corta; el del Inicial entra con la
-     larga. */
+     entra, se acorta ella en vez de quedar cortada por Google. */
   const armar = (ubicacion) =>
     [primeraOracion, duracion ? `Duración: ${duracion}.` : "", ubicacion]
       .filter(Boolean)
@@ -73,15 +65,11 @@ export async function generateMetadata({ params }) {
       title: `${curso.nombre} | ${site.nombre}`,
       description: descripcion,
       url: `/cursos/${curso.slug}`,
-      /* La imagen va declarada a mano y no la hereda de app/opengraph-image.js.
-
-         Declarar un openGraph propio REEMPLAZA al de arriba en vez de
-         completarlo, asi que estas dos paginas eran las unicas del sitio
-         que se compartian sin vista previa. Y son las que mas se
-         comparten por WhatsApp.
-
-         Cuando lleguen las fotos de cada curso, esto pasa a ser la foto
-         del curso en vez de la generica. Ver content/imagenes.js. */
+      /* La imagen va declarada a mano y no la hereda de
+         app/opengraph-image.js: declarar un openGraph propio REEMPLAZA al
+         de arriba en vez de completarlo, así que estas dos páginas eran
+         las únicas del sitio que se compartían sin vista previa. Y son
+         las que más se comparten por WhatsApp. */
       images: [
         {
           url: "/opengraph-image",
@@ -94,256 +82,216 @@ export async function generateMetadata({ params }) {
   };
 }
 
+/* Los cinco datos que el diseño muestra como chapas bajo la bajada. Son
+   los mismos en los dos cursos, con su ícono. */
+const INCLUIDO = [
+  { texto: "Certificación", Icono: IconoCertificado },
+  { texto: "Préstamo de equipos", Icono: IconoCamara },
+  { texto: "Estudio equipado", Icono: IconoEstudio },
+  { texto: "Apuntes propios", Icono: IconoApuntes },
+  { texto: "Acompañante docente", Icono: IconoSeguimiento },
+];
+
+/** La lista numerada que llena los dos paneles. */
+function ListaNumerada({ items, desde = 1 }) {
+  return (
+    <ol className={estilos.lista}>
+      {items.map((item, i) => (
+        <li key={item.clave ?? item.texto}>
+          <span className={estilos.orden}>
+            {String(desde + i).padStart(2, "0")}
+          </span>
+          <span>
+            {item.rotulo && <b>{item.rotulo}</b>}
+            {item.texto}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default async function PaginaCurso({ params }) {
   const { slug } = await params;
   const curso = cursoPorSlug(slug);
   if (!curso) notFound();
 
   const duracion = valorPublicable(curso.duracion);
-  const filas = horariosVisibles(curso.slug);
-  const tieneTemario = curso.temario.length > 0;
+  const turnos = horariosVisibles(curso.slug);
+  /* Sin turnos cargados, el diseño no dibuja la columna: los dos paneles
+     pasan a estar uno debajo del otro y ocupan el ancho entero. Es lo
+     que hace la ficha del Profesional. */
+  const hayTurnos = turnos.length > 0;
 
-  /* La certificación cierra en oscuro solo si antes hubo una sección
-     clara que la separe. Cuando un curso todavía no tiene horarios
-     cargados esa sección no se dibuja, y sin esto la certificación
-     quedaría pegada a la mini galería: dos franjas oscuras seguidas. */
-  const hayHorarios = filas.length > 0;
-  const mini = clavesMiniGaleria[curso.slug] ?? [];
+  /* Las cuatro fotos que encabezan, como en el diseño.
 
-  /* La card del encabezado rota entre los trabajos del curso, igual que
-     los bloques de la portada. */
-  const rotativas = (rotacionFormaciones[curso.slug] ?? [])
+     PENDIENTE_CLIENTE: salen de los mismos trabajos que el abanico del
+     pie, porque de cada curso hay seis fotos y el diseño pide catorce
+     distintas —cuatro arriba y diez abajo—. Mientras tanto se repiten
+     cuatro, que es preferible a dejar el encabezado vacío. Con fotos
+     propias del encabezado, esto se cambia acá y nada más. */
+  const fotosArriba = (rotacionFormaciones[curso.slug] ?? [])
+    .filter((clave) => imagen(clave).src)
+    .slice(0, 4);
+  const claves = fotosArriba.length ? fotosArriba : [curso.imagen];
+
+  const trabajos = (clavesMiniGaleria[curso.slug] ?? [])
     .map((clave) => imagen(clave))
     .filter((foto) => foto.src);
 
+  const modalidad = [
+    { rotulo: "Modalidad: ", texto: curso.modalidad, clave: "modalidad" },
+    { rotulo: "Clases: ", texto: curso.cursada, clave: "clases" },
+    duracion && { rotulo: "Duración: ", texto: duracion, clave: "duracion" },
+  ].filter(Boolean);
+
+  const paneles = [
+    {
+      titulo: "Modalidad",
+      contenido: (
+        <>
+          <ListaNumerada items={modalidad} />
+          {curso.notaModalidad && (
+            <p className={estilos.nota}>
+              {curso.notaModalidad.antes}
+              <b>{curso.notaModalidad.fuerte}</b>
+              {curso.notaModalidad.despues}
+            </p>
+          )}
+        </>
+      ),
+    },
+    {
+      titulo: "Temario",
+      contenido: (
+        <>
+          <ListaNumerada
+            items={curso.temarioBreve.map((texto) => ({ texto }))}
+            desde={curso.temarioDesde ?? 1}
+          />
+          {/* El detalle completo está en el PDF: son treinta y seis temas
+              entre los dos cursos y no entran en un panel. */}
+          <a
+            className={estilos.descargar}
+            href={temarioPdf.ruta}
+            download={temarioPdf.nombre}
+          >
+            Descargar temario completo
+          </a>
+        </>
+      ),
+    },
+  ];
+
+  /* En la ficha con turnos el temario va primero porque es lo que se
+     consulta; sin turnos, el diseño los apila con el temario arriba. */
+  const panelesOrdenados = hayTurnos ? paneles : [paneles[1], paneles[0]];
+
   return (
     <>
-      <DatosEstructurados datos={cursoJsonLd(curso)} />
+      <main className={estilos.pagina}>
+        <DatosEstructurados datos={cursoJsonLd(curso)} />
+        <Migas
+          items={[
+            { href: "/cursos" },
+            { nombre: curso.nombre, href: `/cursos/${curso.slug}` },
+          ]}
+        />
 
-      {/* ---------- Hero ---------- */}
-      <section className={`contenedor ${estilos.hero}`}>
-        <div className={estilos.heroTexto}>
-          <Migas
-            visible
-            items={[
-              { href: "/cursos" },
-              { nombre: curso.nombre, href: `/cursos/${curso.slug}` },
-            ]}
-          />
+        <div className={estilos.encabezado}>
+          <div className={estilos.texto}>
+            <h1>{curso.nombre}</h1>
+            <p className={estilos.subtitulo}>{curso.subtitulo}</p>
+            <p className={estilos.bajada}>{curso.resumen}</p>
 
-          {/* Acá iba una línea con duración, cursada y modalidad. Se
-              quitó: son los mismos tres datos que la ficha de abajo
-              muestra con su etiqueta, donde se leen mejor. */}
+            {curso.requisito && (
+              <p className={estilos.requisito}>
+                <b>Requisito:</b> <span>{curso.requisito}</span>
+              </p>
+            )}
 
-          <h1 className={estilos.titulo}>{curso.nombre}</h1>
-          <p className={estilos.subtitulo}>{curso.subtitulo}</p>
-          <p className={estilos.descripcion}>{curso.resumen}</p>
-
-          <dl className={estilos.ficha}>
-            <div>
-              <dt>Duración</dt>
-              <dd>
-                {duracion}
-                {curso.duracionNota && (
-                  <span className={estilos.fichaNota}>
-                    {curso.duracionNota}
-                  </span>
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt>Cursada</dt>
-              <dd>{curso.cursada}</dd>
-            </div>
-            <div>
-              <dt>Modalidad</dt>
-              <dd>{curso.modalidad}</dd>
-            </div>
-          </dl>
-
-          {curso.requisito && (
-            <p className={estilos.requisito}>
-              <strong>Requisito:</strong> {curso.requisito}
-            </p>
-          )}
-
-          <div className={estilos.acciones}>
-            <Boton
-              href={linkWhatsApp(mensajes.curso(curso.nombre))}
-              tamano="grande"
-            >
-              Consultar por WhatsApp
-            </Boton>
-          </div>
-        </div>
-
-        {/* Sin clase: la columna la da el grid de `.hero` por posición, y
-            el aspecto de la foto lo trae `Figura`. Mismo envoltorio que el
-            hero de /carrera. */}
-        <div>
-          {rotativas.length > 0 ? (
-            <FiguraRotativa
-              fotos={rotativas}
-              segundos={SEGUNDOS_FORMACION}
-              prioritaria
-              sizes="(max-width: 64rem) 100vw, 42vw"
-            />
-          ) : (
-            <Figura
-              clave={curso.imagen}
-              prioritaria
-              sizes="(max-width: 64rem) 100vw, 42vw"
-            />
-          )}
-        </div>
-      </section>
-
-      {/* ---------- Lo que incluye la cursada ----------
-          Va acá arriba, antes del temario: es lo que responde "¿qué me
-          llevo además de las clases?", y más abajo se lo perdía quien no
-          scrolleaba. El préstamo de equipos es de los argumentos más
-          fuertes que tienen.
-
-          Fondo oscuro y disposición de bento, igual que en la portada:
-          además de verse mejor, corta entre el encabezado y el temario. */}
-      <section className={estilos.franjaOscura} data-tono="oscuro">
-        <div className="contenedor">
-          <TituloSeccion
-            eyebrow="Incluido en la cursada"
-            titulo="Mucho más que una clase"
-            bajada="Nuestra propuesta incluye lo necesario para que tu única preocupación sea aprender."
-            className={estilos.tituloSuelto}
-          />
-          <Beneficios items={beneficios} />
-        </div>
-      </section>
-
-      {/* ---------- Temario ---------- */}
-      {tieneTemario && (
-        <section className={`contenedor ${estilos.seccion}`}>
-          <div className={estilos.temarioGrilla}>
-            <TituloSeccion
-              titulo="¿Qué vas a aprender?"
-              bajada={`${curso.temarioResumen}, en ${contarTemas(
-                curso.temario
-              )} temas.`}
-            />
-
-            {/* Agrupado en bloques y no como lista corrida: son treinta
-                temas en el Inicial y veinte en el Profesional, y de
-                corrido no hay quien los lea. */}
-            <div className={estilos.temario}>
-              {curso.temario.map((grupo, indiceGrupo) => (
-                <Reveal key={grupo.bloque} demora={indiceGrupo * 50}>
-                  {/* <details> nativo, igual que en las preguntas
-                      frecuentes: abre y cierra sin JavaScript, anda con
-                      teclado, y el navegador lo expande solo al buscar
-                      texto dentro de la página. El contenido queda en el
-                      HTML aunque esté cerrado, así que los buscadores lo
-                      leen igual.
-
-                      Todos cerrados: la gracia es que las cinco filas se
-                      lean de un vistazo y cada quien abra la que le
-                      interese. */}
-                  <details className={estilos.bloque}>
-                    <summary className={estilos.bloqueTitulo}>
-                      <span className={estilos.bloqueNumero}>
-                        {indiceGrupo + 1}/{curso.temario.length}
-                      </span>
-                      <h3 className={estilos.bloqueNombre}>{grupo.bloque}</h3>
-                      <span className={estilos.flecha} aria-hidden="true" />
-                    </summary>
-
-                    <ul className={estilos.temas}>
-                      {grupo.temas.map((item) => (
-                        <li key={item.tema}>
-                          <h4 className={estilos.tema}>{item.tema}</h4>
-                          <p className={estilos.temaDetalle}>{item.detalle}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </Reveal>
+            <ul className={estilos.incluido}>
+              {INCLUIDO.map(({ texto, Icono }) => (
+                <li key={texto}>
+                  <Icono width={24} height={24} aria-hidden="true" />
+                  {texto}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </section>
-      )}
 
-      <MiniGaleria claves={mini} />
-
-      {/* ---------- Días y horarios ----------
-        La sección va siempre, tenga o no la tabla cargada.
-
-        Antes aparecía solo si el curso tenía horarios, y eso arrastraba dos
-        problemas: las dos fichas quedaban con estructuras distintas, y el
-        fondo de Certificación —que alternaba con lo que tuviera encima—
-        cambiaba de una a la otra. Peor todavía, ese fondo dependía de un
-        dato que falta: el día que lleguen los horarios del Profesional, la
-        página se habría dado vuelta sola.
-
-        Con la sección siempre presente, las dos fichas se ven iguales y lo
-        único que cambia cuando llegue el dato es esta tabla.
-      */}
-      <section className={`contenedor ${estilos.seccion}`}>
-        <div className={estilos.horarios}>
-          <TituloSeccion
-            eyebrow="Cursada"
-            titulo="Días y horarios"
-            bajada={
-              hayHorarios
-                ? "La disponibilidad la actualiza la escuela. Consultanos para confirmar el cupo del día que te sirva."
-                : "Estamos confirmando los días de la próxima camada. Escribinos y te pasamos las opciones."
-            }
-            alineado="centro"
+          <FotosCurso
+            claves={claves}
+            promo={curso.promo}
+            prioritaria
           />
+        </div>
 
-          {hayHorarios ? (
-            <TablaHorarios filas={filas} />
-          ) : (
-            /* PENDIENTE_CLIENTE: los días del Curso Profesional. Va un
-               aviso marcado y no una tabla vacía, para que el hueco se vea
-               en la maqueta en lugar de pasar desapercibido. Es el mismo
-               criterio que usan los huecos de imagen. */
-            <p className={estilos.horariosPendiente}>
-              Pendiente: faltan los días y horarios de este curso
-            </p>
+        <div className={estilos.datos}>
+          {hayTurnos && (
+            <ul className={estilos.turnos} aria-label="Turnos disponibles">
+              {turnos.map((turno) => {
+                const horario = `${turno.desde} a ${turno.hasta}`;
+                const etiqueta = turno.mensaje ?? ETIQUETAS[turno.estado];
+
+                return (
+                  <li
+                    key={`${turno.dia}-${horario}`}
+                    className={estilos.turno}
+                    data-estado={turno.estado}
+                  >
+                    <IconoReloj
+                      className={estilos.reloj}
+                      width={56}
+                      height={56}
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <span className={estilos.dia}>{turno.dia}</span>
+                      <span className={estilos.hora}>{horario}</span>
+                    </div>
+                    <span className={estilos.cupo}>
+                      <i aria-hidden="true" />
+                      {etiqueta}
+                    </span>
+                    {hayWhatsApp && (
+                      <a
+                        href={linkWhatsApp(
+                          `Hola! Estoy interesado/a en el ${curso.nombre}, turno ${turno.dia.toLowerCase()} ${horario}. Necesito información.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        /* Cuatro botones que dicen "Consultar" no se
+                           distinguen entre sí para quien los escucha
+                           uno detrás de otro: el nombre accesible
+                           nombra el turno. */
+                        aria-label={`Consultar por el turno del ${turno.dia.toLowerCase()} de ${horario}`}
+                      >
+                        Consultar
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           )}
 
-          <div className={estilos.horariosCta}>
-            <Boton
-              href={linkWhatsApp(mensajes.inscripcion(curso.nombre))}
-              tamano="grande"
-            >
-              Consultar disponibilidad
-            </Boton>
-          </div>
+          <PanelCurso paneles={panelesOrdenados} apilado={!hayTurnos} />
         </div>
-      </section>
 
-      {/* ---------- Certificación ---------- */}
-      {curso.certificacion && (
-        <section className={estilos.franjaOscura} data-tono="oscuro">
-          <div className={`contenedor ${estilos.certificacion}`}>
-            <TituloSeccion eyebrow="Al finalizar" titulo="Certificación" />
-            <p className={estilos.certificacionTexto}>{curso.certificacion}</p>
-            {/* Sin enlace a /terminos: los Términos no son públicos. Se
-                leen dentro del flujo de inscripción, desde el enlace que
-                envía la escuela al confirmar el interés. */}
-            <p className={estilos.legal}>
-              Las condiciones completas de cursada se entregan al momento de
-              la inscripción.
-            </p>
-          </div>
-        </section>
+        <p className={estilos.aviso}>
+          La disponibilidad la actualiza la escuela. Consultanos para confirmar
+          el cupo del día que te sirva.
+        </p>
+      </main>
+
+      {trabajos.length > 0 && (
+        <AprenderHaciendo
+          titulo="Aprender haciendo"
+          bajada="Ejercicios realizados por los alumnos de nuestros cursos."
+          fotos={trabajos}
+        />
       )}
-
-      <FranjaCTA
-        tono="claro"
-        bajada="Consultanos por el día y horario que te sirva y te confirmamos el cupo."
-        mensaje={mensajes.inscripcion(curso.nombre)}
-        etiqueta="Quiero inscribirme"
-      />
     </>
   );
 }

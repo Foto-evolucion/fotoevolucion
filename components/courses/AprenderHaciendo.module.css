@@ -1,0 +1,170 @@
+/*
+  Los trabajos de los alumnos, en abanico. Las medidas de cada foto las
+  pone el componente, porque dependen de cuántos lugares hay entre ella
+  y la del medio; acá va todo lo demás, y sobre todo el viaje: el CSS
+  anima de una posición a la otra sola con que cambien los valores.
+*/
+
+.seccion {
+  padding: clamp(48px, 4vw, 76px) 0 clamp(56px, 5vw, 96px);
+  background-color: var(--negro);
+  color: var(--blanco-puro);
+  text-align: center;
+  /* Las fotos que esperan turno están fuera de cuadro, a los costados:
+     sin esto, el navegador ofrecería desplazarse hasta ellas. */
+  overflow: hidden;
+}
+
+.seccion h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(28px, 2.6vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--blanco-puro);
+}
+
+.bajada {
+  margin: 18px 0 0;
+  font-weight: var(--peso-light);
+  font-size: clamp(12px, 0.75vw, 15px);
+}
+
+.escenario {
+  position: relative;
+  width: min(1250px, 100% - 24px);
+  margin: clamp(30px, 5vw, 96px) auto 0;
+}
+
+.foto {
+  position: absolute;
+  top: var(--centro-y);
+  transform: translate(-50%, -50%);
+  margin: 0;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #1b2024;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  transition:
+    left 0.6s cubic-bezier(0.22, 0.8, 0.2, 1),
+    width 0.6s cubic-bezier(0.22, 0.8, 0.2, 1),
+    height 0.6s cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 0.5s;
+}
+
+/* El degradado que oscurece el pie de cada foto, para que el rótulo se
+   lea encima sin taparla. */
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.67));
+  pointer-events: none;
+}
+
+.foto button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.foto button:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: -3px;
+}
+
+.foto figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 2;
+  padding: 0 6px;
+  font-weight: var(--peso-bold);
+  font-size: clamp(6.5px, 0.56vw, 8.5px);
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blanco-puro);
+  /* La sombra es lo que lo vuelve legible contra una foto clara. */
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
+  pointer-events: none;
+  transition:
+    opacity 0.5s,
+    font-size 0.6s cubic-bezier(0.22, 0.8, 0.2, 1),
+    letter-spacing 0.6s;
+}
+
+/* El del medio se lee más grande: es la foto que se está mirando. */
+.centrado {
+  font-size: clamp(9px, 0.9vw, 13px);
+  letter-spacing: 0.14em;
+}
+
+.flecha {
+  position: absolute;
+  top: var(--centro-y);
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.33);
+  border-radius: 50%;
+  background-color: rgb(38 43 48 / 0.67);
+  color: var(--blanco-puro);
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.flecha:hover {
+  background-color: rgb(255 255 255 / 0.13);
+  border-color: var(--blanco-puro);
+}
+
+.flecha:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+.izquierda {
+  left: 0;
+}
+
+.derecha {
+  right: 0;
+}
+
+@media (max-width: 60rem) {
+  .flecha {
+    width: 36px;
+    height: 36px;
+  }
+
+  .foto figcaption {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto,
+  .foto figcaption,
+  .flecha {
+    transition: none;
+  }
+}

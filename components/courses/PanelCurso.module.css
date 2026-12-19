@@ -1,0 +1,110 @@
+/*
+  Modalidad y temario del curso. Medidas del diseño; la unidad `--u` la
+  define la página.
+*/
+
+/* Las pestañas y los paneles comparten celda: así el alto lo fija el
+   panel más largo y la página no salta al cambiar de una a otra. */
+.caja {
+  display: grid;
+}
+
+.caja > .pestanas {
+  grid-area: 1 / 1;
+}
+
+.caja > .panel {
+  grid-area: 2 / 1;
+  min-height: 0;
+  align-self: start;
+}
+
+/* El panel escondido se reserva el lugar en vez de desaparecer: por eso
+   se lo tapa en vez de quitarlo. */
+.caja > .panel[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* Apilados no van uno debajo del otro sino uno al lado del otro: cada
+   bloque cae en su columna de la grilla de la página. */
+
+.pestanas {
+  display: flex;
+  gap: calc(var(--u) * 14);
+  align-items: flex-end;
+}
+
+.pestanas button,
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--u) * 56);
+  padding: 0 calc(var(--u) * 40);
+  border: 0;
+  border-radius: calc(var(--u) * 20) calc(var(--u) * 20) 0 0;
+  font: inherit;
+  font-size: calc(var(--u) * 24);
+  letter-spacing: 0.14em;
+  color: var(--celeste);
+  transition: background-color 0.2s;
+}
+
+.pestanas button {
+  /* Sin fondo: sobre el negro de la página la pestaña dormida se lee
+     como texto, y la elegida es la única que parece una lengüeta. */
+  background-color: transparent;
+  cursor: pointer;
+}
+
+/* La elegida se levanta un poco y se pone del color del panel, para que
+   las dos se lean como una sola pieza. */
+.pestanas button[aria-selected="true"],
+.rotulo {
+  height: calc(var(--u) * 65);
+  background-color: var(--blanco);
+  color: var(--negro);
+  font-weight: var(--peso-bold);
+}
+
+.pestanas button:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+.panel {
+  padding: calc(var(--u) * 44) calc(var(--u) * 48);
+  border-radius: 0 calc(var(--u) * 40) calc(var(--u) * 40) calc(var(--u) * 40);
+  background-color: var(--blanco);
+  color: var(--negro);
+  font-size: calc(var(--u) * 22);
+  line-height: 1.6;
+}
+
+@media (max-width: 60rem) {
+  .pestanas button,
+  .rotulo {
+    height: 44px;
+    padding: 0 22px;
+    font-size: 14px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .pestanas button[aria-selected="true"],
+  .rotulo {
+    height: 50px;
+  }
+
+  .panel {
+    padding: 24px 22px;
+    font-size: 15px;
+    border-radius: 0 24px 24px 24px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pestanas button {
+    transition: none;
+  }
+}
