@@ -32,3 +32,4 @@ _diseno-nuevo/extraido/*.csv
 # compararlas pieza por pieza. No va al repositorio.
 public/_maqueta.html
 public/_medidor.html
+public/_comparar.html
