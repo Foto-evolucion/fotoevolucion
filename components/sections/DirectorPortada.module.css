@@ -1,0 +1,349 @@
+/*
+  Omar Perera en la portada. Es la única franja clara del recorrido, y
+  la única sección donde el diseño mide todo con la unidad del lienzo:
+  por eso `--u` se redefine acá con el 86% adentro, que es como la
+  maqueta la usa en este bloque y solo en este.
+*/
+
+.seccion {
+  --u: min(0.86px, 0.0448vw);
+  background-color: var(--gris-claro);
+  color: var(--tinta);
+  padding-block: calc(var(--u) * 144) calc(var(--u) * 167);
+}
+
+.dos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  /* El ancho de contenido de siempre, no uno propio: la maqueta le
+     pone la misma clase que al resto de las secciones. */
+  width: min(var(--ancho), 100% - 48px);
+  margin-inline: auto;
+}
+
+.rol {
+  display: block;
+  color: var(--celeste);
+  font-weight: var(--peso-bold);
+  font-size: clamp(18px, 1.67vw, 32px);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: calc(var(--u) * 5);
+}
+
+.nombre {
+  /* El 86% alcanza a todos los títulos del diseño. */
+  zoom: 0.86;
+  color: var(--negro);
+  font-size: calc(var(--u) * 50);
+  line-height: 1.35;
+  margin: 0 0 calc(var(--u) * 35);
+}
+
+.parrafo {
+  color: #000;
+  font-size: calc(var(--u) * 26);
+  line-height: calc(var(--u) * 39);
+  margin: 0 0 calc(var(--u) * 30);
+  max-width: calc(var(--u) * 735);
+}
+
+/* El primero va un poco más pegado al que sigue. */
+.parrafo:first-of-type {
+  margin-bottom: calc(var(--u) * 29);
+}
+
+.boton {
+  /* Es un botón, aunque sea un enlace: no se selecciona al apretarlo. */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  zoom: 0.86;
+  display: inline-block;
+  height: calc(var(--u) * 48);
+  padding-inline: calc(var(--u) * 31);
+  margin-top: calc(var(--u) * 50);
+  /* Es el único botón recto del sitio: el diseño lo quiere así. */
+  border-radius: 0;
+  background-color: var(--celeste);
+  color: var(--tinta);
+  font-weight: var(--peso-bold);
+  font-size: calc(var(--u) * 24);
+  line-height: calc(var(--u) * 48);
+  transition: filter var(--vel-rapida) var(--curva);
+}
+
+.boton:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- La composición de fotos ---------- */
+
+.composicion {
+  position: relative;
+  width: 100%;
+  margin-block: 30px;
+  margin-inline: auto;
+}
+
+.retrato {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 465 / 567;
+  border-radius: 27px;
+  background-color: var(--negro);
+  overflow: hidden;
+}
+
+.retrato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Las dos de los costados van por encima del retrato y con sombra,
+   para que se lean como fotos apoyadas y no como recortes. */
+.arriba,
+.abajo {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 22);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  will-change: transform;
+}
+
+.arriba {
+  left: calc(var(--u) * 359);
+  top: calc(var(--u) * -51);
+  width: calc(var(--u) * 186);
+  height: calc(var(--u) * 252);
+  animation: flotaA 7s ease-in-out infinite;
+}
+
+.abajo {
+  left: calc(var(--u) * -66);
+  top: calc(var(--u) * 416);
+  width: calc(var(--u) * 186);
+  height: calc(var(--u) * 246);
+  animation: flotaB 8.5s ease-in-out -2.5s infinite;
+}
+
+.arriba img,
+.abajo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.arriba figcaption,
+.abajo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 8px 8px;
+  background-image: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: var(--blanco-puro);
+  font-weight: var(--peso-bold);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Flotación en reposo. El resorte que reacciona al mouse se suma por
+   encima, con `translate` y `rotate`, que son propiedades aparte y no
+   pelean con este `transform`. */
+@keyframes flotaA {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.6deg);
+  }
+}
+
+@keyframes flotaB {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(5px) rotate(-0.6deg);
+  }
+}
+
+/* ---------- Los tres reconocimientos ---------- */
+
+.premios {
+  --d: 34px;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 18px;
+}
+
+.premio {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--d);
+  height: var(--d);
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--negro);
+  cursor: help;
+  transition:
+    transform var(--vel-rapida) var(--curva),
+    background-color var(--vel-rapida) var(--curva);
+}
+
+.premio svg {
+  width: 54%;
+  height: 54%;
+  stroke: var(--blanco);
+  stroke-width: 1.7;
+  transition: stroke var(--vel-rapida) var(--curva);
+}
+
+.premio:hover,
+.premio:focus-visible,
+.premioAbierto {
+  transform: scale(1.12);
+  background-color: #3a424b;
+}
+
+.premio:hover svg,
+.premio:focus-visible svg,
+.premioAbierto svg {
+  stroke: var(--celeste);
+}
+
+.globo {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(320px, 100%);
+  padding: 14px 16px;
+  border-radius: var(--radio-chico);
+  background-color: var(--negro);
+  color: var(--blanco-puro);
+  font-weight: var(--peso-light);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity var(--vel) var(--curva),
+    transform var(--vel) var(--curva),
+    visibility var(--vel) var(--curva);
+  pointer-events: none;
+}
+
+.globo b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--celeste);
+  font-weight: var(--peso-bold);
+  font-size: 14px;
+}
+
+.premio:hover .globo,
+.premio:focus-visible .globo,
+.premioAbierto .globo {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* ---------- Pantallas anchas ---------- */
+@media (min-width: 60.0625rem) {
+  .dos {
+    grid-template-columns: calc(var(--u) * 893) calc(var(--u) * 465);
+    column-gap: 0;
+    justify-content: start;
+    align-items: start;
+  }
+
+  /* El texto arranca unos píxeles más abajo que la foto, para que la
+     primera línea quede a la altura del borde superior del retrato. */
+  .dos > div:first-child {
+    margin-top: calc(var(--u) * 6);
+  }
+
+  .rol {
+    font-size: calc(var(--u) * 32);
+  }
+
+  .composicion {
+    margin-block: 0;
+    margin-inline: 0;
+  }
+
+  /* En columna, al costado del retrato. */
+  .premios {
+    --d: calc(var(--u) * 43);
+    position: absolute;
+    display: block;
+    margin: 0;
+    left: calc(var(--u) * -136);
+    top: calc(var(--u) * 8);
+  }
+
+  .premios li + li {
+    margin-top: calc(0.837 * var(--d));
+  }
+
+  .globo {
+    top: 50%;
+    left: calc(100% + 14px);
+    right: auto;
+    margin: 0;
+    width: clamp(220px, 15.6vw, 300px);
+    transform: translate(-6px, -50%);
+  }
+
+  /* La puntita que apunta al círculo. */
+  .globo::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background-color: var(--negro);
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .premio:hover .globo,
+  .premio:focus-visible .globo,
+  .premioAbierto .globo {
+    transform: translate(0, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arriba,
+  .abajo {
+    animation: none;
+  }
+
+  .premio,
+  .globo {
+    transition: none;
+  }
+}

@@ -208,3 +208,55 @@ export function iniciales(nombre) {
     .join("")
     .toUpperCase();
 }
+
+/**
+ * Los tres reconocimientos que la portada muestra como círculos al
+ * costado de la foto de Omar, cada uno con su globo de texto.
+ *
+ * El orden es el del diseño, de arriba hacia abajo. `icono` nombra uno
+ * del set de components/ui/Iconos.js.
+ */
+export const premiosPortada = [
+  {
+    icono: "globo",
+    titulo: "Coberturas de Nivel Internacional",
+    texto:
+      "Cobertura fotográfica de la llegada de Carlos III (Carlos de Gales) y el lanzamiento de Windows XP.",
+  },
+  {
+    icono: "balanza",
+    titulo: "Jurado en Concursos Fotográficos",
+    texto:
+      "Del Instituto Histórico de Morón, Torneos Juveniles Bonaerenses, Universidad Tecnológica.",
+  },
+  {
+    icono: "trofeo",
+    titulo: "+25 Premios Internacionales",
+    texto:
+      "Reconocimientos de primera línea en 35AWARDS, Fotógrafos Latinoamericanos y Salones de Arte Fotográfico.",
+  },
+];
+
+/**
+ * Las tres fotos de la composición del director en la portada: el
+ * retrato grande y las dos que lo flanquean, cada una con el nombre de
+ * quién es y el encuadre que el diseño les da.
+ */
+export const fotosDirectorPortada = {
+  retrato: {
+    src: "/images/director/omar-portada.jpg",
+    alt: "Omar Perera, director de Foto Evolución, con su cámara",
+  },
+  arriba: {
+    src: "/images/director/principe-carlos.jpg",
+    alt: "Fotografía de prensa del Príncipe Carlos, 1999",
+    nombre: "Príncipe Carlos",
+    encuadre: "40% 22%",
+  },
+  abajo: {
+    src: "/images/director/cristian-castro.jpg",
+    alt: "Fotografía de un recital de Cristian Castro, 2023",
+    nombre: "Cristian Castro",
+    encuadre: "55% 58%",
+  },
+};

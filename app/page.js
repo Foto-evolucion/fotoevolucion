@@ -4,6 +4,7 @@ import ObrasDelDirector from "./ObrasDelDirector";
 import BloquePartido from "@/components/sections/BloquePartido";
 import RuedaBeneficios from "@/components/sections/RuedaBeneficios";
 import ElegiTuPlan from "@/components/sections/ElegiTuPlan";
+import DirectorPortada from "@/components/sections/DirectorPortada";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import Boton from "@/components/ui/Boton";
@@ -80,46 +81,8 @@ export default function Home() {
       {/* ---------- Elegí tu plan ---------- */}
       <ElegiTuPlan />
 
-      {/* ---------- Director ---------- */}
-      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
-        <div className="contenedor">
-        <div className={estilos.director}>
-          <Reveal className={estilos.directorTexto}>
-            <TituloSeccion
-              eyebrow={director.rol}
-              titulo={director.nombre}
-              tamano="grande"
-            />
-            {director.parrafosPortada.map((parrafo) => (
-              <p key={parrafo} className={estilos.parrafo}>
-                {parrafo}
-              </p>
-            ))}
-            <Boton href="/director" variante="contorno">
-              {ctaDirector}
-            </Boton>
-          </Reveal>
-
-          <Reveal className={estilos.directorFoto} demora={80}>
-            <Figura
-              clave={director.imagen}
-              sizes="(max-width: 64rem) 100vw, 45vw"
-            />
-
-            {/* Dos obras de Omar asomando en las esquinas del retrato.
-
-                Estaban en el boceto original y se habían perdido al pasar
-                el sitio a Next: la clase `directorFoto` seguía acá pero
-                nunca llegó a tener regla en el CSS.
-
-                Son las dos primeras de la selección que /director muestra
-                entera, así que la portada adelanta un par y la página del
-                director las tiene todas. */}
-            <ObrasDelDirector claves={director.obras.slice(0, 2)} />
-          </Reveal>
-        </div>
-        </div>
-      </section>
+      {/* ---------- El director ---------- */}
+      <DirectorPortada />
 
       {/* ---------- Galería ---------- */}
       <section className={`contenedor ${estilos.seccion}`}>
