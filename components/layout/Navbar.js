@@ -4,14 +4,19 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navegacion, esRutaActiva } from "@/content/navigation";
-import { esRutaClara } from "@/lib/tono";
 import Logo from "./Logo";
 import MenuMobile from "./MenuMobile";
+import usarBarraClara from "./usarBarraClara";
 import estilos from "./Navbar.module.css";
 
 export default function Navbar() {
   const ruta = usePathname();
-  const claro = esRutaClara(ruta);
+
+  /* La barra no elige su tono por la ruta sino por lo que tiene debajo
+     en ese momento: hay páginas que alternan franjas oscuras y claras, y
+     a mitad de scroll el vidrio oscuro deja de leerse. El hook mide el
+     brillo del fondo; la ruta solo le da el valor de arranque. */
+  const [claro, cabecera] = usarBarraClara(ruta);
 
   /* El estado del menú vive acá y no dentro de MenuMobile porque la barra
      también necesita saberlo: con el panel abierto se aparta, en vez de
@@ -24,8 +29,11 @@ export default function Navbar() {
 
   return (
     <header
+      ref={cabecera}
       className={[
         estilos.header,
+        /* La portada lleva su propia píldora: ver Navbar.module.css. */
+        ruta === "/" ? estilos.portada : "",
         claro ? estilos.claro : "",
         menuAbierto ? estilos.oculto : "",
       ]

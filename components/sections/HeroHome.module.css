@@ -25,8 +25,10 @@
      monta encima y tapa los botones y las cifras. */
   z-index: 2;
   isolation: isolate;
-  min-height: clamp(560px, 42vw, 812px);
-  padding-block: clamp(130px, 13.6vw, 261px) 70px;
+  /* En angosto el hero es más alto, porque el texto ocupa más renglones.
+     En ancho baja; está más abajo, en su media query. */
+  min-height: clamp(620px, 47.5vw, 912px);
+  padding-block: clamp(130px, 13.6vw, 261px) 50px;
   text-align: center;
   /* El color de abajo se ve mientras la foto carga y en los bordes si
      la proporción no coincide. */
@@ -39,19 +41,18 @@
   z-index: -2;
 }
 
-/* El velo que deja leer el texto sobre la foto, más los tres focos de
-   color cálido que el diseño pone detrás. Un solo pseudoelemento: son
-   capas de la misma imagen de fondo. */
+/* El velo negro al 56% que deja leer el texto sobre la foto. Nada más.
+
+   El diseño tiene una versión anterior de esta regla que suma tres focos
+   radiales cálidos detrás del velo, pero más abajo la diseñadora vuelve
+   a escribir el `background` entero —velo, foto y color de respaldo— y
+   con eso los borra. Copiarlos tiñe el hero de marrón. No van. */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.56)),
-    radial-gradient(ellipse at 15% 40%, #6b4a2c55, transparent 40%),
-    radial-gradient(ellipse at 50% 20%, #7d7d7d44, transparent 40%),
-    radial-gradient(ellipse at 85% 40%, #8a6a5a55, transparent 40%);
+  background-color: rgba(0, 0, 0, 0.56);
   pointer-events: none;
 }
 
@@ -168,6 +169,9 @@
 }
 
 .secundario {
+  /* El de borde no lleva el relleno lateral del otro: el diseño se lo
+     saca para que el óvalo quede justo al largo del texto. */
+  padding-inline: 0;
   width: clamp(200px, 16.5vw, 316px);
   height: clamp(38px, 2.4vw, 46px);
   font-size: clamp(13px, 1.2vw, 23px);
@@ -211,6 +215,11 @@
 }
 
 @media (min-width: 60.0625rem) {
+  .hero {
+    min-height: clamp(560px, 42vw, 812px);
+    padding-bottom: 70px;
+  }
+
   .corte {
     display: inline;
   }

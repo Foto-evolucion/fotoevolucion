@@ -2,10 +2,11 @@
   Barra flotante del diseño nuevo: una píldora de vidrio que va por
   encima del contenido, sin fondo propio detrás.
 
-  Dos variantes, porque el sitio tiene dos tonos. Sobre las páginas
-  oscuras el vidrio es claro y translúcido; sobre /contacto, que es la
-  única clara, se da vuelta: vidrio blanco y texto oscuro. Cuál va la
-  decide la ruta, en lib/tono.js.
+  Dos variantes, porque el sitio alterna franjas oscuras y claras. Sobre
+  lo oscuro el vidrio es apenas una veladura; sobre lo claro se da
+  vuelta: vidrio blanco y texto oscuro. Cuál va no lo decide la ruta
+  sino lo que la barra tiene debajo en ese momento, medido cuadro a
+  cuadro en components/layout/usarBarraClara.js.
 
   La barra es más ancha que el resto del contenido —1684 del lienzo
   contra 1437— porque el diseño la hace casi tocar los bordes.
@@ -17,7 +18,8 @@
   left: 0;
   right: 0;
   z-index: var(--z-nav);
-  padding-block: 14px;
+  /* En ancho el diseño lo aprieta a 14; está más abajo, en su media. */
+  padding-block: 18px;
   transition:
     opacity var(--vel) var(--curva),
     transform var(--vel) var(--curva),
@@ -57,15 +59,43 @@
   );
   /* El desenfoque es lo que hace que esto se lea como vidrio y no como
      un gris plano: lo que pasa por debajo se adivina. */
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
   box-shadow: var(--sombra-vidrio);
   transition:
+    background-color var(--vel) var(--curva),
     background-image var(--vel) var(--curva),
-    border-color var(--vel) var(--curva);
+    border-color var(--vel) var(--curva),
+    box-shadow var(--vel) var(--curva);
 }
 
-.claro .barra {
+/*
+  En la portada la barra no es de vidrio: es un negro casi opaco con un
+  desenfoque corto y sin sombra. No es un capricho mío —está medido—:
+  la hoja de la portada es la primera que escribió la diseñadora y
+  quedó con la píldora original, mientras que las diez páginas que hizo
+  después usan el vidrio de arriba.
+
+  Queda tal cual porque el pedido es copiar el diseño, pero es una
+  inconsistencia visible: al pasar de la portada a cualquier otra
+  página la barra cambia de aspecto. Está avisado y anotado.
+*/
+.portada .barra {
+  background-color: rgba(13, 16, 19, 0.8);
+  background-image: none;
+  border-color: rgba(255, 255, 255, 0.19);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+
+/* El vidrio claro gana en cualquier página, portada incluida: es el que
+   se enciende cuando la barra queda sobre una franja clara. */
+.claro .barra,
+.portada.claro .barra {
+  background-color: transparent;
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
   border-color: color-mix(in srgb, var(--negro) 12%, transparent);
   background-image: linear-gradient(
     135deg,
@@ -75,6 +105,16 @@
   box-shadow:
     0 8px 28px rgba(13, 16, 26, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Un halo de medio píxel alrededor del logo, para que el celeste no se
+   funda con el borde del vidrio oscuro. Sobre el vidrio claro sobra. */
+.barra img {
+  filter: drop-shadow(0 0 0.7px rgba(255, 255, 255, 0.55));
+}
+
+.claro .barra img {
+  filter: none;
 }
 
 .enlaces {
@@ -89,7 +129,11 @@
   position: relative;
   display: inline-block;
   font-weight: var(--peso-medio);
-  font-size: var(--t-cuerpo);
+  /* El clamp va literal y no por `--t-cuerpo`: el menú baja hasta 11 px
+     y el token se planta en 15. Con 15 los ocho ítems no entran en la
+     barra justo arriba del punto en que el diseño todavía los muestra, y
+     había que adelantar la hamburguesa. */
+  font-size: clamp(0.6875rem, 1.04vw, 1.25rem);
   letter-spacing: var(--track-menu);
   text-transform: uppercase;
   white-space: nowrap;
@@ -153,18 +197,23 @@
 }
 
 /* Sobre el vidrio blanco el celeste de marca pierde contraste, así que
-   acá va un paso más oscuro. Es el mismo celeste con negro encima, no un
-   tono nuevo. */
+   el diseño usa acá un celeste un paso más oscuro. Va el valor tal cual
+   lo escribió la diseñadora. */
 .claro .enlace:hover,
 .claro .activo,
 .claro .destacado {
-  color: color-mix(in srgb, var(--celeste) 82%, var(--negro));
+  color: #1b8fd0;
 }
 
 /* ---------- Desktop ----------
-   El menú completo aparece recién cuando los ocho ítems entran sin
-   apretarse. Debajo de eso manda la hamburguesa. */
-@media (min-width: 70rem) {
+   El corte entre el menú completo y la hamburguesa es el del diseño:
+   961 px. Los ocho ítems entran ahí porque a ese ancho la tipografía del
+   menú ya bajó a su piso de 11 px. */
+@media (min-width: 60.0625rem) {
+  .header {
+    padding-block: 14px;
+  }
+
   .enlaces {
     display: flex;
   }

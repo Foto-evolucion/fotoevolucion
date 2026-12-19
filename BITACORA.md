@@ -368,6 +368,88 @@ en vez de pelearse por el `::before`.
 conviene buscar si en su propio CSS hay un intento anterior de arreglarlo.
 Si lo hay, la intención del diseño es esa, no lo que quedó.
 
+### El hero salía con un tinte marrón que el diseño no tiene
+
+*2026-12-19.* El fondo del hero se veía cálido, amarronado, contra el negro
+neutro del diseño.
+
+**Causa:** el mismo patrón que el escalón entre las opiniones y los planes. La
+hoja de la portada define el fondo del hero **dos veces**. La primera suma, al
+velo negro, tres focos radiales cálidos (`#6b4a2c55`, `#7d7d7d44`, `#8a6a5a55`).
+Doscientas líneas más abajo la diseñadora vuelve a escribir la propiedad
+`background` entera —velo, foto y color de respaldo— y con eso **borra los tres
+focos**. Yo copié la primera versión.
+
+**Arreglo:** el velo y nada más. El `::before` del hero pasó de cuatro capas a
+un `background-color: rgba(0,0,0,.56)`.
+
+**La regla, otra vez:** no alcanza con leer la regla que define algo; hay que
+buscar si más abajo alguien la reescribe entera. Medir, no leer.
+
+### La barra de navegación no se daba vuelta sobre las franjas claras
+
+*2026-12-19.* Yo había resuelto el tono de la barra por ruta, con una lista de
+rutas claras en `lib/tono.js`. El diseño no hace eso.
+
+**Causa:** el diseño **mide**. Un script suyo sondea, en cada cuadro de scroll,
+cinco puntos repartidos a lo ancho de la barra sobre la línea que le pasa por el
+centro; de cada punto saca la luminancia de lo que hay detrás, y si tres de los
+cinco pasan de 0,62 le pone `nav-lt` al `<body>`. Las fotos cuentan como
+oscuras. Con la decisión por ruta, la barra quedaba en vidrio oscuro sobre la
+franja clara del director, donde no se lee.
+
+**Arreglo:** `components/layout/usarBarraClara.js`, con los mismos cinco puntos,
+el mismo umbral y el mismo criterio de tres de cinco. La ruta quedó solo como
+valor de arranque, para que la primera pintura de `/contacto` no parpadee.
+
+**Cómo se verificó:** la sonda del banco corre el algoritmo del diseño sobre los
+dos documentos y los compara punto por punto. Sobre la franja del director los
+dos dicen "debería ponerse clara" en los cinco puntos, y el sitio la pone.
+
+### El script de la barra no se dispara en Chrome headless
+
+*2026-12-19.* La maqueta nunca mostraba la barra clara al medirla, aunque su
+propio algoritmo, corrido desde afuera sobre su documento, decía que sí.
+
+**Causa:** no está averiguada del todo, pero es del banco, no del diseño: la
+barra decide su color dentro de un `requestAnimationFrame` posterior al scroll,
+y la captura se toma sin esperarlo.
+
+**Arreglo:** en `public/_foto.html`, después de llevar la página a destino, se
+la empuja un píxel cada 400 ms durante cinco segundos. Con eso la barra alcanza
+a repintarse y la foto sale con el color bueno.
+
+**La regla:** una medición que dice "no pasa nada" puede ser una medición que
+llegó temprano. Antes de creerle, hay que correr el algoritmo a mano sobre el
+mismo documento y ver si los dos coinciden.
+
+### El cuerpo del sitio heredaba 15,4 px donde el diseño hereda 16
+
+*2026-12-19.* Todo lo que no declaraba su tamaño salía un 3,5 % más chico que en
+el diseño, y cada medida escrita en `em` se corría con él.
+
+**Causa:** yo le había puesto `font-size: var(--t-cuerpo)` al `body`. Ese token
+es un `clamp(15px, 1.04vw, 20px)`, que a 1484 px de ancho da 15,43. El diseño no
+le pone ningún tamaño al cuerpo: deja los 16 px del navegador y escribe el
+tamaño en cada pieza.
+
+**Arreglo:** sacarlo. Después del cambio, el encabezado y la píldora pasaron de
+14 y 19 coincidencias sobre 21 a 21 sobre 21.
+
+### La barra de la portada no es la misma que la del resto del sitio
+
+*2026-12-19.* Medido, no deducido: en la portada la píldora es un negro sólido
+al 80 % con desenfoque de 8 px y sin sombra; en las otras diez páginas es vidrio
+translúcido, con desenfoque de 18 px, saturación 1,6 y sombra.
+
+**Por qué:** la hoja de la portada es la primera que escribió la diseñadora y
+quedó con la píldora original. Las páginas que hizo después usan la nueva. No
+hay nada que las unifique.
+
+**Qué se hizo:** copiarlo tal cual, con la clase `.portada` en el encabezado. Es
+una inconsistencia que el visitante puede ver —la barra cambia de aspecto al
+pasar de la portada a cualquier otra página— y está avisada al cliente.
+
 ### Las opiniones quedaban pegadas al pie de la pantalla
 
 *2026-12-18, etapa 5.* Con la rueda ya retirada, el bloque de opiniones

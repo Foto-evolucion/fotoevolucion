@@ -45,12 +45,17 @@
 }
 
 .fotos {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: calc(var(--u) * 18);
 }
 
 .marco {
   position: relative;
+  /* El ancho va explícito: el contenedor es una columna flexible que
+     centra a sus hijos, y sin esto el marco se encoge hasta cero. */
+  width: 100%;
   aspect-ratio: 1;
   border-radius: calc(var(--u) * 26);
   background-color: #2f363c;
@@ -76,6 +81,7 @@
 
 .puntos {
   display: flex;
+  justify-content: center;
   gap: calc(var(--u) * 10);
 }
 
@@ -100,8 +106,11 @@
 
 .nivel {
   margin: 0 0 calc(var(--u) * 10);
-  font-weight: var(--peso-medio);
+  font-weight: var(--peso-bold);
   font-size: calc(var(--u) * 18.5);
+  /* Sin interlineado de cuerpo: el diseño lo deja en el de la fuente, y
+     con el del cuerpo este renglón empujaba el título seis píxeles. */
+  line-height: normal;
   text-transform: uppercase;
 }
 
@@ -112,6 +121,10 @@
 
 .texto h2 {
   font-size: calc(var(--u) * 44);
+  /* El interlineado del diseño va en la misma unidad que el cuerpo, no
+     como múltiplo: con el `--alto-titulo` general el renglón quedaba un
+     píxel más bajo. */
+  line-height: calc(var(--u) * 50);
   margin: 0 0 calc(var(--u) * 16);
 }
 
@@ -121,12 +134,23 @@
   line-height: 1.65;
 }
 
+/* En el diseño estos tres puntos van en cursiva y livianos: son el
+   detalle del curso, no un título. */
 .puntosLista {
+  /* La separación entre ítems sale de dos lados, como en la maqueta: el
+     `gap` de la lista y el margen de cada ítem. Suman. */
   display: grid;
   gap: calc(var(--u) * 12);
-  margin: 0 0 calc(var(--u) * 30);
-  font-weight: var(--peso-medio);
+  margin: calc(var(--u) * 38) 0 calc(var(--u) * 30);
+  font-weight: var(--peso-light);
+  font-style: italic;
   font-size: calc(var(--u) * 20.5);
+}
+
+.puntosLista li {
+  font-size: calc(var(--u) * 20);
+  line-height: calc(var(--u) * 24);
+  margin-bottom: calc(var(--u) * 19);
 }
 
 /* El punto celeste delante de cada ítem. */
@@ -144,20 +168,29 @@
   /* Es un botón, aunque sea un enlace: no se selecciona al apretarlo. */
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  display: inline-block;
+  /* Caja de medida fija y texto centrado adentro, como en el diseño: el
+     óvalo no se ajusta al largo del texto. */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 447);
+  height: calc(var(--u) * 72);
   min-width: calc(var(--u) * 270);
   padding: calc(var(--u) * 16) calc(var(--u) * 30);
-  border: 1.5px solid currentColor;
+  border: 2px solid currentColor;
   border-radius: var(--radio-pleno);
-  font-weight: 600;
+  font-weight: var(--peso-bold);
   font-size: calc(var(--u) * 18);
   letter-spacing: 0.04em;
   text-align: center;
   text-transform: uppercase;
+  /* 0,2 s parejos, que es lo que marca el diseño: más corto y sin curva
+     propia que el resto de las transiciones del sitio. */
   transition:
-    background-color var(--vel) var(--curva),
-    border-color var(--vel) var(--curva),
-    color var(--vel) var(--curva);
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
 }
 
 .boton:hover {
@@ -213,6 +246,7 @@
 
   .texto h2 {
     font-size: 28px;
+    line-height: 1.04;
     margin-bottom: 12px;
   }
 
@@ -223,13 +257,21 @@
 
   .puntosLista {
     font-size: 15px;
-    gap: 10px;
+    margin-top: 0;
     margin-bottom: 22px;
+  }
+
+  .puntosLista li {
+    line-height: 1.35;
+    margin-bottom: 10px;
   }
 
   .boton {
     display: block;
     width: 100%;
+    /* El alto fijo del diseño es solo para pantalla ancha: acá lo marca
+       el relleno, porque el texto puede irse a dos renglones. */
+    height: auto;
     min-width: 0;
     padding: 15px 12px;
     font-size: 13px;
