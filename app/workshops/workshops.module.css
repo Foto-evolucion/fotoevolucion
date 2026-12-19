@@ -1,175 +1,256 @@
+/*
+  Workshops. Comparte plantilla con /carrera y /instituto —en el diseño
+  las tres son `main.cr`— y encima lleva sus propios ajustes: la tarjeta
+  pasa de clara a oscura y la foto, de alto fijo a proporción 5:4.
+
+  La unidad es el ancho común del sitio dividido por el lienzo de 1200.
+  El diseño escribe también `min(.72px, .0375vw)` en la hoja de la
+  página, y la hoja global la pisa con `!important`: manda esta.
+*/
+
+.pagina {
+  --u: calc(var(--ancho) / 1200);
+  background-color: var(--negro);
+  color: var(--blanco-puro);
+}
+
+.ancho {
+  width: calc(var(--u) * 1200);
+  margin-inline: auto;
+}
+
 .hero {
-  /* Sin relleno abajo: la sección siguiente ya abre con el suyo, y los
-     dos sumados dejaban un hueco enorme entre el título de la página y
-     el primer contenido. Ahora el aire lo define un solo lado. */
-  padding-block: var(--tope-pagina) 0;
+  /* Con piso en píxeles: debajo de cierto ancho el título se metía abajo
+     de la barra flotante. */
+  padding: max(calc(var(--u) * 200), 124px) 0 calc(var(--u) * 60);
 }
 
-/* Lo que sigue al encabezado abre más apretado que el resto de las
-   secciones: recién pasamos el título de la página, no hace falta el
-   aire completo que separa dos bloques de contenido distintos.
-   Sin esto el hueco variaba entre 48 y 128px según la página. */
-.hero + * {
-  padding-top: var(--e-8);
+.hero h1 {
+  margin: 0 0 calc(var(--u) * 26);
+  font-size: min(2.87vw, 55px);
+  line-height: 1.1;
 }
 
-.seccion {
-  padding-block: var(--e-8) var(--seccion);
+.eyebrow {
+  margin: 0 0 calc(var(--u) * 20);
+  font-weight: 400;
+  font-size: calc(var(--u) * 16);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--celeste);
 }
 
-.lista {
-  display: grid;
-  gap: var(--e-5);
-  grid-template-columns: 1fr;
+.bajada {
   margin: 0;
+  max-width: calc(var(--u) * 700);
+  font-weight: var(--peso-light);
+  font-size: calc(var(--u) * 20);
+  line-height: 1.5;
 }
 
-.taller {
+/* ---------- Las tres tarjetas ---------- */
+
+.grilla {
+  width: calc(var(--u) * 1200);
+  margin-inline: auto;
+  padding-bottom: calc(var(--u) * 120);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 30);
+}
+
+.tarjeta {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: var(--e-5);
-  height: 100%;
-  /* Cada ficha es el destino de su propio enlace —/workshops#taller—, y
-     la barra de arriba es fija: sin esto el navegador la deja pegada al
-     borde de la ventana y la barra le come los primeros cien píxeles, que
-     son justo la mitad de la foto. Es el mismo tope que usan los
-     documentos de /terminos, que son las otras anclas del sitio. */
-  scroll-margin-top: var(--tope-pagina);
-  /* Sin padding arriba: la foto llega al borde de la tarjeta. El aire
-     lo ponen el texto y el botón, cada uno con el suyo. */
-  padding-bottom: var(--e-6);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: calc(var(--u) * 24);
   overflow: hidden;
-  border: 1px solid var(--linea);
-  border-radius: var(--radio-grande);
-  transition: border-color var(--vel) var(--curva);
+  background-color: #31383e;
 }
 
-.tallerFoto {
+.foto {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  background-color: var(--gris-claro);
+}
+
+.foto img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.tallerCta {
-  align-self: flex-start;
-  margin-inline: var(--e-6);
+/* Solo mientras falte la foto: el hueco de adentro es casi del mismo
+   tono que la tarjeta y sin esto no se ve dónde va. */
+.pendiente {
+  outline: 1px dashed rgb(255 255 255 / 0.22);
+  outline-offset: -1px;
 }
 
-.taller:hover {
-  border-color: var(--celeste);
-}
-
-.tallerTexto {
+.cuerpo {
   display: flex;
-  padding-inline: var(--e-6);
   flex-direction: column;
-  gap: var(--e-3);
-  flex-grow: 1;
+  flex: 1;
+  padding: calc(var(--u) * 34) calc(var(--u) * 38) calc(var(--u) * 38);
 }
 
 .meta {
+  margin: 0 0 calc(var(--u) * 14);
   font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+  font-size: max(10px, calc(var(--u) * 12));
+  line-height: 1;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  color: #aab3ba;
+}
+
+.meta b {
   color: var(--celeste);
 }
 
-.titulo {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
-  letter-spacing: var(--track-titulo);
+.tarjeta h2 {
+  /* Dos renglones reservados: con uno solo, las tres tarjetas
+     empezaban el texto a distinta altura. */
+  min-height: 2.2em;
+  margin: 0 0 calc(var(--u) * 12);
+  font-weight: var(--peso-black);
+  font-size: calc(var(--u) * 24);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--blanco-puro);
 }
 
 .resumen {
-  color: var(--texto);
-  max-width: 52ch;
+  /* Misma idea que el título: el alto mínimo deja la chapa de
+     "Próximamente" alineada en las tres. */
+  min-height: calc(var(--u) * 96);
+  flex: 0 0 auto;
+  margin: 0 0 calc(var(--u) * 18);
+  font-weight: var(--peso-light);
+  font-size: max(12px, calc(var(--u) * 15));
+  line-height: 1.55;
+  color: #d6dce1;
 }
 
-.puntos {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-2);
-  margin: var(--e-2) 0 0;
+/* ---------- Todavía sin fecha ---------- */
+
+.pronto {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  /* `auto` arriba: empuja la chapa y el botón al pie de la tarjeta,
+     queden como queden de largos los textos. */
+  margin: auto 0 calc(var(--u) * 18);
+  padding: calc(var(--u) * 9) calc(var(--u) * 16);
+  border-radius: var(--radio-pleno);
+  background-color: rgb(255 255 255 / 0.12);
+  font-weight: var(--peso-bold);
+  font-size: max(10px, calc(var(--u) * 12));
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  /* El ámbar es el único color fuera de la paleta en esta página, y lo
+     pide el diseño: ni el celeste ni el blanco dicen "todavía no". */
+  color: #f5c542;
 }
 
-.puntos li {
-  position: relative;
-  padding-left: var(--e-5);
-  font-style: italic;
-  font-size: var(--t-chico);
-}
-
-.puntos li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
+.pronto i {
   width: 7px;
   height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.aviso {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: calc(var(--u) * 10);
+  height: calc(var(--u) * 48);
+  padding: 0 calc(var(--u) * 28);
   border-radius: var(--radio-pleno);
   background-color: var(--celeste);
+  color: var(--negro);
+  font-weight: 800;
+  font-size: max(11px, calc(var(--u) * 13));
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    filter 0.2s,
+    transform 0.1s;
 }
 
-.vacio {
-  font-size: var(--t-destacado);
-  color: var(--texto-suave);
-  max-width: 52ch;
+.aviso svg {
+  width: calc(var(--u) * 17);
+  height: calc(var(--u) * 17);
+  min-width: 14px;
+  flex: none;
 }
 
-@media (min-width: 64rem) {
-  .lista {
-    /* Tres columnas y no dos: los talleres son tres, y en dos
-       columnas el tercero queda solo en una fila. */
-    grid-template-columns: repeat(3, 1fr);
+.aviso:hover {
+  filter: brightness(1.08);
+}
+
+.aviso:active {
+  transform: scale(0.97);
+}
+
+.aviso:focus-visible {
+  outline: 3px solid var(--blanco-puro);
+  outline-offset: 3px;
+}
+
+@media (max-width: 60rem) {
+  .pagina {
+    /* Acá el `!important` del diseño no llega: solo vale de 961 para
+       arriba. */
+    --u: 1px;
+  }
+
+  .ancho {
+    width: auto;
+    margin-inline: 20px;
+  }
+
+  .hero {
+    padding: 110px 0 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+
+  .grilla {
+    width: auto;
+    margin-inline: 20px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 56px;
+  }
+
+  /* En una sola columna cada tarjeta se lee sola, así que ya no hace
+     falta reservar renglones para emparejarlas. */
+  .tarjeta h2,
+  .resumen {
+    min-height: 0;
+  }
+
+  .aviso {
+    height: 44px;
+    padding: 0 24px;
+    font-size: 12px;
   }
 }
 
-/* Texto de contexto: le da a la página algo que decir más allá de las
-   imágenes o la grilla, que es lo que un buscador necesita para entender
-   de qué trata. */
-.contexto {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-4);
-  max-width: var(--ancho-texto);
-  /* Sin margen, sin relleno propio y sin línea: vive dentro de una franja
-     oscura que ya aporta su espacio, y el cambio de fondo alcanza para
-     separarlo de lo anterior.
-
-     La línea y el margen venían de cuando este bloque colgaba del
-     contenido de arriba sobre el mismo fondo. Al mudarlo a su propia
-     franja quedaron sumando 192px de aire y una raya suelta en el medio.
-     En /galeria ya se había resuelto así. */
-}
-
-.contexto p {
-  color: var(--texto);
-}
-
-.contextoTitulo {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
-  letter-spacing: var(--track-titulo);
-  text-transform: uppercase;
-}
-
-/* Franja a todo el ancho sobre fondo oscuro. */
-.franjaOscura {
-  padding-block: var(--seccion);
-}
-
-/* Enlace dentro de un párrafo. Subrayado y no solo de otro color: sobre
-   fondo oscuro el celeste solo no alcanza para leerse como enlace. */
-.enlace {
-  color: var(--celeste);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color var(--vel-rapida) var(--curva);
-}
-
-@media (hover: hover) {
-  .enlace:hover {
-    color: var(--texto);
+@media (prefers-reduced-motion: reduce) {
+  .aviso {
+    transition: none;
   }
 }

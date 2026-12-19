@@ -1,15 +1,13 @@
-import Link from "next/link";
-import Figura from "@/components/ui/Figura";
-import TituloSeccion from "@/components/ui/TituloSeccion";
-import Reveal from "@/components/ui/Reveal";
-import Boton from "@/components/ui/Boton";
-import FranjaCTA from "@/components/sections/FranjaCTA";
-import { workshops, hayWorkshops } from "@/content/workshops";
-import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
-import estilos from "./workshops.module.css";
+import Image from "next/image";
 import Migas from "@/components/layout/Migas";
 import DatosEstructurados from "@/components/DatosEstructurados";
+import Placeholder from "@/components/ui/Placeholder";
+import { IconoWhatsApp } from "@/components/ui/Iconos";
 import { listaWorkshops } from "@/lib/structured-data";
+import { workshops, hayWorkshops } from "@/content/workshops";
+import { linkWhatsApp, hayWhatsApp } from "@/lib/whatsapp";
+import { imagen } from "@/content/imagenes";
+import estilos from "./workshops.module.css";
 
 export const metadata = {
   title: "Workshops",
@@ -18,112 +16,96 @@ export const metadata = {
   alternates: { canonical: "/workshops" },
 };
 
+/**
+ * Workshops.
+ *
+ * Tres tarjetas, una por taller, con la foto que mandó la escuela y su
+ * texto tal cual. Ninguno tiene fecha todavía: por eso cada uno lleva la
+ * chapa de «Próximamente» y un botón que abre WhatsApp pidiendo aviso,
+ * con el nombre del taller escrito en el mensaje. Es lo que pide el
+ * diseño y es lo honesto mientras no haya fechas que publicar.
+ */
 export default function PaginaWorkshops() {
   return (
-    <>
+    <main className={estilos.pagina}>
       <DatosEstructurados datos={listaWorkshops()} />
+      <Migas items={[{ href: "/workshops" }]} />
 
-      <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ href: "/workshops" }]} />
-
-        <TituloSeccion
-          eyebrow="Complementarios"
-          titulo="Workshops"
-          bajada="Propuestas cortas para sumar una habilidad puntual, sin comprometerte con una cursada anual."
-          nivel="h1"
-          tamano="grande"
-        />
-      </section>
-
-      <section className={`contenedor ${estilos.seccion}`}>
-        {hayWorkshops ? (
-          <ul className={estilos.lista}>
-            {workshops.map((taller, indice) => (
-              <Reveal as="li" key={taller.slug} demora={indice * 80}>
-                {/* El id le da dirección propia a cada taller —/workshops#…—
-                      aunque no tenga página propia. Es la URL que
-                      declaran sus datos estructurados. */}
-                  <article className={estilos.taller} id={taller.slug}>
-                  {taller.imagen && (
-                    <Figura
-                      clave={taller.imagen}
-                      zoom
-                      radio="ninguno"
-                      className={estilos.tallerFoto}
-                      sizes="(max-width: 64rem) 100vw, 33vw"
-                    />
-                  )}
-
-                  <div className={estilos.tallerTexto}>
-                    {taller.duracion && (
-                      <p className={estilos.meta}>{taller.duracion}</p>
-                    )}
-                    <h2 className={estilos.titulo}>{taller.nombre}</h2>
-                    <p className={estilos.resumen}>{taller.resumen}</p>
-
-                    {taller.contenidos.length > 0 && (
-                      <ul className={estilos.puntos}>
-                        {taller.contenidos.map((punto) => (
-                          <li key={punto}>{punto}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-
-                  <Boton
-                    href={linkWhatsApp(mensajes.workshop(taller.nombre))}
-                    variante="contorno"
-                    className={estilos.tallerCta}
-                  >
-                    Consultar fechas
-                  </Boton>
-                </article>
-              </Reveal>
-            ))}
-          </ul>
-        ) : (
-          <p className={estilos.vacio}>
-            Estamos preparando la próxima camada de talleres. Escribinos por
-            WhatsApp y te avisamos cuando abran las inscripciones.
+      <section className={estilos.hero}>
+        <div className={estilos.ancho}>
+          <p className={estilos.eyebrow}>Talleres cortos</p>
+          <h1>Workshops</h1>
+          <p className={estilos.bajada}>
+            Encuentros intensivos para aprender una técnica puntual y a tu
+            ritmo.
           </p>
-        )}
-      </section>
-
-      <section className={estilos.franjaOscura} data-tono="oscuro">
-        <div className={`contenedor ${estilos.contexto}`}>
-        <h2 className={estilos.contextoTitulo}>
-          Para quiénes son estos talleres
-        </h2>
-        <p>
-          A diferencia del Curso Inicial y del Profesional, que son cursadas
-          anuales, los workshops son propuestas cortas y enfocadas en un tema.
-          Sirven para quien necesita resolver algo puntual: emprendedores que
-          quieren fotografiar sus propios productos, personas que ya sacan
-          fotos y quieren ordenar su técnica, o alumnos y egresados que buscan
-          profundizar en un área.
-        </p>
-        <p>
-          No hace falta tener formación previa ni equipo propio, y se dictan en
-          la misma sede de Morón donde funcionan{" "}
-          <Link className={estilos.enlace} href="/cursos">
-            los cursos regulares
-          </Link>
-          . Si buscás una formación más larga, la{" "}
-          <Link className={estilos.enlace} href="/carrera">
-            Carrera de Fotografía
-          </Link>{" "}
-          son dos años. Escribinos por WhatsApp para consultar las próximas
-          fechas.
-        </p>
         </div>
       </section>
 
-      <FranjaCTA
-        mensaje={mensajes.cierreWorkshops}
-        tono="claro"
-        bajada="Escribinos y te avisamos cuándo abre la próxima fecha."
-        etiqueta="Consultar fechas"
-      />
-    </>
+      {hayWorkshops && (
+        <section className={estilos.grilla} aria-label="Workshops">
+          {workshops.map((taller, i) => {
+            const foto = imagen(taller.imagen);
+
+            return (
+              /* El id le da dirección propia a cada taller
+                 —/workshops#…— aunque no tenga página. Es la URL que
+                 declaran sus datos estructurados. */
+              <article key={taller.slug} className={estilos.tarjeta} id={taller.slug}>
+                <div
+                  className={`${estilos.foto} ${foto.pendiente ? estilos.pendiente : ""}`}
+                >
+                  {foto.pendiente ? (
+                    <Placeholder
+                      descripcion={foto.alt}
+                      clave={foto.clave}
+                      ancho={foto.ancho}
+                      alto={foto.alto}
+                      nota={foto.nota}
+                    />
+                  ) : (
+                    <Image
+                      src={foto.src}
+                      alt={foto.alt}
+                      width={foto.ancho}
+                      height={foto.alto}
+                      sizes="(max-width: 60rem) 100vw, 23vw"
+                      priority={i === 0}
+                    />
+                  )}
+                </div>
+
+                <div className={estilos.cuerpo}>
+                  <p className={estilos.meta}>
+                    Workshop · <b>{String(i + 1).padStart(2, "0")}</b>
+                  </p>
+                  <h2>{taller.nombre}</h2>
+                  <p className={estilos.resumen}>{taller.resumen}</p>
+
+                  <p className={estilos.pronto}>
+                    <i aria-hidden="true" />
+                    Próximamente
+                  </p>
+
+                  {hayWhatsApp && (
+                    <a
+                      className={estilos.aviso}
+                      href={linkWhatsApp(
+                        `¡Hola! Quiero que me avisen cuando esté disponible el workshop de ${taller.nombre}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <IconoWhatsApp size={17} />
+                      Avisarme
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      )}
+    </main>
   );
 }
