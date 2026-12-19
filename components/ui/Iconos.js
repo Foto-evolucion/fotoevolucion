@@ -126,12 +126,12 @@ export function IconoCertificado(props) {
   );
 }
 
-/** El reloj de cada turno, en la ficha de curso. */
+/** El reloj de cada turno, en la ficha de curso. Trazado del diseño. */
 export function IconoReloj(props) {
   return (
     <svg {...base} {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3.5 2" />
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
     </svg>
   );
 }
