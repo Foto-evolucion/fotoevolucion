@@ -306,6 +306,26 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### Un regex de limpieza se comió un archivo entero
+
+*2026-12-19, etapa 10.* Al sacar tres funciones muertas de
+`content/reviews.js`, el archivo quedó en dos líneas: se fueron también las
+ocho reseñas. En pantalla no se notó enseguida, porque sin reseñas el bloque
+simplemente no se dibuja y la página sigue devolviendo 200.
+
+**Causa:** el patrón empezaba por un comentario opcional y terminaba en el
+primer `\n}\n`, pero con `[\s\S]*?` en el medio y la bandera `m`
+enganchó desde mucho antes de lo que yo creía.
+
+**Arreglo:** restaurar del commit anterior y borrar por número de línea,
+después de mirar el archivo. **La regla:** para sacar un bloque de código, se
+ubican sus límites leyendo el archivo y se borra por línea. Un regex con
+`[\s\S]*?` sobre un archivo entero es una tijera sin filo.
+
+**Y la que vale más:** después de una limpieza no alcanza con que las rutas
+devuelvan 200. Hay que mirar que el contenido siga ahí. Un bloque vacío se
+ve igual que un bloque que no existe.
+
 ### Rehacer una página se llevó puesto su SEO
 
 *2026-12-19, etapa 10.* Al reescribir /cursos con el diseño nuevo desapareció
