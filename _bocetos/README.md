@@ -4,16 +4,32 @@ Material de referencia del que partió el proyecto. **No forma parte del
 sitio**: Next.js ignora esta carpeta por completo y nada de acá llega a
 producción.
 
-Se conserva para poder rastrear de dónde salió cada decisión de diseño.
+## Los cinco HTML ya no están
 
-## Qué hay acá
+Eran la inspiración con la que arrancó el proyecto, en septiembre de
+2026: Tailwind por CDN, FontAwesome, Playfair Display + Inter y una
+paleta cálida. Nada de ese andamiaje se migró; se conservó la
+estructura, la jerarquía y el ritmo, y se reconstruyó sobre la identidad
+definitiva.
 
-- **Los 5 HTML** que sirvieron de referencia visual. Estaban hechos con
-  Tailwind por CDN, FontAwesome, Playfair Display + Inter y una paleta
-  cálida. Nada de ese andamiaje se migró: se conservó la estructura, la
-  jerarquía y el ritmo, y se reconstruyó sobre la identidad definitiva.
-- **Los Términos y Condiciones** en su formato original. Las copias que
-  usa el sitio están en `content/terminos/`.
+En diciembre de 2026 la diseñadora entregó el diseño completo, y desde
+entonces **la referencia es ese**, no estos. Así que se borraron el
+19/12/2026, con el proyecto ya rehecho sobre el diseño nuevo.
+
+Si alguna vez hace falta verlos, siguen en el historial de git:
+
+    git show c150d6d:"_bocetos/01-FotoEvolucion - Home.html" > /tmp/home.html
+
+## Qué queda acá
+
+- **Esta tabla**, que dice dónde terminó cada sección de aquellos
+  bocetos. Se conserva porque hay comentarios en el código que empiezan
+  con "en el boceto…" y explican por qué algo quedó como quedó: sin esto
+  no se entiende a qué se refieren.
+- **Los Términos y Condiciones** en su formato original, tal como los
+  pasó la escuela. Hoy son idénticos a las copias que usa el sitio, en
+  `content/terminos/`; están acá aparte para poder notar si alguna vez
+  dejan de serlo.
 
 ## Dónde terminó cada sección
 
