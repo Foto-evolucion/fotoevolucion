@@ -856,6 +856,36 @@ dentro de la página**, que sí toma el ancho que se le pida; midiendo así, el
 documento daba 390 de ancho y 390 de desplazamiento, es decir ninguno. Las
 capturas de teléfono se toman desde 560 px para arriba.
 
+### El relleno de arriba de /contacto se aplicaba dos veces
+
+El contenido de /contacto arrancaba 118 px más abajo que en el diseño, con
+el mismo `padding-top` que la maqueta. Los dos lados decían 118 y el
+nuestro empezaba en 118.
+
+/contacto tiene un layout propio —es la única página de fondo claro, y el
+fondo tiene que llegar hasta el pie—, y ese layout usaba `.pagina` del
+mismo módulo CSS que la página. Al rehacer la hoja, `.pagina` pasó a ser
+la clase del `<main>` y quedó puesta en los dos: el relleno se sumó.
+
+**Arreglo:** el layout se queda con el fondo, en `.fondo`, y la página con
+las medidas. La lección es más general: **un módulo CSS compartido por el
+layout y la página de una misma carpeta no puede tener una clase llamada
+como las dos cosas.**
+
+---
+
+### El borde de una fila contaba por fuera y el de un campo por dentro
+
+Las dos filas de WhatsApp y mail quedaban 2 px más bajas que en el diseño,
+con el mismo alto escrito. En la maqueta esas filas no heredan el
+`box-sizing: border-box` que el sitio da a todo, así que su borde se suma
+al alto; los campos del formulario, en cambio, lo declaran a mano y lo
+llevan adentro. Dos píxeles por fila, pero mueven todo lo que viene
+abajo: el mapa arrancaba 4 px antes y terminaba 25 px más largo.
+
+**Para encontrarlo hay que leer el `box-sizing` computado**, no el alto:
+los dos decían 52 px y uno medía 54.
+
 ---
 
 ## Decisiones
@@ -873,6 +903,11 @@ capturas de teléfono se toman desde 560 px para arriba.
   visitante puede ver raras.
 - **Los comentarios se actualizan en el mismo cambio** que toca el código al que
   se refieren.
+- **La nota de privacidad de /contacto se queda**, aunque el diseño no la
+  traiga. Va debajo del botón: «Usamos tus datos únicamente para
+  responderte esta consulta». Es la única diferencia de alto que queda
+  contra la maqueta en esa página —21 px— y sacarla sería retroceder en
+  algo que la política de privacidad promete.
 - **La indexación está apagada** hasta el lanzamiento (`NEXT_PUBLIC_INDEXAR`).
 
 ---
