@@ -1,137 +1,45 @@
-.hero {
-  /* Sin relleno abajo: la sección siguiente ya abre con el suyo, y los
-     dos sumados dejaban un hueco enorme entre el título de la página y
-     el primer contenido. Ahora el aire lo define un solo lado. */
-  padding-block: var(--tope-pagina) 0;
-}
-
-/* Lo que sigue al encabezado abre más apretado que el resto de las
-   secciones: recién pasamos el título de la página, no hace falta el
-   aire completo que separa dos bloques de contenido distintos.
-   Sin esto el hueco variaba entre 48 y 128px según la página. */
-.hero + * {
-  padding-top: var(--e-8);
-}
-
-.seccion {
-  padding-block: var(--seccion);
-}
-
-/* Franja a todo el ancho sobre fondo oscuro. Va recta: toca los dos
-   costados de la ventana. */
-.franjaOscura {
-  padding-block: var(--seccion);
-}
+/* El encabezado de /cursos: eyebrow, título y bajada, centrados. */
 
 .encabezado {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-5);
-  margin-bottom: var(--e-8);
+  --u: calc(var(--ancho) / 1348);
+  padding-block: 124px calc(var(--u) * 34);
+  text-align: center;
 }
 
-.fichas {
-  display: flex;
-  flex-direction: column;
-  gap: var(--seccion);
-}
-
-/* ---------- Aprender haciendo ---------- */
-
-.disciplinas {
-  padding-block: var(--seccion);
-  /* Franja a todo el ancho: recta. */
-}
-
-.tituloDisciplinas {
-  margin-bottom: var(--e-8);
-}
-
-/* ---------- Workshops ---------- */
-
-.workshops {
-  display: grid;
-  gap: var(--e-4);
-  grid-template-columns: 1fr;
-  /* Título, texto y botón. El del medio se estira para que el botón
-     quede al pie en las tres. */
-  grid-template-rows: auto 1fr auto;
-  margin: 0;
-}
-
-/*
-  Las tres tarjetas comparten renglones: título, texto y botón arrancan a
-  la misma altura en las tres, aunque los títulos midan una línea o
-  cuatro. Antes cada tarjeta se ordenaba por su cuenta y los párrafos
-  empezaban a tres alturas distintas.
-
-  Eso lo hace `subgrid`: la lista define los tres renglones y cada
-  tarjeta los toma prestados en vez de inventar los suyos. Es la única
-  forma de alinearlos sin fijar a mano un alto para los títulos, que es
-  un número que se rompe solo apenas alguien escribe uno más largo.
-
-  El hueco entre renglones sale del de la lista, que es el mismo que
-  tenían las tarjetas por dentro.
-*/
-.workshops li,
-.taller {
-  display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
-}
-
-.taller {
-  height: 100%;
-  padding: var(--e-6);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio-grande);
-  transition: border-color var(--vel) var(--curva);
-}
-
-.taller:hover {
-  border-color: var(--celeste);
-}
-
-.tallerTitulo {
+.encabezado small {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--celeste);
   font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
+  font-size: calc(var(--u) * 24);
   letter-spacing: var(--track-titulo);
   text-transform: uppercase;
 }
 
-.tallerTexto {
-  font-size: var(--t-chico);
-  color: var(--texto);
+.encabezado h1 {
+  font-size: min(2.87vw, 55px);
+  line-height: 1.1;
 }
 
-/* Al pie de su renglón y no estirado a lo ancho de la tarjeta: es un
-   botón, no una franja. */
-.tallerCta {
-  align-self: end;
-  justify-self: start;
+.encabezado p {
+  max-width: calc(var(--u) * 660);
+  margin: 0 auto;
+  color: color-mix(in srgb, var(--blanco-puro) 70%, transparent);
+  font-weight: var(--peso-light);
+  font-size: min(1.62vw, 31px);
+  line-height: 1.45;
 }
 
-@media (min-width: 48rem) {
-  .workshops {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 64rem) {
+@media (max-width: 60rem) {
   .encabezado {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--e-7);
+    padding-block: 120px 24px;
   }
 
-  /* Sube el botón hasta la última línea de la bajada, igual que en la
-     portada. Ver `--media-linea` en tokens.css. */
-  .encabezadoCta {
-    margin-bottom: var(--media-linea);
+  .encabezado h1 {
+    font-size: clamp(28px, 7vw, 40px);
   }
 
-  .workshops {
-    grid-template-columns: repeat(3, 1fr);
+  .encabezado p {
+    font-size: 16px;
   }
 }
