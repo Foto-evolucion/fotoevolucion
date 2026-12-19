@@ -17,8 +17,9 @@ import estilos from "./Logo.module.css";
  *   para fondos oscuros; llegan ya recortadas al dibujo, así que no
  *   necesitan la corrección de margen que sí piden las otras dos.
  * alto: en píxeles. Con `fluido`, pasa a ser el máximo.
- * fluido: el logo encoge con la ventana, como el resto del diseño. Lo
- *   usa el de la barra de navegación.
+ * fluido: el logo encoge con la ventana, como el resto del diseño.
+ *   `piso` y `vw` son el mínimo y el ritmo con que encoge; los que
+ *   vienen por defecto son los de la barra de navegación.
  * prioritaria: solo para el de la barra de navegación, que es visible al
  *   cargar. El del pie no la lleva: precargarlo hacía que el navegador
  *   descargara con urgencia una imagen que está al final de la página.
@@ -59,6 +60,8 @@ export default function Logo({
   enlace = true,
   alto = 40,
   fluido = false,
+  piso = 29,
+  vw = 2.1,
   prioritaria = false,
 }) {
   const archivo = ARCHIVOS[variante] ?? ARCHIVOS.horizontal;
@@ -79,7 +82,7 @@ export default function Logo({
      ventana igual que el resto del diseño y `alto` queda como tope; sin
      él, mide eso y nada más. El srcset se calcula sobre el máximo en los
      dos casos, que es el tamaño más grande que se va a mostrar. */
-  const altoCss = fluido ? `clamp(29px, 2.1vw, ${alto}px)` : `${alto}px`;
+  const altoCss = fluido ? `clamp(${piso}px, ${vw}vw, ${alto}px)` : `${alto}px`;
 
   const imagen = (
     <span

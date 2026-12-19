@@ -27,7 +27,7 @@ Todo el trabajo va en la rama `rediseno`. El estado anterior quedó en el tag
 | 1 | Desarmar la maqueta en piezas legibles | hecha |
 | 2 | Tokens, paleta y estilos base | hecha |
 | 3 | Layout: navbar, pie, WhatsApp flotante | hecha |
-| 4 | Home | **en curso** — hero y rueda armados, **pendiente ajustarlos a las medidas reales** (ver `_diseno-nuevo/MEDIDAS.md`) |
+| 4 | Home | hecha — las ocho piezas verificadas contra la maqueta |
 | 5 | Cursos y sus tres fichas | pendiente |
 | 6 | Carrera, Workshops, Instituto | pendiente |
 | 7 | Galería, Staff, Omar Perera | pendiente |
@@ -275,6 +275,49 @@ Dos cosas que conviene mirar antes de usarlas:
 ## Bugs y correcciones
 
 Orden: el más reciente arriba.
+
+### El banco de medición, y por qué hizo falta
+
+*2026-12-18, etapa 4.* La primera versión de la portada se armó leyendo el CSS
+de la maqueta y mirando capturas. Quedó parecida y mal: la navegación, los
+títulos y los botones un 16% más grandes, la rueda a todo el ancho en vez del
+82%, el contenido 48 px más angosto, faltando el degradé de fondo, el fundido
+bajo el hero y el latido del botón, con los íconos nuestros en lugar de los de
+la diseñadora, y con la sección de beneficios tapando el final del hero.
+
+**Causa:** leer el CSS no alcanza. La maqueta tiene capas de correcciones
+encimadas —hay propiedades declaradas cinco veces, y lo que vale es la última
+que gana por especificidad—, así que lo único confiable es **medir lo que el
+navegador termina aplicando**.
+
+**Arreglo, y la herramienta que queda:** `public/_medidor.html` carga la
+maqueta y el sitio en dos marcos del mismo tamaño, del mismo origen, y compara
+pieza por pieza las medidas computadas; `public/_comparar.html` los pone uno
+sobre otro al mismo desplazamiento para mirarlos. Los dos están en
+`.gitignore` junto con la copia de la maqueta que sirven.
+
+Para que un marco pueda cargar al otro hizo falta sumarle `'self'` a
+`frame-src` en el CSP, **solo en desarrollo**: el sitio publicado no enmarca
+ninguna página propia.
+
+Al cerrar la etapa, 43 de las 55 piezas medidas coinciden exactamente. Las que
+no, por qué: tres son texto distinto —el orden de los beneficios, que está
+pendiente con la escuela, y las tildes que les agregamos a dos frases—, cuatro
+son décimas de píxel, y dos se mueven solas porque el botón late y las fotos
+del director flotan.
+
+### Lo que el 86% enseñó
+
+El diseño está dibujado sobre 1920 px y se muestra al 86%. El primer intento
+metió ese factor dentro de la unidad `--u`. **No funciona:** las tipografías
+del diseño se declaran con `clamp(…vw…)`, y un `clamp` en `vw` se
+resuelve contra el ancho de la ventana sin pasar por ninguna variable. Las
+cajas quedaron al 86% y los textos al 100%.
+
+La maqueta lo resuelve con `zoom: .86` sobre los títulos, la bajada del hero
+y los botones —y solo sobre eso—, que es lo único que alcanza a cajas y
+tipografías por igual. Ahora va así, y `--u` es lo que siempre debió ser:
+1/1920 del lienzo, usada solo donde la maqueta la usa.
 
 ### Todo el sitio quedó un 16% más grande que el diseño
 

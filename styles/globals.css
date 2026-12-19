@@ -99,15 +99,21 @@ li {
   text-wrap: pretty;
 }
 
+/* En el diseño nuevo TODOS los títulos van en mayúsculas, en el peso
+   más grueso y con las letras algo separadas: en mayúsculas, apretarlas
+   las empasta. Las dos excepciones que tiene el diseño —el título del
+   panel de la rueda y el de su versión en lista— lo anulan desde su
+   propio archivo. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-weight: var(--peso-bold);
+  font-weight: var(--peso-black);
   line-height: var(--alto-titulo);
   letter-spacing: var(--track-titulo);
+  text-transform: uppercase;
   text-wrap: balance;
 }
 

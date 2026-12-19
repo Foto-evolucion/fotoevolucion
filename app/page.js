@@ -3,13 +3,12 @@ import RuedaBeneficios from "@/components/sections/RuedaBeneficios";
 import ElegiTuPlan from "@/components/sections/ElegiTuPlan";
 import DirectorPortada from "@/components/sections/DirectorPortada";
 import HechoEnClase from "@/components/sections/HechoEnClase";
-import FranjaCTA from "@/components/sections/FranjaCTA";
+import CierrePortada from "@/components/sections/CierrePortada";
 import CarruselResenias from "@/components/people/CarruselResenias";
 import { imagen } from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
 import { reseñasVisibles, hayReseñas } from "@/content/reviews";
 import { site } from "@/content/site";
-import { mensajes } from "@/lib/whatsapp";
 
 export const metadata = {
   title: "Escuela de Fotografía en Morón | Foto Evolución",
@@ -63,9 +62,8 @@ export default function Home() {
         staff, preguntas frecuentes". Está vacío en la maqueta y sigue
         vacío acá hasta que la escuela decida qué va.
       */}
-      <FranjaCTA
-        mensaje={mensajes.cierrePortada}
-        tono="claro"
+      <CierrePortada
+        titulo="Tu próxima fotografía empieza acá"
         bajada="Contanos qué te interesa y te ayudamos a elegir por dónde empezar."
       />
     </>

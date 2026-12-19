@@ -62,7 +62,7 @@ export default function Footer() {
       <div className="contenedor">
         <div className={estilos.grilla}>
           <div className={estilos.marca}>
-            <Logo variante="letrasClaras" alto={50} fluido />
+            <Logo variante="letrasClaras" alto={50} fluido piso={32} vw={2.6} />
             <p className={estilos.bajada}>
               Un espacio dedicado a la enseñanza del maravilloso mundo de la
               fotografía. {aniosTrayectoria()} años enseñando a mirar.

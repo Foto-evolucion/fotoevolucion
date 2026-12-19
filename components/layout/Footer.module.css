@@ -57,24 +57,26 @@
   color: var(--sobre-celeste);
 }
 
+/* Sin `gap`: el aire lo pone el margen del título, que es el que
+   trae el diseño. Con las dos cosas, la columna crecía de más. */
 .columna {
   display: flex;
   flex-direction: column;
-  gap: var(--e-3);
 }
 
 .titulo {
   font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
+  font-size: 10px;
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
   color: var(--celeste);
-  line-height: 1.2;
+  line-height: 1.1;
+  margin: 0 0 14px;
 }
 
 .lista {
   display: grid;
-  gap: var(--e-2);
+  gap: 10px;
   margin: 0;
 }
 
@@ -116,7 +118,7 @@ a.enlaceIcono:hover {
   display: flex;
   flex-direction: column;
   gap: var(--e-2);
-  margin-top: var(--e-5);
+  margin-top: 26px;
 }
 
 .horario strong {
@@ -130,7 +132,10 @@ a.enlaceIcono:hover {
 .mapa {
   display: flex;
   flex-direction: column;
-  gap: var(--e-2);
+  gap: 10px;
+  /* El alto mínimo del diseño: es lo que le da a la columna del mapa
+     su proporción cuando las otras tres son más cortas. */
+  min-height: 230px;
 }
 
 .mapa iframe {

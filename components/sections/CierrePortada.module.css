@@ -1,0 +1,154 @@
+/*
+  El cierre de la portada. Franja clara, texto centrado y el personaje
+  asomando en la esquina derecha.
+
+  El personaje se mide sobre su dibujo original de 220×154 con la
+  unidad del lienzo: así crece y encoge con la pantalla sin deformarse.
+*/
+
+.seccion {
+  position: relative;
+  background-color: var(--gris-claro);
+  color: var(--tinta);
+  text-align: center;
+  padding-block: 77px 74px;
+}
+
+.titulo {
+  font-size: clamp(20px, 1.67vw, 32px);
+  line-height: 1.35;
+}
+
+.bajada {
+  margin: 14px 0 0;
+  color: var(--gris);
+  font-size: clamp(14px, 1.04vw, 20px);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- El personaje ---------- */
+
+.mascota {
+  --u: min(1px, 0.0521vw);
+  position: absolute;
+  right: calc(var(--u) * 99);
+  bottom: 0;
+  width: calc(var(--u) * 220);
+  height: calc(var(--u) * 154);
+  z-index: 3;
+  /* No atrapa el mouse: está encima del texto y sería un agujero. */
+  pointer-events: none;
+}
+
+.personaje {
+  position: absolute;
+  inset: 0;
+  /* Empieza escondido debajo del borde y sube cuando la sección
+     aparece. El punto de giro va en los pies. */
+  transform: translateY(105%);
+  transform-origin: 50% 100%;
+}
+
+.capa,
+.pupila {
+  position: absolute;
+  display: block;
+}
+
+.capa {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Las tres medidas salen del dibujo original: 70 y 41 de posición,
+   63×64 de tamaño, sobre 220×154. */
+.pupila {
+  left: calc(70 / 220 * 100%);
+  top: calc(41 / 154 * 100%);
+  width: calc(63 / 220 * 100%);
+  height: calc(64 / 154 * 100%);
+  will-change: transform;
+}
+
+.globo {
+  position: absolute;
+  left: calc(var(--u) * -140);
+  top: calc(var(--u) * -100);
+  width: calc(var(--u) * 250);
+  height: calc(var(--u) * 98);
+  /* Sale desde la esquina de abajo a la derecha, que es de donde lo
+     "dice" el personaje. */
+  transform: scale(0);
+  transform-origin: 84% 100%;
+  opacity: 0;
+}
+
+.asomada .personaje {
+  animation: asomar 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+
+.asomada .globo {
+  animation:
+    aparecer 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) 0.75s forwards,
+    latir 2.6s ease-in-out 1.5s infinite;
+}
+
+@keyframes asomar {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes latir {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* En pantallas angostas el personaje va más chico y pegado al borde,
+   y la franja le hace lugar abajo. */
+@media (max-width: 60rem) {
+  .mascota {
+    --u: 0.5px;
+    right: 10px;
+  }
+
+  .seccion {
+    padding-bottom: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personaje {
+    transform: none;
+  }
+
+  .globo {
+    transform: none;
+    opacity: 1;
+  }
+
+  .asomada .personaje,
+  .asomada .globo {
+    animation: none;
+  }
+}

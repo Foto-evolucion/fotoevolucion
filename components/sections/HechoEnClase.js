@@ -26,16 +26,16 @@ function Cinta({ fotos, haciaLaDerecha = false }) {
               className={estilos.pieza}
               aria-hidden={tanda === 1 ? "true" : undefined}
             >
-              {/* Sin next/image: son veintiocho imágenes en movimiento
-                  continuo, todas al mismo tamaño y recortadas en
-                  cuadrado, así que la optimización por tamaño no aporta
-                  y el costo de montar veintiocho componentes sí. */}
+              {/* Sin next/image y sin carga diferida: son veintiocho
+                  imágenes en movimiento continuo, todas al mismo tamaño
+                  y recortadas en cuadrado. Diferirlas deja casillas
+                  vacías que se llenan de golpe cuando ya entraron en
+                  pantalla, que es justo lo que se ve. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`/images/hecho-en-clase/${foto.archivo}`}
                 alt={tanda === 0 ? foto.alt : ""}
                 style={{ objectPosition: foto.encuadre }}
-                loading="lazy"
                 decoding="async"
               />
               <figcaption>{foto.rotulo}</figcaption>

@@ -99,7 +99,11 @@
   font-size: var(--t-chico);
 }
 
+/* El título del beneficio no va en mayúsculas: es la excepción que
+   hace el diseño, acá y en el panel de la rueda. */
 .panelLista h2 {
+  text-transform: none;
+  letter-spacing: 0;
   font-size: var(--t-h3);
   margin-block: var(--e-1) var(--e-3);
   line-height: var(--alto-titulo-suelto);

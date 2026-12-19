@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import estilos from "./CierrePortada.module.css";
+
+/**
+ * El cierre de la portada: una franja clara con la invitación, y un
+ * personaje que asoma desde abajo cuando se llega al final.
+ *
+ * El personaje son tres capas apiladas: el cuerpo, la pupila y los
+ * brillos del ojo. La del medio se mueve, así que el ojo sigue al
+ * cursor sin que haya que redibujar nada más.
+ *
+ * Es decorativo de punta a punta: no dice nada que no esté ya escrito
+ * al lado, así que va oculto para los lectores de pantalla y no
+ * aparece si la persona pidió menos movimiento.
+ */
+
+/* Medidas del dibujo, sobre su tamaño original de 220×154: dónde está
+   el centro del ojo y dónde arranca la pupila en reposo. */
+const OJO = { x: 105.5, y: 77 };
+const PUPILA = { x: 101.1, y: 72.23 };
+const ANCHO_DIBUJO = 220;
+/* Cuánto se corre la pupila como mucho, y a qué distancia del cursor
+   deja de importar acercarse más. */
+const RECORRIDO = 6;
+const ALCANCE = 260;
+/* Si el cursor se queda quieto un rato, el ojo vuelve al frente. */
+const ESPERA = 3500;
+
+export default function CierrePortada({ titulo, bajada }) {
+  const seccionRef = useRef(null);
+  const personajeRef = useRef(null);
+  const pupilaRef = useRef(null);
+  const [asomado, setAsomado] = useState(false);
+
+  /* Asoma al entrar en pantalla, una sola vez. */
+  useEffect(() => {
+    const seccion = seccionRef.current;
+    if (!seccion) return;
+
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas[0].isIntersecting) return;
+        setAsomado(true);
+        observador.disconnect();
+      },
+      { threshold: 0.55 }
+    );
+    observador.observe(seccion);
+    return () => observador.disconnect();
+  }, []);
+
+  /* El ojo sigue al cursor. */
+  useEffect(() => {
+    const personaje = personajeRef.current;
+    const pupila = pupilaRef.current;
+    if (!personaje || !pupila) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let destinoX = 0, destinoY = 0, x = 0, y = 0;
+    let ultimoMovimiento = 0;
+    let cuadro = 0;
+
+    const paso = () => {
+      cuadro = 0;
+      if (performance.now() - ultimoMovimiento > ESPERA) {
+        destinoX = 0;
+        destinoY = 0;
+      }
+      x += (destinoX - x) * 0.18;
+      y += (destinoY - y) * 0.18;
+      pupila.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+      if (
+        Math.abs(destinoX - x) > 0.05 ||
+        Math.abs(destinoY - y) > 0.05 ||
+        destinoX ||
+        destinoY
+      ) {
+        cuadro = requestAnimationFrame(paso);
+      }
+    };
+
+    const apuntar = (evento) => {
+      const caja = personaje.getBoundingClientRect();
+      const escala = caja.width / ANCHO_DIBUJO;
+      const centroX = caja.left + OJO.x * escala;
+      const centroY = caja.top + OJO.y * escala;
+      const dx = evento.clientX - centroX;
+      const dy = evento.clientY - centroY;
+      /* Normalizado: la dirección la da el cursor y la distancia solo
+         decide cuánto, hasta el tope. */
+      const distancia = Math.hypot(dx, dy) || 1;
+      const cuanto = Math.min(distancia / ALCANCE, 1) * RECORRIDO;
+      destinoX = (OJO.x + (dx / distancia) * cuanto - PUPILA.x) * escala;
+      destinoY = (OJO.y + (dy / distancia) * cuanto - PUPILA.y) * escala;
+      ultimoMovimiento = performance.now();
+      if (!cuadro) cuadro = requestAnimationFrame(paso);
+    };
+
+    window.addEventListener("pointermove", apuntar, { passive: true });
+    window.addEventListener("pointerdown", apuntar, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", apuntar);
+      window.removeEventListener("pointerdown", apuntar);
+      if (cuadro) cancelAnimationFrame(cuadro);
+    };
+  }, []);
+
+  return (
+    <section className={estilos.seccion} ref={seccionRef} id="contacto">
+      <div className="contenedor">
+        <h2 className={estilos.titulo}>{titulo}</h2>
+        <p className={estilos.bajada}>{bajada}</p>
+      </div>
+
+      <div
+        className={`${estilos.mascota} ${asomado ? estilos.asomada : ""}`}
+        aria-hidden="true"
+      >
+        <svg
+          className={estilos.globo}
+          viewBox="0 0 250 98"
+          width="250"
+          height="98"
+        >
+          <path
+            d="M30 0H220A30 30 0 0 1 250 30V36A30 30 0 0 1 220 66H218L219 97L196 66H30A30 30 0 0 1 0 36V30A30 30 0 0 1 30 0Z"
+            fill="#47aee9"
+          />
+          <text
+            x="125"
+            y="40"
+            textAnchor="middle"
+            fill="#fff"
+            fontFamily="Archivo, Arial, sans-serif"
+            fontWeight="900"
+            fontSize="20"
+            letterSpacing=".8"
+          >
+            ¡ESTOY LISTO!
+          </text>
+        </svg>
+
+        <div className={estilos.personaje} ref={personajeRef}>
+          {/* eslint-disable @next/next/no-img-element */}
+          <img className={estilos.capa} src="/images/mascota/cuerpo.png" alt="" width="220" height="154" />
+          <img className={estilos.pupila} ref={pupilaRef} src="/images/mascota/pupila.png" alt="" width="63" height="64" />
+          <img className={estilos.capa} src="/images/mascota/brillos.png" alt="" width="220" height="154" />
+          {/* eslint-enable @next/next/no-img-element */}
+        </div>
+      </div>
+    </section>
+  );
+}
