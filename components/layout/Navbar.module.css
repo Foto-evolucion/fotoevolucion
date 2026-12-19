@@ -192,6 +192,42 @@
   transform: scaleX(1);
 }
 
+/*
+  Tres cosas separan la barra de la portada de la de las otras diez
+  páginas, y las tres apuntan a lo mismo: la hoja de la portada es la
+  primera que escribió la diseñadora y quedó sin los ajustes que vinieron
+  después. Está medido ruta por ruta.
+
+                      portada            las otras diez
+    fondo             negro sólido 80%   vidrio translúcido
+    enlace común      blanco pleno       blanco al 70%
+    subrayado activo  −7 px              −6 px
+
+  Queda copiado tal cual. Se lo consulta a la diseñadora: está anotado
+  en PENDIENTES.md.
+*/
+.activo::after {
+  bottom: -6px;
+}
+
+/* El `:not(.claro)` es para que, cuando la barra pase sobre una franja
+   clara de la portada, mande el tono claro y no este blanco. */
+.portada:not(.claro) .enlace {
+  color: var(--blanco-puro);
+}
+
+/* Y el celeste del activo y del de contacto se reafirma acá, porque el
+   selector de arriba es más específico que el que lo pone. */
+.portada:not(.claro) .enlace:hover,
+.portada:not(.claro) .activo,
+.portada:not(.claro) .destacado {
+  color: var(--celeste);
+}
+
+.portada .activo::after {
+  bottom: -7px;
+}
+
 .claro .enlace {
   color: var(--negro);
 }

@@ -368,6 +368,49 @@ en vez de pelearse por el `::before`.
 conviene buscar si en su propio CSS hay un intento anterior de arreglarlo.
 Si lo hay, la intención del diseño es esa, no lo que quedó.
 
+### El subrayado del menú caía un píxel más abajo que en el diseño
+
+*2026-12-19.* En las páginas interiores, la raya celeste del ítem activo
+quedaba un píxel por debajo de la del diseño.
+
+**Causa:** la regla general del subrayado lo cuelga a 7 px del pie del texto, y
+esa es la única que yo tenía. Pero cada hoja de página interior agrega una regla
+propia, `.menu a.on::after { bottom: -6px }`, que sube un píxel el del ítem
+activo —no el del hover—. La hoja de la portada no la tiene.
+
+**Arreglo:** `-6px` para el activo, con `-7px` solo bajo `.portada`.
+
+**Lo que apareció midiendo:** la misma pasada mostró que el ítem **no** activo
+va en blanco pleno en la portada y en blanco al 70 % en las otras diez. Yo tenía
+el 70 % en todas, así que en la portada los enlaces salían grises.
+
+Con el fondo de la píldora, ya son **tres** diferencias entre la barra de la
+portada y la de las otras diez páginas, todas en el mismo sentido: la hoja de la
+portada es la primera que escribió la diseñadora y quedó sin los ajustes
+posteriores. Copiado tal cual y anotado en `PENDIENTES.md` para consultarlo.
+
+**La regla:** cuando una diferencia es de un píxel, no se la corrige a ojo. Se
+mide la propiedad en las once rutas de la maqueta y se mira si el patrón se
+repite. Acá el patrón apareció tres veces y explicó también algo que no estaba
+buscando.
+
+### Medir la caja no alcanza: hay que medir dónde cae la letra
+
+*2026-12-19.* Buscando ese píxel, las cajas de los enlaces daban el mismo alto
+en los dos lados y la diferencia no aparecía por ningún lado.
+
+**Por qué:** la caja de una línea y la caja de la letra no son lo mismo. El
+interlineado reparte el sobrante arriba y abajo, y cuánto sobra depende de las
+métricas de la tipografía. La Archivo de Google que usa la maqueta declara una
+línea de 22 px sobre 15,43 px de cuerpo; nuestra copia subconjunta declara 17.
+Dos cajas idénticas con la letra a distinta altura.
+
+**Cómo se mide:** se dibuja el mismo texto en un `<canvas>` con la tipografía
+que el elemento está usando de verdad y se leen `fontBoundingBoxAscent` y
+`actualBoundingBoxDescent`. Con eso se sabe dónde termina el trazo y se puede
+comparar el **aire entre el texto y la raya**, que es lo que el ojo ve, en vez
+de la distancia al borde de una caja invisible.
+
 ### El hero salía con un tinte marrón que el diseño no tiene
 
 *2026-12-19.* El fondo del hero se veía cálido, amarronado, contra el negro
