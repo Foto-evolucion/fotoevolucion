@@ -821,8 +821,11 @@ borraba el último carácter.
 - **Dato sin confirmar no se publica.** Se marca con `PENDIENTE_CLIENTE` y los
   guardas (`publicable()`, `valorPublicable()`) lo omiten. Nunca se inventa.
 - **La ficha de Google sigue apuntando al domicilio viejo** a propósito, hasta
-  que la escuela verifique el local nuevo ante Google. Es la única
-  inconsistencia que ve un visitante hoy, y está avisada al cliente.
+  que la escuela verifique el local nuevo ante Google. Está avisada al cliente.
+- **La barra de la portada no se parece a la de las otras diez páginas**, porque
+  el diseño las hace distintas. Copiado tal cual y en consulta con la
+  diseñadora. Junto con la ficha de Google, son las dos cosas que hoy un
+  visitante puede ver raras.
 - **Los comentarios se actualizan en el mismo cambio** que toca el código al que
   se refieren.
 - **La indexación está apagada** hasta el lanzamiento (`NEXT_PUBLIC_INDEXAR`).
