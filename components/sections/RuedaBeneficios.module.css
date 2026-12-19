@@ -21,6 +21,10 @@
   display: flex;
   flex-direction: column;
   padding-block: var(--seccion-corta);
+  /* El negro de arriba empalma con el fundido que baja del hero, y a
+     partir del 60% la sección ya está en el gris de las franjas, que
+     es con el que sigue "Elegí tu plan". */
+  background-image: linear-gradient(180deg, #000, var(--negro) 60%);
 }
 
 .fijo {
@@ -123,6 +127,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+    background-color: #000;
     /* Las fotos se desvanecen contra el fondo arriba y abajo, para que
        no se vea dónde empiezan y dónde terminan. */
     mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
@@ -134,25 +139,36 @@
     );
   }
 
+  /* La foto ocupa la mitad izquierda y se desvanece hacia la derecha:
+     el panel de vidrio queda sobre negro, no sobre la imagen. */
   .fondos img {
     position: absolute;
-    inset: 0;
-    width: 100%;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: auto;
+    width: 56%;
     height: 100%;
     object-fit: cover;
     opacity: 0;
     filter: grayscale(1);
+    mask-image: linear-gradient(90deg, #000 50%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent);
   }
 
+  /* El 82% es la medida del diseño, y es la pieza clave: todo lo de
+     adentro va en `cqw` —el ancho de esta caja—, así que con este
+     número salen bien las etiquetas, las fichas, el panel y sus
+     tipografías, todo junto. */
   .rueda {
     display: block;
     position: relative;
     /* Lo que hace que `cqw` signifique algo acá adentro. */
     container-type: inline-size;
-    width: min(100%, 1920px);
+    width: min(82%, 1574px);
     margin-inline: auto;
     aspect-ratio: 1920 / 683;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .rueda svg {
@@ -200,6 +216,10 @@
     font-size: 1.2cqw;
     text-transform: uppercase;
     white-space: nowrap;
+    /* Igual que en el menú: el diseño las declara con `font:`, que
+       deja el interlineado en `normal`. */
+    line-height: normal;
+    letter-spacing: normal;
     transition:
       color var(--vel) var(--curva),
       background-color var(--vel) var(--curva),
@@ -241,8 +261,7 @@
       rotate var(--vel) var(--curva);
   }
 
-  .ficha svg {
-    position: static;
+  .dibujo {
     width: 58%;
     height: 62%;
     pointer-events: none;
@@ -264,7 +283,9 @@
     position: absolute;
     left: 46.3%;
     top: 6.44%;
-    width: 54.5%;
+    /* Se estira hasta el borde derecho de la ventana: la mitad de lo
+       que sobra a los costados de la rueda, más los 53,7% de su ancho. */
+    width: calc(53.7% + (100vw - 100%) / 2 + 4px);
     height: 86.4%;
     border-radius: 15.36cqw 0 0 15.36cqw;
     border: 1px solid color-mix(in srgb, var(--blanco-puro) 28%, transparent);
@@ -304,22 +325,20 @@
       0 10px 30px rgba(0, 0, 0, 0.4);
   }
 
+  /* Concéntrico con el aro: el aro va de 6,36 a 24,36cqw y su centro
+     cae en 15,36; el ícono va de 10,46 a 20,26 y cae en el mismo
+     punto. */
   .iconoGrande {
     position: absolute;
-    left: 4.4cqw;
+    left: 10.46cqw;
     top: 50%;
-    width: 11.5cqw;
-    height: 9.3cqw;
+    width: 9.8cqw;
+    height: 7.6cqw;
     translate: 0 -50%;
     display: grid;
     place-items: center;
     color: var(--celeste);
-  }
-
-  .iconoGrande svg {
-    position: static;
-    width: 100%;
-    height: 100%;
+    opacity: 0.85;
   }
 
   .texto {
@@ -338,8 +357,12 @@
     line-height: 1.2;
   }
 
+  /* El 86% al que se muestra el diseño alcanza a todos los títulos de
+     la portada, no solo a los del hero. */
   .texto h2 {
+    zoom: 0.86;
     font-size: 3.33cqw;
+    font-weight: var(--peso-black);
     line-height: 1.2;
     letter-spacing: 0;
     text-transform: none;
@@ -366,6 +389,13 @@
     display: block;
     height: 420vh;
     padding-block: 0;
+    /* La rueda tiene proporción fija y el bloque pegajoso mide una
+       pantalla entera, así que arriba y abajo de la rueda sobra aire.
+       `--sobra` es exactamente ese aire, y el margen negativo lo
+       descuenta para que la sección empiece pegada al hero. */
+    --sobra: max(0px, calc((100vh - min(82vw, 1574px) * 0.3557) / 2));
+    margin-top: calc(0px - var(--sobra));
+    margin-bottom: calc(10px - var(--sobra));
   }
 
   .fijo {

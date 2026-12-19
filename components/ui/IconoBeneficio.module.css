@@ -1,0 +1,7 @@
+/* El archivo recorta; el color lo pone quien lo usa. */
+.icono {
+  display: block;
+  background-color: currentColor;
+  mask: var(--dibujo) center / contain no-repeat;
+  -webkit-mask: var(--dibujo) center / contain no-repeat;
+}

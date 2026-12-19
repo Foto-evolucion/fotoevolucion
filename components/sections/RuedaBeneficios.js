@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { IconoBeneficio } from "@/components/ui/Iconos";
+import IconoBeneficio from "@/components/ui/IconoBeneficio";
 import estilos from "./RuedaBeneficios.module.css";
 
 /**
@@ -302,15 +302,16 @@ export default function RuedaBeneficios({ items, fondos, children }) {
               aria-label={item.titulo}
               onClick={() => ir(k)}
             >
-              <IconoBeneficio nombre={item.icono} />
+              <IconoBeneficio nombre={item.icono} className={estilos.dibujo} />
             </button>
           ))}
 
           <div className={estilos.panel} role="status" aria-live="polite">
             <span className={estilos.aro} aria-hidden="true" />
-            <span className={estilos.iconoGrande} aria-hidden="true">
-              <IconoBeneficio nombre={actualItem.icono} />
-            </span>
+            <IconoBeneficio
+              nombre={actualItem.icono}
+              className={estilos.iconoGrande}
+            />
             <div className={estilos.texto}>
               <small>{actualItem.nota}</small>
               <h2>{actualItem.titulo}</h2>

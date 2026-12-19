@@ -86,12 +86,7 @@ export default function Contador({ hasta, desde = 0, paso = 1, prefijo = "" }) {
           líneas apenas el contenedor aprieta, y el signo termina
           flotando encima del número. Como es texto fijo, mientras el
           rodillo gira se ve quieto igual. */}
-      <span
-        className={estilos.ventana}
-        ref={ventanaRef}
-        aria-hidden="true"
-        style={{ width: `${prefijo.length + String(hasta).length}ch` }}
-      >
+      <span className={estilos.ventana} ref={ventanaRef} aria-hidden="true">
         <span className={estilos.columna} ref={columnaRef}>
           {valores.map((v) => (
             <em key={v}>

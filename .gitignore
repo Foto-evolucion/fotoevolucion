@@ -26,3 +26,9 @@ _diseno-nuevo/extraido/*.csv
 
 # Configuracion local del asistente (Claude Code), especifica de esta maquina
 .claude/settings.local.json
+
+# Banco de medición local: una copia de la maqueta servida desde el mismo
+# origen que el sitio, para poder medir las dos con el mismo navegador y
+# compararlas pieza por pieza. No va al repositorio.
+public/_maqueta.html
+public/_medidor.html

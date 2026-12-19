@@ -49,8 +49,19 @@
   margin-top: calc(var(--alto-logo) * (-68 / 202));
 }
 
-/* Esta versión llega del diseño ya recortada al dibujo, así que no lleva
+/* Estas dos llegan del diseño ya recortadas al dibujo, así que no llevan
    corrección de margen: el archivo mide exactamente lo que se ve. */
+.horizontalClaro {
+  /* 968/240 = 4.033 */
+  width: calc(var(--alto-logo) * 4.033);
+}
+
+.horizontalClaro .imagen {
+  height: var(--alto-logo);
+  width: auto;
+  max-width: none;
+}
+
 .letrasClaras {
   /* 717/200 = 3.585 */
   width: calc(var(--alto-logo) * 3.585);

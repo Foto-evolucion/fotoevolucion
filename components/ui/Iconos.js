@@ -258,25 +258,3 @@ export function IconoGoogle({ size = 20, ...props }) {
     </svg>
   );
 }
-
-/**
- * El ícono que le corresponde a un beneficio.
- *
- * El nombre sale de `content/beneficios.js`, así que la lista de
- * beneficios elige su ícono sin importar quién la dibuje. Vive acá y no
- * dentro de un componente porque la usan dos: la rueda de la portada y
- * las tarjetas de /instituto y de las páginas de curso.
- */
-const ICONOS_BENEFICIO = {
-  camara: IconoCamara,
-  estudio: IconoEstudio,
-  apuntes: IconoApuntes,
-  seguimiento: IconoSeguimiento,
-  certificado: IconoCertificado,
-  idea: IconoIdea,
-};
-
-export function IconoBeneficio({ nombre, ...props }) {
-  const Icono = ICONOS_BENEFICIO[nombre] ?? IconoCamara;
-  return <Icono {...props} />;
-}

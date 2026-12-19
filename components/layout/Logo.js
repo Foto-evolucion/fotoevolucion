@@ -11,11 +11,11 @@ import estilos from "./Logo.module.css";
  * dibujo, así que el recorte se hace por CSS (escala + overflow) en vez
  * de tocar el archivo. Cuando llegue el SVG, se cambia solo el src.
  *
- * variante: "horizontal" (isotipo + letras) | "letras" | "letrasClaras"
- *   La tercera es el mismo lockup de letras pero entero en celeste, para
- *   fondos oscuros: en el original "EVOLUCIÓN" va en casi negro y sobre
- *   la franja del pie no se lee. Viene del diseño de 2026 y ya llega
- *   recortada, así que no necesita la corrección de margen de las otras.
+ * variante: "horizontal" (isotipo + letras) | "horizontalClaro" |
+ *   "letras" | "letrasClaras"
+ *   Las dos "claras" son las del diseño de 2026, enteras en celeste,
+ *   para fondos oscuros; llegan ya recortadas al dibujo, así que no
+ *   necesitan la corrección de margen que sí piden las otras dos.
  * alto: en píxeles. Con `fluido`, pasa a ser el máximo.
  * fluido: el logo encoge con la ventana, como el resto del diseño. Lo
  *   usa el de la barra de navegación.
@@ -40,6 +40,12 @@ const ARCHIVOS = {
     alto: 310,
     proporcionVisible: 934 / 202,
   },
+  horizontalClaro: {
+    src: "/brand/logo-horizontal-claro.png",
+    ancho: 968,
+    alto: 240,
+    proporcionVisible: 968 / 240,
+  },
   letrasClaras: {
     src: "/brand/logo-letras-claras.png",
     ancho: 717,
@@ -59,6 +65,7 @@ export default function Logo({
   const CLASES = {
     horizontal: estilos.horizontal,
     letras: estilos.letras,
+    horizontalClaro: estilos.horizontalClaro,
     letrasClaras: estilos.letrasClaras,
   };
   const clase = CLASES[variante] ?? estilos.horizontal;

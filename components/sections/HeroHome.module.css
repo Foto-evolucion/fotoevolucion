@@ -1,6 +1,17 @@
 /*
-  Hero de la portada. Medidas tomadas del diseño sobre el lienzo de
-  1920: el alto, el aire de arriba y los dos botones.
+  Hero de la portada. Las medidas son las del diseño, tal cual.
+
+  Dos cosas que conviene entender antes de tocar nada:
+
+  1. El diseño se muestra al 86% del lienzo de 1920, y ese 86% lo aplica
+     con `zoom` sobre el título, la bajada y los botones —solo sobre
+     eso—. No está en ninguna variable, porque un `clamp(…vw…)` no pasa
+     por variables: si se intenta meter el factor en la unidad, las
+     cajas quedan al 86% y los textos al 100%.
+
+  2. En pantallas anchas los tamaños van con `min(…vw, máximo)`, sin
+     piso. El piso en `rem` es solo para las angostas, donde el diseño
+     cambia a una sola columna.
 
   La foto va como <Image> y no como fondo de CSS para que Next la sirva
   en el formato y el tamaño que le convenga a cada pantalla; el velo y
@@ -9,14 +20,17 @@
 
 .hero {
   position: relative;
+  /* Por encima de lo que viene abajo. La sección de beneficios sube con
+     un margen negativo para pegarse al hero, así que sin esto se le
+     monta encima y tapa los botones y las cifras. */
+  z-index: 2;
   isolation: isolate;
-  min-height: clamp(560px, 47.5vw, 912px);
-  padding-block: clamp(130px, 13.6vw, 261px) calc(var(--u) * 70);
+  min-height: clamp(560px, 42vw, 812px);
+  padding-block: clamp(130px, 13.6vw, 261px) 70px;
   text-align: center;
   /* El color de abajo se ve mientras la foto carga y en los bordes si
      la proporción no coincide. */
   background-color: #15181c;
-  overflow: hidden;
 }
 
 .foto {
@@ -41,17 +55,29 @@
   pointer-events: none;
 }
 
-/* El hero no termina en un borde: se funde hacia el negro de la sección
-   siguiente. */
+/* El hero no termina en un borde: se funde hacia el negro. Son dos
+   fundidos, uno adentro y otro que sigue por debajo, sobre la sección
+   que viene, para que el empalme no se note. */
 .hero::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: min(14vw, 270px);
+  height: min(8vw, 150px);
   z-index: -1;
   background-image: linear-gradient(transparent, #000);
+  pointer-events: none;
+}
+
+.desborde {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: min(10vw, 190px);
+  z-index: 1;
+  background-image: linear-gradient(#000, #000d 25%, #0006 60%, #0000);
   pointer-events: none;
 }
 
@@ -69,7 +95,7 @@
   line-height: 1.22;
   letter-spacing: var(--track-titulo);
   text-transform: uppercase;
-  max-width: calc(var(--u) * 887);
+  max-width: min(887px, 100%);
   margin-inline: auto;
 }
 
@@ -77,7 +103,7 @@
   font-weight: var(--peso-light);
   font-size: clamp(1.0625rem, 1.88vw, 2.25rem);
   line-height: 1.45;
-  max-width: calc(var(--u) * 804);
+  max-width: min(804px, 100%);
   margin: var(--e-4) auto clamp(1.875rem, 4.8vw, 5.8125rem);
 }
 
@@ -90,7 +116,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.875rem, 1.9vw, 2.3125rem);
+  gap: clamp(14px, 1.9vw, 37px);
 }
 
 .boton {
@@ -113,22 +139,38 @@
 }
 
 .promo {
-  width: clamp(18.75rem, 29.8vw, 35.75rem);
-  height: clamp(2.5rem, 2.5vw, 3rem);
-  font-size: clamp(0.8125rem, 1.25vw, 1.5rem);
+  width: clamp(300px, 29.8vw, 572px);
+  height: clamp(40px, 2.5vw, 48px);
+  font-size: clamp(13px, 1.25vw, 24px);
   background-color: var(--celeste);
   color: var(--sobre-celeste);
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  /* Un latido cada tres segundos para que el descuento se note sin
+     quedar moviéndose todo el tiempo. */
+  animation: latido 3s ease-in-out infinite;
+  will-change: transform;
 }
 
 .promo:hover {
   background-color: var(--blanco-puro);
+  animation-play-state: paused;
+}
+
+@keyframes latido {
+  0%,
+  28%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.06);
+  }
 }
 
 .secundario {
-  width: clamp(12.5rem, 16.5vw, 19.75rem);
-  height: clamp(2.375rem, 2.4vw, 2.875rem);
-  font-size: clamp(0.8125rem, 1.2vw, 1.4375rem);
+  width: clamp(200px, 16.5vw, 316px);
+  height: clamp(38px, 2.4vw, 46px);
+  font-size: clamp(13px, 1.2vw, 23px);
   border: 2px solid var(--blanco-puro);
   color: var(--blanco-puro);
 }
@@ -139,25 +181,27 @@
 }
 
 /* ---------- Las dos cifras ----------
-   En mobile van debajo de los botones y centradas; en escritorio se
-   anclan abajo a la izquierda del hero, como en el diseño. */
+   En angosto van debajo de los botones y centradas; en ancho se anclan
+   abajo a la izquierda del hero, como en el diseño. */
 .cifras {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.875rem, 1.2vw, 1.125rem);
-  margin: 0;
-  margin-top: calc(var(--u) * 40);
+  gap: min(1.15vw, 22px);
+  margin: 34px 0 0;
   text-align: left;
 }
 
 .cifras b {
-  font-size: clamp(1.875rem, 2.5vw, 3rem);
+  font-size: clamp(30px, 2.5vw, 48px);
+  line-height: 1.08;
 }
 
-.cifras span {
-  display: block;
-  font-size: clamp(0.9375rem, 1.5vw, 1.8125rem);
+/* Hijo directo del <li>, no cualquier span: el contador tiene spans
+   adentro y con un selector suelto el número salía del tamaño del
+   rótulo, que es casi la mitad. */
+.cifras li > span {
+  font-size: clamp(15px, 1.5vw, 29px);
 }
 
 .division {
@@ -166,22 +210,57 @@
   background-color: var(--gris-claro);
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 60.0625rem) {
   .corte {
     display: inline;
   }
 
-  .titulo,
-  .bajada {
+  /* En ancho el diseño no pone piso a los tamaños: todo sale de `min()`
+     y después pasa por el zoom del 86%. */
+  .titulo {
+    font-size: min(3.34vw, 64px);
     max-width: none;
     white-space: nowrap;
   }
 
+  .bajada {
+    font-size: min(1.88vw, 36px);
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .promo {
+    width: min(29.8vw, 572px);
+    height: min(2.5vw, 48px);
+    font-size: min(1.25vw, 24px);
+  }
+
+  .secundario {
+    width: min(16.5vw, 316px);
+    height: min(2.4vw, 46px);
+    font-size: min(1.2vw, 23px);
+  }
+
+  /* El 86% al que se muestra el diseño. Va acá y no en una variable
+     porque alcanza a cajas y tipografías por igual, que es justo lo que
+     una variable no puede hacer con un `clamp` en `vw`. */
+  .titulo,
+  .bajada,
+  .boton {
+    zoom: 0.86;
+  }
+
   .cifras {
     position: absolute;
-    left: clamp(1.5rem, 7.08vw, 8.5rem);
-    bottom: clamp(1.875rem, 7.9vw, 9.5rem);
+    left: clamp(24px, 7.08vw, 136px);
+    bottom: min(3.1vw, 60px);
     margin-top: 0;
     justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo {
+    animation: none;
   }
 }

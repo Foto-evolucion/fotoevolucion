@@ -17,7 +17,7 @@
   left: 0;
   right: 0;
   z-index: var(--z-nav);
-  padding-block: calc(var(--u) * 14);
+  padding-block: 14px;
   transition:
     opacity var(--vel) var(--curva),
     transform var(--vel) var(--curva),
@@ -44,10 +44,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--e-4);
-  width: min(var(--ancho-encabezado), 100% - var(--margen) * 2);
+  width: var(--ancho-encabezado);
   margin-inline: auto;
-  min-height: calc(var(--alto-nav) + var(--e-2));
-  padding: var(--e-2) calc(var(--u) * 22);
+  min-height: var(--alto-nav);
+  padding: 8px 22px;
   border: 1px solid var(--vidrio-borde);
   border-radius: var(--radio-pleno);
   background-image: linear-gradient(
@@ -93,6 +93,13 @@
   letter-spacing: var(--track-menu);
   text-transform: uppercase;
   white-space: nowrap;
+  /* El diseño deja el interlineado del menú en `normal`, que no es un
+     número fijo: lo decide la fuente. Nuestra Archivo está subconjunta
+     y trae métricas más apretadas que la de Google Fonts que usa la
+     maqueta, así que `normal` da 1,10 acá y 1,43 allá, y el enlace
+     quedaba 5 px más bajo. Va el número, que es lo que el diseño
+     muestra. */
+  line-height: 1.43;
   color: color-mix(in srgb, var(--blanco-puro) 70%, transparent);
   transition: color var(--vel-rapida) var(--curva);
 }
@@ -117,7 +124,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: calc(var(--u) * -7);
+  bottom: -7px;
   height: 2px;
   background-color: var(--celeste);
   transform: scaleX(0);

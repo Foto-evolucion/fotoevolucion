@@ -225,11 +225,15 @@ ol {
 
 /* ---------- Utilidades mínimas ------------------------------ */
 
+/* El contenido va centrado y SIN relleno lateral: el ancho ya es el
+   final. El diseño lo escribe así —`width: min(ancho, 100% - 48px)`—,
+   y la diferencia no es cosmética: con relleno, lo de adentro arranca
+   48 px más angosto que en el diseño y todo lo que se mida contra el
+   borde queda corrido. Los 48 px de aire en pantallas angostas los
+   pone el propio `min()`. */
 .contenedor {
-  width: 100%;
-  max-width: var(--ancho);
+  width: min(var(--ancho), 100% - 48px);
   margin-inline: auto;
-  padding-inline: var(--margen);
 }
 
 /*

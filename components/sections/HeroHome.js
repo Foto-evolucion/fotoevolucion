@@ -75,6 +75,10 @@ export default function HeroHome() {
           </li>
         </ul>
       </div>
+
+      {/* El fundido sigue por debajo del hero, sobre la sección que
+          viene, para que el empalme entre las dos no se note. */}
+      <span className={estilos.desborde} aria-hidden="true" />
     </section>
   );
 }

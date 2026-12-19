@@ -137,19 +137,22 @@
   --track-eyebrow: 0.3em;
 
   /* ---------- LA UNIDAD DEL DISEÑO ---------------------------
-     El diseño está dibujado sobre un lienzo de 1920 px y se
-     muestra al 86% —la diseñadora lo achicó al final, con un
-     zoom sobre títulos y botones—. En vez de arrastrar ese zoom,
-     acá entra como unidad: `--u` vale 0,86 px cuando la ventana
-     mide 1920, y encoge en proporción cuando mide menos.
+     El diseño está dibujado sobre un lienzo de 1920 px, y hay medidas
+     tomadas directamente de ahí. `--u` vale 1 px cuando la ventana mide
+     1920 y encoge en proporción cuando mide menos, así una medida de
+     Figma se escribe tal cual:
 
-     Así una medida tomada de Figma se escribe tal cual:
+       width: calc(var(--u) * 465);   ← los 465 px del lienzo
 
-       width: calc(var(--u) * 465);   / * los 465 px del lienzo * /
+     Por encima de 1920 deja de crecer, para que el diseño no se infle
+     en monitores grandes.
 
-     Por encima de 1920 deja de crecer, para que el diseño no se
-     infle en monitores grandes. */
-  --u: min(0.86px, 0.0448vw);
+     OJO: el 86% al que se muestra el diseño NO está acá. La maqueta lo
+     aplica con `zoom` sobre los títulos, la bajada del hero y los
+     botones, y solo sobre eso. Meterlo en la unidad fue un error que
+     dejó las medidas al 86% y los textos al 100%, porque un
+     `clamp(…vw…)` no pasa por ninguna variable. */
+  --u: min(1px, 0.0521vw);
 
   /* ---------- ESPACIADO --------------------------------------
      Base 4, para lo que no viene medido de Figma.              */
@@ -170,33 +173,33 @@
   --seccion-corta: clamp(2.5rem, 4.5vw, 5rem);
 
   /* ---------- ESTRUCTURA --------------------------------------
-     El contenido mide 1437 px en el lienzo de Figma, que al 86%
-     son los 1236 px de ancho real. El encabezado va más ancho
-     que el resto: su barra flotante casi toca los bordes. */
-  --ancho: calc(var(--u) * 1437);
-  --ancho-encabezado: calc(var(--u) * 1684);
+     Los dos anchos del diseño, tal como los escribe. El encabezado va
+     más ancho que el resto: su barra flotante casi toca los bordes. */
+  --ancho: min(1236px, 67.6vw);
+  --ancho-encabezado: min(1684px, 100% - 48px);
   --ancho-texto: 68ch;
-  --margen: clamp(1rem, 4vw, 1.5rem);
+  --margen: 24px;
 
-  /* La barra de navegación flota y es fija: lo que empieza la
-     página tiene que despejarla.
+  /* La barra de navegación flota y es fija: lo que empieza la página
+     tiene que despejarla. El alto sale de la medida del diseño: el logo
+     más el aire de arriba y abajo.
 
-     El diseño nuevo no lleva franja de promoción arriba de todo.
-     La maqueta trae el CSS de una (`.promo`, celeste, 34 px),
-     pero ninguna de sus once páginas la usa: la promoción pasó a
-     ser el botón celeste del hero. */
-  --alto-nav: clamp(3.25rem, 4.6vw, 4.5rem);
-  --tope-pagina: calc(var(--alto-nav) + var(--e-7));
+     El diseño nuevo no lleva franja de promoción arriba de todo. La
+     maqueta trae el CSS de una (`.promo`, celeste, 34 px), pero
+     ninguna de sus once páginas la usa: la promoción pasó a ser el
+     botón celeste del hero. */
+  --alto-nav: calc(clamp(34px, 2.55vw, 49px) + 18px);
+  --tope-pagina: calc(var(--alto-nav) + 48px);
 
   /* ---------- FORMA ------------------------------------------
      La curvatura sigue siendo parte de la identidad: el isotipo
      es un cuadrado de radio generoso y el lente un círculo. Las
      dos reglas de uso de siempre: las franjas a todo el ancho
      van rectas, y no se anidan superficies redondeadas.        */
-  --radio-pleno: 999px; /* botones, píldoras y etiquetas */
-  --radio-grande: calc(var(--u) * 27); /* fotos y paneles grandes */
-  --radio: calc(var(--u) * 22); /* tarjetas */
-  --radio-chico: calc(var(--u) * 14); /* inputs y detalles */
+  --radio-pleno: 99px; /* botones, píldoras y etiquetas */
+  --radio-grande: 27px; /* fotos y paneles grandes */
+  --radio: 22px; /* tarjetas */
+  --radio-chico: 14px; /* inputs y detalles */
 
   --sombra: 0 4px 16px rgba(0, 0, 0, 0.4);
   --sombra-alta: 0 12px 32px rgba(0, 0, 0, 0.3);

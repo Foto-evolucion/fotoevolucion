@@ -12,11 +12,16 @@
 }
 
 /* La ventana de un renglón: lo que sobresale de la columna queda
-   escondido. El ancho se fija en `ch` desde el componente para que la
-   cifra no se mueva mientras pasan números de distinto ancho. */
+   escondido.
+
+   El ancho lo fija `max-content`, que es el del renglón más largo de
+   la columna, y no cambia mientras el rodillo gira. Medirlo en `ch`
+   —tantos caracteres como dígitos— daba de más cuando el valor lleva
+   un signo delante, porque el "+" mide bastante menos que un dígito. */
 .ventana {
   display: inline-block;
   vertical-align: top;
+  width: max-content;
   height: 1.08em;
   overflow: hidden;
   /* Todas las cifras con el mismo ancho: sin esto el rodillo se

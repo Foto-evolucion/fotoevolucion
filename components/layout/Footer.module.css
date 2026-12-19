@@ -9,8 +9,8 @@
 .footer {
   background-color: var(--fondo-franja);
   color: var(--texto);
-  padding-block: calc(var(--u) * 56) calc(var(--u) * 24);
-  font-size: var(--t-menor);
+  padding-block: 56px 24px;
+  font-size: 13px;
   line-height: var(--alto-cuerpo);
 }
 
@@ -160,7 +160,7 @@ a.enlaceIcono:hover {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--e-4);
-  margin-top: calc(var(--u) * 60);
+  margin-top: 60px;
   font-size: var(--t-etiqueta);
   letter-spacing: 0.08em;
   text-transform: uppercase;

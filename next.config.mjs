@@ -32,8 +32,13 @@ const CSP = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'self'",
-  /* El mapa de la página de contacto y del pie. */
-  "frame-src https://www.google.com",
+  /* El mapa de la página de contacto y del pie.
+
+     'self' va solo en desarrollo: es lo que le permite al banco de
+     medición —una página del sitio que carga la maqueta y la portada
+     en dos marcos del mismo tamaño— compararlas pieza por pieza. El
+     sitio publicado no enmarca ninguna página propia. */
+  `frame-src https://www.google.com${esProduccion ? "" : " 'self'"}`,
   /* `data:` y `blob:` los usa el propio optimizador de imágenes de Next
      para el borroneado que se ve mientras carga la foto. */
   "img-src 'self' data: blob:",

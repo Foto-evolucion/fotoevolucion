@@ -33,7 +33,7 @@ export default function Navbar() {
         .join(" ")}
     >
       <nav className={estilos.barra} aria-label="Navegación principal">
-        <Logo alto={40} fluido prioritaria />
+        <Logo variante="horizontalClaro" alto={40} fluido prioritaria />
 
         <ul className={estilos.enlaces}>
           {navegacion.map(({ href, etiqueta }, i) => {
