@@ -178,8 +178,14 @@ export default function RuedaBeneficios({ items, fondos, children }) {
     );
 
     const alto = rueda.offsetHeight;
-    const altoOpiniones = opiniones.offsetHeight;
-    const desdeAbajo = window.innerHeight - (window.innerHeight - altoOpiniones - 24) + 10;
+
+    /* Cuánto hay que bajar el bloque de opiniones para que quede justo
+       debajo del borde. Como va centrado dentro de una caja del alto de
+       la pantalla, su borde de abajo está a mitad de camino entre el
+       centro y el final: de ahí la media suma. */
+    const caja = opiniones.offsetHeight;
+    const contenido = opiniones.firstElementChild?.offsetHeight ?? caja;
+    const desdeAbajo = (caja + contenido) / 2 + 10;
 
     rueda.style.transform = `translateY(${(-0.12 * alto * saleRueda).toFixed(1)}px)`;
     rueda.style.opacity = (1 - saleRueda).toFixed(3);

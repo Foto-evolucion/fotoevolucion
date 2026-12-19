@@ -276,6 +276,20 @@ Dos cosas que conviene mirar antes de usarlas:
 
 Orden: el más reciente arriba.
 
+### Las opiniones quedaban pegadas al pie de la pantalla
+
+*2026-12-18, etapa 5.* Con la rueda ya retirada, el bloque de opiniones
+quedaba abajo de todo y arriba sobraba media pantalla vacía.
+
+**Causa:** el diseño las ancla con `bottom: 24px` dentro del bloque
+pegajoso. Tiene sentido mientras suben, pero cuando terminan de entrar la
+rueda ya se desvaneció **en el centro**, así que la vista tiene que saltar
+del medio al pie.
+
+**Arreglo:** el bloque ocupa toda la caja y su contenido va centrado, en el
+mismo lugar donde estaba la rueda. La entrada sigue viniendo desde abajo.
+Otra diferencia deliberada con la maqueta.
+
 ### Las flechas de las opiniones estaban abajo y sobraba espacio
 
 *2026-12-18, etapa 5.* Las dos flechas aparecían juntas debajo de las

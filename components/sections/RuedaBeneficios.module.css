@@ -423,12 +423,18 @@
     will-change: transform, opacity;
   }
 
-  /* Las opiniones esperan abajo y suben cuando la rueda se retira. */
+  /* Las opiniones esperan debajo del borde y suben cuando la rueda se
+     retira, hasta quedar centradas: el mismo lugar que ocupaba la
+     rueda, que es donde la vista ya está puesta.
+
+     El diseño las ancla al pie de la pantalla. Así quedan tan abajo que
+     arriba sobra media pantalla vacía, y como la rueda se desvanece en
+     el centro, la vista tiene que saltar de un lado al otro. */
   .opiniones {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 24px;
+    inset: 0;
+    display: grid;
+    align-content: center;
     margin-top: 0;
     pointer-events: auto;
     will-change: transform;
