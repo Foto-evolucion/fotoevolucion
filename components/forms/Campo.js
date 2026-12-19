@@ -20,6 +20,15 @@ export default function Campo({
   ayuda,
   multilinea = false,
   requerido = false,
+  /* El campo sigue siendo obligatorio para el navegador y para quien
+     use un lector de pantalla; esto solo decide si además lleva el
+     asterisco a la vista. Se apaga donde el único campo que no lo es ya
+     viene rotulado como opcional: ahí la marca en los otros cuatro no
+     agrega nada. */
+  marcaRequerido = true,
+  opcional = false,
+  reservaError = false,
+  filas = 5,
   ...props
 }) {
   const idError = `${id}-error`;
@@ -45,15 +54,21 @@ export default function Campo({
     <div className={estilos.campo}>
       <label className={estilos.etiqueta} htmlFor={id}>
         {etiqueta}
-        {requerido && (
+        {requerido && marcaRequerido && (
           <span className={estilos.requerido} aria-hidden="true">
             *
           </span>
         )}
+        {/* Decirlo con todas las letras y no con la ausencia del
+            asterisco: así se entiende sin tener que comparar este
+            campo con los de al lado. */}
+        {opcional && !requerido && (
+          <em className={estilos.opcional}> (opcional)</em>
+        )}
       </label>
 
       {multilinea ? (
-        <textarea rows={5} {...comunes} />
+        <textarea rows={filas} {...comunes} />
       ) : (
         <input type={tipo} {...comunes} />
       )}
@@ -64,10 +79,15 @@ export default function Campo({
         </p>
       )}
 
-      {error && (
+      {error ? (
         <p id={idError} className={estilos.error} role="alert">
           {error}
         </p>
+      ) : (
+        /* Con `reservaError`, el renglón del mensaje queda guardado aunque
+           no haya nada que decir: así el formulario no pega un salto
+           cuando aparece el primer error y todo lo de abajo se corre. */
+        reservaError && <p className={estilos.hueco} aria-hidden="true" />
       )}
     </div>
   );

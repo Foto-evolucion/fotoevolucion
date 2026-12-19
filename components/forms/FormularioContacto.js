@@ -141,6 +141,9 @@ export default function FormularioContacto() {
           onChange={actualizar("nombre")}
           error={errores.nombre}
           autoComplete="given-name"
+          placeholder="Tu nombre"
+          reservaError
+          marcaRequerido={false}
           requerido
         />
         <Campo
@@ -150,18 +153,23 @@ export default function FormularioContacto() {
           onChange={actualizar("apellido")}
           error={errores.apellido}
           autoComplete="family-name"
-          requerido
+          placeholder="Tu apellido"
+          reservaError
+          opcional
         />
       </div>
 
       <Campo
         id="email"
-        etiqueta="Email"
+        etiqueta="Mail"
         tipo="email"
         valor={valores.email}
         onChange={actualizar("email")}
         error={errores.email}
         autoComplete="email"
+        placeholder="nombre@mail.com"
+        reservaError
+        marcaRequerido={false}
         requerido
       />
 
@@ -173,6 +181,9 @@ export default function FormularioContacto() {
         onChange={actualizar("telefono")}
         error={errores.telefono}
         autoComplete="tel"
+        placeholder="11 1234-5678"
+        reservaError
+        marcaRequerido={false}
         requerido
       />
 
@@ -180,10 +191,13 @@ export default function FormularioContacto() {
         id="mensaje"
         etiqueta="Mensaje"
         multilinea
+        filas={6}
         valor={valores.mensaje}
         onChange={actualizar("mensaje")}
         error={errores.mensaje}
-        ayuda="Contanos qué curso te interesa y qué días te quedan cómodos."
+        placeholder="Contanos qué curso te interesa o qué querés saber"
+        reservaError
+        marcaRequerido={false}
         requerido
       />
 
@@ -208,7 +222,7 @@ export default function FormularioContacto() {
       )}
 
       <button type="submit" className={estilos.enviar} disabled={enviando}>
-        {enviando ? "Enviando…" : "Enviar consulta"}
+        {enviando ? "Enviando…" : "Enviar"}
       </button>
 
       <p className={estilos.nota}>

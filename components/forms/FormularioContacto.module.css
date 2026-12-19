@@ -1,16 +1,142 @@
+/*
+  El formulario de /contacto, con las medidas del diseño. Es la tarjeta
+  de la izquierda; la de al lado la arma la página.
+
+  Los campos los dibuja `Campo`, que también usa el flujo de inscripción
+  y por eso queda con su estilo genérico. Acá se los alcanza por el
+  elemento —`label`, `input`, `textarea`— en vez de por su clase: son los
+  únicos que hay adentro del formulario, y así los dos usos no se pisan.
+
+  La unidad `--u` la define la página.
+*/
+
 .form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-5);
-  padding: var(--e-6);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio-grande);
+  display: grid;
+  gap: calc(var(--u) * 4);
+  align-content: start;
+  padding: calc(var(--u) * 42) calc(var(--u) * 46);
+  border-radius: calc(var(--u) * 24);
+  background-color: var(--blanco);
+  color: var(--negro);
 }
 
 .fila {
   display: grid;
-  gap: var(--e-5);
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 16);
+}
+
+/* ---------- Los campos ---------- */
+
+/* El aire entre la etiqueta, el campo y su mensaje. `Campo` trae uno más
+   holgado, que es el que le sirve a la inscripción; el diseño de esta
+   página lo quiere más justo. El `:has` elige solo a los contenedores de
+   campo y deja afuera la fila de dos columnas, que tiene su propia
+   separación. */
+.form div:has(> label) {
+  gap: 5px;
+}
+
+.form :global(label) {
+  font-weight: var(--peso-bold);
+  font-size: max(11px, calc(var(--u) * 14));
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--negro);
+}
+
+.form :global(input),
+.form :global(textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  height: max(44px, calc(var(--u) * 56));
+  min-height: 0;
+  padding: 0 calc(var(--u) * 28);
+  border: 1.5px solid var(--borde-campo);
+  border-radius: calc(var(--u) * 14);
+  background-color: var(--blanco-puro);
+  color: var(--negro);
+  font: inherit;
+  font-size: max(15px, calc(var(--u) * 20));
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form :global(textarea) {
+  height: auto;
+  min-height: calc(var(--u) * 140);
+  padding: calc(var(--u) * 16) calc(var(--u) * 28);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* El renglón que guarda el lugar del error mide lo mismo que el error:
+   14 de alto, como en el diseño. */
+.form :global(p[aria-hidden="true"]) {
+  line-height: 14px;
+}
+
+.form :global(::placeholder) {
+  color: #8b969e;
+}
+
+.form :global(input:focus),
+.form :global(textarea:focus),
+.form :global(input:focus-visible),
+.form :global(textarea:focus-visible) {
+  outline: 0;
+  border-color: var(--celeste);
+  box-shadow: 0 0 0 4px rgb(69 175 233 / 0.22);
+}
+
+/* El rojo del error es el único color que no sale de la paleta: el
+   celeste ya es el foco y el negro ya es el reposo, así que un campo mal
+   completado necesitaba un tercer color para distinguirse. Nunca va
+   solo: el campo lleva además `aria-invalid` y su mensaje debajo. */
+.form :global(input[aria-invalid="true"]),
+.form :global(textarea[aria-invalid="true"]) {
+  border-color: #d64545;
+  box-shadow: 0 0 0 4px rgb(214 69 69 / 0.14);
+}
+
+/* ---------- Enviar ---------- */
+
+.enviar {
+  height: max(48px, calc(var(--u) * 58));
+  margin-top: calc(var(--u) * 10);
+  border: 0;
+  /* Redondeo pleno y tamaño en `vw`: el diseño los escribe dos veces y
+     esta es la versión que gana, la de la hoja global. */
+  border-radius: var(--radio-pleno);
+  background-color: var(--celeste);
+  color: var(--blanco-puro);
+  font-weight: var(--peso-bold);
+  font-size: clamp(12px, 1.07vw, 20px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease-out,
+    filter 0.2s;
+}
+
+.enviar:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.enviar:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.enviar:focus-visible {
+  outline: 3px solid var(--negro);
+  outline-offset: 3px;
+}
+
+.enviar:disabled {
+  cursor: progress;
+  background-color: var(--gris);
 }
 
 /* Fuera de pantalla, pero alcanzable por los bots que leen el HTML. */
@@ -20,86 +146,66 @@
   height: 1px;
   padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
 
-.enviar {
-  width: 100%;
-  padding: var(--e-4) var(--e-6);
-  background-color: var(--celeste);
-  color: var(--negro);
-  border-radius: var(--radio-pleno);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-menor);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  min-height: 52px;
-  transition:
-    background-color var(--vel-rapida) var(--curva),
-    color var(--vel-rapida) var(--curva);
-}
-
-.enviar:hover:not(:disabled) {
-  background-color: var(--negro);
-  color: var(--blanco);
-}
-
-.enviar:disabled {
-  cursor: progress;
-  background-color: var(--gris);
-  border-color: var(--gris);
-}
-
 .alerta {
-  padding: var(--e-4) var(--e-5);
-  border: 1px solid var(--celeste);
-  border-radius: var(--radio);
-  background-color: var(--celeste-tenue);
-  font-size: var(--t-chico);
-  color: var(--texto);
+  margin: 0;
+  padding: calc(var(--u) * 14) calc(var(--u) * 20);
+  border: 1.5px solid #d64545;
+  border-radius: calc(var(--u) * 14);
+  background-color: rgb(214 69 69 / 0.08);
+  font-size: max(13px, calc(var(--u) * 17));
+  color: #a32c2c;
 }
 
 .nota {
-  font-size: var(--t-menor);
+  margin: 0;
+  font-size: max(12px, calc(var(--u) * 15));
   font-style: italic;
-  color: var(--texto-suave);
+  color: var(--rotulo);
   text-align: center;
 }
 
-/* ---------- Estado de éxito ---------- */
+/* ---------- Cuando la consulta ya salió ---------- */
 
 .exito {
   display: flex;
   flex-direction: column;
-  gap: var(--e-4);
-  padding: var(--e-7) var(--e-6);
-  border: 1px solid var(--linea);
-  border: 1px solid var(--celeste);
-  border-radius: var(--radio-grande);
-  text-align: center;
   align-items: center;
+  gap: calc(var(--u) * 16);
+  padding: calc(var(--u) * 56) calc(var(--u) * 46);
+  border-radius: calc(var(--u) * 24);
+  background-color: var(--blanco);
+  color: var(--negro);
+  text-align: center;
 }
 
 .exitoTitulo {
+  margin: 0;
   font-weight: var(--peso-black);
-  font-size: var(--t-h2);
-  letter-spacing: var(--track-titulo);
+  font-size: max(22px, calc(var(--u) * 34));
+  line-height: 1.1;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .exitoTexto {
-  color: var(--texto);
+  margin: 0;
   max-width: 40ch;
+  font-size: max(14px, calc(var(--u) * 19));
+  line-height: 1.5;
+  color: var(--texto-ficha);
 }
 
 .exitoAcciones {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--e-4);
+  gap: calc(var(--u) * 14);
   justify-content: center;
-  margin-top: var(--e-2);
+  margin-top: calc(var(--u) * 8);
 }
 
 .exitoWhatsapp,
@@ -107,44 +213,72 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--e-3) var(--e-6);
+  min-height: 44px;
+  padding: calc(var(--u) * 14) calc(var(--u) * 32);
   border-radius: var(--radio-pleno);
   font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+  font-size: max(12px, calc(var(--u) * 15));
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  min-height: 44px;
+  cursor: pointer;
   transition:
-    background-color var(--vel-rapida) var(--curva),
-    color var(--vel-rapida) var(--curva);
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.12s ease-out;
 }
 
 .exitoWhatsapp {
   background-color: var(--celeste);
-  color: var(--negro);
+  color: var(--blanco-puro);
 }
 
 .exitoWhatsapp:hover {
-  background-color: var(--negro);
-  color: var(--blanco);
+  filter: brightness(1.08);
 }
 
 .exitoOtra {
-  border: 1px solid var(--texto);
-  color: var(--texto);
+  border: 1.5px solid var(--negro);
+  background-color: transparent;
+  color: var(--negro);
 }
 
 .exitoOtra:hover {
-  background-color: var(--texto);
-  color: var(--fondo);
+  background-color: var(--negro);
+  color: var(--blanco-puro);
 }
 
-@media (min-width: 40rem) {
-  .form {
-    padding: var(--e-7);
+.exitoWhatsapp:active,
+.exitoOtra:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 60rem) {
+  .form,
+  .exito {
+    padding: 24px 20px;
+    border-radius: 28px;
   }
 
   .fila {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+  }
+
+  .form :global(textarea) {
+    min-height: 160px;
+    border-radius: 24px;
+  }
+
+  .form :global(input) {
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form :global(input),
+  .form :global(textarea),
+  .enviar,
+  .exitoWhatsapp,
+  .exitoOtra {
+    transition: none;
   }
 }

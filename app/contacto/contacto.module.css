@@ -1,95 +1,262 @@
-/* El fondo claro de la página entera. Necesita el alto mínimo porque en
-   una pantalla alta el contenido no llega abajo y se vería el oscuro del
-   body asomando entre el formulario y el pie. */
-.pagina {
+/*
+  Contacto. Es una de las dos zonas de fondo claro del sitio —la otra es
+  la ficha de cada curso—, y la única página con formulario propio.
+
+  La unidad sale del ancho común del sitio dividido por el lienzo de 1500
+  que usa esta página, igual que /galeria. El diseño también escribe
+  `min(.82px, .0427vw)` en la hoja de la página, pero la hoja global la
+  pisa con `!important` y manda esta.
+
+  Ojo con lo mismo en el título, la bajada y el botón de enviar: la hoja
+  de la página les da un tamaño en unidades y la global lo reemplaza por
+  uno en `vw`. Lo que vale es el segundo.
+*/
+
+/* El fondo claro, de borde a borde. Lo pone el layout, que envuelve
+   también al pie. */
+.fondo {
   min-height: 100vh;
+  background-color: var(--blanco-puro);
 }
 
-.seccion {
-  padding-block: var(--tope-pagina) var(--seccion);
+.pagina {
+  --u: calc(var(--ancho) / 1500);
+
+  /* Cuatro tonos del diseño que no están en la paleta del cliente y solo
+     viven en esta página: el borde de los campos, el rótulo de cada
+     fila, el texto de la ficha de dirección y el fondo del mapa mientras
+     carga. Se escriben acá para no sumar tokens globales por una página,
+     y para que se vea de dónde salen. */
+  --borde-campo: #d3d9de;
+  --rotulo: #6b7780;
+  --texto-ficha: #3b444b;
+  --fondo-mapa: #323a41;
+
+  /* Con piso en píxeles: por debajo de cierto ancho el título se metía
+     abajo de la barra flotante. */
+  padding-top: max(calc(var(--u) * 170), 118px);
+  padding-bottom: calc(var(--u) * 80);
+  color: var(--negro);
+}
+
+.encabezado,
+.grilla {
+  width: calc(var(--u) * 1500);
+  margin-inline: auto;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: min(2.87vw, 55px);
+  line-height: 1.1;
+}
+
+.encabezado p {
+  /* Sin sangría a la izquierda: el diseño se la pone y después se la
+     saca, y la que queda es la segunda. */
+  margin: calc(var(--u) * 18) 0 calc(var(--u) * 32);
+  font-weight: var(--peso-light);
+  font-size: min(1.62vw, 31px);
+  line-height: 1.45;
 }
 
 .grilla {
   display: grid;
-  gap: var(--e-8);
-  grid-template-columns: 1fr;
+  grid-template-columns: calc(var(--u) * 710) 1fr;
+  gap: calc(var(--u) * 32);
+  /* Las dos tarjetas terminan a la misma altura aunque una tenga menos
+     adentro: el mapa de la derecha estira para llenar lo que sobra. */
+  align-items: stretch;
 }
 
+/* El formulario trae su propia tarjeta; esta es la de al lado. */
 .info {
   display: flex;
   flex-direction: column;
-  gap: var(--e-7);
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 42) calc(var(--u) * 46);
+  border-radius: calc(var(--u) * 24);
+  background-color: var(--blanco);
 }
 
-.canales {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-6);
-  margin: 0;
-}
+/* ---------- Las dos vías directas ---------- */
 
-.canal {
-  display: flex;
-  gap: var(--e-4);
-  align-items: flex-start;
-}
-
-.canalIcono {
-  display: inline-flex;
+.fila {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 150) 1fr;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radio-pleno);
-  background-color: var(--celeste-tenue);
-  color: var(--celeste);
+  /* El borde va por fuera de la altura, como en el diseño: la fila mide
+     dos píxeles más de lo que dice el alto. Los campos del formulario,
+     en cambio, lo llevan adentro, y eso también es del diseño. */
+  box-sizing: content-box;
+  height: max(52px, calc(var(--u) * 64));
+  padding: 0 calc(var(--u) * 28);
+  border: 1.5px solid var(--borde-campo);
+  border-radius: calc(var(--u) * 14);
+  background-color: var(--blanco-puro);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
-.canalTitulo {
+/* Se pinta la fila entera y no solo el enlace: así se lee como un botón
+   ancho con su rótulo adentro, que es lo que es. */
+.fila:hover {
+  background-color: var(--celeste);
+  border-color: var(--celeste);
+}
+
+.clave {
   font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+  font-size: max(11px, calc(var(--u) * 14));
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--celeste);
-  margin-bottom: var(--e-1);
+  color: var(--rotulo);
 }
 
-.canalEnlace {
-  font-size: var(--t-destacado);
+.enlaceFila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
   font-weight: var(--peso-bold);
-  color: var(--texto);
-  transition: color var(--vel-rapida) var(--curva);
+  font-size: max(15px, calc(var(--u) * 20));
+  letter-spacing: 0.01em;
+  color: var(--negro);
+  transition:
+    color 0.2s,
+    transform 0.12s ease-out;
 }
 
-.canalEnlace:hover {
+.enlaceFila svg {
+  flex: none;
+  color: var(--celeste);
+  transition: color 0.2s;
+}
+
+.enlaceFila a {
+  color: inherit;
+}
+
+.fila:hover .clave,
+.fila:hover .enlaceFila,
+.fila:hover .enlaceFila svg,
+.fila:hover .enlaceFila a {
+  color: var(--blanco-puro);
+}
+
+a.enlaceFila:active {
+  transform: scale(0.97);
+}
+
+.enlaceFila:focus-visible,
+.enlaceFila a:focus-visible {
+  outline: 3px solid var(--negro);
+  outline-offset: 3px;
+}
+
+/* ---------- El mapa ---------- */
+
+.mapa {
+  position: relative;
+  /* Estira para que la tarjeta termine donde termina el formulario; el
+     mínimo es por si el formulario quedara más corto. */
+  flex: 1;
+  min-height: calc(var(--u) * 300);
+  border-radius: calc(var(--u) * 14);
+  overflow: hidden;
+  background-color: var(--fondo-mapa);
+}
+
+.mapa iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- La dirección y los horarios ---------- */
+
+.direccion {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: max(14px, calc(var(--u) * 18));
+  line-height: 1.5;
+  color: var(--texto-ficha);
+}
+
+.direccion svg {
+  flex: none;
+  margin-top: 3px;
   color: var(--celeste);
 }
 
-.canalTexto {
-  font-size: var(--t-destacado);
-  color: var(--texto);
-}
-
-.canalNota {
-  margin-top: var(--e-1);
-  font-size: var(--t-menor);
-  font-style: italic;
-  color: var(--texto-suave);
-  max-width: 34ch;
-}
-
-.formularioTitulo {
+.direccion strong {
+  display: block;
+  margin-top: 10px;
   font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
-  letter-spacing: var(--track-titulo);
-  text-transform: uppercase;
-  margin-bottom: var(--e-5);
+  color: var(--negro);
 }
 
-@media (min-width: 64rem) {
+.acceso {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--celeste);
+}
+
+@media (max-width: 60rem) {
+  .pagina {
+    /* Acá el `!important` del diseño no llega: solo vale de 961 para
+       arriba. */
+    --u: min(0.82px, 0.0427vw);
+    padding-top: 118px;
+    padding-bottom: 64px;
+  }
+
+  .encabezado,
   .grilla {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--e-9);
+    width: auto;
+    margin-inline: 20px;
+  }
+
+  .encabezado h1 {
+    font-size: 36px;
+  }
+
+  .encabezado p {
+    margin: 14px 0 28px;
+    font-size: 17px;
+  }
+
+  .grilla {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .info {
+    padding: 24px 20px;
+    border-radius: 28px;
+  }
+
+  .fila {
+    grid-template-columns: 90px 1fr;
+    padding: 0 16px;
+  }
+
+  .mapa {
+    min-height: 260px;
+    border-radius: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fila,
+  .enlaceFila,
+  .enlaceFila svg {
+    transition: none;
   }
 }

@@ -17,6 +17,16 @@
   margin-left: var(--e-1);
 }
 
+/* Sin cursiva, más fina y en minúscula: tiene que leerse como una
+   aclaración al margen y no como parte del nombre del campo. */
+.opcional {
+  font-style: normal;
+  font-weight: var(--peso-medio);
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--texto-suave);
+}
+
 .control {
   width: 100%;
   padding: var(--e-4) var(--e-5);
@@ -66,6 +76,14 @@ textarea.control {
   font-size: var(--t-menor);
   font-style: italic;
   color: var(--texto-suave);
+}
+
+/* El renglón vacío que guarda el lugar del error. Va sin la clase de
+   arriba a propósito: esa dibuja el signo de admiración, y acá no hay
+   nada que señalar todavía. */
+.hueco {
+  min-height: 14px;
+  margin: 0;
 }
 
 /* El error no depende solo del color: lleva peso y un signo delante. */
