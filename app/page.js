@@ -3,6 +3,7 @@ import HeroHome from "@/components/sections/HeroHome";
 import ObrasDelDirector from "./ObrasDelDirector";
 import BloquePartido from "@/components/sections/BloquePartido";
 import RuedaBeneficios from "@/components/sections/RuedaBeneficios";
+import ElegiTuPlan from "@/components/sections/ElegiTuPlan";
 import FranjaCTA from "@/components/sections/FranjaCTA";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import Boton from "@/components/ui/Boton";
@@ -76,104 +77,8 @@ export default function Home() {
         )}
       </RuedaBeneficios>
 
-      {/* ---------- Instituto ---------- */}
-      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
-        <div className="contenedor">
-        {/* El eyebrow va suelto, arriba de las dos columnas: si viviera
-            dentro de `institutoTexto` (como hace TituloSeccion siempre),
-            el título y el párrafo de al lado dejarían de arrancar a la
-            misma altura, porque uno tendría el badge encima y el otro no. */}
-        <p className={estilos.institutoEyebrow}>Instituto</p>
-        <div className={estilos.instituto}>
-          <div className={estilos.institutoTexto}>
-            <TituloSeccion
-              titulo="Una escuela donde la fotografía se vive"
-              bajada={`Con ${aniosTrayectoria()} años de trayectoria, Foto Evolución es un espacio dedicado a enseñar fotografía desde la práctica y el acompañamiento cercano.`}
-            />
-            <Boton href="/instituto" variante="contorno">
-              Conocé el instituto
-            </Boton>
-          </div>
-
-          <div className={estilos.institutoDetalle}>
-            <p className={estilos.destacado}>
-              No solo enseñamos a manejar una cámara. Formamos fotógrafos con
-              mirada propia, capaces de entender la luz, la composición y el
-              lenguaje visual para expresarte con libertad.
-            </p>
-          </div>
-        </div>
-        </div>
-      </section>
-
-
-      {/*
-        Formaciones. Se parte en tres bloques para que el Curso Profesional
-        vaya sobre fondo oscuro: el corte marca que es otro nivel, y de paso
-        el scroll deja de ser una sucesión plana de bloques iguales.
-      */}
-      <section className={`contenedor ${estilos.seccion}`} id="formaciones">
-        <div className={estilos.encabezado}>
-          <TituloSeccion
-            eyebrow="Formación"
-            titulo="Encontrá tu camino en la fotografía"
-            bajada="Nuestras formaciones acompañan cada etapa de tu crecimiento, desde cero a profesional."
-          />
-          <Boton
-            href="/cursos"
-            variante="contorno"
-            className={estilos.encabezadoCta}
-          >
-            Ver todos los cursos
-          </Boton>
-        </div>
-
-        <BloquePartido
-          eyebrow={inicial.eyebrow}
-          titulo={inicial.nombre}
-          duracion={valorPublicable(inicial.duracion)}
-          descripcion={inicial.resumen}
-          puntos={inicial.destacados}
-          imagen={inicial.imagen}
-          imagenes={rotacionFormaciones.inicial}
-          orden={0}
-          cta={{ href: `/cursos/${inicial.slug}`, etiqueta: "Más información" }}
-        />
-      </section>
-
-      <section className={`${estilos.franjaOscura}`} data-tono="oscuro">
-        <div className="contenedor">
-          <BloquePartido
-            eyebrow={profesional.eyebrow}
-            titulo={profesional.nombre}
-            duracion={valorPublicable(profesional.duracion)}
-            descripcion={profesional.resumen}
-            puntos={profesional.destacados}
-            imagen={profesional.imagen}
-            imagenes={rotacionFormaciones.profesional}
-            invertido
-            orden={1}
-            cta={{
-              href: `/cursos/${profesional.slug}`,
-              etiqueta: "Más información",
-            }}
-          />
-        </div>
-      </section>
-
-      <section className={`contenedor ${estilos.seccion}`}>
-        <BloquePartido
-          eyebrow={carrera.eyebrow}
-          titulo={carrera.nombre}
-          duracion={carrera.duracion}
-          descripcion={carrera.resumen}
-          puntos={carrera.destacados}
-          imagen={carrera.imagen}
-          imagenes={rotacionFormaciones.carrera}
-          orden={2}
-          cta={{ href: "/carrera", etiqueta: "Ver la carrera" }}
-        />
-      </section>
+      {/* ---------- Elegí tu plan ---------- */}
+      <ElegiTuPlan />
 
       {/* ---------- Director ---------- */}
       <section className={`${estilos.franjaOscura}`} data-tono="oscuro">

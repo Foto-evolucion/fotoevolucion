@@ -103,3 +103,36 @@ export function cursoPorSlug(slug) {
 export function valorPublicable(valor) {
   return valor && !String(valor).startsWith("PENDIENTE") ? valor : null;
 }
+
+/**
+ * Los dos caminos, como los plantea la portada: un curso suelto o la
+ * carrera completa.
+ *
+ * Los textos son los del diseño de diciembre de 2026. Lo único que se
+ * tocó son tres tildes que faltaban —"más", "querés", "buscás"—: son
+ * faltas de ortografía, no decisiones de diseño, y se ven en pantalla.
+ *
+ * El salto de línea está puesto a mano porque el diseño corta esos
+ * párrafos en dos renglones exactos y las tarjetas se miden contra eso.
+ * En pantallas angostas el corte se ignora y el texto se acomoda solo.
+ */
+export const planes = [
+  {
+    id: "curso",
+    titulo: "Curso",
+    texto: [
+      "Si te encanta la fotografía, sos emprendedor o querés",
+      "documentar tus viajes, el curso es para vos.",
+    ],
+    href: "/cursos",
+  },
+  {
+    id: "carrera",
+    titulo: "Carrera",
+    texto: [
+      "Si buscás desarrollarte en lo profesional, artístico o",
+      "personal la carrera completa es lo tuyo.",
+    ],
+    href: "/carrera",
+  },
+];
