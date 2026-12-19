@@ -42,6 +42,21 @@ const RECORRIDO_UTIL = 0.95;
 
 const GRADO = Math.PI / 180;
 
+/* Cuánto del último tramo ocupa cada movimiento.
+
+   La maqueta encadena los dos —la rueda se va del todo y recién ahí
+   empiezan a entrar las opiniones—, y eso deja varios cientos de
+   píxeles de scroll con la pantalla vacía en el medio. Acá se pisan:
+   para cuando la rueda va por la mitad de su salida, las opiniones ya
+   subieron un tercio, así que siempre hay algo a la vista.
+
+   Y las opiniones terminan de entrar al 75% y no al final: si no,
+   quedan completas recién en el último píxel del recorrido y en la
+   práctica se las ve siempre a medio camino, cortadas por abajo. */
+const SALIDA_RUEDA = 0.6;
+const ENTRADA_OPINIONES = { desde: 0.15, hasta: 0.75 };
+
+
 /** Qué tan visible está un beneficio según cuánto se alejó del centro. */
 function opacidadSegunAngulo(grados) {
   const d = Math.abs(grados);
@@ -138,8 +153,8 @@ export default function RuedaBeneficios({ items, fondos, children }) {
     [items.length]
   );
 
-  /** La rueda se retira hacia arriba y recién después entran las
-      opiniones. Nunca se superponen: primero una, después la otra. */
+  /** La rueda se retira hacia arriba y las opiniones suben a ocupar su
+      lugar, con un tramo en común para que no quede un hueco. */
   const acomodarSalida = useCallback((t) => {
     const rueda = ruedaRef.current;
     const opiniones = opinionesRef.current;
@@ -156,8 +171,11 @@ export default function RuedaBeneficios({ items, fondos, children }) {
     }
 
     const r = Math.min(1, Math.max(0, t - (TRAMOS - 1)));
-    const saleRueda = suave(r / 0.5);
-    const entranOpiniones = suave((r - 0.5) / 0.5);
+    const saleRueda = suave(r / SALIDA_RUEDA);
+    const entranOpiniones = suave(
+      (r - ENTRADA_OPINIONES.desde) /
+        (ENTRADA_OPINIONES.hasta - ENTRADA_OPINIONES.desde)
+    );
 
     const alto = rueda.offsetHeight;
     const altoOpiniones = opiniones.offsetHeight;

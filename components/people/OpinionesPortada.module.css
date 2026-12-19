@@ -129,3 +129,15 @@
     transition: none;
   }
 }
+
+@media (max-height: 54rem) {
+  .pila {
+    margin-block: 22px 52px;
+    padding-block: 18px;
+  }
+
+  .calificacion > span {
+    border-width: 2px;
+    padding-block: 4px;
+  }
+}

@@ -276,6 +276,36 @@ Dos cosas que conviene mirar antes de usarlas:
 
 Orden: el más reciente arriba.
 
+### La sección siguiente se montaba sobre las opiniones
+
+*2026-12-18, etapa 5.* Las tarjetas de opiniones se veían cortadas por abajo,
+con "Elegí tu plan" empezando sobre ellas.
+
+**Causa:** la sección de beneficios lleva un margen negativo arriba y abajo
+para descontar el aire que le sobra a la rueda dentro del bloque pegajoso. El
+de abajo es un error de arrastre: ese aire no está vacío, ahí entran las
+opiniones. El margen negativo subía la sección siguiente 220 px y se las
+comía.
+
+**Arreglo:** sacar el margen negativo de abajo y dejar solo el de arriba, que
+es el que cierra el hueco con el hero. Es una diferencia deliberada con la
+maqueta, anotada en el CSS.
+
+### Entre los beneficios y las opiniones quedaba la pantalla vacía
+
+*2026-12-18, etapa 5.* Scrolleando, después de la rueda había un tramo largo
+sin nada: la rueda ya se había ido y las opiniones no habían llegado.
+
+**Causa:** la maqueta encadena los dos movimientos —la rueda se desvanece
+entre el 0 y el 50% del último tramo, las opiniones entran entre el 50 y el
+100%—, y en el medio no hay nada en pantalla. Con el recorrido que ocupa ese
+tramo, el hueco son cientos de píxeles de scroll.
+
+**Arreglo:** que se pisen. La rueda se va a lo largo del 60% y las opiniones
+entran desde el 15% hasta el 75%, así siempre hay algo a la vista y además
+quedan completas antes del final del recorrido, no en el último píxel. Es
+otra diferencia deliberada con la maqueta.
+
 ### El fondo de las páginas interiores era el negro de la portada
 
 *2026-12-18, etapa 5.* Comparando /galeria contra la maqueta, el fondo de la

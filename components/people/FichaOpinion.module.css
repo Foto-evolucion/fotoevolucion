@@ -219,3 +219,26 @@
     transition: none;
   }
 }
+
+/* ---------- Pantallas bajas ----------
+   El bloque de opiniones vive dentro de una caja que mide exactamente
+   una pantalla, así que en monitores bajos —o en un portátil con la
+   ventana a media altura— lo que sobra se recorta por abajo. Antes de
+   que eso pase, la tarjeta se achica: primero las fotos, después el
+   texto. Se pierde detalle, no la opinión. */
+@media (max-height: 54rem) {
+  .texto {
+    -webkit-line-clamp: 3;
+  }
+
+  .fotos button {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-height: 46rem) {
+  .fotos {
+    display: none;
+  }
+}

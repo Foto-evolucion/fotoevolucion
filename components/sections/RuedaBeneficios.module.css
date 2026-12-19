@@ -399,7 +399,11 @@
        descuenta para que la sección empiece pegada al hero. */
     --sobra: max(0px, calc((100vh - min(82vw, 1574px) * 0.3557) / 2));
     margin-top: calc(0px - var(--sobra));
-    margin-bottom: calc(10px - var(--sobra));
+    /* Abajo NO se descuenta ese aire, aunque la maqueta lo haga: ese
+       espacio no está vacío, ahí entran las opiniones. Con el margen
+       negativo, la sección siguiente sube 220 px y se les monta encima,
+       y las tarjetas quedan cortadas por la mitad. */
+    margin-bottom: 10px;
   }
 
   .fijo {
