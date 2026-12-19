@@ -160,10 +160,10 @@ permitir, y las páginas dejan de mandar `noindex, nofollow`. Ver
 
 | Qué | Por qué importa |
 | --- | --- |
-| **Bios de los cinco docentes** | Es el paso 5a del lanzamiento. La de Omar ya está; faltan las otras cinco. Sin ellas hay que sacar los textos de prueba y `/staff` queda en 226 palabras. |
+| **Bios de los cinco docentes** | Es el paso 5a del lanzamiento. La de Omar ya está; faltan las otras cinco. Sin ellas hay que sacar los textos de prueba y `/staff` queda en 101 palabras, que no es nada. |
 | **Foto propia de Omar** | Hoy su página usa el retrato del equipo. |
 | **Días y horarios del Curso Profesional** | Es el paso 5b del lanzamiento. Sin ellos, su página muestra un aviso de dato pendiente en lugar de la tabla —visible para cualquiera— y el formulario pide el horario a mano en vez de ofrecer un desplegable. |
-| **Duración y modalidad de los tres workshops** | Sus fichas no muestran la línea de duración y el botón solo invita a consultar. |
+| **Duración y modalidad de los tres workshops** | Sus tarjetas muestran la chapa de «Próximamente» y un botón que pide aviso por WhatsApp. Con fechas, pasan a anunciar cuándo empiezan. |
 | **Fechas de inicio de cada camada** | Es una de las dos preguntas frecuentes que no podemos responder. |
 | **Que Omar revise las descripciones de los dos cursos** | La del Profesional dice "orientado a quienes buscan convertir la fotografía en su profesión" y **es incorrecta**: el curso no es solo para eso. |
 | **Que Omar valide la agrupación de los temarios** | Los 50 temas son textuales; los cinco bloques de cada curso los armamos nosotros. |
@@ -176,11 +176,21 @@ Con carpeta y nombre exacto en
 [`public/images/README.md`](public/images/README.md).
 
 - **Obra de Omar Perera** — 4 fotos
-- **Instituto** — estudio, aula, archivo: 3 fotos
-- **Equipamiento** — lentes, luces, edición: 4 fotos
+- **Instituto** — el estudio y una clase: 2 fotos
 
-*El registro tiene catorce huecos, pero tres son respaldos de las fichas
-de curso que hoy usan carrusel. No hace falta pedirlos.*
+*Eran once. Bajaron a seis cuando `/instituto` pasó a seguir el diseño:
+esa página ya no tiene ni archivo histórico ni sección de equipamiento,
+así que las tres del archivo y las cuatro de equipos dejaron de hacer
+falta. En su lugar entró una foto de clase, que el diseño sí pide.*
+
+*El registro de `content/imagenes.js` todavía tiene sus seis claves
+—`institutoArchivo1`, `institutoArchivo2` y `equipo1` a `equipo4`—, ya
+sin uso. Conviene borrarlas en la limpieza final, no antes: `/carrera` y
+`/director` están sin rehacer y puede que alguna vuelva a servir.*
+
+*Los otros tres huecos —`carrera`, `cursoInicial` y `cursoProfesional`—
+son respaldos de las fichas que hoy usan carrusel. No hace falta
+pedirlos.*
 
 Eran seis obras de Omar: las dos primeras se cargaron el 09/09, así que
 quedan cuatro.
