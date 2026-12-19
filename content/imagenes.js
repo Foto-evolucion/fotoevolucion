@@ -140,6 +140,14 @@ export const imagenes = {
     alt: "Interior del estudio de Foto Evolución",
     nota: "Apaisada grande, encabeza la página Instituto.",
   },
+  institutoClase: {
+    carpeta: "instituto",
+    archivo: null,
+    ancho: 1600,
+    alto: 1200,
+    alt: "Alumnos trabajando durante una clase",
+    nota: "Apaisada. Va al lado de \"Aprender haciendo\", en /instituto.",
+  },
   institutoArchivo1: {
     carpeta: "instituto",
     archivo: null,

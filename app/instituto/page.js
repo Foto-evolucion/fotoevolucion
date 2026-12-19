@@ -1,143 +1,142 @@
-import Figura from "@/components/ui/Figura";
-import Archivo from "./Archivo";
-import Collage from "./Collage";
-import TituloSeccion from "@/components/ui/TituloSeccion";
-import Reveal from "@/components/ui/Reveal";
-import Beneficios from "@/components/sections/Beneficios";
-import FranjaCTA from "@/components/sections/FranjaCTA";
-import Ubicacion from "@/components/sections/Ubicacion";
-import { beneficiosEquipamiento, metodologia } from "@/content/beneficios";
+import Migas from "@/components/layout/Migas";
+import Placeholder from "@/components/ui/Placeholder";
+import Image from "next/image";
+import { imagen } from "@/content/imagenes";
 import { aniosTrayectoria } from "@/content/site";
 import estilos from "./instituto.module.css";
-import { mensajes } from "@/lib/whatsapp";
-import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "El Instituto",
-  /* Los años salen de `aniosTrayectoria()`, igual que en el cuerpo de la
-     página. Acá decía "tres décadas y media" escrito a mano: era el único
-     lugar del sitio que había quedado con la trayectoria fija, y en 2031
-     pasaba a ser mentira sin que nadie se enterara. */
+  /* Los años salen de `aniosTrayectoria()` y no escritos a mano: era el
+     único lugar del sitio con la trayectoria fija, y en 2031 pasaba a ser
+     mentira sin que nadie se enterara. */
   description: `Foto Evolución es una escuela de fotografía en Morón con ${aniosTrayectoria()} años de trayectoria. Clases prácticas, grupos reducidos y estudio equipado.`,
   alternates: { canonical: "/instituto" },
 };
 
-export default function PaginaInstituto() {
-  const anios = aniosTrayectoria();
+/**
+ * Los cuatro beneficios, con el nombre que les da el diseño y la foto
+ * que ya teníamos para cada uno. El diseño los muestra numerados y sin
+ * texto: el título es todo lo que dicen.
+ */
+const BENEFICIOS = [
+  { titulo: "Certificación", imagen: "beneficioCertificacion" },
+  { titulo: "Estudio equipado", imagen: "beneficioEstudio" },
+  { titulo: "Acompañamiento docente", imagen: "beneficioAcompanamiento" },
+  { titulo: "Apuntes", imagen: "beneficioApuntes" },
+];
+
+/**
+ * Un hueco de foto del diseño. Si la imagen ya está cargada se ve; si
+ * todavía no llegó, queda el marcador con lo que tiene que ir, que es
+ * para adentro y no para el visitante.
+ */
+function Hueco({ clave, className, prioritaria = false, sizes }) {
+  const foto = imagen(clave);
 
   return (
-    <>
-      <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ href: "/instituto" }]} />
-
-        {/* Mismo encabezado que el resto de las paginas internas: eyebrow
-            arriba y titulo grande. Antes era un h1 suelto, sin eyebrow, y
-            era la unica interna sin el.
-
-            El titulo decia "Una escuela con historia, experiencia y una
-            mirada propia": 56 caracteres en negra de 60px y mayusculas, que
-            se apilaban en varios renglones y pesaban mas que el contenido.
-            El nuevo es literal de lo que la pagina muestra —el estudio, el
-            aula, el archivo, como son las clases, el equipamiento y donde
-            queda— y conserva la palabra que sirve para buscadores. */}
-        <TituloSeccion
-          eyebrow="El instituto"
-          titulo="La escuela por dentro"
-          nivel="h1"
-          tamano="grande"
+    /* El contorno punteado solo mientras falte la foto: el hueco de
+       adentro es del mismo negro que la página y sin esto no se ve dónde
+       va. Con la foto cargada desaparece. */
+    <div className={`${className} ${foto.pendiente ? estilos.pendiente : ""}`}>
+      {foto.pendiente ? (
+        <Placeholder
+          descripcion={foto.alt}
+          clave={foto.clave}
+          ancho={foto.ancho}
+          alto={foto.alto}
+          nota={foto.nota}
         />
-        <Figura clave="institutoEstudio" prioritaria sizes="100vw" />
-      </section>
+      ) : (
+        <Image
+          src={foto.src}
+          alt={foto.alt}
+          width={foto.ancho}
+          height={foto.alto}
+          sizes={sizes}
+          priority={prioritaria}
+        />
+      )}
+    </div>
+  );
+}
 
-      {/* ---------- Historia ---------- */}
-      <section className={`contenedor ${estilos.seccion}`}>
-        <div className={estilos.historia}>
-          <div className={estilos.historiaTitulo}>
-            <TituloSeccion
-              eyebrow="Historia"
-              titulo={`${anios} años formando la mirada`}
-            />
-          </div>
+/**
+ * El instituto.
+ *
+ * Sigue el diseño al pie de la letra: la escuela por dentro, cómo son
+ * las clases y lo que viene incluido. Es más corta que la versión
+ * anterior —se fueron la historia, el archivo, el equipamiento, el mapa
+ * y la franja de cierre—, y así quedó aprobada.
+ */
+export default function PaginaInstituto() {
+  return (
+    <main className={estilos.pagina}>
+      <Migas items={[{ href: "/instituto" }]} />
 
-          <div className={estilos.historiaTexto}>
-            <p className={estilos.destacado}>
-              Foto Evolución nació hace {anios} años con el propósito de
-              acercar la enseñanza de la fotografía profesional al oeste del
-              Gran Buenos Aires.
-            </p>
-
-            <p className={estilos.parrafo}>
-              Bajo la dirección de Omar Perera, la escuela se consolidó como un
-              lugar de referencia para formarse en fotografía en la zona de
-              Morón y alrededores.
-            </p>
-
-            <p className={estilos.parrafo}>
-              Nuestra trayectoria no se mide solo en {anios} años, sino en los
-              alumnos que pasaron por estas aulas y encontraron acá no solo
-              conocimiento técnico, sino una manera de mirar y una comunidad de
-              colegas.
-            </p>
-
-            <Archivo />
-          </div>
+      <section className={estilos.hero}>
+        <div className={estilos.ancho}>
+          <p className={estilos.eyebrow}>Instituto</p>
+          <h1>
+            La escuela
+            <br />
+            por dentro
+          </h1>
         </div>
       </section>
 
-      {/* ---------- Metodología ---------- */}
-      <section className={`${estilos.metodologia}`} data-tono="oscuro">
-        <div className="contenedor">
-          <div className={estilos.metodologiaEncabezado}>
-            <TituloSeccion
-              eyebrow="Metodología"
-              titulo="Cómo son las clases"
-              tamano="grande"
-            />
-            <p className={estilos.metodologiaBajada}>
-              Un enfoque práctico y personalizado, con resultados visibles
-              desde las primeras sesiones.
+      <div className={estilos.ancho}>
+        <Hueco
+          clave="institutoEstudio"
+          className={`${estilos.foto} ${estilos.apaisada}`}
+          prioritaria
+          sizes="(max-width: 60rem) 100vw, 67vw"
+        />
+      </div>
+
+      <section className={estilos.seccion}>
+        <div className={`${estilos.ancho} ${estilos.clases}`}>
+          <div>
+            <p className={estilos.rotulo}>Cómo son las clases</p>
+            <p className={estilos.numero}>01</p>
+            <h2>Aprender haciendo</h2>
+            <p className={estilos.texto}>
+              La teoría se explica mientras se practica. Cada concepto se
+              aplica enseguida en ejercicios reales, dentro o fuera del
+              estudio.
             </p>
           </div>
 
-          {/* Numerada porque describe una secuencia real de cómo se
-              estructura la cursada, no como adorno. */}
-          <ol className={estilos.pasos}>
-            {metodologia.map((paso, indice) => (
-              <Reveal as="li" key={paso.titulo} demora={indice * 80}>
-                <span className={estilos.numero}>
-                  {String(indice + 1).padStart(2, "0")}
-                </span>
-                <h3 className={estilos.pasoTitulo}>{paso.titulo}</h3>
-                <p className={estilos.pasoTexto}>{paso.texto}</p>
-              </Reveal>
+          <Hueco
+            clave="institutoClase"
+            className={estilos.foto}
+            sizes="(max-width: 60rem) 100vw, 34vw"
+          />
+        </div>
+      </section>
+
+      <section className={`${estilos.seccion} ${estilos.cierre}`}>
+        <div className={estilos.ancho}>
+          <p className={estilos.rotulo}>Beneficios</p>
+          <h2>Todo lo que necesitás, incluido</h2>
+
+          <div className={estilos.grilla}>
+            {BENEFICIOS.map((beneficio, i) => (
+              <article key={beneficio.titulo} className={estilos.tarjeta}>
+                <Hueco
+                  clave={beneficio.imagen}
+                  className={estilos.foto}
+                  sizes="(max-width: 60rem) 100vw, 34vw"
+                />
+                <h3>
+                  <b>{String(i + 1).padStart(2, "0")}</b>
+                  {beneficio.titulo}
+                </h3>
+              </article>
             ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ---------- Beneficios y equipamiento ---------- */}
-      <section className={`contenedor ${estilos.seccion}`}>
-        <div className={estilos.equipamiento}>
-          <div className={estilos.equipamientoTexto}>
-            <TituloSeccion
-              eyebrow="Beneficios"
-              titulo="Todo lo que necesitás, incluido"
-              className={estilos.tituloEquipo}
-            />
-            <Beneficios items={beneficiosEquipamiento} />
           </div>
-
-          <Collage />
         </div>
       </section>
-
-      <Ubicacion tono="oscuro" />
-
-      <FranjaCTA
-        mensaje={mensajes.cierreInstituto}
-        tono="claro"
-        bajada="Vení a conocer la escuela o escribinos y te contamos todo."
-      />
-    </>
+    </main>
   );
 }

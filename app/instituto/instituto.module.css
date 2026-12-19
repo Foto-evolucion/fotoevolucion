@@ -1,198 +1,228 @@
-.hero {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-7);
-  /* Sin relleno abajo: la sección siguiente ya abre con el suyo, y los
-     dos sumados dejaban un hueco enorme entre el título de la página y
-     el primer contenido. Ahora el aire lo define un solo lado. */
-  padding-block: var(--tope-pagina) 0;
+/*
+  El instituto. Comparte plantilla con /carrera y /workshops —en el
+  diseño las tres son `main.cr`— y encima lleva sus propios ajustes.
+
+  La unidad es el ancho común del sitio dividido por el lienzo de 1200.
+  El diseño escribe también `min(.72px, .0375vw)` en la hoja de la
+  página, y la hoja global la pisa con `!important`: manda esta.
+*/
+
+.pagina {
+  --u: calc(var(--ancho) / 1200);
+  background-color: var(--negro);
+  color: var(--blanco-puro);
 }
 
-/* Lo que sigue al encabezado abre más apretado que el resto de las
-   secciones: recién pasamos el título de la página, no hace falta el
-   aire completo que separa dos bloques de contenido distintos.
-   Sin esto el hueco variaba entre 48 y 128px según la página. */
-.hero + * {
-  padding-top: var(--e-8);
+.ancho {
+  width: calc(var(--u) * 1200);
+  margin-inline: auto;
 }
+
+.hero {
+  /* Con piso en píxeles: debajo de cierto ancho el título se metía abajo
+     de la barra flotante. */
+  padding: max(calc(var(--u) * 150), 112px) 0 calc(var(--u) * 36);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: min(2.87vw, 55px);
+  line-height: 1.1;
+}
+
+.eyebrow {
+  margin: 0 0 calc(var(--u) * 20);
+  font-weight: 400;
+  font-size: calc(var(--u) * 16);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+/* ---------- Las fotos ---------- */
+
+.foto {
+  position: relative;
+  border-radius: calc(var(--u) * 24);
+  overflow: hidden;
+  background-color: var(--gris-claro);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pendiente {
+  outline: 1px dashed rgb(255 255 255 / 0.22);
+  outline-offset: -1px;
+}
+
+/* La grande que abre la página. */
+.apaisada {
+  aspect-ratio: 16 / 9;
+}
+
+/* ---------- Cómo son las clases ---------- */
 
 .seccion {
-  padding-block: var(--seccion);
+  padding-top: calc(var(--u) * 90);
 }
 
-/* ---------- Historia ---------- */
-
-.historia {
+.clases {
   display: grid;
-  gap: var(--e-7);
-  grid-template-columns: 1fr;
-  align-items: start;
-}
-
-.historiaTexto {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-5);
-}
-
-.destacado {
-  font-size: clamp(1.2rem, 0.95rem + 1.3vw, 1.8rem);
-  line-height: 1.42;
-  color: var(--texto);
-  max-width: 40ch;
-}
-
-.parrafo {
-  color: var(--texto);
-  max-width: 60ch;
-}
-
-.archivo {
-  display: grid;
-  gap: var(--e-4);
-  grid-template-columns: repeat(2, 1fr);
-  margin-top: var(--e-5);
-}
-
-/* ---------- Metodología ---------- */
-
-.metodologia {
-  padding-block: var(--seccion);
-}
-
-.metodologiaEncabezado {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-5);
-  margin-bottom: var(--e-9);
-}
-
-.metodologiaBajada {
-  font-size: var(--t-destacado);
-  color: var(--celeste);
-  max-width: 34ch;
-}
-
-.pasos {
-  display: grid;
-  gap: var(--e-7);
-  grid-template-columns: 1fr;
-  margin: 0;
-}
-
-.pasos li {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-3);
-}
-
-.numero {
-  font-weight: var(--peso-black);
-  font-size: 2.5rem;
-  line-height: 1;
-  color: var(--celeste);
-  font-variant-numeric: tabular-nums;
-}
-
-.pasoTitulo {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
-  letter-spacing: var(--track-titulo);
-  text-transform: uppercase;
-  color: var(--blanco);
-}
-
-.pasoTexto {
-  font-size: var(--t-chico);
-  color: var(--blanco);
-}
-
-/* ---------- Equipamiento ---------- */
-
-.equipamiento {
-  display: grid;
-  gap: var(--e-7);
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 70);
   align-items: center;
 }
 
-.equipamientoTexto {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-6);
+.clases .foto {
+  height: calc(var(--u) * 380);
 }
 
-.tituloEquipo {
-  margin-bottom: 0;
+.rotulo {
+  margin: 0 0 calc(var(--u) * 12);
+  font-weight: var(--peso-bold);
+  font-size: max(11px, calc(var(--u) * 13));
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--celeste);
 }
 
-.collage {
+.numero {
+  margin: 0 0 calc(var(--u) * 6);
+  font-weight: var(--peso-black);
+  font-size: calc(var(--u) * 78);
+  line-height: 1;
+  color: var(--celeste);
+}
+
+.pagina h2 {
+  margin: 0 0 calc(var(--u) * 16);
+  font-size: min(2.24vw, 43px);
+  line-height: 1.1;
+  color: var(--blanco-puro);
+}
+
+.texto {
+  margin: 0;
+  max-width: calc(var(--u) * 460);
+  font-weight: var(--peso-light);
+  font-size: max(14px, calc(var(--u) * 17));
+  line-height: 1.6;
+  /* Un gris apenas más frío que el de la paleta: es el que el diseño usa
+     para el texto corrido sobre el negro de esta página. */
+  color: #d6dce1;
+}
+
+/* ---------- Lo que viene incluido ---------- */
+
+.cierre {
+  padding-bottom: calc(var(--u) * 120);
+}
+
+.grilla {
   display: grid;
-  gap: var(--e-4);
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 24);
+  margin-top: calc(var(--u) * 34);
 }
 
-.collageColumna {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-4);
+.tarjeta {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: calc(var(--u) * 24);
+  overflow: hidden;
+  background-color: #31383e;
 }
 
-@media (min-width: 64rem) {
-  .historia {
-    grid-template-columns: 5fr 7fr;
-    gap: var(--e-8);
+/* Dentro de la tarjeta la foto no lleva radio propio: lo recorta el
+   borde de la tarjeta, y dos radios superpuestos se ven mal. */
+.tarjeta .foto {
+  height: calc(var(--u) * 220);
+  border-radius: 0;
+}
+
+.tarjeta h3 {
+  margin: 0;
+  padding: calc(var(--u) * 22) calc(var(--u) * 28);
+  font-weight: var(--peso-black);
+  font-size: calc(var(--u) * 20);
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--blanco-puro);
+}
+
+.tarjeta h3 b {
+  margin-right: 0.5em;
+  color: var(--celeste);
+}
+
+@media (max-width: 60rem) {
+  .pagina {
+    /* Acá el `!important` del diseño no llega: solo vale de 961 para
+       arriba. */
+    --u: 1px;
   }
 
-  /* La columna del título acompaña el scroll del texto, como en el boceto. */
-  .historiaTitulo {
-    position: sticky;
-    top: calc(var(--alto-nav) + var(--e-6));
+  .ancho {
+    width: auto;
+    margin-inline: 20px;
   }
 
-  .archivoDesfase {
-    margin-top: var(--e-7);
+  .hero {
+    padding: 96px 0 22px;
   }
 
-  .metodologiaEncabezado {
-    flex-direction: row;
-    justify-content: space-between;
-    gap: var(--e-8);
-
-    /* Los dos lados apoyan en el mismo renglon, no en el mismo borde.
-
-       Aca no van un texto y un boton sino dos textos de cuerpos muy
-       distintos, y `flex-end` alinea cajas: la del titulo va con
-       interlineado 0.94, mas apretado que las letras, asi que los trazos
-       le sobran por abajo; la de la bajada va con 1.62 y le sobra aire.
-       Alineadas por el borde, la bajada quedaba unos 7px por encima de
-       la linea de base del titulo.
-
-       `last baseline` alinea la ultima linea de cada uno, que es lo que
-       el ojo lee como "estan a la misma altura". La declaracion de arriba
-       queda de respaldo: donde no se entienda la de abajo, se ignora y
-       vale flex-end, que es como venia. */
-    align-items: flex-end;
-    align-items: last baseline;
+  .hero h1 {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
   }
 
-  .pasos {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--e-8);
+  .eyebrow {
+    font-size: 12px;
   }
 
-  /* Desfase escalonado del boceto, como patrón: si algún día se suma un
-     paso a la metodología, la grilla no queda plana. */
-  .pasos li:nth-child(even) {
-    margin-top: var(--e-8);
+  .seccion {
+    padding-top: 56px;
   }
 
-  .equipamiento {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--e-8);
+  .clases {
+    grid-template-columns: 1fr;
+    gap: 26px;
   }
 
-  .collageDesfase {
-    margin-top: var(--e-7);
+  .clases .foto {
+    height: 240px;
+    order: 2;
+  }
+
+  .numero {
+    font-size: 56px;
+  }
+
+  .pagina h2 {
+    font-size: 26px;
+  }
+
+  .cierre {
+    padding-bottom: 64px;
+  }
+
+  .grilla {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tarjeta .foto {
+    height: 190px;
+  }
+
+  .tarjeta h3 {
+    padding: 18px 20px;
+    font-size: 17px;
   }
 }
