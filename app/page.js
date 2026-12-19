@@ -4,7 +4,7 @@ import ElegiTuPlan from "@/components/sections/ElegiTuPlan";
 import DirectorPortada from "@/components/sections/DirectorPortada";
 import HechoEnClase from "@/components/sections/HechoEnClase";
 import CierrePortada from "@/components/sections/CierrePortada";
-import CarruselResenias from "@/components/people/CarruselResenias";
+import OpinionesPortada from "@/components/people/OpinionesPortada";
 import { imagen } from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
 import { reseñasVisibles, hayReseñas } from "@/content/reviews";
@@ -38,11 +38,9 @@ export default function Home() {
         la otra.
       */}
       <RuedaBeneficios items={beneficios} fondos={fondosBeneficios}>
-        {/* El carrusel ya trae arriba la calificación de Google, así que
-            acá no se agrega otra. */}
         {hayReseñas && (
           <div className="contenedor">
-            <CarruselResenias reseñas={reseñasVisibles} />
+            <OpinionesPortada opiniones={reseñasVisibles} />
           </div>
         )}
       </RuedaBeneficios>

@@ -1,0 +1,221 @@
+/*
+  La tarjeta de una opinión. Medidas del diseño.
+
+  Las tres visibles comparten la misma celda de una grilla y se separan
+  con `transform`: así la altura del bloque la fija la más alta y no se
+  mueve al pasar de una a otra.
+*/
+
+.ficha {
+  grid-area: 1 / 1;
+  position: relative;
+  width: min(400px, 78vw);
+  border: 1px solid color-mix(in srgb, var(--blanco-puro) 12%, transparent);
+  border-radius: 18px;
+  background-color: #1a1e22;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 0.75s cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 0.6s ease,
+    filter 0.6s ease;
+  will-change: transform, opacity;
+}
+
+.adentro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 16px 18px 14px;
+}
+
+/* ---------- Dónde queda cada una ---------- */
+
+.ficha[data-posicion="0"] {
+  z-index: 3;
+  transform: none;
+  opacity: 1;
+}
+
+.ficha[data-posicion="-1"],
+.ficha[data-posicion="1"] {
+  z-index: 2;
+  opacity: 0.42;
+  filter: brightness(0.8);
+  cursor: pointer;
+}
+
+.ficha[data-posicion="-1"] {
+  transform: translateX(-100%) scale(0.86);
+}
+
+.ficha[data-posicion="1"] {
+  transform: translateX(100%) scale(0.86);
+}
+
+/* Las que quedan más allá no se ven: están para que el giro tenga de
+   dónde traerlas. */
+.ficha[data-posicion="-2"],
+.ficha[data-posicion="2"] {
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* Abierta en la ventana: sin recortes, sin sombra y centrada. */
+.completa {
+  width: min(560px, 92vw);
+  box-shadow: none;
+}
+
+.completa .texto {
+  display: block;
+  overflow: visible;
+}
+
+/* ---------- Lo de adentro ---------- */
+
+.ficha header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inicial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--blanco-puro);
+  font-weight: var(--peso-medio);
+  font-size: 15px;
+}
+
+/* La chapita de Local Guide, el mismo pin que usa Google. */
+.guiaLocal {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #1a1e22;
+  border-radius: 50%;
+  background: #1a1e22
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f9ab00' d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E")
+    center / 10px no-repeat;
+}
+
+.ficha header b {
+  display: block;
+  font-weight: var(--peso-medio);
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.ficha header small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.25;
+  color: color-mix(in srgb, var(--blanco-puro) 55%, transparent);
+}
+
+.puntuacion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* El amarillo de las estrellas de Google, que no es de nuestra paleta
+   justamente porque es la marca de ellos. */
+.estrellas {
+  color: #f5c518;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.puntuacion time {
+  font-size: 12px;
+  color: color-mix(in srgb, var(--blanco-puro) 55%, transparent);
+}
+
+/* Cuatro renglones y lo que sigue se corta: las opiniones son largas y
+   sin esto cada tarjeta mediría distinto. */
+.texto {
+  margin: 0;
+  font-weight: var(--peso-light);
+  font-size: 14px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--blanco-puro) 88%, transparent);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  /* El texto es de quien lo escribió: se respetan sus saltos. */
+  white-space: pre-line;
+}
+
+.fotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fotos button {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--blanco-puro) 12%, transparent);
+  border-radius: 10px;
+  background-color: var(--fondo-tarjeta);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition:
+    transform var(--vel-rapida) var(--curva),
+    border-color var(--vel-rapida) var(--curva);
+}
+
+.fotos button:hover,
+.fotos button:focus-visible {
+  transform: scale(1.04);
+  border-color: var(--celeste);
+}
+
+.fotos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* "+2" sobre la última miniatura cuando hay más de las que entran. */
+.fotos em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  font-weight: var(--peso-medio);
+  font-size: 14px;
+  font-style: normal;
+}
+
+.leerMas {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0;
+  color: var(--celeste);
+  font-weight: var(--peso-medio);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha,
+  .fotos button {
+    transition: none;
+  }
+}

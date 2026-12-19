@@ -29,6 +29,13 @@ export const USAR_BOCETO = false;
  *   puntuacion: 5,
  *   texto: "Transcripción literal, sin editar.",
  *   fecha: "2026-01-15",   // ISO. Opcional: si falta, no se muestra.
+ *
+ *   // Los tres que siguen reproducen lo que muestra la ficha de
+ *   // Google y los trajo el diseño de diciembre de 2026:
+ *   inicial: "#e8710a",    // el color del círculo con la inicial
+ *   guiaLocal: true,       // la chapita de Local Guide sobre el círculo
+ *   detalle: "Local Guide · 11 opiniones · 30 fotos",
+ *   fotos: [{ archivo, encuadre, alt }],  // las que subió con su reseña
  * }
  *
  * Sobre las fechas: Google no muestra la fecha exacta en su ficha, sino
@@ -41,6 +48,15 @@ export const reseñas = [
     autor: "Sonia Veronica Kucharczuk",
     puntuacion: 5,
     fecha: "2026-01-15",
+    inicial: "#a142f4",
+    detalle: "2 opiniones · 3 fotos",
+    fotos: [
+      {
+        archivo: "sonia-1.jpg",
+        encuadre: "50% 55%",
+        alt: "Foto de la reseña de Sonia Veronica Kucharczuk",
+      },
+    ],
     texto: `Foto Evolución fue mucho más que una escuela para mí. Durante dos años encontré un espacio de aprendizaje y crecimiento.
 Los profesores, unos genios, transmiten su pasión por la fotografía acompañando constantemente y brindando motivación en cada clase y en cada práctica.
 Destaco la calidad humana, la dedicación y el profesionalismo.
@@ -52,6 +68,7 @@ Gracias miles foto evolución! 🫶`,
     autor: "Klaas Jan Sant",
     puntuacion: 5,
     fecha: "2026-01-15",
+    inicial: "#6b7683",
     texto: `Dos años, aprendiendo a full el mundo maravilloso de fotografia! El curso forma un muy buen balance entre la teoría (el porque), la practica (el como hacer) de cada tema de fotografia y los ejercicios / tareas que tenes que hacer afuera de la escuela.
 Los profesores son unos genios que, con su amplia experiencia, dan ejemplos para facilitar la toma de fotos en cualquier tema (muchos Tips & Tricks alucinantes).
 La verdad es que volaron estos dos años y recontra valio la pena la inversion! Muy recomendable!`,
@@ -60,6 +77,14 @@ La verdad es que volaron estos dos años y recontra valio la pena la inversion! 
     autor: "Naty Alarcón",
     puntuacion: 5,
     fecha: "2025-08-15",
+    inicial: "#e8710a",
+    guiaLocal: true,
+    detalle: "Local Guide · 11 opiniones · 30 fotos",
+    fotos: [
+      { archivo: "naty-1.jpg", encuadre: "50% 35%", alt: "Foto de la reseña de Naty Alarcón" },
+      { archivo: "naty-2.jpg", encuadre: "50% 40%", alt: "Foto de la reseña de Naty Alarcón" },
+      { archivo: "naty-3.jpg", encuadre: "50% 50%", alt: "Foto de la reseña de Naty Alarcón" },
+    ],
     texto: `Mi experiencia en foto evolución fue hermosa, desde que decidí aprender fotografía sabia que era el lugar correcto.
 Pablo y omar (los profes) siempre muy respetuosos, dispuestos a explicarnos y la mejor onda.
 Las prácticas siempre interesantes que no me daban ganas de faltar nunca.
@@ -69,6 +94,7 @@ Por lejos la mejor escuela de zona oeste 😊 foto evolución gracias por este h
     autor: "Analia Quiroga",
     puntuacion: 5,
     fecha: "2026-01-15",
+    inicial: "#1a73e8",
     /* Los puntos suspensivos del final venían del recorte con que Google
        muestra las reseñas largas en su ficha, no del texto original. */
     texto:
@@ -78,6 +104,7 @@ Por lejos la mejor escuela de zona oeste 😊 foto evolución gracias por este h
     autor: "Sofi Espinoza",
     puntuacion: 5,
     fecha: "2024-08-15",
+    inicial: "#1e8e3e",
     texto:
       "Es una increíble escuela!! Mi experiencia ahí fue hermosa, aprendí no solo a fotografiar. Los profesores son muy amables y pacientes. Me recibí hace poco de fotógrafa profesional, foto evolución es una escuela muy recomendable donde aprender y recibirte",
   },
@@ -85,6 +112,7 @@ Por lejos la mejor escuela de zona oeste 😊 foto evolución gracias por este h
     autor: "Aldana Albamonte",
     puntuacion: 5,
     fecha: "2026-01-15",
+    inicial: "#d93025",
     texto: `Cada paso dejó huella.
 Esta escuela fue aprendizaje, errores, crecimiento y mucha humanidad.
 Me llevo herramientas, pero sobre todo personas, miradas amorosas y un espacio donde aprender fue también sentirse acompañado. Gracias 🙏🏻 por estos dos años 🫶🏻✨🌸

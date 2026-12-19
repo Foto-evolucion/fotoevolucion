@@ -1,0 +1,63 @@
+/* La ventana ocupa la pantalla entera y centra lo que tenga adentro.
+   El fondo es negro casi opaco con desenfoque: lo de atrás se adivina
+   pero no compite. */
+.ventana {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: clamp(56px, 7vh, 80px) clamp(16px, 4vw, 64px);
+  border: 0;
+  background-color: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--texto);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ventana::backdrop {
+  background-color: transparent;
+}
+
+.contenido {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+}
+
+.cerrar {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top, 0px));
+  right: max(18px, env(safe-area-inset-right, 0px));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--blanco-puro) 30%, transparent);
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--blanco-puro) 12%, transparent);
+  color: var(--blanco-puro);
+  transition:
+    background-color var(--vel-rapida) var(--curva),
+    border-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva);
+}
+
+.cerrar svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cerrar:hover,
+.cerrar:focus-visible {
+  background-color: color-mix(in srgb, var(--blanco-puro) 20%, transparent);
+  border-color: var(--celeste);
+  color: var(--celeste);
+}

@@ -1,0 +1,131 @@
+/* El bloque de opiniones: la chapa con la calificación, las tarjetas y
+   el enlace a Google. Medidas del diseño. */
+
+.calificacion {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 18px;
+}
+
+.calificacion > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px clamp(18px, 2vw, 40px);
+  border: 3px solid var(--celeste);
+  border-radius: var(--radio-pleno);
+  font-size: clamp(16px, 1.5vw, 29px);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.estrellas {
+  color: var(--celeste);
+  letter-spacing: 3px;
+}
+
+.calificacion b {
+  color: var(--celeste);
+  font-weight: var(--peso-bold);
+}
+
+.pila {
+  position: relative;
+  width: min(100% - 24px, 1260px);
+  margin: clamp(30px, 3vw, 52px) auto 64px;
+  padding: 26px 0;
+  /* Lo que se va de los costados no se ve: es lo que deja a las dos
+     tarjetas laterales asomando y no desbordando la página. */
+  overflow: hidden;
+}
+
+.celda {
+  display: grid;
+  justify-items: center;
+}
+
+.flecha {
+  position: absolute;
+  bottom: -6px;
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  padding: 0 0 3px;
+  border: 1px solid color-mix(in srgb, var(--blanco-puro) 25%, transparent);
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--blanco-puro) 8%, transparent);
+  color: var(--blanco-puro);
+  font-size: 26px;
+  line-height: 1;
+  transition:
+    background-color var(--vel-rapida) var(--curva),
+    border-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva);
+}
+
+.flecha:hover {
+  background-color: color-mix(in srgb, var(--blanco-puro) 15%, transparent);
+  border-color: var(--celeste);
+  color: var(--celeste);
+}
+
+/* Las dos van juntas y centradas debajo de las tarjetas. */
+.anterior {
+  left: calc(50% - 50px);
+}
+
+.siguiente {
+  left: calc(50% + 10px);
+}
+
+.verMas {
+  display: block;
+  width: max-content;
+  margin: 4px auto 8px;
+  padding: 8px 2px;
+  border-bottom: 1px solid transparent;
+  color: var(--celeste);
+  font-weight: var(--peso-medio);
+  font-size: clamp(14px, 1.04vw, 18px);
+  transition:
+    border-color var(--vel-rapida) var(--curva),
+    color var(--vel-rapida) var(--curva);
+}
+
+.verMas span {
+  display: inline-block;
+  transition: transform var(--vel-rapida) var(--curva);
+}
+
+.verMas:hover,
+.verMas:focus-visible {
+  border-bottom-color: var(--celeste);
+}
+
+.verMas:hover span,
+.verMas:focus-visible span {
+  transform: translate(2px, -2px);
+}
+
+.completa {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+}
+
+.ampliada {
+  max-width: min(94vw, 1100px);
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flecha,
+  .verMas,
+  .verMas span {
+    transition: none;
+  }
+}
