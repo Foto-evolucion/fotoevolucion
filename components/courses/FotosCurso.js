@@ -85,7 +85,7 @@ export default function FotosCurso({ claves, promo, prioritaria = false }) {
               key={foto.clave}
               type="button"
               onClick={() => elegir(i)}
-              aria-current={i === actual ? "true" : "false"}
+              aria-current={i === actual ? "true" : undefined}
               aria-label={`Foto ${i + 1}`}
             />
           ))}

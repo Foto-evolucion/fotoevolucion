@@ -8,7 +8,7 @@
   height: calc(var(--u) * 620);
   border-radius: calc(var(--u) * 40);
   overflow: hidden;
-  background-color: var(--gris-claro);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.12);
 }
 
 /* Todas apiladas en el mismo lugar y solo una encendida: así el fundido
@@ -67,7 +67,7 @@
   padding: 0;
   border: 0;
   border-radius: var(--radio-pleno);
-  background-color: rgb(255 255 255 / 0.67);
+  background-color: rgb(255 255 255 / 0.667);
   cursor: pointer;
   transition:
     width 0.25s,

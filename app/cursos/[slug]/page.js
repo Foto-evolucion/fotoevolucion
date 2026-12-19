@@ -4,14 +4,8 @@ import DatosEstructurados from "@/components/DatosEstructurados";
 import FotosCurso from "@/components/courses/FotosCurso";
 import PanelCurso from "@/components/courses/PanelCurso";
 import AprenderHaciendo from "@/components/courses/AprenderHaciendo";
-import {
-  IconoCertificado,
-  IconoCamara,
-  IconoEstudio,
-  IconoApuntes,
-  IconoSeguimiento,
-  IconoReloj,
-} from "@/components/ui/Iconos";
+import IconoBeneficio from "@/components/ui/IconoBeneficio";
+import { IconoReloj } from "@/components/ui/Iconos";
 import { cursos, cursoPorSlug, valorPublicable } from "@/content/courses";
 import { horariosVisibles, ETIQUETAS } from "@/content/horarios";
 import { clavesMiniGaleria, rotacionFormaciones, imagen } from "@/content/imagenes";
@@ -83,13 +77,14 @@ export async function generateMetadata({ params }) {
 }
 
 /* Los cinco datos que el diseño muestra como chapas bajo la bajada. Son
-   los mismos en los dos cursos, con su ícono. */
+   los mismos en los dos cursos. El ícono es el de la diseñadora: va como
+   máscara, así que se ve como silueta llena y no como contorno. */
 const INCLUIDO = [
-  { texto: "Certificación", Icono: IconoCertificado },
-  { texto: "Préstamo de equipos", Icono: IconoCamara },
-  { texto: "Estudio equipado", Icono: IconoEstudio },
-  { texto: "Apuntes propios", Icono: IconoApuntes },
-  { texto: "Acompañante docente", Icono: IconoSeguimiento },
+  { texto: "Certificación", icono: "certificado" },
+  { texto: "Préstamo de equipos", icono: "camara" },
+  { texto: "Estudio equipado", icono: "estudio" },
+  { texto: "Apuntes propios", icono: "apuntes" },
+  { texto: "Acompañante docente", icono: "seguimiento" },
 ];
 
 /** La lista numerada que llena los dos paneles. */
@@ -211,9 +206,9 @@ export default async function PaginaCurso({ params }) {
             )}
 
             <ul className={estilos.incluido}>
-              {INCLUIDO.map(({ texto, Icono }) => (
+              {INCLUIDO.map(({ texto, icono }) => (
                 <li key={texto}>
-                  <Icono width={24} height={24} aria-hidden="true" />
+                  <IconoBeneficio nombre={icono} className={estilos.icono} />
                   {texto}
                 </li>
               ))}

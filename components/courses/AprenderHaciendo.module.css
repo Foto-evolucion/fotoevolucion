@@ -15,12 +15,16 @@
   overflow: hidden;
 }
 
+/* El tamaño, el peso, las mayúsculas y el espaciado salen de la hoja
+   global del diseño, que los escribe con `!important` y pisa el
+   `clamp(28px, 2.6vw, 50px)` de la hoja de la sección. */
 .seccion h2 {
   margin: 0;
-  font-weight: 800;
-  font-size: clamp(28px, 2.6vw, 50px);
+  font-weight: var(--peso-black);
+  font-size: min(2.24vw, 43px);
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--blanco-puro);
 }
 
@@ -37,6 +41,9 @@
 }
 
 .foto {
+  /* El borde por fuera del tamaño: cada foto mide dos píxeles más de lo
+     que el componente le pone de ancho y de alto. */
+  box-sizing: content-box;
   position: absolute;
   top: var(--centro-y);
   transform: translate(-50%, -50%);
@@ -88,11 +95,12 @@
 
 .foto figcaption {
   position: absolute;
-  left: 0;
-  right: 0;
+  /* Seis de aire a cada lado, como en el diseño, que le descuenta doce
+     al ancho de la foto. */
+  left: 6px;
+  right: 6px;
   bottom: 10px;
   z-index: 2;
-  padding: 0 6px;
   font-weight: var(--peso-bold);
   font-size: clamp(6.5px, 0.56vw, 8.5px);
   line-height: 1.25;
@@ -108,8 +116,12 @@
     letter-spacing 0.6s;
 }
 
-/* El del medio se lee más grande: es la foto que se está mirando. */
-.centrado {
+/* El del medio se lee más grande: es la foto que se está mirando.
+
+   Con `.foto` adelante: la regla de arriba alcanza a `figcaption` y pesa
+   más que una clase sola, así que sin esto el rótulo del medio salía del
+   tamaño de los chicos. */
+.foto .centrado {
   font-size: clamp(9px, 0.9vw, 13px);
   letter-spacing: 0.14em;
 }
@@ -121,9 +133,9 @@
   z-index: 3;
   width: 44px;
   height: 44px;
-  border: 1px solid rgb(255 255 255 / 0.33);
+  border: 1px solid rgb(255 255 255 / 0.333);
   border-radius: 50%;
-  background-color: rgb(38 43 48 / 0.67);
+  background-color: rgb(38 43 48 / 0.667);
   color: var(--blanco-puro);
   font-size: 18px;
   cursor: pointer;
@@ -133,7 +145,7 @@
 }
 
 .flecha:hover {
-  background-color: rgb(255 255 255 / 0.13);
+  background-color: rgb(255 255 255 / 0.133);
   border-color: var(--blanco-puro);
 }
 

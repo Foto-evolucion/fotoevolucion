@@ -130,7 +130,7 @@
   user-select: none;
 }
 
-.incluido svg {
+.icono {
   flex: none;
   width: calc(var(--u) * 24);
   height: calc(var(--u) * 24);
@@ -167,7 +167,9 @@
   padding: calc(var(--u) * 14);
   border-radius: 50%;
   background-color: rgb(255 255 255 / 0.08);
-  color: var(--celeste);
+  /* El trazo y no el color: el diseño deja el color heredado en blanco y
+     pinta solo la línea. */
+  stroke: var(--celeste);
 }
 
 .turno > div {
@@ -188,6 +190,7 @@
   font-size: calc(var(--u) * 23);
   letter-spacing: 0.04em;
   white-space: nowrap;
+  color: #d6dce1;
 }
 
 .cupo {
@@ -196,7 +199,7 @@
   align-items: center;
   gap: calc(var(--u) * 7);
   padding: calc(var(--u) * 8) calc(var(--u) * 16);
-  border-radius: var(--radio-pleno);
+  border-radius: 999px;
   background-color: rgb(0 0 0 / 0.15);
   font-weight: var(--peso-medio);
   font-size: calc(var(--u) * 15);
@@ -232,7 +235,7 @@
   justify-content: center;
   width: calc(var(--u) * 148);
   height: calc(var(--u) * 44);
-  border-radius: var(--radio-pleno);
+  border-radius: 999px;
   background-color: var(--celeste);
   color: var(--blanco-puro);
   font-weight: 600;
@@ -264,16 +267,13 @@
   align-items: center;
   gap: calc(var(--u) * 20);
   padding: calc(var(--u) * 12) calc(var(--u) * 2);
-  border-bottom: 1px solid var(--linea-clara);
+  border-bottom: 1px solid #d3d9de;
   font-size: max(13px, calc(var(--u) * 18));
 }
 
 .orden {
   flex: none;
-  /* El ancho en unidades encoge con la pantalla y en el teléfono deja
-     menos de lo que miden dos cifras: el "01" se partía en dos
-     renglones. El mínimo en píxeles lo evita. */
-  width: max(18px, calc(var(--u) * 24));
+  width: calc(var(--u) * 24);
   font-weight: var(--peso-bold);
   font-size: max(11px, calc(var(--u) * 13));
   line-height: 1;
@@ -474,6 +474,13 @@
 
   .lista li {
     gap: 12px;
+  }
+
+  /* El ancho en unidades encoge con la pantalla y en el teléfono deja
+     menos de lo que miden dos cifras: el "01" se partía en dos
+     renglones. Acá va con un mínimo; en escritorio queda el del diseño. */
+  .orden {
+    width: 18px;
   }
 
   .aviso {
