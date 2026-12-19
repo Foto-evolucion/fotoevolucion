@@ -24,7 +24,7 @@ export const ENSENANDO_DESDE = 1991;
  * el número suba recién en el mes exacto y no el 1 de enero— alcanza con
  * poner el mes acá.
  */
-export const MES_ANIVERSARIO = null;
+const MES_ANIVERSARIO = null;
 
 export const aniosTrayectoria = () => {
   const hoy = new Date();

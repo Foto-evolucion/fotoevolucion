@@ -2,13 +2,15 @@ import FichaFormacion from "@/components/sections/FichaFormacion";
 import CierrePortada from "@/components/sections/CierrePortada";
 import { cursos, carrera, valorPublicable } from "@/content/courses";
 import { rotacionFormaciones, imagen } from "@/content/imagenes";
-import { site } from "@/content/site";
+import Migas from "@/components/layout/Migas";
+import DatosEstructurados from "@/components/DatosEstructurados";
+import { listaCursos } from "@/lib/structured-data";
 import estilos from "./cursos.module.css";
 
 export const metadata = {
-  title: "Cursos de Fotografía",
+  title: "Cursos de Fotografía en Morón",
   description:
-    "Curso Inicial, Curso Profesional y Carrera de Fotografía en Morón, zona oeste. Clases presenciales, grupos reducidos y práctica desde el primer día.",
+    "Curso Inicial, Profesional y Carrera de Fotografía en Morón, zona oeste del Gran Buenos Aires. Clases presenciales y grupos reducidos.",
   alternates: { canonical: "/cursos" },
 };
 
@@ -30,6 +32,14 @@ export default function PaginaCursos() {
 
   return (
     <main>
+      {/* El diseño no muestra migas de pan, pero su marcado sirve igual:
+          es lo que le explica a Google que esta página cuelga de la
+          portada, y lo que hace que en los resultados aparezca
+          "fotoevolucion.com.ar › cursos" en vez de la URL cruda. Sin
+          `visible`, Migas no dibuja nada y deja solo ese dato. */}
+      <Migas items={[{ href: "/cursos" }]} />
+      <DatosEstructurados datos={listaCursos()} />
+
       <section className={estilos.encabezado}>
         <div className="contenedor">
           <small>Formación</small>

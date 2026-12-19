@@ -28,9 +28,9 @@ Todo el trabajo va en la rama `rediseno`. El estado anterior quedó en el tag
 | 2 | Tokens, paleta y estilos base | hecha |
 | 3 | Layout: navbar, pie, WhatsApp flotante | hecha |
 | 4 | Home | hecha — las ocho piezas verificadas contra la maqueta |
-| 5 | Cursos y sus tres fichas | pendiente |
+| 5 | Cursos y sus tres fichas | **en curso** — /cursos hecha; faltan las dos fichas |
 | 6 | Carrera, Workshops, Instituto | pendiente |
-| 7 | Galería, Staff, Omar Perera | pendiente |
+| 7 | Galería, Staff, Omar Perera | **en curso** — /galeria hecha; faltan Staff y el director |
 | 8 | Contacto e inscripción | pendiente |
 | 9 | Páginas sin diseño nuevo (FAQ, términos, privacidad, 404) | pendiente |
 | 10 | Limpieza de código muerto y revisión final de SEO | pendiente |
@@ -272,9 +272,61 @@ Dos cosas que conviene mirar antes de usarlas:
 
 ---
 
+## Arquitectura, al 19/12/2026
+
+Repasado con dos scripts, no de memoria: uno recorre los imports desde las
+rutas del App Router y marca lo que no se alcanza; el otro busca
+exportaciones que nadie importa.
+
+**Sin uso, borrados:** `ObrasDelDirector`, `Disciplinas`,
+`CarruselResenias`, `Resenia`, `Calificacion`, `BloquePartido` y sus
+hojas de estilo, más `app/page.module.css`. Todos quedaron huérfanos al
+rehacer la portada y /cursos. También se fueron `IconoGoogle` y los tres
+ayudantes de la ficha de reseña anterior, y la lista `disciplinas`, que
+alimentaba la tira "Aprender haciendo" de la /cursos vieja.
+
+**Dejaron de exportarse** las que solo se usan dentro de su propio archivo:
+`heroHome`, `staffRetratos`, `staffClaves`, `miniGalerias`,
+`USAR_BOCETO`, `reseñasBoceto`, `MES_ANIVERSARIO`, `hayTrayectoria`.
+
+**Quedan sin uso, a propósito:** `hayPreguntas`, `hayStaff` y
+`temarioPorCurso`. Son guardas de contenido de tres páginas que todavía no
+se rehicieron; se deciden cuando les toque, no antes.
+
+**Los tokens transitorios siguen haciendo falta:** nueve hojas de estilo de
+páginas sin rehacer los nombran. Se borran en la etapa 10, cuando no quede
+ninguna.
+
+Después de la limpieza, los trece rutas del sitio responden 200 y no queda
+ningún archivo inalcanzable.
+
+---
+
 ## Bugs y correcciones
 
 Orden: el más reciente arriba.
+
+### Rehacer una página se llevó puesto su SEO
+
+*2026-12-19, etapa 10.* Al reescribir /cursos con el diseño nuevo desapareció
+su `ItemList` de cursos, se perdió el `BreadcrumbList` y el título bajó de
+"Cursos de Fotografía en Morón" a "Cursos de Fotografía". Lo mismo con el
+`BreadcrumbList` de /galeria.
+
+**Causa:** el diseño no dibuja migas de pan, así que al copiarlo saqué el
+componente `Migas` — sin ver que además de la miga visible emite el
+`BreadcrumbList`, que es lo que hace que en Google aparezca
+"fotoevolucion.com.ar › cursos" en vez de la URL cruda. Y la metadata la
+reescribí de memoria en vez de conservar la que ya estaba afinada.
+
+**Arreglo:** `<Migas>` sin `visible` no dibuja nada y deja solo el dato.
+Restaurados los dos, más el título y la descripción originales.
+
+**La regla, para las ocho páginas que faltan:** antes de reemplazar una
+página, mirar qué se lleva puesto. La lista a revisar en cada una es:
+`metadata` (título, descripción, canónica), `<Migas>`, `<DatosEstructurados>`
+y los enlaces internos del cuerpo. Nada de eso lo dibuja el diseño, y por eso
+es justo lo que se pierde sin que se note.
 
 ### Escalón entre las opiniones y "Elegí tu plan"
 

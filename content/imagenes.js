@@ -264,7 +264,7 @@ for (const [clave, archivo, ancho, alto] of FONDOS_BENEFICIOS) {
  * Todas comparten la proporción apaisada. La que esté en uso es el LCP
  * de la portada, así que se carga con prioridad.
  */
-export const heroHome = [
+const heroHome = [
   {
     clave: "heroHome1",
     archivo: "herohome1.jpg",
@@ -313,7 +313,7 @@ for (const item of heroHome) {
  * las que quedan descentradas. Acepta cualquier valor de object-position;
  * por defecto va al centro.
  */
-export const staffRetratos = {
+const staffRetratos = {
   /* Las seis vienen recortadas en cuadrado por la escuela, así que no
      hace falta encuadre: la cara ya está donde tiene que estar. El
      número del archivo es el orden en que van en /staff. */
@@ -338,7 +338,7 @@ export const staffRetratos = {
 };
 
 
-export const staffClaves = Object.keys(staffRetratos);
+const staffClaves = Object.keys(staffRetratos);
 
 for (const [clave, datos] of Object.entries(staffRetratos)) {
   imagenes[clave] = {
@@ -363,7 +363,7 @@ for (const [clave, datos] of Object.entries(staffRetratos)) {
  * arma según lo que haya: si todas comparten proporción sale una grilla
  * pareja, y si hay mezcla se usa el mosaico alternado del boceto.
  */
-export const miniGalerias = {
+const miniGalerias = {
   inicial: [
     {
       archivo: "01-Avanzado.jpg",
@@ -607,57 +607,6 @@ for (const item of galeriaCompleta) {
 
 export const galeria = galeriaCompleta.filter((foto) => !foto.oculta);
 
-/**
- * Disciplinas de la tira "Aprender haciendo", en /cursos.
- *
- * Reutiliza fotos que ya están registradas en las galerías de los dos
- * cursos, sin duplicar archivos: cada disciplina apunta a la que mejor la
- * representa. Se eligieron mirando las fotos una por una, y quedaron
- * cinco temas bien distintos entre sí para que la tira no repita la misma
- * idea cinco veces.
- *
- * Nocturna quedó afuera a propósito: ya aparece en la galería general y
- * no aporta repetirla acá.
- */
-export const disciplinas = [
-  {
-    etiqueta: "Retrato",
-    clave: clavesMiniGaleria.inicial[0],
-    alt: "Retrato grupal con antorchas y luz de color",
-  },
-  {
-    etiqueta: "Iluminación",
-    clave: clavesMiniGaleria.inicial[2],
-    alt: "Retrato en blanco y negro con luz dirigida",
-  },
-  {
-    etiqueta: "Macro",
-    clave: clavesMiniGaleria.inicial[4],
-    alt: "Fotografía macro de insectos sobre una planta",
-  },
-  {
-    etiqueta: "Producto",
-    clave: clavesMiniGaleria.profesional[1],
-    alt: "Bodegón publicitario de alfajores y vino en estudio",
-  },
-  {
-    etiqueta: "Salidas",
-    clave: clavesMiniGaleria.profesional[3],
-    alt: "Salida fotográfica grupal con modelo en exteriores",
-  },
-  /* Son seis y no cinco por la grilla: cinco no se divide por dos ni por
-     tres, así que en celular quedaban 2 + 2 + 1 y la última colgaba sola.
-     Seis cierra parejo en dos, tres y seis columnas.
-
-     Se eligió nocturna porque es la única de las fotos libres que muestra
-     algo que las otras cinco no: de las siete disponibles, cinco son
-     retratos. Y es una práctica real de los dos temarios. */
-  {
-    etiqueta: "Nocturna",
-    clave: clavesMiniGaleria.inicial[3],
-    alt: "Fotografía nocturna de una ciudad reflejada en el agua",
-  },
-];
 
 /**
  * Devuelve la entrada lista para usar. Si todavía no hay archivo,

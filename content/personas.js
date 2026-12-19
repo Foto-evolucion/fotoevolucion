@@ -182,7 +182,7 @@ export const hayStaff = staff.length > 0;
  * que la página todavía no muestra: cuando se cargue la trayectoria, el
  * texto vuelve solo a "Conocé su trayectoria".
  */
-export const hayTrayectoria = director.trayectoria.length > 0;
+const hayTrayectoria = director.trayectoria.length > 0;
 
 export const ctaDirector = hayTrayectoria
   ? "Conocé su trayectoria"
