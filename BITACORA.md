@@ -276,6 +276,44 @@ Dos cosas que conviene mirar antes de usarlas:
 
 Orden: el más reciente arriba.
 
+### El fondo de las páginas interiores era el negro de la portada
+
+*2026-12-18, etapa 5.* Comparando /galeria contra la maqueta, el fondo de la
+página se veía bastante más oscuro.
+
+**Causa:** `--fondo` apuntaba a `--negro-hondo` (#0d1013), que es el de la
+portada. Las nueve páginas interiores van sobre #262b30; la portada usa el
+hondo solo en algunas de sus secciones, y cada una lo declara por su cuenta.
+
+**Arreglo:** `--fondo: var(--negro)`. Vale como regla para lo que viene: el
+color de una página no se deduce de la portada.
+
+### Las opiniones de Google las cortaba la sección siguiente
+
+*2026-12-18, etapa 4.* En la portada, las tarjetas de opiniones aparecían
+cortadas por la mitad justo donde empieza "Elegí tu plan".
+
+**Causa:** seguía puesto el carrusel viejo, que pone las tarjetas en fila y
+crece con su contenido. En el diseño, las opiniones viven dentro del bloque
+pegajoso de los beneficios, que mide una pantalla y recorta lo que sobra: una
+fila de tarjetas altas no entra.
+
+**Arreglo:** el carrusel del diseño, con tres tarjetas apiladas en la misma
+celda de una grilla y movidas con `transform`. Así el alto del bloque es el
+de la más alta y no cambia al girar. Vale la regla: dentro de un bloque de
+alto fijo, lo que se mueva tiene que moverse por `transform`, no por flujo.
+
+### El desplazamiento no llegaba a destino en las capturas
+
+*2026-12-18, etapa 5.* El comparador scrolleaba las dos páginas al mismo
+punto y las dos se quedaban cortas.
+
+**Causa:** `html { scroll-behavior: smooth }`. Cada `scrollTo` arrancaba
+una animación y, como el comparador insiste cada 120 ms, la reiniciaba antes
+de que terminara. Nunca llegaba.
+
+**Arreglo:** `scrollTo({ top, behavior: "instant" })`.
+
 ### El banco de medición, y por qué hizo falta
 
 *2026-12-18, etapa 4.* La primera versión de la portada se armó leyendo el CSS

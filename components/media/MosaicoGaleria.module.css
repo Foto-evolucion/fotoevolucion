@@ -1,0 +1,243 @@
+/*
+  El mosaico. Medidas del diseño, con su unidad: el lienzo de la galería
+  mide 1500 y el bloque ocupa el ancho de contenido, así que la unidad
+  es esa proporción. Con eso, los 330 y los 425 de alto de cada fila
+  salen solos en cualquier pantalla.
+*/
+
+.mosaico {
+  --u: calc(var(--ancho) / 1500);
+}
+
+.fila {
+  display: flex;
+  gap: calc(var(--u) * 22);
+  height: calc(var(--u) * 330);
+  margin-bottom: calc(var(--u) * 22);
+}
+
+/* La última fila de cada bloque es más alta: son dos fotos grandes. */
+.alta {
+  height: calc(var(--u) * 425);
+}
+
+/* `--reparto` es el peso de la pieza dentro de su fila, no un ancho:
+   así la fila siempre llena el renglón y las proporciones del diseño
+   se mantienen en cualquier pantalla. */
+.pieza {
+  position: relative;
+  flex: var(--reparto) 1 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--u) * 6);
+  background-color: var(--gris-claro);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition:
+    transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.25s;
+}
+
+.pieza img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pieza:hover {
+  transform: scale(1.015);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.pieza:active {
+  transform: scale(0.99);
+}
+
+/* Los bloques que se van sumando entran con un desvanecido corto, para
+   que se note que aparecieron y de dónde. */
+.sumado {
+  animation: aparecer 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.verMas {
+  display: block;
+  margin: calc(var(--u) * 34) auto 0;
+  padding: calc(var(--u) * 16) calc(var(--u) * 34);
+  border-radius: calc(var(--u) * 6);
+  background-color: var(--celeste);
+  color: var(--negro);
+  font-weight: var(--peso-bold);
+  font-size: max(15px, calc(var(--u) * 22));
+  line-height: 1;
+  transition:
+    transform 0.12s ease-out,
+    filter var(--vel) var(--curva);
+}
+
+.verMas:hover {
+  filter: brightness(1.08);
+}
+
+.verMas:active {
+  transform: scale(0.97);
+}
+
+/* ---------- La foto ampliada ---------- */
+
+.lupa {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  display: grid;
+  place-items: center;
+  background-color: rgba(20, 24, 28, 0.55);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+
+.marco {
+  position: relative;
+  width: min(82vw, 1100px);
+  aspect-ratio: 3 / 2;
+  max-height: 80vh;
+  border-radius: 8px;
+  background-color: var(--gris-claro);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+}
+
+.marco img {
+  width: 100%;
+  height: 100%;
+  /* `contain` y no `cover`: acá la foto se mira entera, aunque sobren
+     franjas al costado. */
+  object-fit: contain;
+  display: block;
+}
+
+.cerrar,
+.anterior,
+.siguiente {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--blanco-puro) 25%, transparent);
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--blanco-puro) 12%, transparent);
+  color: var(--blanco-puro);
+  font-size: 22px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background-color var(--vel) var(--curva),
+    transform 0.12s ease-out;
+}
+
+.cerrar:hover,
+.anterior:hover,
+.siguiente:hover {
+  background-color: color-mix(in srgb, var(--blanco-puro) 25%, transparent);
+}
+
+.cerrar:active,
+.anterior:active,
+.siguiente:active {
+  transform: scale(0.94);
+}
+
+.cerrar {
+  top: 22px;
+  right: 22px;
+}
+
+.anterior {
+  left: 22px;
+  top: 50%;
+  margin-top: -24px;
+}
+
+.siguiente {
+  right: 22px;
+  top: 50%;
+  margin-top: -24px;
+}
+
+.cuenta {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--blanco-puro);
+  font-weight: var(--peso-bold);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+}
+
+/* ---------- Pantallas angostas ----------
+   Dos columnas parejas y fotos en 4:3: el reparto del diseño necesita
+   ancho para leerse, y acá no lo hay. */
+@media (max-width: 60rem) {
+  .fila,
+  .alta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .pieza {
+    aspect-ratio: 4 / 3;
+    flex: none;
+  }
+
+  .verMas {
+    margin-top: 22px;
+    padding: 14px 26px;
+    font-size: 15px;
+  }
+
+  .marco {
+    width: 94vw;
+  }
+
+  .anterior {
+    left: 10px;
+  }
+
+  .siguiente {
+    right: 10px;
+  }
+
+  .cerrar {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pieza,
+  .verMas,
+  .cerrar,
+  .anterior,
+  .siguiente {
+    transition: none;
+  }
+
+  .sumado {
+    animation: none;
+  }
+}

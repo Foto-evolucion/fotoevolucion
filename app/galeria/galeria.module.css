@@ -1,70 +1,39 @@
-.hero {
-  /* Sin relleno abajo: la sección siguiente ya abre con el suyo, y los
-     dos sumados dejaban un hueco enorme entre el título de la página y
-     el primer contenido. Ahora el aire lo define un solo lado. */
-  padding-block: var(--tope-pagina) 0;
+/*
+  La galería. Es la página más desnuda del diseño: un título y el
+  mosaico, sin eyebrow, sin migas y sin cierre. Las fotos son lo único
+  que tiene que estar.
+*/
+
+.pagina {
+  padding-block: var(--tope-pagina) var(--seccion);
 }
 
-/* Salvo cuando lo que sigue cambia de fondo. Ahi el corte se ve, y sin
-   relleno el contenido del encabezado queda apoyado contra el borde: en
-   /carrera la foto tocaba la franja oscura y en /galeria la bajada. El
-   aire de la franja no sirve, porque queda del lado oscuro. */
-.hero:has(+ .franjaOscura) {
-  padding-bottom: var(--e-8);
+.contenido {
+  width: min(var(--ancho), 100% - 48px);
+  margin-inline: auto;
 }
 
-/* Lo que sigue al encabezado abre más apretado que el resto de las
-   secciones: recién pasamos el título de la página, no hace falta el
-   aire completo que separa dos bloques de contenido distintos.
-   Sin esto el hueco variaba entre 48 y 128px según la página. */
-.hero + * {
-  padding-top: var(--e-8);
+/* El único título del sitio que no va en mayúsculas ni en el peso
+   grueso: el diseño lo escribe liviano y en caja baja, como una frase.
+   Por eso anula lo que globals.css pone para los títulos. */
+.titulo {
+  --u: calc(var(--ancho) / 1500);
+  font-weight: var(--peso-light);
+  font-size: calc(var(--u) * 38);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0 0 calc(var(--u) * 56);
 }
 
-.seccion {
-  padding-block: var(--e-8) var(--seccion);
-}
+@media (max-width: 60rem) {
+  .titulo {
+    font-size: 24px;
+    margin-bottom: 28px;
+  }
 
-/* Texto de contexto: le da a la página algo que decir más allá de las
-   imágenes o la grilla, que es lo que un buscador necesita para entender
-   de qué trata. */
-.contexto {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-4);
-  max-width: var(--ancho-texto);
-  /* Ya no cuelga de la galería: vive en su propia sección clara, así que
-     el cambio de fondo lo separa y no hace falta la línea. */
-  padding-block: var(--seccion);
-}
-
-.contexto p {
-  color: var(--texto);
-}
-
-.contextoTitulo {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
-  letter-spacing: var(--track-titulo);
-  text-transform: uppercase;
-}
-
-/* Franja a todo el ancho sobre fondo oscuro. */
-.franjaOscura {
-  padding-block: var(--seccion);
-}
-
-/* Enlace dentro de un párrafo. Subrayado y no solo de otro color: sobre
-   fondo oscuro el celeste solo no alcanza para leerse como enlace. */
-.enlace {
-  color: var(--celeste);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color var(--vel-rapida) var(--curva);
-}
-
-@media (hover: hover) {
-  .enlace:hover {
-    color: var(--texto);
+  .contenido {
+    width: auto;
+    margin-inline: 20px;
   }
 }

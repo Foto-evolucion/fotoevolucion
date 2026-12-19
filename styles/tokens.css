@@ -77,7 +77,10 @@
      `background:#e8ecee`, de una versión clara anterior, y
      después nueve de ellas lo pisan con `.dk`, que gana por
      especificidad. Lo que vale es lo que se ve.               */
-  --fondo: var(--negro-hondo);
+  /* El fondo de las páginas es el gris oscuro, no el negro hondo: ese
+     lo usa la portada, y solo en algunas de sus secciones, que lo
+     declaran por su cuenta. */
+  --fondo: var(--negro);
   --fondo-franja: var(--negro);
   --fondo-tarjeta: var(--tarjeta);
 
