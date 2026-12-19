@@ -46,11 +46,23 @@
 }
 
 .ficha[data-posicion="-1"] {
-  transform: translateX(-100%) scale(0.86);
+  transform: translateX(-106%) scale(0.88);
 }
 
 .ficha[data-posicion="1"] {
-  transform: translateX(100%) scale(0.86);
+  transform: translateX(106%) scale(0.88);
+}
+
+/* En angosto se corren un poco menos y se achican un poco más, para que
+   las dos de los costados sigan asomando. */
+@media (max-width: 43.75rem) {
+  .ficha[data-posicion="-1"] {
+    transform: translateX(-100%) scale(0.86);
+  }
+
+  .ficha[data-posicion="1"] {
+    transform: translateX(100%) scale(0.86);
+  }
 }
 
 /* Las que quedan más allá no se ven: están para que el giro tenga de

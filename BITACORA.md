@@ -276,6 +276,25 @@ Dos cosas que conviene mirar antes de usarlas:
 
 Orden: el más reciente arriba.
 
+### Las flechas de las opiniones estaban abajo y sobraba espacio
+
+*2026-12-18, etapa 5.* Las dos flechas aparecían juntas debajo de las
+tarjetas, pisando el borde de la del medio, y entre ellas y "Ver más
+opiniones" quedaba un hueco grande.
+
+**Causa:** del CSS de la maqueta tomé las reglas equivocadas. Las flechas van
+**a los costados**, a media altura; abajo y juntas es la variante para
+pantallas de menos de 700 px, y está dentro de su `@media`. El margen
+inferior de 64 px que dejaba el hueco también es de ahí: existe justamente
+para hacerles lugar a las flechas cuando bajan.
+
+Lo mismo pasaba con el corrimiento de las tarjetas laterales: 106% y escala
+0,88 es lo normal, 100% y 0,86 es la variante angosta.
+
+**Arreglo:** cada regla en su media query. La regla general que queda: al
+copiar del CSS de la maqueta, mirar siempre dentro de qué `@media` está la
+declaración, no solo cuál es la última que aparece.
+
 ### La sección siguiente se montaba sobre las opiniones
 
 *2026-12-18, etapa 5.* Las tarjetas de opiniones se veían cortadas por abajo,

@@ -31,7 +31,7 @@
 .pila {
   position: relative;
   width: min(100% - 24px, 1260px);
-  margin: clamp(30px, 3vw, 52px) auto 64px;
+  margin: clamp(30px, 3vw, 52px) auto 0;
   padding: 26px 0;
   /* Lo que se va de los costados no se ve: es lo que deja a las dos
      tarjetas laterales asomando y no desbordando la página. */
@@ -43,9 +43,12 @@
   justify-items: center;
 }
 
+/* Una a cada lado de las tarjetas, a media altura. Debajo y juntas van
+   solo en pantallas angostas, donde no hay lugar al costado. */
 .flecha {
   position: absolute;
-  bottom: -6px;
+  top: 50%;
+  translate: 0 -50%;
   z-index: 6;
   width: 40px;
   height: 40px;
@@ -68,13 +71,14 @@
   color: var(--celeste);
 }
 
-/* Las dos van juntas y centradas debajo de las tarjetas. */
 .anterior {
-  left: calc(50% - 50px);
+  left: 6px;
+  right: auto;
 }
 
 .siguiente {
-  left: calc(50% + 10px);
+  right: 6px;
+  left: auto;
 }
 
 .verMas {
@@ -130,9 +134,33 @@
   }
 }
 
+/* Debajo de 700 px no entra una flecha al costado de las tarjetas: van
+   las dos juntas debajo, y el bloque hace lugar para ellas. */
+@media (max-width: 43.75rem) {
+  .pila {
+    margin-bottom: 64px;
+    padding-bottom: 26px;
+  }
+
+  .flecha {
+    top: auto;
+    bottom: -6px;
+    translate: none;
+  }
+
+  .anterior {
+    left: calc(50% - 50px);
+    right: auto;
+  }
+
+  .siguiente {
+    left: calc(50% + 10px);
+    right: auto;
+  }
+}
+
 @media (max-height: 54rem) {
   .pila {
-    margin-block: 22px 52px;
     padding-block: 18px;
   }
 
