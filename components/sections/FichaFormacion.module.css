@@ -108,9 +108,12 @@
   margin: 0 0 calc(var(--u) * 10);
   font-weight: var(--peso-bold);
   font-size: calc(var(--u) * 18.5);
-  /* Sin interlineado de cuerpo: el diseño lo deja en el de la fuente, y
-     con el del cuerpo este renglón empujaba el título seis píxeles. */
-  line-height: normal;
+  /* El diseño deja este renglón en el interlineado de la tipografía, y
+     con el del cuerpo empujaba el título seis píxeles. Acá va el número
+     y no `normal` porque la Archivo que usa la maqueta trae métricas
+     distintas en cada peso —este renglón es Bold— y los `override` de
+     app/fuentes.js están calzados sobre las del Black. */
+  line-height: 1.09;
   text-transform: uppercase;
 }
 

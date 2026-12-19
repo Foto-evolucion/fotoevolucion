@@ -49,22 +49,26 @@
   margin-top: calc(var(--alto-logo) * (-68 / 202));
 }
 
-/* Estas dos llegan del diseño ya recortadas al dibujo, así que no llevan
-   corrección de margen: el archivo mide exactamente lo que se ve. */
-.horizontalClaro {
-  /* 968/240 = 4.033 */
-  width: calc(var(--alto-logo) * 4.033);
+/*
+  Estas dos llegan del diseño ya recortadas al dibujo, así que no hay
+  aire que sacar: el archivo mide exactamente lo que se ve.
+
+  Y por eso tampoco recortan. El marco con `overflow: hidden` y un ancho
+  calculado a mano le comía a la última letra un píxel: Next sirve el PNG
+  redimensionado, y el tamaño que genera no mantiene la proporción al
+  decimal, así que la imagen termina un poco más ancha que la cuenta. El
+  marco mide lo que mida el dibujo y no lo toca.
+*/
+.horizontalClaro,
+.letrasClaras {
+  width: max-content;
+  overflow: visible;
 }
 
 .horizontalClaro .imagen {
   height: var(--alto-logo);
   width: auto;
   max-width: none;
-}
-
-.letrasClaras {
-  /* 717/200 = 3.585 */
-  width: calc(var(--alto-logo) * 3.585);
 }
 
 .letrasClaras .imagen {

@@ -368,6 +368,74 @@ en vez de pelearse por el `::before`.
 conviene buscar si en su propio CSS hay un intento anterior de arreglarlo.
 Si lo hay, la intención del diseño es esa, no lo que quedó.
 
+### La tipografía propia declaraba otras métricas que la del diseño
+
+*2026-12-19.* El subrayado del menú seguía cayendo entre 1 y 1,8 px más abajo
+que en el diseño, en los cuatro anchos de ventana que se probaron, aunque el
+`bottom` del pseudoelemento ya fuera el mismo.
+
+**Causa:** la maqueta pide Archivo a Google Fonts y nosotros servimos la misma
+Archivo, subconjunta, desde `/public/fonts`. Mismo dibujo, **otras métricas**:
+sobre un cuerpo de 15,43 px, la de Google declara una línea de 22 px con la base
+a 17, y la nuestra una línea de 17 con la base a 14. El subconjunto quedó con
+las medidas tipográficas (`sTypo…`) en vez de las de ventana.
+
+Eso mueve el medio-interlineado: dos cajas del mismo alto terminan con la letra
+a distinta altura. Y el subrayado se cuelga del **pie de la caja**, así que
+quedaba más lejos del texto.
+
+**Arreglo:** `ascent-override: 110.4%`, `descent-override: 30.5%` y
+`line-gap-override: 0%` en `app/fuentes.js`. Los porcentajes se despejaron
+midiendo la maqueta a 1484, 1920, 1200 y 1024 px y buscando el único par que
+reproduce los cuatro, redondeos de Chrome incluidos. Después del cambio, la caja,
+la línea de base y la distancia al subrayado coinciden **exactamente** en los
+cuatro anchos, y se pudo sacar el `line-height: 1.43` que el menú tenía como
+parche.
+
+**El detalle que conviene recordar:** la Archivo de Google **no declara las
+mismas métricas en todos los pesos**. El Black da una línea de 1,43 veces el
+cuerpo y el Bold de 1,09. Los `override` están calzados sobre el Black, que es
+el que manda en títulos y en el ítem activo del menú; donde el diseño deja
+`line-height: normal` sobre otro peso hay que escribir el número a mano, como en
+`.nivel` de `FichaFormacion.module.css`.
+
+### Medir la caja del texto no sirve para ubicar un subrayado
+
+*2026-12-19.* Buscando ese píxel, dos intentos de medición dieron resultados
+tranquilizadores y falsos: primero las cajas daban el mismo alto, y después el
+cálculo del pie de la letra con las métricas del `<canvas>` decía que nuestro
+subrayado estaba **más cerca** del texto, cuando a simple vista estaba más
+lejos.
+
+**Por qué fallaban:** la caja de la línea no dice dónde quedó la letra adentro.
+Y `measureText` informa lo que la tipografía declara, que no es necesariamente
+lo que el navegador usó para repartir el interlineado.
+
+**Cómo se mide bien —el truco del testigo—:** se mete dentro del elemento un
+`<span style="display:inline-block;width:0;height:0">`. Un inline-block vacío se
+alinea por su borde de abajo con la **línea de base** del renglón, así que su
+`getBoundingClientRect().bottom` es la base, medida por el propio motor de
+maquetado. Se lee, se saca el span, y se compara contra el subrayado. Fue la
+primera medición que coincidió con lo que se veía.
+
+### El marco del logo le comía un píxel a la última letra
+
+*2026-12-19.* La "N" de EVOLUCIÓN salía cortada en la barra.
+
+**Causa:** los PNG viejos del cliente traen aire transparente alrededor, así que
+el logo va dentro de un marco con `overflow: hidden` y un ancho calculado como
+`alto × proporción`. Pero las dos variantes del diseño nuevo llegan ya
+recortadas al dibujo, y ahí el marco sobra: Next sirve el PNG redimensionado, y
+el tamaño que genera no mantiene la proporción al decimal, así que la imagen
+termina **0,9 px más ancha** que la cuenta del marco y el recorte se la come.
+
+**Arreglo:** `width: max-content` y `overflow: visible` para `horizontalClaro` y
+`letrasClaras`. El marco mide lo que mida el dibujo y no lo toca.
+
+**De paso:** faltaba el `margin-left: clamp(12px, 1.6vw, 30px)` que el diseño le
+pone al logo dentro de la píldora. Sin él arrancaba pegado al relleno de la
+barra, entre 16 y 30 px a la izquierda de donde va.
+
 ### El subrayado del menú caía un píxel más abajo que en el diseño
 
 *2026-12-19.* En las páginas interiores, la raya celeste del ítem activo
@@ -393,23 +461,6 @@ posteriores. Copiado tal cual y anotado en `PENDIENTES.md` para consultarlo.
 mide la propiedad en las once rutas de la maqueta y se mira si el patrón se
 repite. Acá el patrón apareció tres veces y explicó también algo que no estaba
 buscando.
-
-### Medir la caja no alcanza: hay que medir dónde cae la letra
-
-*2026-12-19.* Buscando ese píxel, las cajas de los enlaces daban el mismo alto
-en los dos lados y la diferencia no aparecía por ningún lado.
-
-**Por qué:** la caja de una línea y la caja de la letra no son lo mismo. El
-interlineado reparte el sobrante arriba y abajo, y cuánto sobra depende de las
-métricas de la tipografía. La Archivo de Google que usa la maqueta declara una
-línea de 22 px sobre 15,43 px de cuerpo; nuestra copia subconjunta declara 17.
-Dos cajas idénticas con la letra a distinta altura.
-
-**Cómo se mide:** se dibuja el mismo texto en un `<canvas>` con la tipografía
-que el elemento está usando de verdad y se leen `fontBoundingBoxAscent` y
-`actualBoundingBoxDescent`. Con eso se sabe dónde termina el trazo y se puede
-comparar el **aire entre el texto y la raya**, que es lo que el ojo ve, en vez
-de la distancia al borde de una caja invisible.
 
 ### El hero salía con un tinte marrón que el diseño no tiene
 

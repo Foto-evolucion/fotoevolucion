@@ -107,6 +107,13 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
+/* El logo no arranca pegado al borde de la píldora: el diseño lo separa.
+   El único enlace que cuelga derecho de la barra es él; los del menú van
+   dentro de la lista. */
+.barra > a {
+  margin-left: clamp(12px, 1.6vw, 30px);
+}
+
 /* Un halo de medio píxel alrededor del logo, para que el celeste no se
    funda con el borde del vidrio oscuro. Sobre el vidrio claro sobra. */
 .barra img {
@@ -138,12 +145,10 @@
   text-transform: uppercase;
   white-space: nowrap;
   /* El diseño deja el interlineado del menú en `normal`, que no es un
-     número fijo: lo decide la fuente. Nuestra Archivo está subconjunta
-     y trae métricas más apretadas que la de Google Fonts que usa la
-     maqueta, así que `normal` da 1,10 acá y 1,43 allá, y el enlace
-     quedaba 5 px más bajo. Va el número, que es lo que el diseño
-     muestra. */
-  line-height: 1.43;
+     número fijo: lo decide la tipografía. Acá va igual, sin número
+     fijo, porque las métricas de nuestra Archivo ya están igualadas a
+     las de la de Google en app/fuentes.js. */
+  line-height: normal;
   color: color-mix(in srgb, var(--blanco-puro) 70%, transparent);
   transition: color var(--vel-rapida) var(--curva);
 }
