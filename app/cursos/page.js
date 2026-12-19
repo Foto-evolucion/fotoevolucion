@@ -31,7 +31,7 @@ export default function PaginaCursos() {
     });
 
   return (
-    <main>
+    <main className={estilos.pagina}>
       {/* El diseño no muestra migas de pan, pero su marcado sirve igual:
           es lo que le explica a Google que esta página cuelga de la
           portada, y lo que hace que en los resultados aparezca

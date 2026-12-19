@@ -2,31 +2,58 @@
   La galería. Es la página más desnuda del diseño: un título y el
   mosaico, sin eyebrow, sin migas y sin cierre. Las fotos son lo único
   que tiene que estar.
+
+  La unidad es el ancho común del sitio dividido por el lienzo de 1500,
+  igual que /contacto. El diseño escribe además `min(.82px, .0427vw)` en
+  la hoja de la página, y la hoja global la pisa con `!important`: manda
+  esta.
 */
 
 .pagina {
-  padding-block: var(--tope-pagina) var(--seccion);
+  --u: calc(var(--ancho) / 1500);
+  /* Con piso en píxeles: debajo de cierto ancho el título se metía
+     abajo de la barra flotante. */
+  padding-top: max(calc(var(--u) * 170), 118px);
+  padding-bottom: calc(var(--u) * 120);
+  /* Con pocas fotos el mosaico no llena la pantalla y el pie subía
+     demasiado. */
+  min-height: 70vh;
+  background-color: var(--negro);
+  color: var(--blanco-puro);
 }
 
 .contenido {
-  width: min(var(--ancho), 100% - 48px);
+  width: calc(var(--u) * 1500);
   margin-inline: auto;
 }
 
-/* El único título del sitio que no va en mayúsculas ni en el peso
-   grueso: el diseño lo escribe liviano y en caja baja, como una frase.
-   Por eso anula lo que globals.css pone para los títulos. */
+/*
+  El único título del sitio que no va en mayúsculas ni en el peso
+  grueso: el diseño lo escribe liviano y en caja baja, como una frase.
+  Por eso anula lo que globals.css pone para los títulos.
+
+  El tamaño y el interlineado salen de la hoja global del diseño, que
+  los escribe con `!important` y pisa el `calc(var(--u) * 38)/1.2` de la
+  hoja de la página.
+*/
 .titulo {
-  --u: calc(var(--ancho) / 1500);
   font-weight: var(--peso-light);
-  font-size: calc(var(--u) * 38);
-  line-height: 1.2;
+  font-size: min(1.62vw, 31px);
+  line-height: 1.45;
   letter-spacing: 0;
   text-transform: none;
   margin: 0 0 calc(var(--u) * 56);
 }
 
 @media (max-width: 60rem) {
+  .pagina {
+    /* Acá el `!important` del diseño no llega: solo vale de 961 para
+       arriba. */
+    --u: min(0.82px, 0.0427vw);
+    padding-top: 118px;
+    padding-bottom: 64px;
+  }
+
   .titulo {
     font-size: 24px;
     margin-bottom: 28px;

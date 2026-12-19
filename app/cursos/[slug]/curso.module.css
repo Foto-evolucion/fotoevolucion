@@ -124,6 +124,7 @@
   font-size: calc(var(--u) * 17);
   letter-spacing: 0.07em;
   text-transform: uppercase;
+  text-align: left;
   white-space: nowrap;
   /* Son datos, no botones: que no inviten a tocarlos. */
   pointer-events: none;

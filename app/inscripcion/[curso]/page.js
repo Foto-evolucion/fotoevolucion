@@ -43,7 +43,7 @@ export default async function PaginaInscripcion({ params }) {
   if (!terminos) notFound();
 
   return (
-    <div className={`contenedor ${estilos.pagina}`}>
+    <main className={`contenedor ${estilos.pagina}`}>
       <header className={estilos.encabezado}>
         <Logo variante="letras" alto={34} />
         <p className={estilos.eyebrow}>Inscripción</p>
@@ -60,6 +60,6 @@ export default async function PaginaInscripcion({ params }) {
         terminos={terminos}
         opcionesCursada={opcionesDeCursada(variante)}
       />
-    </div>
+    </main>
   );
 }

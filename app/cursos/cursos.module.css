@@ -1,6 +1,13 @@
+/* El fondo lo pinta la página y no se hereda del cuerpo, como en el
+   diseño. */
+.pagina {
+  background-color: var(--negro);
+}
+
 /* El encabezado de /cursos: eyebrow, título y bajada, centrados. */
 
 .encabezado {
+  background-color: var(--negro);
   --u: calc(var(--ancho) / 1348);
   padding-block: 124px calc(var(--u) * 34);
   text-align: center;
@@ -24,7 +31,7 @@
 .encabezado p {
   max-width: calc(var(--u) * 660);
   margin: 0 auto;
-  color: color-mix(in srgb, var(--blanco-puro) 70%, transparent);
+  color: rgb(255 255 255 / 0.7);
   font-weight: var(--peso-light);
   font-size: min(1.62vw, 31px);
   line-height: 1.45;

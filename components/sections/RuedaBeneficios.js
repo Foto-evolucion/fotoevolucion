@@ -114,14 +114,16 @@ export default function RuedaBeneficios({ items, fondos, children }) {
           icono.style.top = arriba;
           icono.style.setProperty("--giro", `${(grados * 0.65).toFixed(1)}deg`);
           icono.style.setProperty("--escala", (0.7 + 0.3 * o).toFixed(2));
-          icono.style.opacity = o.toFixed(3);
+          /* Sin redondear, como en el diseño: es el único de los tres
+             valores de la vuelta que va con todos sus decimales. */
+          icono.style.opacity = o;
           icono.style.pointerEvents = clicable;
         }
 
         const etiqueta = rueda.querySelector(`[data-etiqueta="${k}"]`);
         if (etiqueta) {
           etiqueta.style.top = arriba;
-          etiqueta.style.opacity = o.toFixed(3);
+          etiqueta.style.opacity = o;
           etiqueta.style.pointerEvents = clicable;
         }
 
@@ -134,7 +136,7 @@ export default function RuedaBeneficios({ items, fondos, children }) {
               RADIO_ARCO * sen
             ).toFixed(1)})`
           );
-          punto.style.opacity = o.toFixed(3);
+          punto.style.opacity = o;
         }
 
         /* La foto de fondo del beneficio que está en el centro, que se

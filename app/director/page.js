@@ -46,7 +46,7 @@ export default function PaginaDirector() {
   const tieneTrayectoria = director.trayectoria.length > 0;
 
   return (
-    <>
+    <main>
       <DatosEstructurados datos={fichaDirector()} />
 
       <section className={`contenedor ${estilos.hero}`}>
@@ -163,6 +163,6 @@ export default function PaginaDirector() {
         tono="claro"
         bajada="Escribinos y te contamos cómo son las clases y por dónde conviene empezar."
       />
-    </>
+    </main>
   );
 }

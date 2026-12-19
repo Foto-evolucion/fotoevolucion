@@ -32,7 +32,7 @@ export default function PaginaCarrera() {
     .filter((foto) => foto.src);
 
   return (
-    <>
+    <main>
       <DatosEstructurados datos={carreraCompleta()} />
 
       <section className={`contenedor ${estilos.hero}`}>
@@ -190,6 +190,6 @@ export default function PaginaCarrera() {
         mensaje={mensajes.carrera}
         etiqueta="Consultar por WhatsApp"
       />
-    </>
+    </main>
   );
 }

@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { linkWhatsApp, mensajeDesde, whatsappLegible } from "@/lib/whatsapp";
-import { IconoWhatsApp } from "@/components/ui/Iconos";
+import { IconoTelefono } from "@/components/ui/Iconos";
 
 /**
  * El enlace de WhatsApp del pie de página.
@@ -32,7 +32,7 @@ export default function EnlaceWhatsAppPie({ className }) {
       rel="noopener noreferrer"
       aria-label={`Escribir por WhatsApp al ${numero}`}
     >
-      <IconoWhatsApp size={17} />
+      <IconoTelefono width={17} height={17} />
       {numero}
     </a>
   );

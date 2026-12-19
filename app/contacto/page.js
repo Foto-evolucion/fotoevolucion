@@ -2,7 +2,7 @@ import FormularioContacto from "@/components/forms/FormularioContacto";
 import Migas from "@/components/layout/Migas";
 import Mail from "@/components/ui/Mail";
 import {
-  IconoWhatsApp,
+  IconoTelefono,
   IconoMail,
   IconoUbicacion,
 } from "@/components/ui/Iconos";
@@ -69,7 +69,7 @@ export default function PaginaContacto() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <IconoWhatsApp size={18} />
+                <IconoTelefono width={18} height={18} />
                 <span>{whatsappLegible()}</span>
               </a>
             </div>

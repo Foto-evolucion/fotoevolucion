@@ -72,6 +72,9 @@
 .foto {
   position: relative;
   aspect-ratio: 5 / 4;
+  /* El radio queda tapado arriba, donde la tarjeta recorta, y se ve
+     abajo. Es lo que hace el diseño. */
+  border-radius: clamp(18px, 1.5vw, 28px);
   background-color: var(--gris-claro);
 }
 
@@ -192,6 +195,8 @@
   height: calc(var(--u) * 17);
   min-width: 14px;
   flex: none;
+  /* Dos y no 1,75, que es el del set de íconos del sitio. */
+  stroke-width: 2;
 }
 
 .aviso:hover {

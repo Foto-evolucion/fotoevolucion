@@ -72,7 +72,18 @@ export default function RootLayout({ children }) {
           Saltar al contenido
         </a>
         <Navbar />
-        <main id="contenido">{children}</main>
+        {/*
+          Un `div` y no un `main`: el `main` lo pone cada página, que es
+          donde empieza su contenido propio. Con los dos, el documento
+          tenía un `main` adentro de otro, que no es HTML válido y deja
+          a un lector de pantalla sin saber dónde arranca lo importante.
+
+          El `tabIndex` es para que el enlace de salto pueda enfocarlo:
+          un `div` no recibe foco por su cuenta.
+        */}
+        <div id="contenido" tabIndex={-1}>
+          {children}
+        </div>
         <AjusteAncla />
         <Footer />
         <WhatsAppFlotante />

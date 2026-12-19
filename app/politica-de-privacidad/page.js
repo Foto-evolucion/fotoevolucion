@@ -32,7 +32,7 @@ export default function PaginaPrivacidad() {
   );
 
   return (
-    <section className={`contenedor ${estilos.pagina}`}>
+    <main className={`contenedor ${estilos.pagina}`}>
       <TituloSeccion
         eyebrow="Legales"
         titulo="Política de Privacidad"
@@ -169,6 +169,6 @@ export default function PaginaPrivacidad() {
           texto. Te recomendamos revisarlo cada tanto.
         </p>
       </div>
-    </section>
+    </main>
   );
 }

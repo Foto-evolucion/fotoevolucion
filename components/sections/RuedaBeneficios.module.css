@@ -21,10 +21,11 @@
   display: flex;
   flex-direction: column;
   padding-block: var(--seccion-corta);
-  /* El negro de arriba empalma con el fundido que baja del hero, y a
-     partir del 60% la sección ya está en el gris de las franjas, que
-     es con el que sigue "Elegí tu plan". */
-  background-image: linear-gradient(180deg, #000, var(--negro) 60%);
+  /* El negro de arriba empalma con el fundido que baja del hero; al 60%
+     la sección está en el gris de las franjas, y vuelve al negro abajo,
+     donde terminan las opiniones. Las tres paradas son las del diseño:
+     el degradado envuelve la rueda y las opiniones juntas. */
+  background-image: linear-gradient(180deg, #000, var(--negro) 60%, #000);
 }
 
 .fijo {
@@ -292,18 +293,18 @@
     width: calc(53.7% + (100vw - 100%) / 2 + 4px);
     height: 86.4%;
     border-radius: 15.36cqw 0 0 15.36cqw;
-    border: 1px solid color-mix(in srgb, var(--blanco-puro) 28%, transparent);
+    border: 1px solid rgb(255 255 255 / 0.28);
     border-right: 0;
     background-image: linear-gradient(
       135deg,
-      color-mix(in srgb, var(--blanco-puro) 20%, transparent) 0%,
-      color-mix(in srgb, var(--blanco-puro) 5%, transparent) 55%,
-      color-mix(in srgb, var(--blanco-puro) 12%, transparent) 100%
+      rgb(255 255 255 / 0.2) 0%,
+      rgb(255 255 255 / 0.05) 55%,
+      rgb(255 255 255 / 0.12) 100%
     );
     backdrop-filter: blur(18px) saturate(1.4);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     box-shadow:
-      0 14px 44px rgba(0, 0, 0, 0.45),
+      0 14px 44px rgb(0 0 0 / 0.467),
       inset 2px 2px 0 rgba(255, 255, 255, 0.25);
   }
 
@@ -316,7 +317,7 @@
     height: 18cqw;
     translate: 0 -50%;
     border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--blanco-puro) 24%, transparent);
+    border: 1px solid rgb(255 255 255 / 0.24);
     background-image: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.05),

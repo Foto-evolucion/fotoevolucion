@@ -29,7 +29,7 @@ export const metadata = {
 
 export default function PaginaPreguntas() {
   return (
-    <>
+    <main>
       <DatosEstructurados datos={faq()} />
       <DatosEstructurados
         datos={migas([
@@ -74,6 +74,6 @@ export default function PaginaPreguntas() {
         bajada="Si tu duda no estaba en la lista, escribinos y te la respondemos."
         etiqueta="Consultar por WhatsApp"
       />
-    </>
+    </main>
   );
 }

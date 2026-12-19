@@ -2,7 +2,7 @@ import Image from "next/image";
 import Migas from "@/components/layout/Migas";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import Placeholder from "@/components/ui/Placeholder";
-import { IconoWhatsApp } from "@/components/ui/Iconos";
+import { IconoCampana } from "@/components/ui/Iconos";
 import { listaWorkshops } from "@/lib/structured-data";
 import { workshops, hayWorkshops } from "@/content/workshops";
 import { linkWhatsApp, hayWhatsApp } from "@/lib/whatsapp";
@@ -96,7 +96,7 @@ export default function PaginaWorkshops() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <IconoWhatsApp size={17} />
+                      <IconoCampana width={17} height={17} />
                       Avisarme
                     </a>
                   )}

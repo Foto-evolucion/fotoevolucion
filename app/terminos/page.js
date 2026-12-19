@@ -16,7 +16,7 @@ export default function PaginaTerminos() {
   const documentos = leerTodos();
 
   return (
-    <section className={`contenedor ${estilos.pagina}`}>
+    <main className={`contenedor ${estilos.pagina}`}>
       <TituloSeccion
         eyebrow="Legales"
         titulo="Términos y Condiciones"
@@ -49,6 +49,6 @@ export default function PaginaTerminos() {
           </ol>
         </article>
       ))}
-    </section>
+    </main>
   );
 }

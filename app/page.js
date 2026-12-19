@@ -27,7 +27,7 @@ export default function Home() {
   );
 
   return (
-    <>
+    <main>
       <HeroHome />
 
       {/*
@@ -64,6 +64,6 @@ export default function Home() {
         titulo="Tu próxima fotografía empieza acá"
         bajada="Contanos qué te interesa y te ayudamos a elegir por dónde empezar."
       />
-    </>
+    </main>
   );
 }

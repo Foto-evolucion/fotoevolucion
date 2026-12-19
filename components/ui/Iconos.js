@@ -126,6 +126,29 @@ export function IconoCertificado(props) {
   );
 }
 
+/**
+ * El teléfono con el que el diseño rotula el WhatsApp en el pie y en
+ * /contacto. No es el logo de WhatsApp: ese se reserva para el botón
+ * flotante, que es nuestro y se decidió dejar como está.
+ */
+export function IconoTelefono(props) {
+  return (
+    <svg {...base} strokeWidth={1.8} {...props}>
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+    </svg>
+  );
+}
+
+/** La campana del botón que pide aviso, en /workshops. */
+export function IconoCampana(props) {
+  return (
+    <svg {...base} strokeWidth={1.8} {...props}>
+      <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z" />
+      <path d="M10 20a2 2 0 0 0 4 0" />
+    </svg>
+  );
+}
+
 /** El reloj de cada turno, en la ficha de curso. Trazado del diseño. */
 export function IconoReloj(props) {
   return (
@@ -136,20 +159,22 @@ export function IconoReloj(props) {
   );
 }
 
+/** El pin del diseño: un poco más alto y con el punto más chico. */
 export function IconoUbicacion(props) {
   return (
-    <svg {...base} {...props}>
-      <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" />
-      <circle cx="12" cy="10" r="2.75" />
+    <svg {...base} strokeWidth={1.8} {...props}>
+      <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
+      <circle cx="12" cy="10" r="2.6" />
     </svg>
   );
 }
 
+/** El sobre del diseño: la tapa en uve y las esquinas más redondeadas. */
 export function IconoMail(props) {
   return (
-    <svg {...base} {...props}>
-      <rect x="3" y="5" width="18" height="14" rx="1.5" />
-      <path d="M3.5 6.5l8.5 6 8.5-6" />
+    <svg {...base} strokeWidth={1.8} {...props}>
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+      <path d="m3.5 7 8.5 6.5L20.5 7" />
     </svg>
   );
 }
@@ -182,22 +207,21 @@ export function IconoEstrella({ size = 16, ...props }) {
    Marcas registradas: se dibujan macizas, no con trazo, que es como
    corresponde usarlas. */
 
+/**
+ * Instagram, de contorno. Es el trazado del diseño: el logo macizo que
+ * había antes no aparece en ninguna de las once páginas.
+ */
 export function IconoInstagram({ size = 20, ...props }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-      {...props}
-    >
-      <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 5.18a4.66 4.66 0 1 0 0 9.32 4.66 4.66 0 0 0 0-9.32zm0 7.69a3.03 3.03 0 1 1 0-6.06 3.03 3.03 0 0 1 0 6.06zm5.93-7.87a1.09 1.09 0 1 1-2.18 0 1.09 1.09 0 0 1 2.18 0z" />
+    <svg {...base} width={size} height={size} strokeWidth={1.8} {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.3" cy="6.7" r=".6" fill="currentColor" />
     </svg>
   );
 }
 
+/** Facebook: la f sola, como en el diseño. Macizo y sin círculo. */
 export function IconoFacebook({ size = 20, ...props }) {
   return (
     <svg
@@ -209,7 +233,7 @@ export function IconoFacebook({ size = 20, ...props }) {
       focusable="false"
       {...props}
     >
-      <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z" />
+      <path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8z" />
     </svg>
   );
 }
