@@ -311,6 +311,34 @@ export const temarioPorCurso = {
   profesional: temarioProfesional,
 };
 
+/**
+ * El temario en PDF, tal como lo armó la escuela.
+ *
+ * Es **uno solo para los dos cursos**: el folleto trae el Inicial y el
+ * Profesional, más la comparación entre hacer un curso o la carrera
+ * completa. Así que todos los botones de "descargar temario" del sitio
+ * —los de cada ficha de curso y el de la carrera— bajan este mismo
+ * archivo. Si alguna vez se parte en dos, acá se agrega el segundo y se
+ * cambia solo quien lo pida.
+ *
+ * `nombre` es con el que se guarda en la computadora de quien lo baja,
+ * y por eso dice de qué escuela es: en la carpeta de descargas, un
+ * "temario.pdf" suelto no se distingue de ningún otro.
+ *
+ * Cargado el 19/12/2026. Lo que dice el folleto sobre duración,
+ * modalidad y turnos coincide con lo que ya estaba en
+ * `content/horarios.js` y en `content/courses.js`, salvo los turnos del
+ * Profesional, que el folleto tampoco trae.
+ */
+export const temarioPdf = {
+  ruta: "/descargas/Temario-Carrera-Foto-Evolucion.pdf",
+  nombre: "Temario - Foto Evolución.pdf",
+  /* Para decirlo al lado del enlace: quien va a bajar algo agradece
+     saber de antemano cuánto pesa y cuántas páginas son. */
+  paginas: 4,
+  peso: "811 KB",
+};
+
 /** Cuántos temas tiene un temario, sumando todos sus bloques. */
 export const contarTemas = (temario) =>
   temario.reduce((total, grupo) => total + grupo.temas.length, 0);
