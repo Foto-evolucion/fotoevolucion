@@ -811,6 +811,51 @@ borraba el último carácter.
 **Arreglo:** la regex se reemplazó por `endsWith(".")`. Y la lección más útil:
 **los scripts se escriben con la herramienta de archivos, no con heredocs.**
 
+### La unidad de /staff estaba escrita dos veces y gana la segunda
+
+La hoja de la página abre con `--u: min(.72px, .0375vw)`. Copiarla dejó toda
+la página un tercio más chica que el diseño: el bloque medía 668 px donde tenía
+que medir 1003.
+
+La diseñadora la vuelve a definir en la hoja global, con `!important` y otra
+fórmula —el ancho común del sitio dividido por el lienzo de 1200—, y esa es la
+que manda. **En esta maqueta, antes de copiar una medida hay que buscar la
+propiedad en las dos hojas**, no solo en la de la página: ya pasó con el fondo
+del hero, donde la segunda definición borraba tres focos de la primera.
+
+---
+
+### El carrusel del equipo necesita siete fotos y nosotros tenemos seis
+
+Las fotos del staff rotan por ranuras: la 0 es la grande, de la 1 a la 4 las
+miniaturas, y las dos últimas están fuera de cuadro, una a cada lado, para que
+entren y salgan por los costados. Con los siete integrantes del diseño, el que
+deja de ser la foto grande se va a la ranura que está escondida **detrás de
+ella**: se desvanece sin moverse.
+
+Con seis esa ranura no existe, y la foto grande salta directo a la de la
+derecha: se la ve cruzar la pantalla entera a toda velocidad.
+
+**Arreglo:** al que da la vuelta se le apaga el viaje durante ese dibujo, igual
+que hace el diseño en su propio punto de cierre. Se mueve de una vez y el
+desvanecido tapa el cambio. Va en un efecto de maquetado y no en una clase,
+porque el navegador tiene que ver la transición apagada antes de enterarse de
+la posición nueva.
+
+---
+
+### Chrome sin ventana no achica el ancho por debajo de ~500 px
+
+Una captura pedida a 390 px de ancho salió con el texto cortado por la derecha y
+una foto asomando fuera de la pantalla. Parecía un desborde de la página en el
+teléfono.
+
+No lo era: Chrome sin ventana no baja de unos 500 px, maqueta más ancho y recorta
+la imagen a lo pedido. **Para medir en pantallas angostas hay que usar un marco
+dentro de la página**, que sí toma el ancho que se le pida; midiendo así, el
+documento daba 390 de ancho y 390 de desplazamiento, es decir ninguno. Las
+capturas de teléfono se toman desde 560 px para arriba.
+
 ---
 
 ## Decisiones

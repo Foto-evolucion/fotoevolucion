@@ -1,15 +1,12 @@
-import Link from "next/link";
-import Persona from "@/components/people/Persona";
-import TituloSeccion from "@/components/ui/TituloSeccion";
-import Reveal from "@/components/ui/Reveal";
-import FranjaCTA from "@/components/sections/FranjaCTA";
-import { grupos, staffPorGrupo } from "@/content/personas";
-import estilos from "./staff.module.css";
-import { mensajes } from "@/lib/whatsapp";
+import EscenarioStaff from "@/components/people/EscenarioStaff";
 import DatosEstructurados from "@/components/DatosEstructurados";
-import { equipoDocente } from "@/lib/structured-data";
 import Migas from "@/components/layout/Migas";
+import { equipoDocente } from "@/lib/structured-data";
+import { staff } from "@/content/personas";
+import estilos from "./staff.module.css";
 
+/* Esta metadata es la que ya estaba y se conserva tal cual: el diseño
+   cambia lo que se ve, no cómo aparece la página en Google. */
 export const metadata = {
   title: "Staff — Profesores de fotografía",
   description:
@@ -17,85 +14,29 @@ export const metadata = {
   alternates: { canonical: "/staff" },
 };
 
+/**
+ * El equipo.
+ *
+ * El diseño nuevo reemplaza la grilla de fichas por un escenario: una
+ * foto grande con la ficha de quien esté elegido al lado, y el resto en
+ * miniatura abajo. Toda esa parte es interactiva y vive en
+ * `EscenarioStaff`; acá queda lo que no lo es.
+ *
+ * `<Migas>` va sin `visible`: no dibuja nada —el diseño no pone rastro
+ * de navegación— pero sigue emitiendo el dato que hace que en Google el
+ * resultado muestre «fotoevolucion.com.ar › staff» en vez de la URL
+ * cruda.
+ */
 export default function PaginaStaff() {
   return (
-    <>
+    <main className={estilos.pagina}>
       <DatosEstructurados datos={equipoDocente()} />
+      <Migas items={[{ href: "/staff" }]} />
 
-      <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ href: "/staff" }]} />
-
-        <TituloSeccion
-          eyebrow="Staff"
-          titulo="Las personas detrás de cada clase"
-          bajada="Fotógrafos en actividad, que enseñan lo que practican y acompañan a cada alumno de cerca."
-          nivel="h1"
-          tamano="grande"
-        />
-      </section>
-
-      {grupos.map((grupo) => {
-        const personas = staffPorGrupo(grupo.clave);
-        if (!personas.length) return null;
-
-        return (
-          <section key={grupo.clave} className={`contenedor ${estilos.seccion}`}>
-            <h2 className={estilos.grupoTitulo}>{grupo.titulo}</h2>
-
-            <div className={estilos.grilla}>
-              {personas.map((persona, indice) => (
-                <Reveal
-                  key={persona.nombre}
-                  demora={indice * 70}
-                  /* La clase va acá y no en Persona: el elemento de la
-                     grilla es este Reveal, así que grid-column tiene que
-                     aplicarse sobre él para que ocupe dos columnas. */
-                  className={
-                    grupo.clave === "direccion" ? estilos.destacado : ""
-                  }
-                >
-                  <Persona
-                    persona={persona}
-                    destacada={grupo.clave === "direccion"}
-                  />
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        );
-      })}
-
-      <section className={estilos.franjaOscura} data-tono="oscuro">
-        <div className={`contenedor ${estilos.contexto}`}>
-        <h2 className={estilos.contextoTitulo}>Cómo trabaja el equipo</h2>
-        <p>
-          Las clases las dictan fotógrafos que siguen trabajando de esto, no
-          docentes que enseñan una teoría que no practican. Eso cambia la
-          manera de explicar: los ejemplos salen de encargos reales y las
-          correcciones apuntan a lo que efectivamente se le pide a un fotógrafo
-          cuando trabaja.
-        </p>
-        <p>
-          Los grupos son reducidos justamente para que esto sea posible. Cada
-          alumno recibe devoluciones sobre sus propios trabajos, clase a clase,
-          y no una corrección general para todos. El resultado se puede ver en{" "}
-          <Link className={estilos.enlace} href="/galeria">
-            la galería de trabajos de alumnos
-          </Link>
-          , y el detalle de cada nivel en{" "}
-          <Link className={estilos.enlace} href="/cursos">
-            nuestros cursos
-          </Link>
-          .
-        </p>
-        </div>
-      </section>
-
-      <FranjaCTA
-        mensaje={mensajes.cierreStaff}
-        tono="claro"
-        bajada="Vení a conocerlos: escribinos y coordinamos una visita a la escuela."
-      />
-    </>
+      <div className={estilos.ancho}>
+        <h1 className={estilos.titulo}>Staff</h1>
+        <EscenarioStaff personas={staff} />
+      </div>
+    </main>
   );
 }

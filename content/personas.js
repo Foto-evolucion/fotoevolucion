@@ -70,9 +70,10 @@ export const director = {
 
 /**
  * Equipo. El orden del array es el que se ve en pantalla y lo define la
- * escuela, no un criterio alfabético ni de antigüedad. Paula Olivieri va
- * última mientras no tengamos su Instagram: así la única ficha sin enlace
- * queda al final de la grilla y no cortando la fila.
+ * escuela, no un criterio alfabético ni de antigüedad: /staff los
+ * recorre en este orden, numerados del #1 en adelante, y el primero es
+ * el que aparece al entrar. Paula Olivieri va última mientras no
+ * tengamos su Instagram: así la única ficha sin enlace queda al final.
  *
  * `imagen` es la clave en content/imagenes.js.
  * `instagram` es opcional: si falta, la ficha no muestra el enlace.
@@ -116,7 +117,6 @@ export const staff = [
     instagram: "https://www.instagram.com/omarpereraph",
     especialidad: "Director y fotógrafo profesional",
     imagen: "staffOmarPerera",
-    grupo: "direccion",
     /* Tiene página propia con su trayectoria. */
     enlace: "/director",
   },
@@ -128,7 +128,6 @@ export const staff = [
     instagram: "https://www.instagram.com/pablobruscofotografia",
     especialidad: "Profesor",
     imagen: "staffPabloBrusco",
-    grupo: "docentes",
   },
   {
     nombre: "Manuel Perera",
@@ -138,7 +137,6 @@ export const staff = [
     instagram: "https://www.instagram.com/staker.ph",
     especialidad: "Fotógrafo profesional y administrador general",
     imagen: "staffManuelPerera",
-    grupo: "docentes",
   },
   {
     nombre: "Soledad Pucciarelli",
@@ -148,7 +146,6 @@ export const staff = [
     instagram: "https://www.instagram.com/sole.pucciarelli",
     especialidad: "Fotógrafa de eventos sociales",
     imagen: "staffSoledadPucciarelli",
-    grupo: "docentes",
   },
   {
     nombre: "César Llull",
@@ -158,7 +155,6 @@ export const staff = [
     instagram: "https://www.instagram.com/cesarllull",
     especialidad: "Especialista en iluminación",
     imagen: "staffCesarLlull",
-    grupo: "docentes",
   },
   {
     nombre: "Paula Olivieri",
@@ -169,12 +165,9 @@ export const staff = [
        simplemente no muestra el enlace. */
     especialidad: "Experta en edición",
     imagen: "staffPaulaOlivieri",
-    grupo: "docentes",
   },
 ];
 
-
-export const hayStaff = staff.length > 0;
 
 /**
  * Mientras la trayectoria de Omar no esté confirmada, su página no tiene
@@ -187,27 +180,6 @@ const hayTrayectoria = director.trayectoria.length > 0;
 export const ctaDirector = hayTrayectoria
   ? "Conocé su trayectoria"
   : "Conocé al director";
-
-/** Agrupa el equipo para poder mostrarlo por área. */
-export const grupos = [
-  { clave: "direccion", titulo: "Dirección" },
-  { clave: "docentes", titulo: "Equipo" },
-];
-
-export function staffPorGrupo(clave) {
-  return staff.filter((persona) => persona.grupo === clave);
-}
-
-/** Iniciales para el placeholder mientras no haya retrato. */
-export function iniciales(nombre) {
-  return nombre
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((parte) => parte[0])
-    .join("")
-    .toUpperCase();
-}
 
 /**
  * Los tres reconocimientos que la portada muestra como círculos al

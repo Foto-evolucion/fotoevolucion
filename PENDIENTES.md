@@ -88,12 +88,26 @@ reales o quitarlo. Está marcado con un aviso en `content/personas.js`.
 Omar ya no está en esa lista: su bio real se cargó el 09/09 a partir de
 su CV, y son 48 palabras.
 
-Hoy `/staff` tiene **351 palabras de contenido propio** —438 contando la
-navegación y el pie, que se repiten en todas las páginas—. Los cinco
-textos de prueba aportan 125, así que quitarlos sin reemplazo deja la
-página en 226, que para Google es flaca. **Con las bios reales el
-problema se resuelve solo**; sacarlas en seco es la salida de emergencia
-si el cliente demora.
+Desde que `/staff` sigue el diseño nuevo, tiene **226 palabras de
+contenido propio** —323 contando la navegación y el pie, que se repiten
+en todas las páginas—. Eran 351: el diseño no trae el bloque "Cómo
+trabaja el equipo" que tenía la versión anterior.
+
+De esas 226, **125 son los cinco textos de prueba**. Quitarlos sin
+reemplazo deja la página en 101, que para Google no es nada. **Con las
+bios reales el problema se resuelve solo**; sacarlas en seco dejó de ser
+una salida razonable, porque ahora son más de la mitad de lo que la
+página dice.
+
+Las seis fichas están todas en el documento que llega al navegador,
+aunque se vea una: el carrusel las muestra de a una, no las esconde de
+Google.
+
+De paso se fueron los dos enlaces internos que esa página le daba a
+`/galeria` y a `/cursos`: hoy el cuerpo de `/staff` solo enlaza a
+`/director`. Es lo que pide el diseño. Si al final hace falta recuperar
+ese enlazado, el lugar natural es el pie o la ficha de cada integrante,
+no un bloque que el diseño no tiene.
 
 Los números salen de contar el HTML que genera `next build`, no los
 archivos de contenido: así incluyen también el texto que los componentes
@@ -252,6 +266,11 @@ El mensaje redactado está en el anexo, al final.
 - **Confirmar el celeste.** El documento de paleta dice `#47AEE9` pero
   los archivos usan otros tres valores. Hoy el sitio usa el del
   documento, así que el logo y los botones no coinciden del todo.
+- **El texto sobre el celeste, en `/staff`, es otro.** En todo el sitio el
+  texto de un botón celeste es la tinta azulada `#002337`; en `/staff` el
+  diseño usa el negro de las franjas, `#262b30`. Está copiado tal cual. La
+  diferencia casi no se ve, pero son dos colores distintos para lo mismo:
+  falta saber si es a propósito.
 
 ---
 
@@ -260,6 +279,7 @@ El mensaje redactado está en el anexo, al final.
 | Decisión | Qué implica |
 | --- | --- |
 | **La barra de la portada es distinta a la del resto** | Medido ruta por ruta contra la maqueta, son **tres** diferencias, y todas van en el mismo sentido. Fondo de la píldora: en la portada un negro sólido al 80 % con desenfoque de 8 px y sin sombra; en las otras diez, vidrio translúcido con desenfoque de 18 px, saturación 1,6 y sombra. Color del ítem no activo: blanco pleno en la portada, blanco al 70 % en las otras diez. Subrayado del ítem activo: a 7 px del texto en la portada, a 6 px en las otras diez. La hoja de la portada es la primera que escribió la diseñadora y quedó sin los ajustes que vinieron después. Está copiado tal cual, con la clase `.portada` en `components/layout/Navbar.module.css`. **El visitante lo ve:** la barra cambia de aspecto al pasar de la portada a cualquier otra página. Falta preguntarle a la diseñadora si es a propósito o si la portada tiene que ponerse al día con las demás. |
+| **El diseño muestra siete integrantes y nosotros tenemos seis** | El escenario de `/staff` trae en el diseño una séptima ficha, Zaira Romero, *Diseñadora Gráfica*, con bio propia y su Instagram — es quien hizo el sitio. Las seis personas que figuran hoy son las que mandó la escuela. **No se agregó**: sumar a alguien al equipo es una decisión de la escuela, no una medida del diseño, y además no tenemos su foto. Hay que preguntarle a la escuela si va. Si va, entra sola: alcanza con sumarla a `content/personas.js` y poner su retrato; el carrusel y el contador se acomodan al número que haya. |
 | **El gris secundario no pasa contraste** | `--texto-suave` es `#7a848d` y sobre el fondo claro da **3,20:1**, cuando la norma pide 4,5. Lo usan **27 reglas en 16 archivos**. El primer valor del mismo tono que pasaría es `#636b72`, con 4,56:1 — pero eso es salirse de la paleta del cliente, que fue una instrucción explícita. |
 | **El celeste sobre fondo claro tampoco pasa** | `#47aee9` sobre `#e8ecee` da **2,08:1**. Lo llevan los eyebrows y las etiquetas de dato (DURACIÓN, CURSADA, MODALIDAD), que son chicas y en mayúsculas, así que no entran en la excepción de texto grande. Sobre fondo oscuro no hay problema: ahí da 5,78:1. Mismo dilema que el gris: el color es el que pidió el cliente. Conviene decidirlo a conciencia y no por omisión. |
 | **Sumar una pregunta sobre precios** | Ahora que sabemos que no se publican, conviene una que diga "consultá por WhatsApp y te pasamos los valores". Hoy no hay ninguna, y "cuánto sale" es la duda número uno: mejor responderla derivando que dejarla en silencio. |

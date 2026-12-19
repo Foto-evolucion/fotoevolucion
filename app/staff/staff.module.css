@@ -1,105 +1,57 @@
-.hero {
-  /* Sin relleno abajo: la sección siguiente ya abre con el suyo, y los
-     dos sumados dejaban un hueco enorme entre el título de la página y
-     el primer contenido. Ahora el aire lo define un solo lado. */
-  padding-block: var(--tope-pagina) 0;
+/*
+  La página del equipo. Medidas del diseño.
+
+  Su lienzo mide 1200, y el bloque ocupa el ancho común a todo el sitio:
+  por eso la unidad sale de dividir ese ancho por el lienzo, igual que en
+  /cursos —que divide por 1348— y en /galeria —por 1500—. En el diseño
+  esto está escrito dos veces y gana la segunda, un `!important` en la
+  hoja global que pisa el `min(.72px, .0375vw)` escrito en la hoja de la
+  página. Copiar el primero dejaba todo un 33% más chico.
+*/
+
+.pagina {
+  --u: calc(var(--ancho) / 1200);
+  /* El tope de arriba tiene piso en píxeles y no en la unidad: debajo de
+     cierto ancho el contenido se metía abajo de la barra flotante. */
+  padding-top: max(calc(var(--u) * 190), 122px);
+  padding-bottom: calc(var(--u) * 130);
+  /* Con seis integrantes el escenario no llega a llenar la pantalla, y
+     sin esto el pie subía demasiado. */
+  min-height: 75vh;
+  background-color: var(--negro);
+  color: var(--blanco-puro);
 }
 
-/* Lo que sigue al encabezado abre más apretado que el resto de las
-   secciones: recién pasamos el título de la página, no hace falta el
-   aire completo que separa dos bloques de contenido distintos.
-   Sin esto el hueco variaba entre 48 y 128px según la página. */
-.hero + * {
-  padding-top: var(--e-8);
+.ancho {
+  width: calc(var(--u) * 1200);
+  margin-inline: auto;
 }
 
-.seccion {
-  padding-block: var(--e-7);
+.titulo {
+  margin: 0 0 calc(var(--u) * 56);
+  font-size: min(2.87vw, 55px);
+  line-height: 1.1;
+  color: var(--blanco-puro);
 }
 
-.grupoTitulo {
-  padding-bottom: var(--e-4);
-  margin-bottom: var(--e-7);
-  border-bottom: 1px solid var(--linea);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-}
-
-.grilla {
-  display: grid;
-  gap: var(--e-6);
-  grid-template-columns: repeat(2, 1fr);
-}
-
-@media (min-width: 48rem) {
-  .grilla {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--e-7);
+@media (max-width: 60rem) {
+  .pagina {
+    /* Acá el `!important` del diseño no llega —solo vale de 961 para
+       arriba— y queda la unidad de la hoja de la página. Casi no se usa:
+       en angosto el bloque pasa a ocupar todo y las medidas van en
+       píxeles. */
+    --u: min(0.72px, 0.0375vw);
+    padding-top: 118px;
+    padding-bottom: 64px;
   }
 
-  /* La ficha del director ocupa dos columnas: dos tercios de la fila. */
-  .destacado {
-    grid-column: span 2;
+  .ancho {
+    width: auto;
+    margin-inline: 20px;
   }
-}
 
-/* Tres columnas y no cuatro, tambien en pantallas grandes.
-
-   El equipo son cinco personas. En cuatro columnas quedaban cuatro
-   arriba y una sola abajo, colgada; en tres quedan tres y dos, que se
-   lee como una fila incompleta y no como alguien olvidado.
-
-   De paso la ficha del director pasa a ocupar dos tercios del ancho en
-   vez de la mitad, que era lo otro que hacia falta. */
-
-/* Texto de contexto: le da a la página algo que decir más allá de las
-   imágenes o la grilla, que es lo que un buscador necesita para entender
-   de qué trata. */
-.contexto {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-4);
-  max-width: var(--ancho-texto);
-  /* Sin margen, sin relleno propio y sin línea: vive dentro de una franja
-     oscura que ya aporta su espacio, y el cambio de fondo alcanza para
-     separarlo de lo anterior.
-
-     La línea y el margen venían de cuando este bloque colgaba del
-     contenido de arriba sobre el mismo fondo. Al mudarlo a su propia
-     franja quedaron sumando 192px de aire y una raya suelta en el medio.
-     En /galeria ya se había resuelto así. */
-}
-
-.contexto p {
-  color: var(--texto);
-}
-
-.contextoTitulo {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
-  letter-spacing: var(--track-titulo);
-  text-transform: uppercase;
-}
-
-/* Franja a todo el ancho sobre fondo oscuro. */
-.franjaOscura {
-  padding-block: var(--seccion);
-}
-
-/* Enlace dentro de un párrafo. Subrayado y no solo de otro color: sobre
-   fondo oscuro el celeste solo no alcanza para leerse como enlace. */
-.enlace {
-  color: var(--celeste);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color var(--vel-rapida) var(--curva);
-}
-
-@media (hover: hover) {
-  .enlace:hover {
-    color: var(--texto);
+  .titulo {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+    margin-bottom: 24px;
   }
 }

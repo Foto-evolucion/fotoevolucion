@@ -1,0 +1,348 @@
+/*
+  Medidas del diseño. La unidad `--u` la define la página: el ancho
+  común del sitio dividido por el lienzo de 1200 de /staff.
+
+  La posición de cada foto la decide su `data-ranura`, no su orden en la
+  lista. Las dos últimas ranuras quedan fuera de cuadro, una a cada lado,
+  y por eso las miniaturas entran y salen por los costados.
+*/
+
+.escenario {
+  position: relative;
+  width: calc(var(--u) * 1200);
+  height: calc(var(--u) * 580);
+}
+
+.retrato {
+  position: absolute;
+  top: calc(var(--u) * 450);
+  width: calc(var(--u) * 130);
+  height: calc(var(--u) * 130);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: calc(var(--u) * 6);
+  background-color: var(--gris-claro);
+  overflow: hidden;
+  opacity: 0.85;
+  cursor: pointer;
+  transition:
+    left 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    top 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    width 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    height 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.4s,
+    transform 0.2s;
+}
+
+.retrato img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.retrato:hover {
+  opacity: 1;
+}
+
+.retrato:active {
+  transform: scale(0.97);
+}
+
+.retrato:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+/* La ranura 0 es la foto grande. No se puede apretar: ya está elegida. */
+.retrato[data-ranura="0"] {
+  left: 0;
+  top: 0;
+  width: calc(var(--u) * 580);
+  height: calc(var(--u) * 580);
+  border-radius: calc(var(--u) * 14);
+  opacity: 1;
+  cursor: default;
+}
+
+.retrato[data-ranura="1"] {
+  left: calc(var(--u) * 632);
+}
+.retrato[data-ranura="2"] {
+  left: calc(var(--u) * 778);
+}
+.retrato[data-ranura="3"] {
+  left: calc(var(--u) * 924);
+}
+.retrato[data-ranura="4"] {
+  left: calc(var(--u) * 1070);
+}
+
+/* La que está por entrar, esperando a la derecha de la fila. */
+.retrato[data-ranura="5"] {
+  left: calc(var(--u) * 1216);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* La que ya salió, y cualquier otra si algún día el equipo es más
+   grande: todas quedan detrás de la foto grande, fuera de la vista. El
+   diseño nombra solo la ranura 6 porque ahí el equipo es de siete; esto
+   dice lo mismo sin atarse a ese número.
+
+   El `:where()` es para que esta regla pese lo mismo que `.retrato` y
+   no más: así la versión angosta de más abajo, que apila todo en una
+   fila, la puede dar vuelta. */
+.retrato:not(
+    :where(
+      [data-ranura="0"],
+      [data-ranura="1"],
+      [data-ranura="2"],
+      [data-ranura="3"],
+      [data-ranura="4"],
+      [data-ranura="5"]
+    )
+  ) {
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- La ficha ---------- */
+
+.ficha {
+  position: absolute;
+  top: 0;
+  left: calc(var(--u) * 632);
+  width: calc(var(--u) * 568);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Mientras cambia de integrante: se apaga, cambia el texto, se enciende. */
+.apagada {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.instagram {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 46 y no 44: el diseño escribe 44 con el borde por fuera de la caja,
+     y acá todo mide con el borde adentro. Mismo círculo en pantalla. */
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--celeste);
+  border-radius: 50%;
+  color: var(--celeste);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.instagram:hover {
+  background-color: var(--celeste);
+  color: var(--negro-hondo);
+}
+
+.numero {
+  margin: 0 0 calc(var(--u) * 14);
+  font-weight: var(--peso-black);
+  font-size: calc(var(--u) * 36);
+  line-height: 1;
+  color: var(--celeste);
+}
+
+.ficha h2 {
+  margin: 0 0 calc(var(--u) * 8);
+  font-size: calc(var(--u) * 40);
+  line-height: 1.1;
+  color: var(--blanco-puro);
+}
+
+.rol {
+  margin: 0 0 calc(var(--u) * 18);
+  font-weight: var(--peso-bold);
+  font-size: max(11px, calc(var(--u) * 15));
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.bio {
+  margin: 0;
+  font-weight: var(--peso-light);
+  font-size: max(13px, calc(var(--u) * 17));
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.boton {
+  /* Es un botón, aunque sea un enlace: no se selecciona al apretarlo. */
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-block;
+  margin-top: calc(var(--u) * 22);
+  padding: calc(var(--u) * 13) calc(var(--u) * 28);
+  border-radius: var(--radio-pleno);
+  background-color: var(--celeste);
+  /* El diseño pone acá el negro de las franjas y no la tinta azulada
+     que el resto del sitio usa sobre el celeste. Se respeta: queda
+     anotado para preguntarle si es a propósito. */
+  color: var(--negro);
+  font-weight: var(--peso-bold);
+  font-size: max(12px, calc(var(--u) * 15));
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    transform 0.12s ease-out,
+    filter 0.2s;
+}
+
+.boton:hover {
+  filter: brightness(1.08);
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--blanco-puro);
+  outline-offset: 3px;
+}
+
+/* ---------- Flechas y contador ---------- */
+
+.mandos {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  margin: calc(var(--u) * 30) 0 0 calc(var(--u) * 632);
+}
+
+.flecha {
+  display: grid;
+  place-items: center;
+  width: max(40px, calc(var(--u) * 52));
+  height: max(40px, calc(var(--u) * 52));
+  border: 1.5px solid rgb(255 255 255 / 0.333);
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--blanco-puro);
+  font-size: calc(var(--u) * 22);
+  /* Sin esto la flecha hereda el peso fino del cuerpo y sale más
+     delgada que en el diseño, que deja el peso normal del botón. */
+  font-weight: 400;
+  line-height: normal;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.12s ease-out;
+}
+
+.flecha:hover {
+  background-color: var(--celeste);
+  border-color: var(--celeste);
+  color: var(--negro);
+}
+
+.flecha:active {
+  transform: scale(0.94);
+}
+
+.flecha:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+.cuenta {
+  margin-left: calc(var(--u) * 8);
+  font-weight: var(--peso-bold);
+  font-size: max(12px, calc(var(--u) * 14));
+  line-height: 1;
+  letter-spacing: 0.18em;
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* ---------- Pantallas angostas ----------
+   El escenario deja de ser un plano con coordenadas y pasa a ser una
+   fila que se acomoda sola: la ficha arriba, la foto grande debajo y las
+   miniaturas al pie. El orden lo pone el JS con `order`. */
+@media (max-width: 60rem) {
+  .escenario {
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ficha {
+    position: static;
+    width: auto;
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .retrato,
+  .retrato[data-ranura] {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 72px;
+    height: 100px;
+    opacity: 0.85;
+    pointer-events: auto;
+  }
+
+  .retrato[data-ranura="0"] {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    aspect-ratio: 1;
+    flex-basis: 100%;
+    opacity: 1;
+  }
+
+  .numero {
+    font-size: 24px;
+  }
+
+  .ficha h2 {
+    font-size: 26px;
+  }
+
+  .rol {
+    font-size: 11px;
+  }
+
+  .bio {
+    font-size: 14px;
+  }
+
+  .mandos {
+    margin: 0;
+  }
+
+  .flecha {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retrato,
+  .ficha {
+    transition: none;
+  }
+}
