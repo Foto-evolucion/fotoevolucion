@@ -1,0 +1,17 @@
+/*
+  La portada.
+
+  Lo único que vive acá es su fondo. Todo lo demás lo ponen las seis
+  secciones, que traen el suyo propio.
+
+  Es la única página con un fondo distinto al del resto: el diseño la
+  sirve sin la clase `dk` —el enrutador de la maqueta se la da a las
+  otras diez— así que le queda el `--bg:#0d1013` que declara `home.css`,
+  en vez del `#262b30` que llevan las demás. Las secciones lo tapan de
+  punta a punta, pero se escribe igual para que la página diga lo mismo
+  que el diseño.
+*/
+
+.pagina {
+  background-color: var(--negro-hondo);
+}

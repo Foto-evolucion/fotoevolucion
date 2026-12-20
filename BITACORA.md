@@ -899,6 +899,55 @@ pasó con el extractor de SVG y con `content/reviews.js`—. **Para quitar
 un bloque de código se busca el texto exacto, no un patrón**; y si el
 bloque es largo, se compara la cantidad de líneas antes y después.
 
+### El fondo de /director estaba casi negro, y la sonda no lo veía
+
+El diseño declara `--bg:#0d1013` en la línea 2 de `omar.css` y más abajo
+lo reescribe: `#app.pg-omar.dk{background:#262b30}`. Copié la primera.
+La página quedó bastante más oscura que la maqueta, y en la sección de
+trayectoria se notaba fuerte, porque ahí los paneles **no tienen fondo
+propio** —solo un borde— y lo que se ve a través es el de la página.
+
+De yapa, un segundo síntoma que parecía otro bug: una franja más clara
+justo antes del pie. Era el `margin-bottom` del currículum, que **se
+escapa del `<main>`** porque `.pagina` no tiene relleno abajo, y dejaba
+ver el `body` —que ya estaba en `#262b30`—. Con el fondo corregido, los
+dos colores coinciden y la franja desaparece sola. Un solo arreglo para
+las dos cosas.
+
+**Por qué no lo encontró la sonda de pintura:** `_pintura.html` empareja
+elementos del cuerpo y **excluye la raíz de la página**, así que el color
+de fondo del documento nunca entraba en la comparación. Es un punto
+ciego, no un fallo de medición: por eso /director había dado "sin
+diferencias" con 205 elementos emparejados.
+
+**Es la segunda vez que copio una declaración que el diseño reescribe más
+abajo** —la primera fue el hero marrón—. **Antes de copiar un valor hay
+que buscar la propiedad en toda la hoja y quedarse con la última**, no
+con la primera que aparece.
+
+De paso quedó mapeado de dónde sale el fondo de cada página, que no es
+obvio: el enrutador de la maqueta le pone la clase `dk` a nueve de las
+once (`#262b30`), y las dos que no la llevan son la portada y contacto.
+Encima, algunas páginas pintan además su propio `<main>`:
+
+| Página | `<main>` | Fondo que vale |
+| --- | --- | --- |
+| portada | sin `main` | `#0d1013` de la raíz |
+| cursos | sin `main` | `#262b30` por `dk` |
+| ficha de curso | `main.ci` | `#fff` |
+| carrera | `main.cr` | `#262b30` |
+| contacto | `main.ct-pg` | `#fff` |
+| galería | `main.gl` | `#262b30` |
+| staff | `main.st` | `#262b30` |
+| director | `main.om` | sin fondo propio: `#262b30` de `dk` |
+| workshops | `main.cr ws` | `#262b30` |
+| instituto | `main.cr ins` | `#262b30` |
+
+Las dos fichas de curso son el caso raro: su `<main>` es blanco en el
+diseño y el nuestro es `#262b30`, pero **las secciones lo tapan de punta
+a punta** y las dos páginas se ven iguales. Se deja como está para no
+mover algo que hoy coincide.
+
 ---
 
 ## Decisiones

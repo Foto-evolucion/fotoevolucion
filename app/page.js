@@ -9,6 +9,7 @@ import { imagen } from "@/content/imagenes";
 import { beneficios } from "@/content/beneficios";
 import { reseñasVisibles, hayReseñas } from "@/content/reviews";
 import { site } from "@/content/site";
+import estilos from "./page.module.css";
 
 export const metadata = {
   title: "Escuela de Fotografía en Morón | Foto Evolución",
@@ -27,7 +28,7 @@ export default function Home() {
   );
 
   return (
-    <main>
+    <main className={estilos.pagina}>
       <HeroHome />
 
       {/*

@@ -8,7 +8,9 @@
 
 .pagina {
   padding: clamp(104px, 8vw, 130px) 0 0;
-  background-color: var(--negro-hondo);
+  /* El diseno sirve esta pagina con la clase `dk`, que la pinta
+     #262b30. El #0d1013 que declara arriba de todo queda pisado. */
+  background-color: var(--negro);
   color: var(--blanco-puro);
 }
 
