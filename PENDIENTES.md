@@ -271,6 +271,16 @@ Con carpeta y nombre exacto en
 
 - **Obra de Omar Perera** — 4 fotos
 - **Instituto** — el estudio y una clase: 2 fotos
+- **Curso Profesional, abanico "Aprender haciendo"** — 10 fotos a tamaño
+  original. Las que se ven hoy son seis de relleno del sitio viejo. Las
+  del Inicial ya llegaron el 20/12/2026 y quedaron hechas; esto es lo
+  mismo para el otro curso, y el usuario dijo que lo haríamos después.
+  El diseño las rotula, en este orden: retrato expresivo, book, retrato
+  beauty, dirección de modelo, fotografía publicitaria, dominio de la
+  luz, edición, fotografía infantil, destaque tonal y fotografía
+  gastronómica. Conviene pedirlas enteras, sin recortar, como las del
+  Inicial: el recorte a 4:5 de la miniatura lo hacemos acá, y así el
+  visor puede mostrarlas completas.
 - **Instituto, tarjetas de beneficios** — 3 fotos: estudio equipado,
   acompañamiento docente y apuntes. Las que se ven hoy son bocetos,
   tomadas prestadas de los fondos de la rueda de la portada; el cliente
