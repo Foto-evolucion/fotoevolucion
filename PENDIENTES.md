@@ -3,7 +3,8 @@
 Solo lo que falta. Lo terminado se saca de acá; el historial de lo hecho
 está en los commits.
 
-Auditado contra el código, no de memoria. Al 12/09/2026.
+Auditado contra el código, no de memoria. El grueso, al 12/09/2026; la
+sección 0 y la fila de Zaira Romero, al 20/12/2026.
 
 **Vista previa:** https://fotoevolucion.vercel.app — publicada y
 navegable, sin indexar en Google hasta el lanzamiento.
@@ -11,6 +12,37 @@ navegable, sin indexar en Google hasta el lanzamiento.
 **Seguridad:** las normas del sitio, el CSP directiva por directiva y qué
 tocar si se suma un servicio externo están en `seguridad.local.md`, que
 es local y no se sube al repositorio.
+
+---
+
+## 0. En qué orden se termina el rediseño
+
+Las once páginas del diseño están rehechas y medidas contra la maqueta.
+Lo que queda se hace en este orden, que fijó el usuario el 20/12/2026:
+
+1. **Cerrar el escritorio.** Entran las fotos reales —el usuario las va a
+   ir dejando por carpetas, de a poco— y se revisa página por página con
+   el material definitivo puesto. Hoy faltan 45 imágenes: la de Zaira
+   Romero, 38 de `/director` (35 obras premiadas y los retratos de
+   Patricia Sosa, Roberto Piazza y Sebastián Dopazo), 2 de `/instituto`
+   y 4 obras de Omar. Todas están con marcador, así que entran sin tocar
+   maquetado.
+2. **Recién después, acomodar todo lo mobile/responsive.** Es lo último,
+   y a propósito: las medidas de móvil dependen de las imágenes
+   definitivas —recortes, relaciones de aspecto, cuántas entran en cada
+   carrusel—, así que hacerlo antes sería trabajo para rehacer.
+
+Sobre el punto 2, lo que ya se sabe: la maqueta tiene **un solo corte,
+960 px** (`max-width:960px` para móvil, `min-width:961px` para
+escritorio), más tres retoques sueltos que viven solo en la portada —520,
+600 y 700 px—. Nuestros módulos ya usan ese mismo corte, escrito
+`max-width: 60rem` y `min-width: 60.0625rem`, que son exactamente 960 y
+961 px. Pero tenemos **23 bloques contra los 202 del diseño**, así que la
+mayor parte del móvil está por escribir. Dos trampas anotadas: en móvil
+**el `!important` de la hoja global del diseño no llega**, y vale lo que
+dice la hoja de cada página; y Chrome sin ventana **no baja de ~500 px de
+ancho**, así que para medir pantallas angostas hay que usar un iframe
+dentro de la página de la sonda.
 
 ---
 
@@ -292,7 +324,7 @@ El mensaje redactado está en el anexo, al final.
 | Decisión | Qué implica |
 | --- | --- |
 | **La barra de la portada es distinta a la del resto** | Medido ruta por ruta contra la maqueta, son **tres** diferencias, y todas van en el mismo sentido. Fondo de la píldora: en la portada un negro sólido al 80 % con desenfoque de 8 px y sin sombra; en las otras diez, vidrio translúcido con desenfoque de 18 px, saturación 1,6 y sombra. Color del ítem no activo: blanco pleno en la portada, blanco al 70 % en las otras diez. Subrayado del ítem activo: a 7 px del texto en la portada, a 6 px en las otras diez. La hoja de la portada es la primera que escribió la diseñadora y quedó sin los ajustes que vinieron después. Está copiado tal cual, con la clase `.portada` en `components/layout/Navbar.module.css`. **El visitante lo ve:** la barra cambia de aspecto al pasar de la portada a cualquier otra página. Falta preguntarle a la diseñadora si es a propósito o si la portada tiene que ponerse al día con las demás. |
-| **El diseño muestra siete integrantes y nosotros tenemos seis** | El escenario de `/staff` trae en el diseño una séptima ficha, Zaira Romero, *Diseñadora Gráfica*, con bio propia y su Instagram — es quien hizo el sitio. Las seis personas que figuran hoy son las que mandó la escuela. **No se agregó**: sumar a alguien al equipo es una decisión de la escuela, no una medida del diseño, y además no tenemos su foto. Hay que preguntarle a la escuela si va. Si va, entra sola: alcanza con sumarla a `content/personas.js` y poner su retrato; el carrusel y el contador se acomodan al número que haya. |
+| **El diseño muestra siete integrantes y nosotros tenemos seis** | El escenario de `/staff` trae en el diseño una séptima ficha, Zaira Romero, *Diseñadora Gráfica*, con bio propia y su Instagram — es quien hizo el sitio. Las seis personas que figuran hoy son las que mandó la escuela. **Resuelto el 20/12/2026: va.** El usuario confirmó que el pendiente de `/staff` era justamente sumarla, y que **pasa su foto más adelante**; hasta que llegue queda con marcador, igual que el resto del material. Entra sola: alcanza con sumarla a `content/personas.js` y poner su retrato; el carrusel y el contador se acomodan al número que haya. Con ella el equipo llega a siete, que además es el número que el carrusel necesita para que la foto que deja de ser la grande no cruce la pantalla —con seis salta, está en la bitácora—. |
 | **El gris secundario no pasa contraste** | `--texto-suave` es `#7a848d` y sobre el fondo claro da **3,20:1**, cuando la norma pide 4,5. Lo usan **27 reglas en 16 archivos**. El primer valor del mismo tono que pasaría es `#636b72`, con 4,56:1 — pero eso es salirse de la paleta del cliente, que fue una instrucción explícita. |
 | **El celeste sobre fondo claro tampoco pasa** | `#47aee9` sobre `#e8ecee` da **2,08:1**. Lo llevan los eyebrows y las etiquetas de dato (DURACIÓN, CURSADA, MODALIDAD), que son chicas y en mayúsculas, así que no entran en la excepción de texto grande. Sobre fondo oscuro no hay problema: ahí da 5,78:1. Mismo dilema que el gris: el color es el que pidió el cliente. Conviene decidirlo a conciencia y no por omisión. |
 | **Sumar una pregunta sobre precios** | Ahora que sabemos que no se publican, conviene una que diga "consultá por WhatsApp y te pasamos los valores". Hoy no hay ninguna, y "cuánto sale" es la duda número uno: mejor responderla derivando que dejarla en silencio. |
