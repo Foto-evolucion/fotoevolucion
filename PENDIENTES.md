@@ -410,83 +410,39 @@ Nada de esto rompe el sitio hoy. Está anotado para que no se pierda.
 
 ---
 
-## Anexo — Qué preguntarle a la diseñadora
+## Anexo — Las consultas abiertas, para mandar por WhatsApp
 
-Redactado el 20/12/2026. Junta todo lo que tenemos abierto con ella: la
-tipografía —que es lo que frena—, la barra de la portada, un color de
-`/staff` y los tres pedidos del logo. Copiar y pegar tal cual:
+Redactado el 20/12/2026. **No hay contacto directo con la diseñadora**:
+se le manda al cliente y el cliente se lo pasa a ella. Por eso va corto,
+sin tablas y con negritas de WhatsApp (un asterisco). Copiar y pegar:
 
-> Hola Zaira! Terminamos de pasar el diseño a la web y nos quedaron
-> algunas dudas para cerrar. Van todas juntas así te las sacás de encima
-> de una.
+> Hola! Les paso unas consultas para Zaira, de la web. Son cortas:
 >
-> **1. La tipografía del texto (esta es la importante).**
+> *1) La tipografía.* En el diseño, el texto de las páginas pide una
+> fuente que se llama "Lexend", pero el archivo nunca la carga: solo
+> carga "Archivo". Por eso diez páginas terminan viéndose con Arial y la
+> home con Archivo. ¿Cuál va, Lexend o Archivo? Si es Lexend, que nos
+> pase los pesos y la cargamos.
 >
-> En el CSS, diez de las once páginas declaran el cuerpo así:
+> Y atado a eso: ¿el texto va en peso 300 (más fino) o 400 (más
+> sólido)? Hoy se está viendo en 400 por el tema de arriba.
 >
-> `--body: "Lexend", "Helvetica Neue", Arial, sans-serif`
+> *2) La barra de arriba de la home es distinta a la de las otras diez
+> páginas*: el fondo, el blanco de los textos y el subrayado. ¿Es a
+> propósito o hay que igualarla?
 >
-> pero el documento solo carga **Archivo** desde Google Fonts, nunca
-> Lexend. Y *Helvetica Neue* no existe en Windows. O sea que, en los
-> hechos, esas diez páginas se están viendo con **Arial**, que es el
-> último de la lista.
+> *3) Un color en Staff.* El texto sobre celeste ahí es #262B30, y en
+> todo el resto del sitio es #002337. ¿Lo dejamos así o lo unificamos?
 >
-> La excepción es la home: ahí el CSS dice
-> `--body: "Archivo", Arial, sans-serif`, en un bloque que tiene el
-> comentario *"Medidas y colores tomados del CSS de Figma"*. Así que la
-> home sí se ve con Archivo y las otras diez no.
+> *4) Del logo necesitamos tres cosas:*
 >
-> Lo que necesitamos saber: **¿el cuerpo va en Lexend o en Archivo?**
->
-> - Si va **Lexend**, pasanos los pesos que usaste y la cargamos.
-> - Si va **Archivo** —que es lo que dice el bloque de Figma—, lo
->   dejamos en todas y queda parejo.
->
-> Y una segunda, atada a la primera: el CSS pide el cuerpo en **peso
-> 300**. Arial no tiene 300 —solo Regular y Bold—, así que el navegador
-> lo está dibujando en **400**, más sólido. Archivo sí tiene un 300 de
-> verdad, que se ve bastante más fino. **¿Qué peso querés para el
-> cuerpo, 300 o 400?** Te lo preguntamos porque si elegimos mal, el
-> texto del sitio entero va a verse más liviano que tu diseño.
->
-> **2. La barra de navegación de la home es distinta a la de las otras
-> diez páginas.** Comparamos ruta por ruta y son tres diferencias, todas
-> para el mismo lado:
->
-> | | Home | Las otras diez |
-> | --- | --- | --- |
-> | Fondo de la píldora | Negro sólido al 80 %, desenfoque 8 px, sin sombra | Vidrio translúcido, desenfoque 18 px, saturación 1,6, con sombra |
-> | Ítem no activo | Blanco pleno | Blanco al 70 % |
-> | Subrayado del activo | A 7 px del texto | A 6 px |
->
-> Lo copiamos tal cual, así que hoy la barra cambia de aspecto cuando
-> pasás de la home a cualquier otra página. **¿Es a propósito, o la home
-> quedó con una versión anterior y hay que ponerla al día?**
->
-> **3. Un color en Staff.** En todo el sitio, el texto sobre celeste es
-> la tinta azulada `#002337`; en Staff usás `#262B30`, el negro de las
-> franjas. La diferencia casi no se nota, pero son dos colores distintos
-> para lo mismo. **¿Lo dejamos como está o lo unificamos?**
->
-> **4. Tres cosas del logo**, que son las que ya te habíamos pedido:
->
-> - **Los vectoriales.** Los `.svg` (o los `.ai` / `.eps` de origen) de
->   las tres versiones: el horizontal con la camarita, el logotipo solo
->   letras, y la camarita sola. Con el vectorial se ve nítido en
->   cualquier pantalla y pesa mucho menos que el PNG.
-> - **Una camarita plana.** La que tenemos es el render 3D: inclinada,
->   con sombra y resplandor celeste. En grande se ve bárbara, pero para
->   el iconito de la pestaña del navegador —que mide unos 32 píxeles— la
->   sombra y el brillo se vuelven manchas grises. Necesitaríamos la
->   misma camarita de frente, plana, sin sombra ni resplandor.
-> - **Confirmar el celeste.** El documento de paleta dice `#47AEE9`,
->   pero los archivos usan otros tres: el cuadrito de la guía de estilo
->   es `#00B0EC`, el logo horizontal `#2CBDEF` y el logo solo letras
->   `#2EABE2`. Necesitamos saber cuál es el bueno para que el logo y los
->   botones del sitio coincidan.
->
-> Bonus, si llegás: el negro del "Logo Solo Letras" es `#1B1B1B`, un
-> gris neutro, en vez del `#262B30` de la paleta. Si lo podés
-> re-exportar en paleta, mejor.
+> - Los archivos vectoriales (.svg o .ai) de las tres versiones
+> - La camarita plana, de frente, sin sombra ni brillo. La que tenemos
+>   es la 3D y se ve mal en el iconito chiquito de la pestaña
+> - Confirmar el celeste: la paleta dice #47AEE9 pero los archivos
+>   tienen #00B0EC, #2CBDEF y #2EABE2
 >
 > Gracias!
+
+La versión larga y técnica de la consulta sobre tipografía, por si hace
+falta explicarla mejor, está en la sección 0, punto 2.
