@@ -32,6 +32,16 @@
 /* Franja a todo el ancho sobre fondo oscuro. */
 /* Es la primera sección de la página, así que deja lugar a la navbar
    flotante. */
+/* La única franja oscura que queda fuera del diseño nuevo. Antes el
+   tono se lo daba un marcador del sistema anterior; ahora se pinta
+   sola, que es lo que hacen todas las páginas rehechas. */
 .franjaOscura {
   padding-block: var(--tope-pagina) var(--seccion);
+  background-color: var(--negro);
+  color: var(--blanco-puro);
+}
+
+/* Dentro de la franja, lo que iría en gris se lee en blanco. */
+.franjaOscura :is(p, li, dd, summary) {
+  color: var(--blanco-puro);
 }

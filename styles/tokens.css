@@ -245,58 +245,27 @@
   color-scheme: light;
 }
 
-/* ------------------------------------------------------------
-   TRANSITORIO — se va en la etapa 10.
+/* ----------------------------------------------------------
+   Lo que usan las páginas que el diseño no cubre.
 
-   El sitio viejo marcaba con [data-tono="oscuro"] las franjas
-   oscuras sobre un sitio claro. Ahora es al revés, y el marcador
-   es "claro". Esto queda mientras las páginas se van pasando al
-   diseño nuevo de a una, para que las que todavía no se tocaron
-   sigan viéndose bien.
+   El rediseño de diciembre alcanza a once páginas. Las otras
+   cuatro —preguntas frecuentes, términos, política de privacidad
+   e inscripción— siguen con el sistema anterior, igual que la
+   página de error y los dos componentes que comparten con ellas.
+   Estos cinco valores son lo único que quedó de aquel sistema:
+   los otros cuatro se borraron el 20/12/2026, cuando la última
+   página del diseño pasó y dejaron de nombrarse.
 
-   Al 19/12/2026 lo usan tres páginas: /carrera, /director y
-   /preguntas-frecuentes. Las dos primeras están por rehacerse; la
-   tercera no la cubre el diseño, así que hay que darle su propio
-   fondo antes de borrar esto.
-   ------------------------------------------------------------ */
-[data-tono="oscuro"] {
-  --fondo: var(--negro);
-  --texto: var(--blanco-puro);
-  --texto-suave: var(--blanco-puro);
-  --texto-chico: var(--blanco-puro);
-  --linea: var(--linea-inversa);
-  background-color: var(--fondo);
-  color: var(--texto);
-}
-
-/* ------------------------------------------------------------
-   TRANSITORIO — se va en la etapa 10.
-
-   Tokens del sistema anterior que ya no usa ninguna página
-   rehecha, pero sí las que todavía no se tocaron. Un `var()`
-   sin valor no cae en un color por defecto: deja la propiedad
-   inválida, y eso se ve como texto negro sobre negro o como una
-   caja sin borde. Mientras la migración esté a mitad de camino
-   tienen que existir.
-
-   Al 19/12/2026, dos ya no los nombra nadie —`--texto-chico` y
-   `--media-linea`— y se podrían ir con los otros cinco, pero se
-   borran todos juntos para no dejar el bloque a medias. Los que
-   siguen en uso: `--alto-apretado` y `--track-hero` en seis hojas,
-   `--seccion-amplia` en tres, `--linea-inversa` y
-   `--tope-pagina-amplio` en dos.
-
-   Cuando la última página pase al diseño nuevo, se borra el bloque
-   entero y se comprueba que ningún .module.css los nombre.
-   ------------------------------------------------------------ */
+   Un `var()` sin valor no cae en un color por defecto: deja la
+   propiedad inválida, y eso se ve como texto negro sobre negro o
+   como una caja sin borde. Así que mientras esas cuatro páginas
+   existan, estos tienen que existir.
+   ---------------------------------------------------------- */
 :root {
   --linea-inversa: color-mix(in srgb, var(--blanco-puro) 16%, transparent);
-  --texto-chico: var(--gris);
   --alto-apretado: 0.94;
-  --media-linea: calc(var(--t-chico) * (var(--alto-cuerpo) - 1) / 2);
   --track-hero: -0.03em;
   --seccion-amplia: clamp(3.5rem, 2rem + 6vw, 6rem);
-  --tope-pagina-amplio: calc(var(--alto-nav) + var(--e-8));
 }
 
 @media (prefers-reduced-motion: reduce) {

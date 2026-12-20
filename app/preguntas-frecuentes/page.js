@@ -42,7 +42,7 @@ export default function PaginaPreguntas() {
           /cursos: antes vivía afuera sobre fondo claro y las dos
           secciones de preguntas se veían distintas. Además dejaba la
           franja arrancando con 128px vacíos. */}
-      <section className={estilos.franjaOscura} data-tono="oscuro">
+      <section className={estilos.franjaOscura}>
         <PreguntasFrecuentes
           bajada="Las dudas que más nos llegan de quienes están por empezar a aprender fotografía. Si la tuya no está acá, escribinos y te la respondemos."
           nivelTitulo="h1"
