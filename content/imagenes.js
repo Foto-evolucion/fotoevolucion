@@ -458,10 +458,18 @@ const miniGalerias = {
   /* Las diez del Inicial son las del diseño, en su orden y con sus
      rótulos. Las pasó la escuela el 20/12/2026 a tamaño original, cada
      una con la forma que tenía: hay apaisadas, verticales y una
-     panorámica de 5736 px. No se recortan en disco —el abanico las
-     recorta a 4:5 con `object-fit`, y da el mismo encuadre que el
-     diseño en ocho de las diez; en las otras dos la diferencia es de
-     unos pocos píxeles—. Así el visor puede mostrarlas enteras.
+     panorámica de 5736 px.
+
+     Van dos veces. En la carpeta del curso, ya recortadas a 4:5 al
+     centro, que es el encuadre del diseño; y enteras en
+     `originales/`, que es lo que muestra el visor al ampliar. Recortar
+     al vuelo se veía mal: en las apaisadas el 4:5 descarta más de la
+     mitad del ancho, así que de la versión chica que sirve el navegador
+     quedaban pocos píxeles útiles y la miniatura salía pixelada.
+
+     El recorte al centro es el del diseño: medido contra las versiones
+     que recortó la diseñadora, coincide en ocho de las diez, y en las
+     otras dos la diferencia es de unos pocos píxeles.
 
      El diseño rotula la octava "Nivel de cámara 3". El 3 parece quedado
      del nombre del archivo, y el que mandó la escuela no lo trae, así
@@ -470,80 +478,90 @@ const miniGalerias = {
     {
       archivo: "01-composicion.jpg",
       titulo: "Composición",
-      ancho: 1844,
+      ancho: 985,
       alto: 1231,
+      original: { carpeta: "cursos/inicial/originales", archivo: "01-composicion.jpg", ancho: 1844, alto: 1231 },
       descripcion:
         "Una mano de madera articulada sostiene una manzana atravesada por clavos, sobre cubos de piedra y fondo negro",
     },
     {
       archivo: "02-fotografia-conceptual.jpg",
       titulo: "Fotografía conceptual",
-      ancho: 1611,
-      alto: 2048,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/inicial/originales", archivo: "02-fotografia-conceptual.jpg", ancho: 1611, alto: 2048 },
       descripcion:
         "Un joven con los ojos tapados por una venda blanca mira la pantalla de su celular en la oscuridad",
     },
     {
       archivo: "03-manejo-de-camara.jpg",
       titulo: "Manejo de cámara",
-      ancho: 852,
+      ancho: 851,
       alto: 1064,
+      original: { carpeta: "cursos/inicial/originales", archivo: "03-manejo-de-camara.jpg", ancho: 852, alto: 1064 },
       descripcion:
         "Un grupo de alumnos apunta sus cámaras a la vez hacia quien los fotografía",
     },
     {
       archivo: "04-desenfoque.jpg",
       titulo: "Desenfoque",
-      ancho: 1680,
+      ancho: 1071,
       alto: 1339,
+      original: { carpeta: "cursos/inicial/originales", archivo: "04-desenfoque.jpg", ancho: 1680, alto: 1339 },
       descripcion:
         "Una mano sostiene un as de espadas en foco, con el rostro de una mujer desenfocado detrás",
     },
     {
       archivo: "05-planos.jpg",
       titulo: "Planos",
-      ancho: 1589,
-      alto: 1986,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/inicial/originales", archivo: "05-planos.jpg", ancho: 1589, alto: 1986 },
       descripcion:
         "Retrato de medio cuerpo de una mujer de pie sobre fondo gris de estudio",
     },
     {
       archivo: "06-foto-producto.jpg",
       titulo: "Foto producto",
-      ancho: 1260,
-      alto: 1600,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/inicial/originales", archivo: "06-foto-producto.jpg", ancho: 1260, alto: 1600 },
       descripcion:
         "Botella de vodka iluminada sobre fondo blanco, con su reflejo en la base",
     },
     {
       archivo: "07-salida-fotografica.jpg",
       titulo: "Salida fotográfica",
-      ancho: 1920,
+      ancho: 1024,
       alto: 1280,
+      original: { carpeta: "cursos/inicial/originales", archivo: "07-salida-fotografica.jpg", ancho: 1920, alto: 1280 },
       descripcion:
         "Alumnos fotografiando de noche en la calle; una de ellas sonríe a cámara",
     },
     {
       archivo: "08-nivel-de-camara.jpg",
       titulo: "Nivel de cámara",
-      ancho: 2006,
+      ancho: 1071,
       alto: 1339,
+      original: { carpeta: "cursos/inicial/originales", archivo: "08-nivel-de-camara.jpg", ancho: 2006, alto: 1339 },
       descripcion:
         "Vista desde arriba de una mujer con capa roja tendida en el piso, rodeada de hojas secas",
     },
     {
       archivo: "09-iluminacion.jpg",
       titulo: "Iluminación",
-      ancho: 5736,
-      alto: 3111,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/inicial/originales", archivo: "09-iluminacion.jpg", ancho: 5736, alto: 3111 },
       descripcion:
         "Retrato en blanco y negro de un hombre al volante, rodeado de personas que le gritan",
     },
     {
       archivo: "10-produccion-tematica.jpg",
       titulo: "Producción temática",
-      ancho: 1522,
-      alto: 1902,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/inicial/originales", archivo: "10-produccion-tematica.jpg", ancho: 1522, alto: 1902 },
       descripcion:
         "Una mujer caracterizada como Harley Quinn, con el pelo teñido de dos colores",
     },
@@ -608,6 +626,9 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
       archivo: foto.archivo,
       ancho: foto.ancho,
       alto: foto.alto,
+      /* El original entero, para el visor, en las que se guardan dos
+         veces. Las que no lo tienen se amplían con su propio archivo. */
+      original: foto.original,
       /* Cada foto describe lo suyo y nada mas. Antes esto era una
          plantilla y las seis de cada curso salian con el mismo texto:
          para un lector de pantalla eran la misma foto repetida seis
@@ -758,12 +779,36 @@ export function imagen(clave) {
     throw new Error(`No existe la imagen "${clave}" en content/imagenes.js`);
   }
 
+  const src = entrada.archivo
+    ? `${IMG}/${entrada.carpeta}/${entrada.archivo}`
+    : null;
+
+  /* Algunas fotos se guardan dos veces: `archivo` es la que se ve en la
+     página, ya recortada a la forma que pide el diseño, y `original` la
+     entera, que solo aparece al ampliar.
+
+     Son dos archivos y no uno recortado al vuelo porque el recorte tira
+     parte del ancho —hasta más de la mitad en las apaisadas—, y si el
+     navegador descarga la foto entera para mostrar un pedazo, de ese
+     pedazo le quedan muy pocos píxeles y la miniatura se ve pixelada.
+
+     `ampliada` es lo que usa el visor. Las que tienen un solo archivo
+     se amplían con ese, así quien lo consume no distingue. */
+  const grande = entrada.original;
+
   return {
     ...entrada,
     clave,
-    src: entrada.archivo
-      ? `${IMG}/${entrada.carpeta}/${entrada.archivo}`
-      : null,
+    src,
     pendiente: !entrada.archivo,
+    ampliada: src
+      ? {
+          src: grande
+            ? `${IMG}/${grande.carpeta ?? entrada.carpeta}/${grande.archivo}`
+            : src,
+          ancho: grande?.ancho ?? entrada.ancho,
+          alto: grande?.alto ?? entrada.alto,
+        }
+      : null,
   };
 }

@@ -156,12 +156,12 @@ function Visor({ ref, disponibles, activa, cerrar, mover }) {
                 return (
                   <Image
                     key={item.clave}
-                    /* A tamaño completo: las fotos se guardan enteras y
-                       es la página la que las recorta al mostrarlas. */
-                    src={item.src}
+                    /* La ampliada: si la foto se guardó dos veces, es
+                       la entera; si no, la misma que se ve en la página. */
+                    src={item.ampliada.src}
                     alt={indice === activa ? item.alt : ""}
-                    width={item.ancho}
-                    height={item.alto}
+                    width={item.ampliada.ancho}
+                    height={item.ampliada.alto}
                     sizes="90vw"
                     priority
                     className={`${estilos.visorImagen} ${
