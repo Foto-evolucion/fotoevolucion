@@ -8,6 +8,9 @@
   height: calc(var(--u) * 620);
   border-radius: calc(var(--u) * 40);
   overflow: hidden;
+}
+
+.conSombra {
   box-shadow: 0 8px 28px rgb(0 0 0 / 0.12);
 }
 

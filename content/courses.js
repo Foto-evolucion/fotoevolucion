@@ -56,6 +56,9 @@ export const cursos = [
        escuela que siga vigente antes de publicar. Vaciar este campo la
        saca de la página sin tocar nada más. */
     promo: "Aprovechá 56% OFF en la inscripción",
+    /* La foto del encabezado lleva sombra en esta ficha y no en la del
+       Profesional, que el diseño marca como `plain`. */
+    fotoConSombra: true,
     temarioBreve: [
       "Técnica fotográfica",
       "Iluminación",
@@ -107,8 +110,10 @@ export const cursos = [
       "Eventos y gestión profesional",
     ],
     temarioDesde: 6,
-    /* El Profesional no lleva chapa de promoción en el diseño. */
+    /* El Profesional no lleva ni chapa de promoción ni sombra en la
+       foto: el diseño la marca como `plain`. */
     promo: null,
+    fotoConSombra: false,
     notaModalidad: {
       antes: "Al terminar recibís el ",
       fuerte: "diploma de fotógrafo profesional",

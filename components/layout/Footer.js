@@ -1,6 +1,3 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Mail from "@/components/ui/Mail";
 import { navegacion, legales, secundarios } from "@/content/navigation";
@@ -21,7 +18,7 @@ import {
 import Logo from "./Logo";
 import estilos from "./Footer.module.css";
 import EnlaceWhatsAppPie from "./EnlaceWhatsAppPie";
-import { tienePieClaro } from "@/lib/tono";
+import MarcoPie from "./MarcoPie";
 
 /**
  * Footer único para todas las rutas.
@@ -42,7 +39,6 @@ const REDES = {
 };
 
 export default function Footer() {
-  const ruta = usePathname();
   const anio = new Date().getFullYear();
   const { direccion, atencion, redes, email } = site;
 
@@ -62,12 +58,11 @@ export default function Footer() {
     punto
   )}&z=17&output=embed`;
 
-  /* El pie va claro en seis de las once páginas del diseño. Ver
-     `tienePieClaro` en lib/tono.js, que explica por qué en esas. */
-  const claro = tienePieClaro(ruta);
-
+  /* El `<footer>` lo pone `MarcoPie`, que es lo único que necesita
+     saber en qué página estamos: el tono del pie cambia según la ruta.
+     Todo esto se arma en el servidor. */
   return (
-    <footer className={`${estilos.footer} ${claro ? estilos.claro : ""}`}>
+    <MarcoPie>
       <div className="contenedor">
         <div className={estilos.grilla}>
           <div className={estilos.marca}>
@@ -197,6 +192,6 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-    </footer>
+    </MarcoPie>
   );
 }

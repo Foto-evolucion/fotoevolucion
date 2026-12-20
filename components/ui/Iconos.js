@@ -179,14 +179,6 @@ export function IconoMail(props) {
   );
 }
 
-export function IconoEscalera(props) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M3 21h4v-4h4v-4h4V9h4V5h3" />
-    </svg>
-  );
-}
-
 export function IconoEstrella({ size = 16, ...props }) {
   return (
     <svg
@@ -253,8 +245,6 @@ export function IconoYouTube({ size = 20, ...props }) {
     </svg>
   );
 }
-
-
 
 /* ---------- Los tres reconocimientos de la portada ---------- */
 

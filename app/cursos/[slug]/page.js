@@ -218,6 +218,7 @@ export default async function PaginaCurso({ params }) {
           <FotosCurso
             claves={claves}
             promo={curso.promo}
+            sombra={curso.fotoConSombra}
             prioritaria
           />
         </div>

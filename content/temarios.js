@@ -209,12 +209,6 @@ export const temarioProfesional = [
   },
 ];
 
-/** El temario de cada curso, para que la página pida el suyo por slug. */
-export const temarioPorCurso = {
-  inicial: temarioInicial,
-  profesional: temarioProfesional,
-};
-
 /**
  * El temario en PDF, tal como lo armó la escuela.
  *

@@ -886,6 +886,19 @@ abajo: el mapa arrancaba 4 px antes y terminaba 25 px más largo.
 **Para encontrarlo hay que leer el `box-sizing` computado**, no el alto:
 los dos decían 52 px y uno medía 54.
 
+### Un regex con `[\s\S]*?` delante vació un archivo entero
+
+Para borrar una exportación con su comentario escribí un patrón que
+empezaba con `/\*\*[\s\S]*?\*/` opcional. El motor no arrancó en el
+comentario de esa exportación sino en el **primero del archivo**, y se
+llevó las cincuenta líneas que había en el medio: el archivo quedó
+vacío y el build cortó con "horariosVisibles is not a function".
+
+Es la tercera vez que un regex se come algo que no tenía que tocar —ya
+pasó con el extractor de SVG y con `content/reviews.js`—. **Para quitar
+un bloque de código se busca el texto exacto, no un patrón**; y si el
+bloque es largo, se compara la cantidad de líneas antes y después.
+
 ---
 
 ## Decisiones

@@ -127,7 +127,6 @@ export const preguntas = [
   },
 ];
 
-
 /*
  * PENDIENTE_CLIENTE — dos preguntas que la gente hace y que hoy no
  * podemos responder, porque falta el dato:
@@ -147,4 +146,3 @@ export const preguntas = [
  *   enlaza, así que solo llega quien recibe el link.
  */
 
-export const hayPreguntas = preguntas.length > 0;

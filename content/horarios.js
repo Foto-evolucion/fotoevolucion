@@ -44,10 +44,3 @@ export const horarios = {
 export function horariosVisibles(slug) {
   return (horarios[slug] ?? []).filter((fila) => fila.estado !== "oculto");
 }
-
-/**
- * Nota de la cursada, confirmada en los Términos y Condiciones:
- * el inicio puede posponerse si no se completa el cupo mínimo.
- */
-export const notaCupoMinimo =
-  "El inicio de cada comisión puede posponerse si no se completa el cupo mínimo. En ese caso podés cambiarte a otro día y horario disponible.";

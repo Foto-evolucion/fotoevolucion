@@ -21,7 +21,12 @@ import estilos from "./FotosCurso.module.css";
 /* Cuánto dura cada foto en pantalla. */
 const RELEVO = 5000;
 
-export default function FotosCurso({ claves, promo, prioritaria = false }) {
+export default function FotosCurso({
+  claves,
+  promo,
+  sombra = false,
+  prioritaria = false,
+}) {
   const [actual, setActual] = useState(0);
   const [automatico, setAutomatico] = useState(true);
   const reloj = useRef(null);
@@ -47,7 +52,7 @@ export default function FotosCurso({ claves, promo, prioritaria = false }) {
   const hayRelevo = total > 1;
 
   return (
-    <div className={estilos.marco}>
+    <div className={`${estilos.marco} ${sombra ? estilos.conSombra : ""}`}>
       {fotos.map((foto, i) =>
         foto.pendiente ? (
           <div

@@ -252,8 +252,12 @@
    oscuras sobre un sitio claro. Ahora es al revés, y el marcador
    es "claro". Esto queda mientras las páginas se van pasando al
    diseño nuevo de a una, para que las que todavía no se tocaron
-   sigan viéndose bien. Cuando no quede ninguna, se borra junto
-   con sus usos.
+   sigan viéndose bien.
+
+   Al 19/12/2026 lo usan tres páginas: /carrera, /director y
+   /preguntas-frecuentes. Las dos primeras están por rehacerse; la
+   tercera no la cubre el diseño, así que hay que darle su propio
+   fondo antes de borrar esto.
    ------------------------------------------------------------ */
 [data-tono="oscuro"] {
   --fondo: var(--negro);
@@ -275,8 +279,15 @@
    caja sin borde. Mientras la migración esté a mitad de camino
    tienen que existir.
 
-   Cuando la última página pase al diseño nuevo, se borran estas
-   diez líneas y se comprueba que ningún .module.css las nombre.
+   Al 19/12/2026, dos ya no los nombra nadie —`--texto-chico` y
+   `--media-linea`— y se podrían ir con los otros cinco, pero se
+   borran todos juntos para no dejar el bloque a medias. Los que
+   siguen en uso: `--alto-apretado` y `--track-hero` en seis hojas,
+   `--seccion-amplia` en tres, `--linea-inversa` y
+   `--tope-pagina-amplio` en dos.
+
+   Cuando la última página pase al diseño nuevo, se borra el bloque
+   entero y se comprueba que ningún .module.css los nombre.
    ------------------------------------------------------------ */
 :root {
   --linea-inversa: color-mix(in srgb, var(--blanco-puro) 16%, transparent);
