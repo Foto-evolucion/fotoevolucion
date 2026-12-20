@@ -361,7 +361,7 @@ del 29/08. Anotadas en `content/faq.js`.
 El mensaje redactado está en el anexo, al final.
 
 - **La camarita plana**, para el icono de la pestaña. Es lo único que
-  falta del material gráfico: el 19/12 revisamos la carpeta `recursos/`
+  falta del material gráfico: el 19/12 revisé la carpeta `recursos/`
   entera —logos, personaje e íconos— y todo lo demás ya está en uso. Ver
   `recursos/LEEME.md`. El 31/08 se puso
   `Logo.png` recortado, así que hay icono y se ve bien; pero sigue siendo
@@ -414,31 +414,33 @@ Nada de esto rompe el sitio hoy. Está anotado para que no se pierda.
 
 Redactado el 20/12/2026. **No hay contacto directo con la diseñadora**:
 se le manda al cliente y el cliente se lo pasa a ella. Por eso va corto,
-sin tablas y con negritas de WhatsApp (un asterisco). Copiar y pegar:
+sin tablas y con negritas de WhatsApp (un asterisco). Y **en primera
+persona del singular**, porque lo manda el usuario: nada de "comparamos"
+ni "necesitamos". Copiar y pegar:
 
 > Hola! Les paso unas consultas para Zaira, de la web. Son cortas:
 >
 > *1) La tipografía.* En el diseño, el texto de las páginas pide una
 > fuente que se llama "Lexend", pero el archivo nunca la carga: solo
 > carga "Archivo". Por eso diez páginas terminan viéndose con Arial y la
-> home con Archivo. ¿Cuál va, Lexend o Archivo? Si es Lexend, que nos
-> pase los pesos y la cargamos.
+> home con Archivo. ¿Cuál va, Lexend o Archivo? Si es Lexend, que me
+> pase los pesos y la cargo.
 >
 > Y atado a eso: ¿el texto va en peso 300 (más fino) o 400 (más
 > sólido)? Hoy se está viendo en 400 por el tema de arriba.
 >
 > *2) La barra de arriba de la home es distinta a la de las otras diez
 > páginas*: el fondo, el blanco de los textos y el subrayado. ¿Es a
-> propósito o hay que igualarla?
+> propósito o la igualo?
 >
 > *3) Un color en Staff.* El texto sobre celeste ahí es #262B30, y en
-> todo el resto del sitio es #002337. ¿Lo dejamos así o lo unificamos?
+> todo el resto del sitio es #002337. ¿Lo dejo así o lo unifico?
 >
-> *4) Del logo necesitamos tres cosas:*
+> *4) Del logo me faltan tres cosas:*
 >
 > - Los archivos vectoriales (.svg o .ai) de las tres versiones
-> - La camarita plana, de frente, sin sombra ni brillo. La que tenemos
->   es la 3D y se ve mal en el iconito chiquito de la pestaña
+> - La camarita plana, de frente, sin sombra ni brillo. La que tengo es
+>   la 3D y se ve mal en el iconito chiquito de la pestaña
 > - Confirmar el celeste: la paleta dice #47AEE9 pero los archivos
 >   tienen #00B0EC, #2CBDEF y #2EABE2
 >
