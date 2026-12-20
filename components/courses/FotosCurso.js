@@ -13,46 +13,74 @@ import estilos from "./FotosCurso.module.css";
  * elegir una. El que está en pantalla se estira, así se ve cuál es sin
  * tener que contarlos.
  *
- * El relevo se detiene cuando alguien toca un puntito: a partir de ahí
- * manda la persona, no el reloj. Volver a arrancarlo solo sería pelearle
- * a quien está mirando una foto.
+ * Al tocar un puntito el relevo vuelve a empezar, que es lo que hace el
+ * diseño: la foto elegida se queda el turno entero en vez de heredar lo
+ * que quedaba del anterior.
  */
 
-/* Cuánto dura cada foto en pantalla. */
-const RELEVO = 5000;
+/* Cuánto dura cada foto en pantalla. Es el del diseño. */
+const RELEVO = 4000;
 
 export default function FotosCurso({
   claves,
   promo,
-  sombra = false,
   prioritaria = false,
+  /* Las medidas del marco las pone quien lo usa: el encabezado de una
+     ficha, la tarjeta de un año de la carrera y el panel de /cursos lo
+     quieren de distinto alto y con distinto radio. */
+  className = "",
+  sizes = "(max-width: 60rem) 100vw, 34vw",
+  /* Qué dice un lector de pantalla del grupo de puntitos. */
+  etiqueta = "Fotos del curso",
+  /* Dónde van los puntitos. Encima de la foto en las fichas de curso;
+     debajo, como una fila aparte, en /cursos y en /carrera. Es como lo
+     resuelve el diseño en cada lugar. */
+  puntosFuera = false,
 }) {
   const [actual, setActual] = useState(0);
-  const [automatico, setAutomatico] = useState(true);
+  /* Cuándo arrancó el turno actual. Cambiarlo reinicia el relevo. */
+  const [desde, setDesde] = useState(0);
   const reloj = useRef(null);
 
   const fotos = claves.map((clave) => imagen(clave));
   const total = fotos.length;
 
+  /* Al elegir una foto el relevo vuelve a empezar, como en el diseño:
+     así la elegida se queda los cuatro segundos enteros y no el resto
+     de un turno que ya estaba corriendo. */
   const elegir = useCallback((i) => {
     setActual(i);
-    setAutomatico(false);
+    setDesde(Date.now());
   }, []);
 
   useEffect(() => {
-    if (!automatico || total < 2) return;
+    if (total < 2) return;
     reloj.current = setInterval(
       () => setActual((i) => (i + 1) % total),
       RELEVO
     );
     return () => clearInterval(reloj.current);
-  }, [automatico, total]);
+  }, [desde, total]);
 
   /* Con una sola foto no hay nada que relevar: va sola, sin puntitos. */
   const hayRelevo = total > 1;
 
-  return (
-    <div className={`${estilos.marco} ${sombra ? estilos.conSombra : ""}`}>
+  const puntitos = (
+    <div className={estilos.puntos} role="group" aria-label={etiqueta}>
+      {fotos.map((foto, i) => (
+        <button
+          key={foto.clave}
+          type="button"
+          onClick={() => elegir(i)}
+          aria-current={i === actual ? "true" : undefined}
+          aria-label={`Foto ${i + 1}`}
+        />
+      ))}
+    </div>
+  );
+
+  const marco = (
+    <div className={`${estilos.marco} ${className}`}>
       {fotos.map((foto, i) =>
         foto.pendiente ? (
           <div
@@ -75,7 +103,7 @@ export default function FotosCurso({
             alt={foto.alt}
             width={foto.ancho}
             height={foto.alto}
-            sizes="(max-width: 60rem) 100vw, 34vw"
+            sizes={sizes}
             priority={prioritaria && i === 0}
           />
         )
@@ -83,19 +111,16 @@ export default function FotosCurso({
 
       {promo && <b className={estilos.promo}>{promo}</b>}
 
-      {hayRelevo && (
-        <div className={estilos.puntos}>
-          {fotos.map((foto, i) => (
-            <button
-              key={foto.clave}
-              type="button"
-              onClick={() => elegir(i)}
-              aria-current={i === actual ? "true" : undefined}
-              aria-label={`Foto ${i + 1}`}
-            />
-          ))}
-        </div>
-      )}
+      {hayRelevo && !puntosFuera && puntitos}
     </div>
+  );
+
+  if (!puntosFuera) return marco;
+
+  return (
+    <>
+      {marco}
+      {hayRelevo && puntitos}
+    </>
   );
 }

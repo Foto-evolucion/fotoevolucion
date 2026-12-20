@@ -84,6 +84,19 @@
   color: var(--celeste);
 }
 
+/* El marco de las fotos del encabezado. El mecanismo —las capas, el
+   fundido, los puntitos— lo trae `FotosCurso`; acá van sus medidas. */
+.fotoEncabezado {
+  height: calc(var(--u) * 620);
+  border-radius: calc(var(--u) * 40);
+}
+
+/* La ficha del Inicial lleva sombra y la del Profesional no, que el
+   diseño marca como "plain". */
+.conSombra {
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.12);
+}
+
 /* ---------- Lo que viene incluido ---------- */
 
 .incluido {
@@ -356,6 +369,12 @@
 @media (max-width: 60rem) {
   .pagina {
     padding-top: 130px;
+  }
+
+  /* En una columna la foto pasa a cuadrada, como en el diseño. */
+  .fotoEncabezado {
+    height: auto;
+    aspect-ratio: 1;
   }
 
   .encabezado,

@@ -69,48 +69,6 @@
   background-color: #2a3036;
 }
 
-/* Todas apiladas y solo una encendida: el cambio es un fundido, no un
-   desplazamiento. */
-.marco img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-
-.marco img.visible {
-  opacity: 1;
-}
-
-.puntos {
-  display: flex;
-  justify-content: center;
-  gap: calc(var(--u) * 10);
-}
-
-/* El de la foto que se está viendo se alarga en vez de cambiar de
-   tamaño: así se lee como una barra de avance. */
-.puntos button {
-  width: calc(var(--u) * 10);
-  height: calc(var(--u) * 10);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radio-pleno);
-  background-color: rgb(255 255 255 / 0.333);
-  transition:
-    width 0.25s var(--curva),
-    background-color 0.25s var(--curva);
-}
-
-.puntos button[aria-current="true"] {
-  width: calc(var(--u) * 30);
-  background-color: var(--celeste);
-}
-
 .nivel {
   margin: 0 0 calc(var(--u) * 10);
   font-weight: var(--peso-bold);

@@ -1,7 +1,7 @@
 import FichaFormacion from "@/components/sections/FichaFormacion";
 import CierrePortada from "@/components/sections/CierrePortada";
 import { cursos, carrera, valorPublicable } from "@/content/courses";
-import { rotacionFormaciones, imagen } from "@/content/imagenes";
+import { rotacionFormaciones } from "@/content/imagenes";
 import Migas from "@/components/layout/Migas";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { listaCursos } from "@/lib/structured-data";
@@ -21,14 +21,6 @@ const FOTOS_POR_CURSO = 4;
 export default function PaginaCursos() {
   const inicial = cursos.find((curso) => curso.slug === "inicial");
   const profesional = cursos.find((curso) => curso.slug === "profesional");
-
-  /* Las rutas se resuelven en el servidor: la tarjeta no tiene por qué
-     saber dónde viven los archivos. */
-  const fotosDe = (claves) =>
-    claves.slice(0, FOTOS_POR_CURSO).map((clave) => {
-      const foto = imagen(clave);
-      return { src: foto.src, alt: foto.alt };
-    });
 
   return (
     <main className={estilos.pagina}>
@@ -57,7 +49,7 @@ export default function PaginaCursos() {
         titulo={inicial.nombre}
         texto={inicial.resumen}
         puntos={inicial.destacados}
-        fotos={fotosDe(rotacionFormaciones.inicial)}
+        claves={rotacionFormaciones.inicial.slice(0, FOTOS_POR_CURSO)}
         enlace={`/cursos/${inicial.slug}`}
         etiquetaEnlace="Ver detalles del curso"
       />
@@ -68,7 +60,7 @@ export default function PaginaCursos() {
         titulo={profesional.nombre}
         texto={profesional.resumen}
         puntos={profesional.destacados}
-        fotos={fotosDe(rotacionFormaciones.profesional)}
+        claves={rotacionFormaciones.profesional.slice(0, FOTOS_POR_CURSO)}
         enlace={`/cursos/${profesional.slug}`}
         etiquetaEnlace="Ver detalles del curso"
         invertida
@@ -81,12 +73,7 @@ export default function PaginaCursos() {
         titulo={carrera.nombre}
         texto={carrera.resumen}
         puntos={carrera.destacados}
-        fotos={[
-          {
-            src: "/images/cursos/carrera/collage.jpg",
-            alt: "Collage de trabajos de los alumnos de la Carrera de Fotografía",
-          },
-        ]}
+        claves={["carrera"]}
         enlace="/carrera"
         etiquetaEnlace="Ver la carrera"
       />

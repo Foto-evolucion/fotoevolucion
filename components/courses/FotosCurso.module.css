@@ -1,17 +1,15 @@
 /*
-  Las fotos del encabezado de una ficha de curso. Medidas del diseño; la
-  unidad `--u` la define la página.
+  El mecanismo de las fotos que se turnan: las capas, el fundido y los
+  puntitos. Lo usan el encabezado de cada ficha de curso, las tarjetas de
+  /carrera y los paneles de /cursos.
+
+  Las medidas del marco —alto, proporción, radio— las pone quien lo usa,
+  porque en cada lugar son distintas. Acá va solo lo que no cambia.
 */
 
 .marco {
   position: relative;
-  height: calc(var(--u) * 620);
-  border-radius: calc(var(--u) * 40);
   overflow: hidden;
-}
-
-.conSombra {
-  box-shadow: 0 8px 28px rgb(0 0 0 / 0.12);
 }
 
 /* Todas apiladas en el mismo lugar y solo una encendida: así el fundido
@@ -53,12 +51,16 @@
   text-transform: uppercase;
 }
 
-.puntos {
+/* Encima de la foto, que es donde van en las fichas de curso. */
+.marco .puntos {
   position: absolute;
   left: 0;
   right: 0;
   bottom: calc(var(--u) * 14);
   z-index: 2;
+}
+
+.puntos {
   display: flex;
   justify-content: center;
   gap: calc(var(--u) * 10);
@@ -69,7 +71,7 @@
   height: max(7px, calc(var(--u) * 10));
   padding: 0;
   border: 0;
-  border-radius: var(--radio-pleno);
+  border-radius: 99px;
   background-color: rgb(255 255 255 / 0.667);
   cursor: pointer;
   transition:
@@ -90,11 +92,6 @@
 }
 
 @media (max-width: 60rem) {
-  .marco {
-    height: auto;
-    aspect-ratio: 1;
-  }
-
   .promo {
     height: 34px;
     bottom: 34px;

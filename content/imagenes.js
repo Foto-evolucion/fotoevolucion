@@ -51,12 +51,15 @@ export const imagenes = {
     nota: "Vertical 4:5.",
   },
   carrera: {
-    carpeta: "cursos",
-    archivo: null,
-    ancho: 1200,
-    alto: 1500,
-    alt: "Revisión de trabajos impresos junto al docente",
-    nota: "Vertical 4:5.",
+    /* El collage que la escuela armó con trabajos de los dos niveles.
+       Estaba cargado pero la página lo pedía por su ruta, salteándose
+       este registro, así que acá figuraba como pendiente. */
+    carpeta: "cursos/carrera",
+    archivo: "collage.jpg",
+    ancho: 1000,
+    alto: 1000,
+    alt: "Collage de trabajos de los alumnos de la Carrera de Fotografía",
+    nota: "Cuadrada. Encabeza la tarjeta de la Carrera en /cursos.",
   },
 
   // ---------- Director ----------
