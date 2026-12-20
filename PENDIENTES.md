@@ -267,7 +267,10 @@ del 29/08. Anotadas en `content/faq.js`.
 
 El mensaje redactado está en el anexo, al final.
 
-- **La camarita plana**, para el icono de la pestaña. El 31/08 se puso
+- **La camarita plana**, para el icono de la pestaña. Es lo único que
+  falta del material gráfico: el 19/12 revisamos la carpeta `recursos/`
+  entera —logos, personaje e íconos— y todo lo demás ya está en uso. Ver
+  `recursos/LEEME.md`. El 31/08 se puso
   `Logo.png` recortado, así que hay icono y se ve bien; pero sigue siendo
   el render 3D, y la sombra y el resplandor a 32 píxeles se convierten en
   manchas grises. Con una versión plana mejora. La imagen para compartir
