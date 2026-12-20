@@ -231,7 +231,3 @@ export const temarioPdf = {
   paginas: 4,
   peso: "811 KB",
 };
-
-/** Cuántos temas tiene un temario, sumando todos sus bloques. */
-export const contarTemas = (temario) =>
-  temario.reduce((total, grupo) => total + grupo.temas.length, 0);

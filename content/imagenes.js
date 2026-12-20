@@ -226,16 +226,6 @@ export const imagenes = {
   },
 };
 
-/**
- * Ritmo del carrusel de cada bloque de formación.
- *
- * Va más rápido que el del hero a propósito: son imágenes chicas, dentro
- * de un bloque que se mira de reojo mientras se lee el texto de al lado.
- * El hero, en cambio, ocupa la pantalla entera y necesita más aire entre
- * cambio y cambio.
- */
-export const SEGUNDOS_FORMACION = 3.5;
-
 /* ---------- Fondos de la rueda de beneficios ----------
    Una por beneficio. Se ven detrás de la rueda de la portada, en blanco
    y negro y al 15% de opacidad, y se cruzan con un fundido a medida que
@@ -347,7 +337,6 @@ const staffRetratos = {
     alto: 1000,
   },
 };
-
 
 const staffClaves = Object.keys(staffRetratos);
 
@@ -617,7 +606,6 @@ for (const item of galeriaCompleta) {
 }
 
 export const galeria = galeriaCompleta.filter((foto) => !foto.oculta);
-
 
 /**
  * Devuelve la entrada lista para usar. Si todavía no hay archivo,
