@@ -455,48 +455,97 @@ for (const [clave, datos] of Object.entries(staffRetratos)) {
  * pareja, y si hay mezcla se usa el mosaico alternado del boceto.
  */
 const miniGalerias = {
+  /* Las diez del Inicial son las del diseño, en su orden y con sus
+     rótulos. Las pasó la escuela el 20/12/2026 a tamaño original, cada
+     una con la forma que tenía: hay apaisadas, verticales y una
+     panorámica de 5736 px. No se recortan en disco —el abanico las
+     recorta a 4:5 con `object-fit`, y da el mismo encuadre que el
+     diseño en ocho de las diez; en las otras dos la diferencia es de
+     unos pocos píxeles—. Así el visor puede mostrarlas enteras.
+
+     El diseño rotula la octava "Nivel de cámara 3". El 3 parece quedado
+     del nombre del archivo, y el que mandó la escuela no lo trae, así
+     que va sin él. */
   inicial: [
     {
-      archivo: "01-Avanzado.jpg",
-      titulo: "Retrato grupal en estudio",
-      ancho: 1080,
-      alto: 1080,
-      descripcion: "Tres mujeres con antorchas encendidas y humo azul",
+      archivo: "01-composicion.jpg",
+      titulo: "Composición",
+      ancho: 1844,
+      alto: 1231,
+      descripcion:
+        "Una mano de madera articulada sostiene una manzana atravesada por clavos, sobre cubos de piedra y fondo negro",
     },
     {
-      archivo: "02-Avanzado.jpg",
-      titulo: "Fotografía de producto",
-      ancho: 1080,
-      alto: 1080,
-      descripcion: "Reloj de bolsillo dorado suspendido sobre fondo negro",
+      archivo: "02-fotografia-conceptual.jpg",
+      titulo: "Fotografía conceptual",
+      ancho: 1611,
+      alto: 2048,
+      descripcion:
+        "Un joven con los ojos tapados por una venda blanca mira la pantalla de su celular en la oscuridad",
     },
     {
-      archivo: "03-Avanzado.jpg",
-      titulo: "Retrato en blanco y negro",
-      ancho: 1080,
-      alto: 1080,
-      descripcion: "Retrato en blanco y negro de un hombre al volante, con los faros de un auto detrás",
+      archivo: "03-manejo-de-camara.jpg",
+      titulo: "Manejo de cámara",
+      ancho: 852,
+      alto: 1064,
+      descripcion:
+        "Un grupo de alumnos apunta sus cámaras a la vez hacia quien los fotografía",
     },
     {
-      archivo: "04-Avanzado.jpg",
-      titulo: "Fotografía nocturna",
-      ancho: 1080,
-      alto: 1080,
-      descripcion: "Foto nocturna de una ciudad reflejada en el agua",
+      archivo: "04-desenfoque.jpg",
+      titulo: "Desenfoque",
+      ancho: 1680,
+      alto: 1339,
+      descripcion:
+        "Una mano sostiene un as de espadas en foco, con el rostro de una mujer desenfocado detrás",
     },
     {
-      archivo: "05-Avanzado.jpg",
-      titulo: "Fotografía macro",
-      ancho: 1080,
-      alto: 1080,
-      descripcion: "Fotografía macro de dos mariquitas sobre el zarcillo de una planta",
+      archivo: "05-planos.jpg",
+      titulo: "Planos",
+      ancho: 1589,
+      alto: 1986,
+      descripcion:
+        "Retrato de medio cuerpo de una mujer de pie sobre fondo gris de estudio",
     },
     {
-      archivo: "06-Avanzado.jpg",
-      titulo: "Retrato conceptual",
-      ancho: 1080,
-      alto: 1080,
-      descripcion: "Retrato del rostro de un hombre entre llamas de un diario quemándose",
+      archivo: "06-foto-producto.jpg",
+      titulo: "Foto producto",
+      ancho: 1260,
+      alto: 1600,
+      descripcion:
+        "Botella de vodka iluminada sobre fondo blanco, con su reflejo en la base",
+    },
+    {
+      archivo: "07-salida-fotografica.jpg",
+      titulo: "Salida fotográfica",
+      ancho: 1920,
+      alto: 1280,
+      descripcion:
+        "Alumnos fotografiando de noche en la calle; una de ellas sonríe a cámara",
+    },
+    {
+      archivo: "08-nivel-de-camara.jpg",
+      titulo: "Nivel de cámara",
+      ancho: 2006,
+      alto: 1339,
+      descripcion:
+        "Vista desde arriba de una mujer con capa roja tendida en el piso, rodeada de hojas secas",
+    },
+    {
+      archivo: "09-iluminacion.jpg",
+      titulo: "Iluminación",
+      ancho: 5736,
+      alto: 3111,
+      descripcion:
+        "Retrato en blanco y negro de un hombre al volante, rodeado de personas que le gritan",
+    },
+    {
+      archivo: "10-produccion-tematica.jpg",
+      titulo: "Producción temática",
+      ancho: 1522,
+      alto: 1902,
+      descripcion:
+        "Una mujer caracterizada como Harley Quinn, con el pelo teñido de dos colores",
     },
   ],
   profesional: [
@@ -709,29 +758,12 @@ export function imagen(clave) {
     throw new Error(`No existe la imagen "${clave}" en content/imagenes.js`);
   }
 
-  const src = entrada.archivo
-    ? `${IMG}/${entrada.carpeta}/${entrada.archivo}`
-    : null;
-
-  /* Algunas fotos tienen dos archivos: el que se ve en la página,
-     recortado a la forma que pide el diseño, y el original sin recortar.
-     `ampliada` es el que usa el visor. Las que no tienen original se
-     amplían con el mismo archivo, así quien lo consume no distingue. */
-  const grande = entrada.original;
-
   return {
     ...entrada,
     clave,
-    src,
-    pendiente: !entrada.archivo,
-    ampliada: src
-      ? {
-          src: grande
-            ? `${IMG}/${grande.carpeta ?? entrada.carpeta}/${grande.archivo}`
-            : src,
-          ancho: grande?.ancho ?? entrada.ancho,
-          alto: grande?.alto ?? entrada.alto,
-        }
+    src: entrada.archivo
+      ? `${IMG}/${entrada.carpeta}/${entrada.archivo}`
       : null,
+    pendiente: !entrada.archivo,
   };
 }

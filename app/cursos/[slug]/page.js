@@ -121,10 +121,11 @@ export default async function PaginaCurso({ params }) {
   /* Las cuatro fotos que encabezan, como en el diseño.
 
      PENDIENTE_CLIENTE: salen de los mismos trabajos que el abanico del
-     pie, porque de cada curso hay seis fotos y el diseño pide catorce
-     distintas —cuatro arriba y diez abajo—. Mientras tanto se repiten
-     cuatro, que es preferible a dejar el encabezado vacío. Con fotos
-     propias del encabezado, esto se cambia acá y nada más. */
+     pie, porque el diseño pide catorce fotos distintas —cuatro arriba y
+     diez abajo— y de cada curso hay menos: diez en el Inicial y seis en
+     el Profesional. Mientras tanto se repiten cuatro, que es preferible
+     a dejar el encabezado vacío. Con fotos propias del encabezado, esto
+     se cambia acá y nada más. */
   const fotosArriba = (rotacionFormaciones[curso.slug] ?? [])
     .filter((clave) => imagen(clave).src)
     .slice(0, 4);
