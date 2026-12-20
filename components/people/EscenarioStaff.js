@@ -83,12 +83,18 @@ export default function EscenarioStaff({ personas }) {
     El que da la vuelta no viaja: se desvanece donde está.
 
     Las ranuras son un círculo, y en el punto donde se cierra hay un
-    salto largo: quien deja de ser la foto grande pasa de golpe a la
-    ranura de afuera, al otro extremo del escenario, y al revés cuando se
-    va para atrás. Animar ese tramo se ve como una foto cruzando la
-    pantalla a toda velocidad. Así que a ese —y solo a ese— se le apaga
-    el viaje para el dibujo en el que cambia: se mueve de una vez, con el
+    salto largo. La 5 está al borde derecho, fuera de cuadro, esperando
+    para entrar; la que le sigue está en el extremo opuesto, pegada a la
+    izquierda y escondida detrás de la foto grande. Pasar de una a la
+    otra cruza el escenario entero. Animar ese tramo se ve como una foto
+    volando de punta a punta. Así que a ese —y solo a ese— se le apaga el
+    viaje para el dibujo en el que cambia: se mueve de una vez, con el
     desvanecido tapando el cambio.
+
+    Cuál es "la que le sigue" depende de cuánta gente haya: con siete es
+    la ranura 6, y con seis el círculo se cierra antes y es la 0. De ahí
+    el `% total`. No alcanza con mirar la 0: con siete integrantes, ir de
+    la 0 a la 6 no mueve nada, porque las dos están a la izquierda.
 
     Va en un efecto de maquetado y no en una clase porque el navegador
     tiene que ver la transición apagada **antes** de enterarse de la
@@ -102,11 +108,13 @@ export default function EscenarioStaff({ personas }) {
     if (!previas || !escenario.current) return;
 
     const botones = escenario.current.querySelectorAll("[data-ranura]");
-    const afuera = total - 1;
+    const BORDE = 5;
+    const escondida = (BORDE + 1) % total;
     ahora.forEach((ranura, i) => {
       const antes = previas[i];
       const daLaVuelta =
-        (antes === 0 && ranura === afuera) || (antes === afuera && ranura === 0);
+        (antes === BORDE && ranura === escondida) ||
+        (antes === escondida && ranura === BORDE);
       if (!daLaVuelta) return;
       const boton = botones[i];
       if (!boton) return;
@@ -166,9 +174,9 @@ export default function EscenarioStaff({ personas }) {
         })}
 
         {/*
-          Las fichas de los seis están todas en el documento y se muestra
-          una. Podría escribirse solo la elegida, pero entonces la página
-          que llega al navegador tendría una bio y no seis, y el equipo
+          Las fichas están todas en el documento y se muestra una.
+          Podría escribirse solo la elegida, pero entonces la página que
+          llega al navegador tendría una sola bio, y el equipo
           es casi todo lo que /staff tiene para contar. Así el contenido
           está una vez, sin copias escondidas aparte.
         */}

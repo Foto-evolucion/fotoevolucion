@@ -5,7 +5,7 @@
  * bocetos (María González, Carlos Ruiz y Laura Méndez) eran inventados
  * por la herramienta de prototipado y no se migraron.
  *
- * Los seis retratos están cargados. Si algún día se suma alguien y su foto
+ * Los siete retratos están cargados. Si algún día se suma alguien y su foto
  * todavía no llegó, su ficha muestra las iniciales sobre fondo oscuro en
  * lugar de un hueco, así la grilla se mantiene prolija.
  */
@@ -87,15 +87,16 @@ export const director = {
  * `imagen` es la clave en content/imagenes.js.
  * `instagram` es opcional: si falta, la ficha no muestra el enlace.
  * `bio` es opcional: si falta, la ficha no la muestra. Hoy la tienen los
- * seis, pero solo la de Omar es real — ver el aviso de abajo.
+ * siete, pero cinco son de relleno — ver el aviso de abajo.
  */
 /**
  * PENDIENTE_CLIENTE — la bio de los cinco docentes.
  *
  * ⚠️ CINCO TIENEN TEXTO DE RELLENO, puesto solo para ver el diseño: el de
  * cada uno empieza con "Bio de prueba". Hay que sacarlo antes de
- * publicar, o reemplazarlo por las bios reales. La de Omar ya es real, se
- * cargó el 09/09 a partir de su CV.
+ * publicar, o reemplazarlo por las bios reales. Dos ya son reales: la de
+ * Omar, cargada el 09/09 a partir de su CV, y la de Zaira, que venía
+ * escrita en el diseño.
  *
  * La ficha ya está preparada: con solo agregar `bio: "..."` a una
  * persona, el texto aparece bajo su usuario de Instagram. No hay que
@@ -173,6 +174,17 @@ export const staff = [
        simplemente no muestra el enlace. */
     especialidad: "Experta en edición",
     imagen: "staffPaulaOlivieri",
+  },
+  {
+    /* Hizo el diseño del sitio. El diseño la trae como séptima y con
+       esta bio, que no es de relleno como las otras cinco: es la real.
+       La escuela confirmó que va. */
+    nombre: "Zaira Romero",
+    bio:
+      "Diseñadora gráfica (UBA), fotógrafa y community manager. Estudió marketing digital en Coderhouse, diseño UX/UI en Digit@lers y marketing de productos.",
+    instagram: "https://www.instagram.com/zairaromero.ph/",
+    especialidad: "Diseñadora Gráfica",
+    imagen: "staffZairaRomero",
   },
 ];
 

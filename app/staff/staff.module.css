@@ -15,8 +15,8 @@
      cierto ancho el contenido se metía abajo de la barra flotante. */
   padding-top: max(calc(var(--u) * 190), 122px);
   padding-bottom: calc(var(--u) * 130);
-  /* Con seis integrantes el escenario no llega a llenar la pantalla, y
-     sin esto el pie subía demasiado. */
+  /* El escenario no llega a llenar la pantalla, y sin esto el pie
+     subía demasiado. */
   min-height: 75vh;
   background-color: var(--negro);
   color: var(--blanco-puro);

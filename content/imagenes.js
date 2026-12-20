@@ -382,9 +382,10 @@ for (let i = 1; i <= OBRAS_PREMIADAS; i++) {
 }
 
 const staffRetratos = {
-  /* Las seis vienen recortadas en cuadrado por la escuela, así que no
-     hace falta encuadre: la cara ya está donde tiene que estar. El
-     número del archivo es el orden en que van en /staff. */
+  /* Vienen recortadas en cuadrado, así que no hace falta encuadre: la
+     cara ya está donde tiene que estar. El número del archivo es el
+     orden en que van en /staff. Las seis primeras las mandó la escuela
+     a 1000 px; la séptima la pasó la diseñadora a 928. */
   staffOmarPerera: { archivo: "01-omar-perera.jpg", ancho: 1000, alto: 1000 },
   staffPabloBrusco: { archivo: "02-pablo-brusco.jpg", ancho: 1000, alto: 1000 },
   staffManuelPerera: {
@@ -402,6 +403,11 @@ const staffRetratos = {
     archivo: "06-paula-olivieri.jpg",
     ancho: 1000,
     alto: 1000,
+  },
+  staffZairaRomero: {
+    archivo: "07-zaira-romero.jpg",
+    ancho: 928,
+    alto: 928,
   },
 };
 
