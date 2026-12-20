@@ -410,30 +410,83 @@ Nada de esto rompe el sitio hoy. Está anotado para que no se pierda.
 
 ---
 
-## Anexo — Qué pedirle al diseñador
+## Anexo — Qué preguntarle a la diseñadora
 
-Copiar y pegar tal cual:
+Redactado el 20/12/2026. Junta todo lo que tenemos abierto con ella: la
+tipografía —que es lo que frena—, la barra de la portada, un color de
+`/staff` y los tres pedidos del logo. Copiar y pegar tal cual:
 
-> Hola! Para la web nueva necesitaríamos tres cosas del logo:
+> Hola Zaira! Terminamos de pasar el diseño a la web y nos quedaron
+> algunas dudas para cerrar. Van todas juntas así te las sacás de encima
+> de una.
 >
-> **1. Los archivos vectoriales.** Los `.svg` (o los `.ai` / `.eps` de
-> origen) de las tres versiones: el logo horizontal con la camarita, el
-> logotipo solo letras, y la camarita sola. Con el vectorial el logo se
-> ve nítido en cualquier pantalla y pesa mucho menos que el PNG.
+> **1. La tipografía del texto (esta es la importante).**
 >
-> **2. Una versión plana de la camarita.** La que tenemos es un render
-> 3D: está inclinada, con sombra y un resplandor celeste. Se ve muy bien
-> en grande, pero para el iconito de la pestaña del navegador (que mide
-> unos 32 píxeles) la sombra y el brillo se convierten en manchas grises.
-> Necesitaríamos la misma camarita pero de frente, plana, sin sombra ni
-> resplandor.
+> En el CSS, diez de las once páginas declaran el cuerpo así:
 >
-> **3. Confirmar el celeste.** El documento de paleta dice `#47AEE9`,
-> pero los archivos usan otros tres valores: el cuadrito de la guía de
-> estilo es `#00B0EC`, el logo horizontal es `#2CBDEF` y el logo solo
-> letras es `#2EABE2`. Necesitamos saber cuál es el correcto para que el
-> logo y los botones del sitio coincidan.
+> `--body: "Lexend", "Helvetica Neue", Arial, sans-serif`
 >
-> Bonus: el negro del "Logo Solo Letras" es `#1B1B1B`, un gris neutro, en
-> vez del `#262B30` de la paleta. Si pueden re-exportarlo en paleta,
-> mejor.
+> pero el documento solo carga **Archivo** desde Google Fonts, nunca
+> Lexend. Y *Helvetica Neue* no existe en Windows. O sea que, en los
+> hechos, esas diez páginas se están viendo con **Arial**, que es el
+> último de la lista.
+>
+> La excepción es la home: ahí el CSS dice
+> `--body: "Archivo", Arial, sans-serif`, en un bloque que tiene el
+> comentario *"Medidas y colores tomados del CSS de Figma"*. Así que la
+> home sí se ve con Archivo y las otras diez no.
+>
+> Lo que necesitamos saber: **¿el cuerpo va en Lexend o en Archivo?**
+>
+> - Si va **Lexend**, pasanos los pesos que usaste y la cargamos.
+> - Si va **Archivo** —que es lo que dice el bloque de Figma—, lo
+>   dejamos en todas y queda parejo.
+>
+> Y una segunda, atada a la primera: el CSS pide el cuerpo en **peso
+> 300**. Arial no tiene 300 —solo Regular y Bold—, así que el navegador
+> lo está dibujando en **400**, más sólido. Archivo sí tiene un 300 de
+> verdad, que se ve bastante más fino. **¿Qué peso querés para el
+> cuerpo, 300 o 400?** Te lo preguntamos porque si elegimos mal, el
+> texto del sitio entero va a verse más liviano que tu diseño.
+>
+> **2. La barra de navegación de la home es distinta a la de las otras
+> diez páginas.** Comparamos ruta por ruta y son tres diferencias, todas
+> para el mismo lado:
+>
+> | | Home | Las otras diez |
+> | --- | --- | --- |
+> | Fondo de la píldora | Negro sólido al 80 %, desenfoque 8 px, sin sombra | Vidrio translúcido, desenfoque 18 px, saturación 1,6, con sombra |
+> | Ítem no activo | Blanco pleno | Blanco al 70 % |
+> | Subrayado del activo | A 7 px del texto | A 6 px |
+>
+> Lo copiamos tal cual, así que hoy la barra cambia de aspecto cuando
+> pasás de la home a cualquier otra página. **¿Es a propósito, o la home
+> quedó con una versión anterior y hay que ponerla al día?**
+>
+> **3. Un color en Staff.** En todo el sitio, el texto sobre celeste es
+> la tinta azulada `#002337`; en Staff usás `#262B30`, el negro de las
+> franjas. La diferencia casi no se nota, pero son dos colores distintos
+> para lo mismo. **¿Lo dejamos como está o lo unificamos?**
+>
+> **4. Tres cosas del logo**, que son las que ya te habíamos pedido:
+>
+> - **Los vectoriales.** Los `.svg` (o los `.ai` / `.eps` de origen) de
+>   las tres versiones: el horizontal con la camarita, el logotipo solo
+>   letras, y la camarita sola. Con el vectorial se ve nítido en
+>   cualquier pantalla y pesa mucho menos que el PNG.
+> - **Una camarita plana.** La que tenemos es el render 3D: inclinada,
+>   con sombra y resplandor celeste. En grande se ve bárbara, pero para
+>   el iconito de la pestaña del navegador —que mide unos 32 píxeles— la
+>   sombra y el brillo se vuelven manchas grises. Necesitaríamos la
+>   misma camarita de frente, plana, sin sombra ni resplandor.
+> - **Confirmar el celeste.** El documento de paleta dice `#47AEE9`,
+>   pero los archivos usan otros tres: el cuadrito de la guía de estilo
+>   es `#00B0EC`, el logo horizontal `#2CBDEF` y el logo solo letras
+>   `#2EABE2`. Necesitamos saber cuál es el bueno para que el logo y los
+>   botones del sitio coincidan.
+>
+> Bonus, si llegás: el negro del "Logo Solo Letras" es `#1B1B1B`, un
+> gris neutro, en vez del `#262B30` de la paleta. Si lo podés
+> re-exportar en paleta, mejor.
+>
+> Gracias!
