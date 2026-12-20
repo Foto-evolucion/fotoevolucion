@@ -20,7 +20,10 @@ export const metadata = {
  * texto: el título es todo lo que dicen.
  */
 const BENEFICIOS = [
-  { titulo: "Certificación", imagen: "beneficioCertificacion" },
+  /* La única con foto propia: la escuela pasó una real de una entrega de
+     diplomas. Las otras tres comparten los fondos de la rueda de la
+     portada. */
+  { titulo: "Certificación", imagen: "institutoCertificacion" },
   { titulo: "Estudio equipado", imagen: "beneficioEstudio" },
   { titulo: "Acompañamiento docente", imagen: "beneficioAcompanamiento" },
   { titulo: "Apuntes", imagen: "beneficioApuntes" },

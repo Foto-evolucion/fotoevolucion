@@ -153,6 +153,14 @@ export const imagenes = {
     alt: "Alumnos trabajando durante una clase",
     nota: "Apaisada. Va al lado de \"Aprender haciendo\", en /instituto.",
   },
+  institutoCertificacion: {
+    carpeta: "instituto",
+    archivo: "certificacion.jpg",
+    ancho: 1536,
+    alto: 1024,
+    alt: "Dos egresados de la carrera con su diploma, junto a Omar Perera y Pablo Brusco",
+    nota: 'Apaisada 3:2. Tarjeta "01 Certificación" de /instituto.',
+  },
   institutoArchivo1: {
     carpeta: "instituto",
     archivo: null,
@@ -235,7 +243,13 @@ export const imagenes = {
    detalle, así que no hacen falta más grandes.
 
    Vienen del diseño de diciembre de 2026: las eligió la diseñadora. La
-   clave la nombra cada beneficio en content/beneficios.js. */
+   clave la nombra cada beneficio en content/beneficios.js.
+
+   Ojo: estas claves se ven en dos lados. Acá, de fondo de la rueda, en
+   blanco y negro y muy tenues; y enteras, a tamaño normal, en las
+   tarjetas de "Todo lo que necesitás, incluido" de /instituto. La de
+   certificación es la excepción: esa tarjeta tiene foto propia, más
+   abajo, porque la escuela pasó una real. */
 const FONDOS_BENEFICIOS = [
   ["beneficioCertificacion", "certificacion.jpg", 1344, 896],
   ["beneficioEstudio", "estudio.jpg", 1600, 1280],
