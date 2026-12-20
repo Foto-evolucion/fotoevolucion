@@ -36,6 +36,9 @@ export default function FotosCurso({
      debajo, como una fila aparte, en /cursos y en /carrera. Es como lo
      resuelve el diseño en cada lugar. */
   puntosFuera = false,
+  /* Los puntitos no miden lo mismo en todas partes: en las tarjetas de
+     /carrera son más chicos y llevan sombra. */
+  clasePuntos = "",
 }) {
   const [actual, setActual] = useState(0);
   /* Cuándo arrancó el turno actual. Cambiarlo reinicia el relevo. */
@@ -66,7 +69,11 @@ export default function FotosCurso({
   const hayRelevo = total > 1;
 
   const puntitos = (
-    <div className={estilos.puntos} role="group" aria-label={etiqueta}>
+    <div
+      className={`${estilos.puntos} ${clasePuntos}`}
+      role="group"
+      aria-label={etiqueta}
+    >
       {fotos.map((foto, i) => (
         <button
           key={foto.clave}

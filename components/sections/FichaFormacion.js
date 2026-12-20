@@ -33,6 +33,7 @@ export default function FichaFormacion({
           <FotosCurso
             claves={claves}
             className={estilos.marco}
+            clasePuntos={estilos.puntos}
             sizes="(max-width: 60rem) 100vw, 27vw"
             puntosFuera
             prioritaria

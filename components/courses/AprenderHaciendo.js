@@ -33,7 +33,14 @@ const AFUERA = { w: 162, h: 203, x: 520 };
 const LIENZO = 1250;
 const ALTO_BASE = 374;
 
-export default function AprenderHaciendo({ titulo, bajada, fotos }) {
+export default function AprenderHaciendo({
+  titulo,
+  bajada,
+  fotos,
+  /* En /carrera la sección va sobre la franja gris en vez del negro:
+     cambian el fondo, el color del texto y el de las flechas. */
+  claro = false,
+}) {
   const [centro, setCentro] = useState(0);
   const [escala, setEscala] = useState(1);
   const escenario = useRef(null);
@@ -70,7 +77,10 @@ export default function AprenderHaciendo({ titulo, bajada, fotos }) {
   const alto = ALTO_BASE * escala;
 
   return (
-    <section className={estilos.seccion} aria-label={titulo}>
+    <section
+      className={`${estilos.seccion} ${claro ? estilos.claro : ""}`}
+      aria-label={titulo}
+    >
       <h2>{titulo}</h2>
       {bajada && <p className={estilos.bajada}>{bajada}</p>}
 

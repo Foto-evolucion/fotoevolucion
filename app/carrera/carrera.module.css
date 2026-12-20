@@ -1,263 +1,712 @@
+/*
+  La carrera: los dos cursos contados como un recorrido de dos años.
+
+  Comparte plantilla con /instituto y /workshops —en el diseño las tres
+  son `main.cr`— y encima lleva lo suyo: las tarjetas de cada año, la
+  fila de lo que incluye y el programa a dos columnas.
+
+  La unidad es el ancho común del sitio dividido por el lienzo de 1200.
+  El diseño escribe además `min(.72px, .0375vw)` en la hoja de la
+  página, y la hoja global la pisa con `!important`: manda esta.
+*/
+
+.pagina {
+  --u: calc(var(--ancho) / 1200);
+  background-color: var(--negro);
+  color: var(--blanco-puro);
+}
+
+.ancho {
+  width: calc(var(--u) * 1200);
+  margin-inline: auto;
+}
+
+/* ---------- Encabezado ---------- */
+
 .hero {
+  /* Con piso en píxeles: debajo de cierto ancho el título se metía
+     abajo de la barra flotante. */
+  padding: max(calc(var(--u) * 200), 124px) 0 calc(var(--u) * 110);
+}
+
+.hero .ancho {
   display: grid;
-  gap: var(--e-7);
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr calc(var(--u) * 400);
+  gap: calc(var(--u) * 90);
   align-items: center;
-  /* Sin relleno abajo: la sección siguiente ya abre con el suyo, y los
-     dos sumados dejaban un hueco enorme entre el título de la página y
-     el primer contenido. Ahora el aire lo define un solo lado. */
-  padding-block: var(--tope-pagina-amplio) 0;
 }
 
-/* Salvo cuando lo que sigue cambia de fondo. Ahi el corte se ve, y sin
-   relleno el contenido del encabezado queda apoyado contra el borde: en
-   /carrera la foto tocaba la franja oscura y en /galeria la bajada. El
-   aire de la franja no sirve, porque queda del lado oscuro. */
-.hero:has(+ .franjaOscura) {
-  padding-bottom: var(--e-8);
+.hero h1 {
+  margin: 0 0 calc(var(--u) * 26);
+  font-size: min(2.87vw, 55px);
+  line-height: 1.1;
 }
 
-/* Lo que sigue al encabezado abre más apretado que el resto de las
-   secciones: recién pasamos el título de la página, no hace falta el
-   aire completo que separa dos bloques de contenido distintos.
-   Sin esto el hueco variaba entre 48 y 128px según la página. */
-.hero + * {
-  padding-top: var(--e-8);
-}
-
-.heroTexto {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--e-4);
-}
-
-.meta {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+.eyebrow {
+  margin: 0 0 calc(var(--u) * 20);
+  font-weight: 400;
+  font-size: calc(var(--u) * 16);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--celeste);
 }
 
-.titulo {
-  font-weight: var(--peso-black);
-  font-size: var(--t-h1);
-  line-height: var(--alto-apretado);
-  letter-spacing: var(--track-hero);
-  text-transform: uppercase;
+.bajada {
+  margin: 0 0 calc(var(--u) * 44);
+  max-width: calc(var(--u) * 560);
+  font-weight: var(--peso-light);
+  font-size: calc(var(--u) * 20);
+  line-height: 1.5;
 }
 
-.descripcion {
-  max-width: 52ch;
-  font-size: var(--t-destacado);
-  color: var(--texto);
-  margin-bottom: var(--e-2);
+.foto {
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  border-radius: calc(var(--u) * 24);
+  background-color: var(--gris-claro);
 }
 
-.seccion {
-  padding-block: var(--seccion);
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.franjaOscura {
-  padding-block: var(--seccion);
+/* Solo mientras falte la foto. */
+.pendiente {
+  outline: 1px dashed rgb(255 255 255 / 0.22);
+  outline-offset: -1px;
 }
 
-.tituloSuelto {
-  margin-bottom: var(--e-8);
-}
-
-/* ---------- Recorrido ---------- */
-
-.recorrido {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-7);
-  margin: 0;
-}
-
-.paso {
-  display: grid;
-  gap: var(--e-4) var(--e-5);
-  grid-template-columns: 1fr;
-  grid-template-areas:
-    "meta"
-    "numero"
-    "titulo"
-    "cuerpo";
-  padding: var(--e-6);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio-grande);
-}
-
-.pasoMeta {
-  grid-area: meta;
-}
-
-.pasoNumero {
-  grid-area: numero;
-  align-self: center;
-}
-
-.pasoTitulo {
-  grid-area: titulo;
-  align-self: center;
-}
-
-.pasoCuerpo {
-  grid-area: cuerpo;
-}
-
-.pasoNumero span {
+.boton {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radio-pleno);
+  height: calc(var(--u) * 56);
+  min-width: calc(var(--u) * 380);
+  padding: 0 calc(var(--u) * 36);
+  border-radius: 99px;
   background-color: var(--celeste);
   color: var(--negro);
-  font-weight: var(--peso-black);
-  font-size: 1.5rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.pasoCuerpo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--e-3);
-}
-
-.pasoMeta {
   font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+  font-size: clamp(12px, 1.07vw, 20px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    transform 0.12s ease-out,
+    filter 0.2s;
+}
+
+.boton:hover {
+  filter: brightness(1.08);
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--blanco-puro);
+  outline-offset: 3px;
+}
+
+/* ---------- Las dos franjas claras ---------- */
+
+.claro {
+  padding: calc(var(--u) * 84) 0 calc(var(--u) * 96);
+  background-color: var(--blanco);
+  color: var(--negro);
+}
+
+.rotulo {
+  margin: 0 0 calc(var(--u) * 12);
+  font-weight: var(--peso-bold);
+  font-size: max(11px, calc(var(--u) * 13));
+  line-height: 1;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--celeste);
 }
 
-.pasoTitulo {
+.claro h2 {
+  margin: 0 0 calc(var(--u) * 18);
   font-weight: var(--peso-black);
-  font-size: var(--t-h2);
-  letter-spacing: var(--track-titulo);
+  font-size: min(2.24vw, 43px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--negro);
 }
 
-.pasoTexto {
-  color: var(--texto);
-  max-width: 56ch;
+.sub {
+  margin: 0 0 calc(var(--u) * 52);
+  max-width: calc(var(--u) * 500);
+  font-weight: var(--peso-light);
+  font-size: max(13px, calc(var(--u) * 17));
+  line-height: 1.55;
+  color: #5b666e;
 }
 
-.pasoPuntos {
+/* ---------- Las tarjetas de cada año ---------- */
+
+.anios {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 40);
+}
+
+/* Columna, para que las dos tarjetas terminen a la misma altura aunque
+   un texto sea más largo. */
+.anios > div {
   display: flex;
   flex-direction: column;
-  gap: var(--e-2);
-  margin: var(--e-2) 0;
 }
 
-.pasoPuntos li {
-  position: relative;
-  padding-left: var(--e-5);
-  font-style: italic;
-  font-size: var(--t-chico);
+.anio {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  margin-bottom: calc(var(--u) * 18);
 }
 
-.pasoPuntos li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 7px;
-  height: 7px;
-  border-radius: var(--radio-pleno);
+.numero {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  border-radius: 50%;
+  background-color: var(--celeste);
+  color: var(--blanco-puro);
+  font-weight: var(--peso-black);
+  font-size: calc(var(--u) * 15);
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+/* El segundo año va en oscuro y con la línea apagada: el celeste marca
+   por dónde se empieza. */
+.segundo .numero {
+  background-color: var(--negro);
+}
+
+.etiqueta {
+  font-weight: var(--peso-bold);
+  font-size: max(11px, calc(var(--u) * 13));
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--negro);
+}
+
+.anio i {
+  flex: 1;
+  height: 1.5px;
   background-color: var(--celeste);
 }
 
-.pasoCertificado {
-  padding: var(--e-4) var(--e-5);
-  border-left: 3px solid var(--celeste);
-  background-color: var(--celeste-tenue);
-  border-radius: var(--radio-chico);
-  font-size: var(--t-chico);
-  color: var(--texto);
-  max-width: 60ch;
-  margin-bottom: var(--e-2);
+.segundo i {
+  background-color: #c5ccd1;
 }
 
-@media (min-width: 64rem) {
-  .hero {
-    grid-template-columns: 7fr 5fr;
-    gap: var(--e-8);
-  }
-
-  .paso {
-    /* El número y el título comparten fila y se centran entre sí. La
-       meta cruza las dos columnas arriba; el cuerpo queda alineado con
-       el título, sangrado bajo el número. */
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "meta   meta"
-      "numero titulo"
-      ".      cuerpo";
-    gap: var(--e-4) var(--e-6);
-    padding: var(--e-7);
-  }
-
-  .paso .pasoMeta {
-    /* Alineada con el texto, no con el número. */
-    padding-left: calc(64px + var(--e-6));
-  }
+.tarjeta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(var(--u) * 24);
+  overflow: hidden;
+  background-color: var(--blanco-puro);
+  box-shadow: 0 10px 30px rgb(38 43 48 / 0.078);
 }
 
-/* ---------- Mapa de los dos años ----------
-   Los diez bloques del programa, sin repetir los cincuenta temas que ya
-   están en la página de cada curso. */
-.mapa {
-  display: grid;
-  gap: var(--e-6);
-  grid-template-columns: 1fr;
-  margin-top: var(--e-7);
+/* La foto de la tarjeta: cuadrada, y los puntitos van encima. El radio
+   queda tapado arriba, donde la tarjeta recorta, y se ve abajo: es lo
+   que hace el diseño, igual que en /workshops. */
+.marco {
+  aspect-ratio: 1;
+  border-radius: clamp(18px, 1.5vw, 28px);
+  background-color: var(--gris-claro);
 }
 
-.mapaAnio {
-  padding: var(--e-6);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio-grande);
+.marco img {
+  object-position: center 20%;
 }
 
-.mapaMeta {
+/* Los puntitos de estas tarjetas son más chicos que los de las fichas
+   de curso y llevan una sombra que los despega de la foto. */
+.puntos {
+  bottom: max(10px, calc(var(--u) * 14));
+  gap: max(7px, calc(var(--u) * 9));
+}
+
+.puntos button {
+  width: max(7px, calc(var(--u) * 9));
+  height: max(7px, calc(var(--u) * 9));
+  background-color: rgb(255 255 255 / 0.7);
+  box-shadow: 0 0 6px rgb(0 0 0 / 0.4);
+}
+
+.puntos button[aria-current="true"] {
+  width: max(20px, calc(var(--u) * 26));
+  background-color: var(--celeste);
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: calc(var(--u) * 34) calc(var(--u) * 38) calc(var(--u) * 38);
+}
+
+.meta {
+  margin: 0 0 calc(var(--u) * 14);
   font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+  font-size: max(10px, calc(var(--u) * 12));
+  line-height: 1;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  color: var(--negro);
+}
+
+.meta b {
   color: var(--celeste);
 }
 
-.mapaTitulo {
-  margin-top: var(--e-2);
-  margin-bottom: var(--e-5);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-h3);
-  letter-spacing: var(--track-titulo);
+.tarjeta h3 {
+  margin: 0 0 calc(var(--u) * 12);
+  font-weight: var(--peso-black);
+  font-size: calc(var(--u) * 26);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: var(--negro);
 }
 
-.mapaBloques {
+.tarjeta p {
+  margin: 0 0 calc(var(--u) * 18);
+  font-weight: var(--peso-light);
+  font-size: max(12px, calc(var(--u) * 15));
+  line-height: 1.55;
+  color: #4a555d;
+}
+
+.tarjeta ul {
+  list-style: none;
+  margin: 0 0 calc(var(--u) * 22);
+  padding: 0;
+  display: grid;
+  gap: calc(var(--u) * 10);
+}
+
+.tarjeta li {
+  position: relative;
+  padding-left: calc(var(--u) * 30);
+  font-style: italic;
+  font-weight: 400;
+  font-size: max(12px, calc(var(--u) * 14));
+  line-height: 1.4;
+  color: var(--negro);
+}
+
+.tarjeta li::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 6);
+  top: 0.5em;
+  width: calc(var(--u) * 6);
+  height: calc(var(--u) * 6);
+  border-radius: 50%;
+  background-color: var(--celeste);
+}
+
+.nota {
+  margin: 0 0 calc(var(--u) * 22);
+  padding: calc(var(--u) * 13) calc(var(--u) * 16);
+  border-left: 3px solid var(--celeste);
+  background-color: #eef6fc;
+  font-weight: var(--peso-light);
+  font-size: max(12px, calc(var(--u) * 14));
+  line-height: 1.4;
+  color: var(--negro);
+}
+
+.nota b {
+  font-weight: var(--peso-bold);
+}
+
+/* Pegado al pie de la tarjeta, queden como queden de largos los
+   textos de arriba. */
+.verCurso {
+  /* El borde por fuera de la altura, como en el diseño. */
+  box-sizing: content-box;
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--u) * 48);
+  padding: 0 calc(var(--u) * 28);
+  border: 1.5px solid var(--negro);
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: max(11px, calc(var(--u) * 13));
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--negro);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.12s ease-out;
+}
+
+.verCurso:hover {
+  background-color: var(--negro);
+  color: var(--blanco-puro);
+}
+
+.verCurso:active {
+  transform: scale(0.97);
+}
+
+.verCurso:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+/* ---------- Lo que incluye ---------- */
+
+.incluye {
+  padding: calc(var(--u) * 70) 0;
+}
+
+.incluye ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: calc(var(--u) * 1100);
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--u) * 12);
+}
+
+.incluye li {
   display: flex;
   flex-direction: column;
-  margin: 0;
+  align-items: center;
+  gap: calc(var(--u) * 26);
+  width: calc(var(--u) * 190);
+  text-align: center;
 }
 
-.mapaBloques li {
-  padding-block: var(--e-3);
-  border-top: 1px solid var(--linea);
+.circulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--u) * 120);
+  height: calc(var(--u) * 120);
+  border-radius: 50%;
+  background-color: var(--celeste);
+}
+
+.circulo > span {
+  width: 46%;
+  height: 46%;
+  color: var(--blanco-puro);
+}
+
+.incluyeTexto {
   font-weight: var(--peso-bold);
-  font-size: var(--t-chico);
+  font-size: max(11px, calc(var(--u) * 15));
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blanco-puro);
 }
 
-@media (min-width: 48rem) {
-  .mapa {
-    grid-template-columns: repeat(2, 1fr);
+/* ---------- El programa ---------- */
+
+.programa {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 50);
+  margin-top: calc(var(--u) * 46);
+}
+
+.programa h4 {
+  margin: 0 0 calc(var(--u) * 6);
+  padding-bottom: calc(var(--u) * 14);
+  border-bottom: 2px solid var(--negro);
+  font-weight: var(--peso-bold);
+  font-size: max(10px, calc(var(--u) * 12));
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--negro);
+}
+
+.programa h4 b {
+  font-weight: var(--peso-bold);
+  color: var(--celeste);
+}
+
+.programa ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.programa li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 22);
+  padding: calc(var(--u) * 15) calc(var(--u) * 4);
+  border-bottom: 1px solid #d3d9de;
+  font-weight: 400;
+  font-size: max(13px, calc(var(--u) * 17));
+  line-height: 1.3;
+  color: var(--negro);
+}
+
+.programa li span {
+  width: calc(var(--u) * 22);
+  font-weight: var(--peso-bold);
+  font-size: max(11px, calc(var(--u) * 13));
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--celeste);
+}
+
+/* El mismo botón que en la ficha de curso, pero con sus medidas: acá
+   es un poco más alto, con más aire a los costados y más espaciado. */
+.descargar {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--u) * 50);
+  margin-top: calc(var(--u) * 28);
+  padding: 0 calc(var(--u) * 32);
+  border-radius: 99px;
+  background-color: var(--negro);
+  color: var(--blanco-puro);
+  font-weight: var(--peso-bold);
+  font-size: max(11px, calc(var(--u) * 14));
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.12s ease-out;
+}
+
+.descargar:hover {
+  background-color: var(--celeste);
+  color: var(--negro);
+}
+
+.descargar:active {
+  transform: scale(0.97);
+}
+
+.descargar:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+/* ---------- Cierre ---------- */
+
+.cierre {
+  padding: max(calc(var(--u) * 84), 56px) 0 max(calc(var(--u) * 88), 56px);
+  background-color: var(--negro);
+  text-align: center;
+}
+
+.anchoCierre {
+  /* Los 900 son el ancho del texto y el relleno va por fuera, como en
+     el diseño: con border-box el titular cortaba cuarenta píxeles
+     antes. */
+  box-sizing: content-box;
+  max-width: calc(var(--u) * 900);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.cierre h2 {
+  margin: 0;
+  font-size: min(2.24vw, calc(var(--u) * 38));
+  line-height: 1.1;
+  color: var(--blanco-puro);
+}
+
+.cierre p {
+  margin: calc(var(--u) * 14) 0 calc(var(--u) * 34);
+  font-size: max(14px, calc(var(--u) * 19));
+  letter-spacing: 0.03em;
+  color: rgb(255 255 255 / 0.65);
+}
+
+.cierre .boton {
+  margin-inline: auto;
+}
+
+@media (max-width: 60rem) {
+  .pagina {
+    /* Acá el `!important` del diseño no llega: solo vale de 961 para
+       arriba. */
+    --u: 1px;
+  }
+
+  .ancho {
+    width: auto;
+    margin-inline: 20px;
+  }
+
+  .hero {
+    padding: 118px 0 56px;
+  }
+
+  .hero .ancho {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+
+  .eyebrow {
+    font-size: 12px;
+  }
+
+  .bajada {
+    margin-bottom: 28px;
+    font-size: 16px;
+  }
+
+  .boton {
+    min-width: 0;
+    width: 100%;
+    height: 50px;
+    font-size: 13px;
+  }
+
+  .claro {
+    padding: 56px 0 64px;
+  }
+
+  .claro h2 {
+    font-size: 26px;
+  }
+
+  .rotulo {
+    font-size: 11px;
+  }
+
+  .anios,
+  .programa {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .numero {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .etiqueta {
+    font-size: 11px;
+  }
+
+  .marco {
+    aspect-ratio: auto;
+    height: 200px;
+  }
+
+  .cuerpo {
+    padding: 24px 22px 26px;
+  }
+
+  .tarjeta h3 {
+    font-size: 22px;
+  }
+
+  .tarjeta p,
+  .tarjeta li,
+  .nota {
+    font-size: 14px;
+  }
+
+  .verCurso {
+    height: 44px;
+    padding: 0 22px;
+    font-size: 12px;
+  }
+
+  .incluye {
+    padding: 44px 0;
+  }
+
+  .incluye ul {
+    width: auto;
+    margin-inline: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px 14px;
+  }
+
+  .incluye li {
+    width: 30%;
+    min-width: 96px;
+    gap: 14px;
+  }
+
+  .circulo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .incluyeTexto {
+    font-size: 11px;
+  }
+
+  .programa li {
+    padding: 13px 2px;
+    font-size: 15px;
+  }
+
+  .programa li span {
+    width: 24px;
+    font-size: 12px;
+  }
+
+  .descargar {
+    width: 100%;
+    height: 48px;
+    margin-top: 22px;
+    font-size: 12px;
+  }
+
+  .cierre h2 {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .cierre p {
+    margin: 12px 0 26px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton,
+  .verCurso,
+  .descargar {
+    transition: none;
   }
 }

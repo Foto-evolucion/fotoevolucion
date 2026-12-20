@@ -54,6 +54,16 @@
   gap: calc(var(--u) * 18);
 }
 
+/* Los puntitos de esta tarjeta son más tenues que los de las fichas de
+   curso, que es donde el componente los deja por defecto. */
+.puntos button {
+  background-color: rgb(255 255 255 / 0.333);
+}
+
+.puntos button[aria-current="true"] {
+  background-color: var(--celeste);
+}
+
 .marco {
   position: relative;
   /* El ancho va explícito: el contenedor es una columna flexible que

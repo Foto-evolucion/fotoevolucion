@@ -138,6 +138,10 @@
   background-color: rgb(38 43 48 / 0.667);
   color: var(--blanco-puro);
   font-size: 18px;
+  /* Sin esto la flecha hereda el peso fino del cuerpo y sale más
+     delgada que en el diseño, que deja el peso normal del botón. */
+  font-weight: 400;
+  line-height: normal;
   cursor: pointer;
   transition:
     background-color 0.2s,
@@ -160,6 +164,48 @@
 
 .derecha {
   right: 0;
+}
+
+/* ---------- Sobre la franja clara ----------
+   Es como va en /carrera: mismo abanico, fondo gris y todo lo que era
+   blanco pasa a leerse en oscuro. El rótulo de cada foto no cambia:
+   sigue yendo encima de la imagen, sobre su degradado. */
+
+.claro {
+  /* También respira más que la versión oscura, y su título es más
+     grande: en las fichas de curso la hoja global le impone otro
+     tamaño y acá no la alcanza. */
+  padding: clamp(56px, 5vw, 96px) 0 clamp(64px, 5.5vw, 104px);
+  background-color: var(--blanco);
+  color: var(--negro);
+}
+
+.claro h2 {
+  font-weight: 800;
+  font-size: clamp(28px, 2.6vw, 50px);
+  letter-spacing: -0.02em;
+  color: var(--negro);
+}
+
+.claro .bajada {
+  color: #4a5560;
+}
+
+.claro .foto {
+  border: 1px solid rgb(38 43 48 / 0.102);
+  background-color: #cfd5d9;
+  box-shadow: 0 8px 24px rgb(38 43 48 / 0.2);
+}
+
+.claro .flecha {
+  border: 1px solid rgb(38 43 48 / 0.333);
+  background-color: rgb(255 255 255 / 0.8);
+  color: var(--negro);
+}
+
+.claro .flecha:hover {
+  background-color: var(--blanco-puro);
+  border-color: var(--negro);
 }
 
 @media (max-width: 60rem) {

@@ -1,23 +1,17 @@
-import Figura from "@/components/ui/Figura";
-import FiguraRotativa from "@/components/ui/FiguraRotativa";
-import {
-  rotacionFormaciones,
-  imagen,
-  SEGUNDOS_FORMACION,
-} from "@/content/imagenes";
-import Boton from "@/components/ui/Boton";
-import Reveal from "@/components/ui/Reveal";
-import TituloSeccion from "@/components/ui/TituloSeccion";
-import FranjaCTA from "@/components/sections/FranjaCTA";
-import { cursos, carrera, valorPublicable } from "@/content/courses";
-import { contarTemas } from "@/content/temarios";
-import { linkWhatsApp, mensajes } from "@/lib/whatsapp";
+import Link from "next/link";
+import Image from "next/image";
+import Migas from "@/components/layout/Migas";
 import DatosEstructurados from "@/components/DatosEstructurados";
+import Placeholder from "@/components/ui/Placeholder";
+import IconoBeneficio from "@/components/ui/IconoBeneficio";
+import FotosCurso from "@/components/courses/FotosCurso";
+import AprenderHaciendo from "@/components/courses/AprenderHaciendo";
+import { cursos, carrera, valorPublicable } from "@/content/courses";
+import { temarioPdf } from "@/content/temarios";
+import { rotacionFormaciones, imagen } from "@/content/imagenes";
+import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
 import { carreraCompleta } from "@/lib/structured-data";
 import estilos from "./carrera.module.css";
-import Beneficios from "@/components/sections/Beneficios";
-import { beneficios } from "@/content/beneficios";
-import Migas from "@/components/layout/Migas";
 
 export const metadata = {
   title: "Carrera de Fotografía en Morón",
@@ -26,170 +20,238 @@ export const metadata = {
   alternates: { canonical: "/carrera" },
 };
 
+/* Los cinco de siempre, acá como círculos celestes. */
+const INCLUIDO = [
+  { texto: "Certificación", icono: "certificado" },
+  { texto: "Préstamo de equipos", icono: "camara" },
+  { texto: "Estudio equipado", icono: "estudio" },
+  { texto: "Apuntes propios", icono: "apuntes" },
+  { texto: "Acompañante docente", icono: "seguimiento" },
+];
+
+/**
+ * La carrera.
+ *
+ * Los dos cursos contados como un recorrido: cada año con su tarjeta,
+ * lo que viene incluido, el programa de los dos niveles numerado de
+ * corrido —del 01 al 10— y el cierre.
+ *
+ * Todo lo que dice de cada curso sale de `content/courses.js`, el mismo
+ * lugar del que lo toman sus fichas: así no puede pasar que la carrera
+ * prometa una cosa y la ficha del curso otra.
+ */
 export default function PaginaCarrera() {
-  const rotativas = rotacionFormaciones.carrera
+  const [inicial, profesional] = cursos;
+  const anios = [
+    { curso: inicial, numero: 1 },
+    { curso: profesional, numero: 2 },
+  ];
+
+  const foto = imagen(carrera.imagen);
+  const mensaje = mensajes.carrera ?? mensajes.general;
+
+  const trabajos = (rotacionFormaciones.carrera ?? [])
     .map((clave) => imagen(clave))
-    .filter((foto) => foto.src);
+    .filter((item) => item.src);
 
   return (
-    <main>
+    <main className={estilos.pagina}>
       <DatosEstructurados datos={carreraCompleta()} />
+      <Migas items={[{ href: "/carrera" }]} />
 
-      <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ href: "/carrera" }]} />
+      <section className={estilos.hero}>
+        <div className={estilos.ancho}>
+          <div>
+            <p className={estilos.eyebrow}>
+              {carrera.eyebrow} . {carrera.duracion}
+            </p>
+            <h1>
+              Carrera
+              <br />
+              de Fotografía
+            </h1>
+            {/* El botón va solo en el cierre, como en el diseño: acá
+                arriba el recorrido todavía no se contó. */}
+            <p className={estilos.bajada}>{carrera.resumen}</p>
+          </div>
 
-        <div className={estilos.heroTexto}>
-          <p className={estilos.meta}>
-            {carrera.eyebrow} · {carrera.duracion}
-          </p>
-          <h1 className={estilos.titulo}>{carrera.nombre}</h1>
-          <p className={estilos.descripcion}>{carrera.resumen}</p>
-          <Boton href={linkWhatsApp(mensajes.carrera)} tamano="grande">
-            Consultar por WhatsApp
-          </Boton>
-        </div>
-
-        <div>
-          {rotativas.length > 0 ? (
-            <FiguraRotativa
-              fotos={rotativas}
-              segundos={SEGUNDOS_FORMACION}
-              prioritaria
-              sizes="(max-width: 64rem) 100vw, 42vw"
-            />
-          ) : (
-            <Figura
-              clave={carrera.imagen}
-              prioritaria
-              sizes="(max-width: 64rem) 100vw, 42vw"
-            />
-          )}
+          <div
+            className={`${estilos.foto} ${foto.pendiente ? estilos.pendiente : ""}`}
+          >
+            {foto.pendiente ? (
+              <Placeholder
+                descripcion={foto.alt}
+                clave={foto.clave}
+                ancho={foto.ancho}
+                alto={foto.alto}
+                nota={foto.nota}
+              />
+            ) : (
+              <Image
+                src={foto.src}
+                alt={foto.alt}
+                width={foto.ancho}
+                height={foto.alto}
+                sizes="(max-width: 60rem) 100vw, 23vw"
+                priority
+              />
+            )}
+          </div>
         </div>
       </section>
 
       {/* ---------- El recorrido ---------- */}
-      <section className={estilos.franjaOscura} data-tono="oscuro">
-        <div className="contenedor">
-        <TituloSeccion
-          eyebrow="El recorrido"
-          titulo="Cómo se cursa la carrera"
-          bajada="Dos niveles consecutivos. Cada uno tiene sentido por sí solo, y juntos forman la carrera completa."
-          className={estilos.tituloSuelto}
-        />
+      <section className={estilos.claro}>
+        <div className={estilos.ancho}>
+          <p className={estilos.rotulo}>El recorrido</p>
+          <h2>Cómo se cursa la carrera</h2>
+          <p className={estilos.sub}>
+            Dos niveles consecutivos. Cada uno tiene sentido por sí solo, y
+            juntos forman la carrera completa.
+          </p>
 
-        {/* Numerada porque es una secuencia real: no se puede cursar el
-            segundo nivel sin haber aprobado el primero. */}
-        <ol className={estilos.recorrido}>
-          {cursos.map((curso, indice) => {
-            const duracion = valorPublicable(curso.duracion);
+          <div className={estilos.anios}>
+            {anios.map(({ curso, numero }) => {
+              const claves = (rotacionFormaciones[curso.slug] ?? [])
+                .filter((clave) => imagen(clave).src)
+                .slice(0, 4);
+              const duracion = valorPublicable(curso.duracion);
 
-            return (
-              <Reveal
-                as="li"
-                key={curso.slug}
-                demora={indice * 90}
-                className={estilos.paso}
-              >
-                {/* La meta va en su propia fila, cruzando las dos
-                    columnas: así el número comparte fila solo con el
-                    título y se centra contra él. Antes compartía fila
-                    con todo el cuerpo, que es alto, y quedaba arriba.
+              return (
+                <div key={curso.slug}>
+                  <div
+                    className={`${estilos.anio} ${numero === 2 ? estilos.segundo : ""}`}
+                  >
+                    <span className={estilos.numero}>
+                      {String(numero).padStart(2, "0")}
+                    </span>
+                    <span className={estilos.etiqueta}>Año {numero}</span>
+                    <i aria-hidden="true" />
+                  </div>
 
-                    Tampoco dice ya "Año 1": el círculo con el número ya
-                    comunica el orden, y los dos juntos confundían. */}
-                {duracion && (
-                  <p className={estilos.pasoMeta}>{duracion} de cursada</p>
-                )}
+                  <article className={estilos.tarjeta}>
+                    <FotosCurso
+                      claves={claves.length ? claves : [curso.imagen]}
+                      className={estilos.marco}
+                      clasePuntos={estilos.puntos}
+                      sizes="(max-width: 60rem) 100vw, 27vw"
+                      etiqueta={`Fotos del ${curso.nombre}`}
+                    />
 
-                <div className={estilos.pasoNumero}>
-                  <span>{String(indice + 1).padStart(2, "0")}</span>
+                    <div className={estilos.cuerpo}>
+                      <p className={estilos.meta}>
+                        Año {numero} · <b>{duracion}</b>
+                      </p>
+                      <h3>{curso.nombre}</h3>
+                      <p>{curso.resumen}</p>
+
+                      <ul>
+                        {curso.destacados.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+
+                      {curso.notaModalidad && (
+                        <p className={estilos.nota}>
+                          {curso.notaModalidad.antes}
+                          <b>{curso.notaModalidad.fuerte}</b>
+                          {curso.notaModalidad.despues}
+                        </p>
+                      )}
+
+                      <Link
+                        className={estilos.verCurso}
+                        href={`/cursos/${curso.slug}`}
+                      >
+                        Ver el {curso.nombre}
+                      </Link>
+                    </div>
+                  </article>
                 </div>
-
-                <h3 className={estilos.pasoTitulo}>{curso.nombre}</h3>
-
-                <div className={estilos.pasoCuerpo}>
-                  <p className={estilos.pasoTexto}>{curso.resumen}</p>
-
-                  <ul className={estilos.pasoPuntos}>
-                    {curso.destacados.map((punto) => (
-                      <li key={punto}>{punto}</li>
-                    ))}
-                  </ul>
-
-                  {curso.certificacion && (
-                    <p className={estilos.pasoCertificado}>
-                      {curso.certificacion}
-                    </p>
-                  )}
-
-                  <Boton href={`/cursos/${curso.slug}`} variante="contorno">
-                    Ver el {curso.nombre}
-                  </Boton>
-                </div>
-              </Reveal>
-            );
-          })}
-        </ol>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* ---------- El mapa de los dos años ----------
-          Acá no se repiten los cincuenta temas, que ya están en la
-          página de cada curso: se muestran los diez bloques como mapa.
-          Es lo que hace visible que la carrera completa es otra cosa y
-          no dos cursos sueltos uno al lado del otro. */}
-      <section className={`contenedor ${estilos.seccion}`}>
-        <TituloSeccion
-          eyebrow="El programa"
-          titulo="Los dos años, de un vistazo"
-          bajada={`${cursos.reduce(
-            (total, curso) => total + contarTemas(curso.temario),
-            0
-          )} temas en total, agrupados en diez bloques temáticos.`}
-          className={estilos.tituloSuelto}
-        />
-
-        <div className={estilos.mapa}>
-          {cursos.map((curso, indice) => (
-            <Reveal
-              key={curso.slug}
-              demora={indice * 90}
-              className={estilos.mapaAnio}
-            >
-              <p className={estilos.mapaMeta}>Año {indice + 1}</p>
-              <h3 className={estilos.mapaTitulo}>{curso.nombre}</h3>
-
-              <ul className={estilos.mapaBloques}>
-                {curso.temario.map((grupo) => (
-                  <li key={grupo.bloque}>{grupo.bloque}</li>
-                ))}
-              </ul>
-            </Reveal>
+      {/* ---------- Lo que incluye ---------- */}
+      <section className={estilos.incluye} aria-label="Lo que incluye">
+        <ul>
+          {INCLUIDO.map(({ texto, icono }) => (
+            <li key={texto}>
+              <span className={estilos.circulo}>
+                <IconoBeneficio nombre={icono} />
+              </span>
+              <span className={estilos.incluyeTexto}>{texto}</span>
+            </li>
           ))}
+        </ul>
+      </section>
+
+      {/* ---------- El programa ---------- */}
+      <section className={estilos.claro}>
+        <div className={estilos.ancho}>
+          <p className={estilos.rotulo}>El programa</p>
+          <h2>Todo lo que necesitás saber</h2>
+
+          <div className={estilos.programa}>
+            {anios.map(({ curso, numero }) => (
+              <div key={curso.slug}>
+                <h4>
+                  Año {numero} · <b>{curso.nombre}</b>
+                </h4>
+                <ol>
+                  {curso.temarioBreve.map((tema, i) => (
+                    <li key={tema}>
+                      <span>
+                        {String((curso.temarioDesde ?? 1) + i).padStart(2, "0")}
+                      </span>
+                      {tema}
+                    </li>
+                  ))}
+                </ol>
+                {/* El mismo PDF para los dos: trae los dos temarios. */}
+                <a
+                  className={estilos.descargar}
+                  href={temarioPdf.ruta}
+                  download={temarioPdf.nombre}
+                >
+                  Descargar temario completo
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ---------- Lo que incluye la cursada ----------
-          Va entre el mapa y el cierre: así la página sigue alternando
-          claro y oscuro sin tocar el orden de lo que ya estaba. */}
-      <section className={estilos.franjaOscura} data-tono="oscuro">
-        <div className="contenedor">
-          <TituloSeccion
-            eyebrow="Incluido en la cursada"
-            titulo="Mucho más que una clase"
-            bajada="Los dos años incluyen lo necesario para que tu única preocupación sea aprender."
-            className={estilos.tituloSuelto}
-          />
-          <Beneficios items={beneficios} />
+      {/* ---------- Cierre ---------- */}
+      <section className={estilos.cierre}>
+        <div className={estilos.anchoCierre}>
+          <h2>Tu próxima fotografía empieza acá</h2>
+          <p>
+            Contanos qué te interesa y te ayudamos a elegir por dónde empezar.
+          </p>
+          {hayWhatsApp && (
+            <a
+              className={estilos.boton}
+              href={linkWhatsApp(mensaje)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Consultar por la carrera
+            </a>
+          )}
         </div>
       </section>
 
-      <FranjaCTA
-        tono="claro"
-        bajada="Te contamos cómo se organizan los dos años y qué días hay lugar."
-        mensaje={mensajes.carrera}
-        etiqueta="Consultar por WhatsApp"
-      />
+      {trabajos.length > 0 && (
+        <AprenderHaciendo
+          titulo="Aprender haciendo"
+          bajada="Ejercicios realizados por los alumnos de nuestros cursos."
+          fotos={trabajos}
+          claro
+        />
+      )}
     </main>
   );
 }
