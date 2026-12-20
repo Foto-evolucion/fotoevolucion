@@ -358,7 +358,17 @@ del 29/08. Anotadas en `content/faq.js`.
 
 ## 3. Falta del diseñador
 
-El mensaje redactado está en el anexo, al final.
+**Consultado el 20/12/2026**, por WhatsApp al cliente, que se lo pasa a
+ella. El mensaje está en el anexo, al final.
+
+**Esperando respuesta:** la tipografía (sección 0, punto 2), la barra de
+la home y el color sobre celeste de `/staff`.
+
+**Lo del logo no se insiste**, por decisión del usuario el 20/12: fue en
+el mismo mensaje, pero si no lo contestan, no se vuelve a pedir. Nada de
+eso frena el lanzamiento —el icono de la pestaña ya funciona con el
+`Logo.png` recortado y el sitio usa el `#47AEE9` del documento de
+paleta—, así que queda anotado como mejora y nada más:
 
 - **La camarita plana**, para el icono de la pestaña. Es lo único que
   falta del material gráfico: el 19/12 revisé la carpeta `recursos/`
@@ -412,7 +422,9 @@ Nada de esto rompe el sitio hoy. Está anotado para que no se pierda.
 
 ## Anexo — Las consultas abiertas, para mandar por WhatsApp
 
-Redactado el 20/12/2026. **No hay contacto directo con la diseñadora**:
+**Enviado el 20/12/2026.** Queda acá por si hay que repreguntar.
+
+No hay contacto directo con la diseñadora:
 se le manda al cliente y el cliente se lo pasa a ella. Por eso va corto,
 sin tablas y con negritas de WhatsApp (un asterisco). Y **en primera
 persona del singular**, porque lo manda el usuario: nada de "comparamos"
