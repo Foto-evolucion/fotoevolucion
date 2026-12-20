@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useVisor } from "@/components/media/Visor";
 import estilos from "./AprenderHaciendo.module.css";
 
 /**
@@ -10,7 +11,11 @@ import estilos from "./AprenderHaciendo.module.css";
  * El del medio se ve grande y los demás se van achicando y corriendo
  * hacia los costados; el que queda más allá del tercer lugar sale de
  * cuadro. Se mueve con las flechas o tocando cualquiera de los
- * costados, que trae esa foto al centro.
+ * costados, que trae esa foto al centro. Tocando la del medio se abre
+ * ampliada, en el original sin recortar: en el abanico va recortada a
+ * 4:5 para que entre en el cuadro del diseño, y así se puede ver
+ * entera. El diseño no trae esta parte —ahí el clic en la del medio no
+ * hace nada—, la pidió la escuela.
  *
  * Las medidas no se pueden escribir en CSS porque dependen de cuántos
  * pasos hay entre cada foto y la del medio, y eso cambia a cada
@@ -41,6 +46,7 @@ export default function AprenderHaciendo({
      cambian el fondo, el color del texto y el de las flechas. */
   claro = false,
 }) {
+  const { abrir, visor } = useVisor(fotos.map((foto) => foto.clave));
   const [centro, setCentro] = useState(0);
   const [escala, setEscala] = useState(1);
   const escenario = useRef(null);
@@ -137,9 +143,12 @@ export default function AprenderHaciendo({
             >
               <button
                 type="button"
-                onClick={() => paso && mover(paso)}
+                /* De los costados, al centro; la del medio, ampliada. */
+                onClick={() => (paso ? mover(paso) : abrir(foto.clave))}
                 aria-label={
-                  distancia === 0 ? foto.titulo : `Ver ${foto.titulo}`
+                  distancia === 0
+                    ? `Ampliar ${foto.titulo}`
+                    : `Ver ${foto.titulo}`
                 }
                 aria-current={distancia === 0 ? "true" : "false"}
                 tabIndex={visible ? 0 : -1}
@@ -165,6 +174,8 @@ export default function AprenderHaciendo({
           );
         })}
       </div>
+
+      {visor}
     </section>
   );
 }

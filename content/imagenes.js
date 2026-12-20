@@ -709,12 +709,29 @@ export function imagen(clave) {
     throw new Error(`No existe la imagen "${clave}" en content/imagenes.js`);
   }
 
+  const src = entrada.archivo
+    ? `${IMG}/${entrada.carpeta}/${entrada.archivo}`
+    : null;
+
+  /* Algunas fotos tienen dos archivos: el que se ve en la página,
+     recortado a la forma que pide el diseño, y el original sin recortar.
+     `ampliada` es el que usa el visor. Las que no tienen original se
+     amplían con el mismo archivo, así quien lo consume no distingue. */
+  const grande = entrada.original;
+
   return {
     ...entrada,
     clave,
-    src: entrada.archivo
-      ? `${IMG}/${entrada.carpeta}/${entrada.archivo}`
-      : null,
+    src,
     pendiente: !entrada.archivo,
+    ampliada: src
+      ? {
+          src: grande
+            ? `${IMG}/${grande.carpeta ?? entrada.carpeta}/${grande.archivo}`
+            : src,
+          ancho: grande?.ancho ?? entrada.ancho,
+          alto: grande?.alto ?? entrada.alto,
+        }
+      : null,
   };
 }
