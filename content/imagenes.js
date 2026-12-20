@@ -26,6 +26,8 @@
  * mostraba a Foto Evolución.
  */
 
+import { OBRAS_PREMIADAS } from "./director";
+
 const IMG = "/images";
 
 export const imagenes = {
@@ -314,6 +316,71 @@ for (const item of heroHome) {
  * las que quedan descentradas. Acepta cualquier valor de object-position;
  * por defecto va al centro.
  */
+/**
+ * Los retratos de personalidades que hizo Omar, en /director.
+ *
+ * Dos ya estaban cargadas: el Príncipe Carlos y Cristian Castro, que
+ * además asoman en la portada. Las otras tres las tiene que pasar la
+ * escuela.
+ */
+const retratosPersonalidades = {
+  directorRetratoPatriciaSosa: {
+    archivo: null,
+    alt: "Retrato de la cantante Patricia Sosa, 2000",
+  },
+  directorRetratoCristianCastro: {
+    archivo: "cristian-castro.jpg",
+    ancho: 1000,
+    alto: 1000,
+    alt: "Cristian Castro durante su recital en La Esfinge, 2023",
+  },
+  directorRetratoPrincipeCarlos: {
+    archivo: "principe-carlos.jpg",
+    ancho: 1000,
+    alto: 1000,
+    alt: "El entonces príncipe Carlos de Gales llegando a Metrogas, 1999",
+  },
+  directorRetratoRobertoPiazza: {
+    archivo: null,
+    alt: "Roberto Piazza en el lanzamiento de Windows XP, 2001",
+  },
+  directorRetratoSebastianDopazo: {
+    archivo: null,
+    alt: "El modelo Sebastián Dopazo en la campaña de Hoky's calzados, 2000",
+  },
+};
+
+for (const [clave, datos] of Object.entries(retratosPersonalidades)) {
+  imagenes[clave] = {
+    carpeta: "director",
+    archivo: datos.archivo,
+    ancho: datos.ancho ?? 1000,
+    alto: datos.alto ?? 1000,
+    alt: datos.alt,
+    nota: "Retrato de personalidad, en /director. Cuadrada.",
+  };
+}
+
+/**
+ * Las treinta y cinco obras premiadas, una por cada distinción.
+ *
+ * Son todas de la escuela y ninguna llegó todavía. El texto de cada
+ * premio —qué ganó, en qué concurso y cuándo— sí está, en
+ * content/director.js: la lista se lee completa aunque las fotos
+ * falten, y cada hueco queda marcado con lo que tiene que ir.
+ */
+for (let i = 1; i <= OBRAS_PREMIADAS; i++) {
+  const n = String(i).padStart(2, "0");
+  imagenes["directorObraPremiada" + n] = {
+    carpeta: "director/premios",
+    archivo: null,
+    ancho: 1000,
+    alto: 1000,
+    alt: "Obra premiada de Omar Perera",
+    nota: "Obra premiada " + n + " de " + OBRAS_PREMIADAS + ", en /director.",
+  };
+}
+
 const staffRetratos = {
   /* Las seis vienen recortadas en cuadrado por la escuela, así que no
      hace falta encuadre: la cara ya está donde tiene que estar. El

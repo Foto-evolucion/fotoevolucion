@@ -17,6 +17,15 @@ export const director = {
   especialidad: "Director de la escuela y fotógrafo profesional",
   imagen: "directorRetrato",
 
+  /* La que abre su página y su ficha en /staff. Escrita una vez, a
+     partir del CV que pasó el 09/09/2026: la ficha del equipo la toma
+     de acá. */
+  bio: "Fotógrafo profesional desde 1989, formado en el Centro Argentino Fotográfico. Fundó Foto Evolución en 1991 y la dirige desde entonces. Fotografió campañas para marcas como Natura Cosméticos y cubrió eventos internacionales como el lanzamiento mundial de Windows XP. Su obra fue reconocida en salones fotográficos nacionales e internacionales.",
+
+  /* De su CV. Encabeza la página con el número de matrícula, que es lo
+     que lo acredita como profesional. */
+  matricula: "Fotógrafo Profesional- Mat. 5385-A.F.P.",
+
   /* Introducción de la página /director. No es la misma que la de la
      portada (ver `parrafosPortada`): acá el lector ya está en la
      página, así que no lleva ninguna invitación a entrar a ella.
@@ -111,9 +120,8 @@ export const staff = [
      numerados en el nombre de archivo de su foto. */
   {
     nombre: "Omar Perera",
-    /* Tomado del CV que pasó Omar el 09/09/2026, ver la nota en `director.trayectoria`. */
-    bio:
-      "Fotógrafo profesional desde 1989, formado en el Centro Argentino Fotográfico. Fundó Foto Evolución en 1991 y la dirige desde entonces. Fotografió campañas para marcas como Natura Cosméticos y cubrió eventos internacionales como el lanzamiento mundial de Windows XP. Su obra fue reconocida en salones fotográficos nacionales e internacionales.",
+    /* La misma que encabeza su página: vive en `director`, acá arriba. */
+    bio: director.bio,
     instagram: "https://www.instagram.com/omarpereraph",
     especialidad: "Director y fotógrafo profesional",
     imagen: "staffOmarPerera",

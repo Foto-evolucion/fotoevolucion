@@ -1,40 +1,15 @@
-import Figura from "@/components/ui/Figura";
-import Galeria from "@/components/media/Galeria";
-import TituloSeccion from "@/components/ui/TituloSeccion";
-import Reveal from "@/components/ui/Reveal";
-import {
-  IconoInstagram,
-  IconoApuntes,
-  IconoCertificado,
-  IconoIdea,
-  IconoCamara,
-  IconoSeguimiento,
-  IconoEstrella,
-} from "@/components/ui/Iconos";
-import FranjaCTA from "@/components/sections/FranjaCTA";
-import { director } from "@/content/personas";
-import { aniosTrayectoria } from "@/content/site";
-import estilos from "./director.module.css";
-import { mensajes } from "@/lib/whatsapp";
+import Link from "next/link";
+import Image from "next/image";
 import Migas from "@/components/layout/Migas";
 import DatosEstructurados from "@/components/DatosEstructurados";
+import Placeholder from "@/components/ui/Placeholder";
+import BloqueTrayectoria from "@/components/people/BloqueTrayectoria";
+import { director } from "@/content/personas";
+import { personalidades, premios, curriculum } from "@/content/director";
+import { imagen } from "@/content/imagenes";
+import { aniosTrayectoria } from "@/content/site";
 import { fichaDirector } from "@/lib/structured-data";
-
-/**
- * Un ícono por credencial, en el mismo orden que `director.trayectoria`
- * en content/personas.js: formación, fundación, mentores, trabajo
- * publicitario, jurado, reconocimientos. Es posicional a propósito —si
- * el cliente reordena o suma una línea ahí, hay que revisar esta lista
- * también.
- */
-const iconosTrayectoria = [
-  IconoApuntes,
-  IconoCertificado,
-  IconoIdea,
-  IconoCamara,
-  IconoSeguimiento,
-  IconoEstrella,
-];
+import estilos from "./director.module.css";
 
 export const metadata = {
   title: `${director.nombre}, director`,
@@ -42,127 +17,169 @@ export const metadata = {
   alternates: { canonical: "/director" },
 };
 
-export default function PaginaDirector() {
-  const tieneTrayectoria = director.trayectoria.length > 0;
+/**
+ * Una foto, con su marcador si todavía no llegó.
+ *
+ * Es la misma idea que en el resto del sitio: el hueco dice qué va ahí
+ * y con qué medidas, para adentro, y desaparece solo cuando se carga el
+ * archivo en `content/imagenes.js`.
+ */
+function Foto({ clave, className = "", encuadre, sizes, prioritaria = false }) {
+  const foto = imagen(clave);
 
   return (
-    <main>
+    <div className={className}>
+      {foto.pendiente ? (
+        <Placeholder
+          descripcion={foto.alt}
+          clave={foto.clave}
+          ancho={foto.ancho}
+          alto={foto.alto}
+          nota={foto.nota}
+        />
+      ) : (
+        <Image
+          src={foto.src}
+          alt={foto.alt}
+          width={foto.ancho}
+          height={foto.alto}
+          sizes={sizes}
+          priority={prioritaria}
+          style={encuadre ? { objectPosition: encuadre } : undefined}
+        />
+      )}
+    </div>
+  );
+}
+
+/**
+ * El director.
+ *
+ * Quién es, los retratos de personalidades que hizo, los premios
+ * agrupados por concurso y el currículum completo. Todo sale de su CV,
+ * en `content/director.js`.
+ */
+export default function PaginaDirector() {
+  return (
+    <main className={estilos.pagina}>
       <DatosEstructurados datos={fichaDirector()} />
+      <Migas items={[{ href: "/director" }]} />
 
-      <section className={`contenedor ${estilos.hero}`}>
-        <Migas items={[{ href: "/staff" }, { href: "/director" }]} />
+      <section className={`${estilos.ancho} ${estilos.hero}`}>
+        <Foto
+          clave="directorRetrato"
+          className={estilos.retrato}
+          sizes="(max-width: 60rem) 100vw, 45vw"
+          prioritaria
+        />
 
-        <div className={estilos.heroTexto}>
-          <p className={estilos.rol}>{director.rol}</p>
-          <h1 className={estilos.titulo}>{director.nombre}</h1>
-          <p className={estilos.resumen}>
-            Dirige Foto Evolución desde su fundación, hace {aniosTrayectoria()}{" "}
-            años, en Morón.
-          </p>
-
-          {director.instagram && (
-            <a
-              className={estilos.instagram}
-              href={director.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <IconoInstagram size={18} />
-              Ver su trabajo en Instagram
-            </a>
-          )}
-        </div>
-
-        {/* Sin clase: la columna la da el grid de `.hero` por posición, y
-            el aspecto de la foto lo trae `Figura`. Mismo envoltorio que el
-            hero de /carrera. */}
         <div>
-          <Figura
-            clave={director.imagen}
-            prioritaria
-            sizes="(max-width: 64rem) 100vw, 45vw"
-          />
+          {/* Vuelve al equipo, que es de donde se llega acá. */}
+          <Link className={estilos.volver} href="/staff">
+            ← Staff
+          </Link>
+          <h1>{director.nombre}</h1>
+          <p className={estilos.cargo}>Director de Foto Evolución</p>
+          <p className={estilos.bio}>{director.bio}</p>
+          {director.matricula && (
+            <p className={estilos.matricula}>{director.matricula}</p>
+          )}
         </div>
       </section>
 
-      {/* ---------- Presentación + trayectoria ----------
-          Una sola sección con las dos cosas lado a lado en desktop, en
-          vez de dos apiladas: mismo reparto 6/6 que el hero. La segunda
-          columna solo se arma cuando el cliente confirme las credenciales
-          (ver content/personas.js). */}
-      <section className={`contenedor ${estilos.seccion}`}>
-        <div className={tieneTrayectoria ? estilos.presentacion : undefined}>
-          <div className={estilos.texto}>
-            {director.parrafos.map((parrafo, indice) => (
-              <p
-                key={parrafo}
-                className={indice === 0 ? estilos.destacado : estilos.parrafo}
-              >
-                {parrafo}
-              </p>
-            ))}
+      {/* ---------- Personalidades ---------- */}
+      <section
+        className={`${estilos.ancho} ${estilos.seccion}`}
+        aria-labelledby="personalidades"
+      >
+        <p className={estilos.eyebrow}>Retratos</p>
+        <h2 id="personalidades">Personalidades</h2>
+
+        <div className={estilos.personalidades}>
+          {personalidades.map((persona) => (
+            <figure
+              key={persona.nombre}
+              className={`${estilos.personalidad} ${persona.destacada ? estilos.destacada : ""}`}
+            >
+              <Foto
+                clave={persona.imagen}
+                className={estilos.foto}
+                encuadre={persona.encuadre}
+                sizes="(max-width: 60rem) 100vw, 30vw"
+              />
+              <figcaption>
+                <b>{persona.nombre}</b>
+                <span>{persona.pie}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Premios ---------- */}
+      <section className={estilos.franja} aria-labelledby="premios">
+        <div className={`${estilos.ancho} ${estilos.premios}`}>
+          <div className={estilos.intro}>
+            <h2 id="premios">Premios</h2>
+            <p>
+              Ordenados por el concurso o salón donde los ganó. Abrí cada uno
+              para ver las obras premiadas.
+            </p>
           </div>
 
-          {tieneTrayectoria && (
-            <div>
-              <TituloSeccion
-                eyebrow="Trayectoria"
-                titulo="Formación y experiencia"
-                className={estilos.tituloSuelto}
-              />
-              <ul className={estilos.trayectoria}>
-                {director.trayectoria.map((item, indice) => {
-                  const Icono = iconosTrayectoria[indice] ?? IconoCertificado;
+          <div className={estilos.lista}>
+            {premios.map((premio, i) => (
+              <details key={premio.concurso} className={estilos.concurso}>
+                <summary>
+                  <span className={estilos.orden}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={estilos.titulo}>
+                    <b>{premio.concurso}</b>
+                    <em>{premio.periodo}</em>
+                  </span>
+                </summary>
 
-                  return (
-                    <Reveal
-                      as="li"
-                      key={item}
-                      demora={indice * 60}
-                      /* Las dos primeras son la única frase corta que
-                         combina bien de a par; de la tercera en adelante
-                         son un párrafo entero y ocupan el ancho completo
-                         (ver la nota en director.module.css). */
-                      className={indice < 2 ? estilos.item : `${estilos.item} ${estilos.itemAncho}`}
-                    >
-                      <span className={estilos.icono}>
-                        <Icono width={18} height={18} />
-                      </span>
-                      <p className={estilos.itemTexto}>{item}</p>
-                    </Reveal>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
+                <div className={estilos.obras}>
+                  {premio.obras.map((obra) => (
+                    <figure key={obra.imagen} className={estilos.obra}>
+                      <Foto
+                        clave={obra.imagen}
+                        className={estilos.foto}
+                        sizes="(max-width: 60rem) 50vw, 190px"
+                      />
+                      <figcaption>
+                        <b>{obra.que}</b>
+                        <span>{obra.cuando}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ---------- Obra ---------- */}
-      <section className={estilos.franjaOscura} data-tono="oscuro">
-        <div className="contenedor">
-        <TituloSeccion
-          eyebrow="Su mirada"
-          titulo="Obra propia"
-          bajada="Una selección de trabajos de autoría de Omar Perera."
-          className={estilos.tituloSuelto}
-        />
-        {/* La misma galería que /galeria, con su visor: la obra de un
-            fotógrafo tiene que poder verse en grande, y con figuras
-            sueltas no se ampliaba. La variante la deja en tres columnas
-            fijas, que con seis fotos son dos filas parejas. */}
-        <Galeria
-          items={director.obras.map((clave) => ({ clave }))}
-          variante="obra"
-        />
+      {/* ---------- Currículum ---------- */}
+      <section
+        className={`${estilos.ancho} ${estilos.seccion}`}
+        aria-labelledby="curriculum"
+      >
+        <p className={estilos.eyebrow}>Trayectoria</p>
+        <h2 id="curriculum">Currículum</h2>
+
+        <div className={estilos.curriculum}>
+          {curriculum.map((bloque, i) => (
+            <BloqueTrayectoria
+              key={bloque.titulo}
+              numero={i + 1}
+              titulo={bloque.titulo}
+              items={bloque.items}
+            />
+          ))}
         </div>
       </section>
-
-      <FranjaCTA
-        mensaje={mensajes.cierreDirector}
-        tono="claro"
-        bajada="Escribinos y te contamos cómo son las clases y por dónde conviene empezar."
-      />
     </main>
   );
 }

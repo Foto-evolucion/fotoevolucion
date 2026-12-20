@@ -179,22 +179,6 @@ export function IconoMail(props) {
   );
 }
 
-export function IconoEstrella({ size = 16, ...props }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-      {...props}
-    >
-      <path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45 6.2 20.5l1.1-6.47L2.6 9.45l6.5-.95z" />
-    </svg>
-  );
-}
-
 /* ---------- Redes sociales ----------
    Marcas registradas: se dibujan macizas, no con trazo, que es como
    corresponde usarlas. */

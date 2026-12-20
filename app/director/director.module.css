@@ -1,196 +1,498 @@
+/*
+  La página del director.
+
+  Es la única del diseño que no usa la unidad del lienzo: sus medidas
+  van en `clamp`, atadas al ancho de la ventana. Por eso acá no hay
+  `--u`.
+*/
+
+.pagina {
+  padding: clamp(104px, 8vw, 130px) 0 0;
+  background-color: var(--negro-hondo);
+  color: var(--blanco-puro);
+}
+
+.ancho {
+  width: min(1200px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.pagina h1,
+.pagina h2,
+.pagina h3 {
+  margin: 0;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--blanco-puro);
+}
+
+/* ---------- Encabezado ---------- */
+
 .hero {
   display: grid;
-  gap: var(--e-7);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 4vw, 64px);
   align-items: center;
-  /* Sin relleno abajo: la sección siguiente ya abre con el suyo, y los
-     dos sumados dejaban un hueco enorme entre el título de la página y
-     el primer contenido. Ahora el aire lo define un solo lado. */
-  padding-block: var(--tope-pagina-amplio) 0;
 }
 
-/* Lo que sigue al encabezado abre más apretado que el resto de las
-   secciones: recién pasamos el título de la página, no hace falta el
-   aire completo que separa dos bloques de contenido distintos.
-   Sin esto el hueco variaba entre 48 y 128px según la página. */
-.hero + * {
-  padding-top: var(--e-8);
+.retrato {
+  aspect-ratio: 1;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: #1b2024;
 }
 
-.heroTexto {
+.retrato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.volver {
+  display: inline-block;
+  font-weight: var(--peso-bold);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: normal;
+  color: var(--celeste);
+  transition: opacity 0.2s;
+}
+
+.volver:hover {
+  opacity: 0.7;
+}
+
+/* El tamaño sale de la hoja global del diseño, que lo escribe con
+   `!important` y pisa el `clamp(38px, 5.2vw, 78px)` de la hoja de esta
+   página. Lo mismo que en /staff, /contacto y las fichas. */
+.hero h1 {
+  margin: 14px 0 18px;
+  font-size: min(2.87vw, 55px);
+  line-height: 1.1;
+}
+
+.cargo {
+  display: block;
+  margin: 0 0 20px;
+  line-height: normal;
+  font-weight: 800;
+  font-size: clamp(12px, 1vw, 14px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bio {
+  margin: 0;
+  max-width: 560px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.941);
+}
+
+.matricula {
+  margin: 18px 0 0;
+  font-weight: var(--peso-light);
+  font-size: clamp(14px, 1.1vw, 17px);
+  letter-spacing: 0.02em;
+  color: var(--celeste);
+}
+
+/* ---------- Secciones ---------- */
+
+.seccion {
+  margin-top: clamp(56px, 6vw, 100px);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  line-height: normal;
+  font-weight: var(--peso-bold);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--celeste);
+}
+
+.seccion h2 {
+  font-size: clamp(28px, 3.2vw, 46px);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Personalidades ---------- */
+
+/* Dos filas por tres columnas, con la primera foto ocupando las dos
+   filas de la izquierda. */
+.personalidades {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(12px, 1.4vw, 20px);
+  margin-top: clamp(20px, 2vw, 30px);
+  height: clamp(520px, 50vw, 720px);
+}
+
+.personalidad {
   display: flex;
   flex-direction: column;
-  gap: var(--e-4);
+  margin: 0;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #1b2024;
 }
 
-.rol {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
+.destacada {
+  grid-row: 1 / 3;
+}
+
+.personalidad .foto {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.personalidad img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.personalidad figcaption {
+  display: grid;
+  gap: 3px;
+  padding: 14px 18px 16px;
+  background-color: #14181c;
+}
+
+.personalidad b {
+  font-weight: 800;
+  line-height: normal;
+  font-size: clamp(15px, 1.25vw, 19px);
+  letter-spacing: 0.01em;
+}
+
+.personalidad figcaption span {
+  font-size: clamp(12px, 0.9vw, 14px);
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.784);
+}
+
+/* ---------- Premios ---------- */
+
+.franja {
+  margin-top: clamp(56px, 6vw, 100px);
+  padding: clamp(48px, 5vw, 88px) 0;
+  background-color: #1b2024;
+}
+
+.premios {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.premios h2 {
+  font-size: clamp(30px, 3.6vw, 52px);
+  letter-spacing: 0.02em;
+  color: rgb(255 255 255 / 0.651);
+}
+
+.intro p {
+  margin: 18px 0 0;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.733);
+}
+
+.lista {
+  border-top: 1px solid rgb(255 255 255 / 0.149);
+}
+
+.concurso {
+  border-bottom: 1px solid rgb(255 255 255 / 0.149);
+}
+
+.concurso summary {
+  display: grid;
+  grid-template-columns: 44px 1fr 24px;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 4px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.concurso summary::-webkit-details-marker {
+  display: none;
+}
+
+/* El signo que gira al abrir. */
+.concurso summary::after {
+  content: "+";
+  justify-self: end;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--blanco-puro);
+  transition: transform 0.25s;
+}
+
+.concurso[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.orden {
+  font-weight: 800;
+  line-height: normal;
+  font-size: 12px;
+  letter-spacing: 0.1em;
   color: var(--celeste);
 }
 
 .titulo {
-  font-weight: var(--peso-black);
-  font-size: var(--t-hero);
-  line-height: var(--alto-apretado);
-  letter-spacing: var(--track-hero);
-  text-transform: uppercase;
-}
-
-.resumen {
-  font-size: var(--t-destacado);
-  color: var(--texto);
-  max-width: 40ch;
-}
-
-.seccion {
-  padding-block: var(--seccion);
-}
-
-.tituloSuelto {
-  margin-bottom: var(--e-6);
-}
-
-/* Presentación y trayectoria comparten una sola sección en vez de dos
-   apiladas: en desktop van lado a lado, mismo reparto 6/6 que el hero,
-   para que la página no sea puro scroll vertical. En mobile caen a una
-   columna, en el mismo orden.
-
-   `align-items: start` es el mismo ajuste que ya usa `.historia` en
-   /instituto: sin él, la columna del texto se estira a la altura de la
-   trayectoria (la más alta de las dos) y el sticky de abajo no tiene
-   nada de dónde despegarse. */
-.presentacion {
   display: grid;
-  gap: var(--e-8);
-  grid-template-columns: 1fr;
-  align-items: start;
+  gap: 2px;
 }
 
-.texto {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-5);
-  max-width: var(--ancho-texto);
+.titulo b {
+  font-weight: 800;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: normal;
 }
 
-.destacado {
-  font-size: clamp(1.2rem, 0.95rem + 1.3vw, 1.75rem);
-  line-height: 1.45;
-  color: var(--texto);
+.titulo em {
+  font-style: normal;
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.6);
 }
 
-.parrafo {
-  color: var(--texto);
-}
-
-/* Cada credencial es una tarjeta, no un renglón de lista: mismo patrón
-   que las tarjetas de Beneficios (borde + ícono en círculo celeste-tenue),
-   para que la trayectoria se lea como logros y no como un trámite. */
-.trayectoria {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--e-3);
-  margin: 0;
-}
-
-.item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--e-4);
-  padding: var(--e-4);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio);
-  transition: border-color var(--vel) var(--curva);
-}
-
-@media (hover: hover) {
-  .item:hover {
-    border-color: var(--celeste);
-  }
-}
-
-/* Las tres primeras credenciales son una frase corta; las otras tres son
-   un párrafo entero (clientes, jurados, premios). De a dos columnas, un
-   párrafo largo queda angosto y se parte en muchas líneas cortas, así que
-   solo las cortas se emparejan (ver `itemAncho` en JS, aplica desde la
-   tercera en adelante) y las largas se quedan con el ancho completo. */
-.itemAncho {
-  grid-column: 1 / -1;
-}
-
-.icono {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radio-pleno);
-  background-color: var(--celeste-tenue);
+.concurso summary:hover .titulo b {
   color: var(--celeste);
 }
 
-.itemTexto {
-  color: var(--texto);
+/* Con el concurso cerrado, sus obras no se ven. Hay que decirlo: el
+   navegador esconde el contenido de un `details` cerrado, pero el
+   `display: grid` de acá abajo le gana. */
+.concurso:not([open]) .obras {
+  display: none;
 }
 
-@media (min-width: 64rem) {
-  .hero {
-    grid-template-columns: 6fr 6fr;
-    gap: var(--e-8);
-  }
-
-  .presentacion {
-    grid-template-columns: 6fr 6fr;
-    gap: var(--e-8);
-  }
-
-  /* La trayectoria suele ser más alta que la presentación: sin esto, el
-     texto de arriba queda quieto arriba con un hueco enorme debajo
-     mientras se sigue leyendo la columna de al lado. Mismo recurso que
-     `.historiaTitulo` en /instituto. */
-  .texto {
-    position: sticky;
-    top: calc(var(--alto-nav) + var(--e-6));
-  }
-
-  .trayectoria {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.obras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  padding: 6px 4px 26px;
 }
 
-/* Enlace a su Instagram: es donde se ve su trabajo actual, más allá de
-   las dos fotos de obra que están más abajo. */
-.instagram {
+.obra {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--negro);
+}
+
+.obra .foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.obra img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.obra figcaption {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px 12px;
+}
+
+.obra figcaption b {
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.obra figcaption span {
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.733);
+}
+
+/* ---------- Currículum ---------- */
+
+.curriculum {
+  display: grid;
+  gap: clamp(14px, 1.6vw, 24px);
+  margin-top: clamp(20px, 2vw, 30px);
+  margin-bottom: clamp(56px, 6vw, 100px);
+}
+
+.bloque {
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 26px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(14px, 1.6vw, 22px);
+}
+
+.numero {
+  font-weight: var(--peso-light);
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--celeste);
+}
+
+.bloque h3 {
+  font-size: clamp(16px, 1.6vw, 24px);
+  letter-spacing: 0.03em;
+}
+
+.verTodo {
+  line-height: normal;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
-  gap: var(--e-3);
-  align-self: flex-start;
-  margin-top: var(--e-3);
-  padding: var(--e-3) var(--e-5);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio-pleno);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
+  gap: 10px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 99px;
+  background-color: #31383e;
+  color: var(--blanco-puro);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  min-height: 44px;
-  transition:
-    background-color var(--vel-rapida) var(--curva),
-    border-color var(--vel-rapida) var(--curva),
-    color var(--vel-rapida) var(--curva);
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
-.instagram:hover {
-  background-color: var(--celeste);
-  border-color: var(--celeste);
-  color: var(--negro);
+.verTodo:hover {
+  background-color: #3d464e;
 }
 
-/* Franja a todo el ancho sobre fondo oscuro. */
-.franjaOscura {
-  padding-block: var(--seccion);
+/* La flechita que apunta abajo y se da vuelta al desplegar. */
+.verTodo i {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--blanco-puro);
+  border-bottom: 2px solid var(--blanco-puro);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.25s;
+}
+
+.verTodo[aria-expanded="true"] i {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+.fichas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.ficha[hidden] {
+  display: none;
+}
+
+.ficha {
+  display: grid;
+  gap: 4px;
+  align-self: stretch;
+  align-content: start;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background-color: #31383e;
+}
+
+.anio {
+  font-weight: 800;
+  line-height: normal;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--celeste);
+}
+
+.ficha b {
+  font-weight: 800;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.25;
+}
+
+.detalle {
+  font-size: clamp(12px, 0.9vw, 13px);
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.733);
+}
+
+@media (max-width: 60rem) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .retrato {
+    max-width: 480px;
+  }
+
+  /* En una columna el mosaico se deshace: cada retrato va entero. */
+  .personalidades {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .destacada {
+    grid-row: auto;
+  }
+
+  .personalidad .foto {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .destacada .foto {
+    aspect-ratio: 4 / 5;
+  }
+
+  .premios,
+  .fichas {
+    grid-template-columns: 1fr;
+  }
+
+  .obras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cabecera {
+    flex-wrap: wrap;
+  }
+
+  .verTodo {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .volver,
+  .verTodo,
+  .verTodo i,
+  .concurso summary::after {
+    transition: none;
+  }
 }
