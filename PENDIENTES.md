@@ -22,10 +22,11 @@ Lo que queda se hace en este orden, que fijó el usuario el 20/12/2026:
 
 1. **Cerrar el escritorio.** Entran las fotos reales —el usuario las va a
    ir dejando por carpetas, de a poco— y se revisa página por página con
-   el material definitivo puesto. Hoy faltan 44 imágenes: 38 de
+   el material definitivo puesto. Hoy faltan 47 imágenes: 38 de
    `/director` (35 obras premiadas y los retratos de Patricia Sosa,
-   Roberto Piazza y Sebastián Dopazo), 2 de `/instituto` y 4 obras de
-   Omar. Todas están con marcador, así que entran sin tocar
+   Roberto Piazza y Sebastián Dopazo), 4 obras de Omar, 2 de
+   `/instituto` —el estudio y una clase— y 3 más de esa misma página,
+   las tarjetas de beneficios que hoy muestran bocetos. Todas están con marcador, así que entran sin tocar
    maquetado.
 2. **Revisar la tipografía de todo el sitio** — pedido el 20/12/2026, para
    retomar el 21. Ver abajo.
@@ -270,6 +271,11 @@ Con carpeta y nombre exacto en
 
 - **Obra de Omar Perera** — 4 fotos
 - **Instituto** — el estudio y una clase: 2 fotos
+- **Instituto, tarjetas de beneficios** — 3 fotos: estudio equipado,
+  acompañamiento docente y apuntes. Las que se ven hoy son bocetos,
+  tomadas prestadas de los fondos de la rueda de la portada; el cliente
+  confirmó el 20/12/2026 que va a pasar las reales. La cuarta,
+  certificación, ya llegó: es una entrega de diplomas con Omar y Pablo.
 
 *Eran once. Bajaron a seis cuando `/instituto` pasó a seguir el diseño:
 esa página ya no tiene ni archivo histórico ni sección de equipamiento,
@@ -278,8 +284,8 @@ falta. En su lugar entró una foto de clase, que el diseño sí pide.*
 
 *El registro de `content/imagenes.js` todavía tiene sus seis claves
 —`institutoArchivo1`, `institutoArchivo2` y `equipo1` a `equipo4`—, ya
-sin uso. Conviene borrarlas en la limpieza final, no antes: `/carrera` y
-`/director` están sin rehacer y puede que alguna vuelva a servir.*
+sin uso. Ya se pueden borrar: `/carrera` y `/director` se rehicieron el
+19 y el 20/12 y ninguna de las dos las usa.*
 
 *Los otros tres huecos —`carrera`, `cursoInicial` y `cursoProfesional`—
 son respaldos de las fichas que hoy usan carrusel. No hace falta

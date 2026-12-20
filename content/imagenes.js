@@ -247,9 +247,13 @@ export const imagenes = {
 
    Ojo: estas claves se ven en dos lados. Acá, de fondo de la rueda, en
    blanco y negro y muy tenues; y enteras, a tamaño normal, en las
-   tarjetas de "Todo lo que necesitás, incluido" de /instituto. La de
-   certificación es la excepción: esa tarjeta tiene foto propia, más
-   abajo, porque la escuela pasó una real. */
+   tarjetas de "Todo lo que necesitás, incluido" de /instituto.
+
+   ⚠️ PENDIENTE_CLIENTE — en esas tarjetas son bocetos. A tamaño completo
+   se ve que son fotos de archivo y no de la escuela. El cliente dijo el
+   20/12/2026 que va a pasar las reales. De fondo de la rueda están bien:
+   las eligió la diseñadora y a esa opacidad solo se ve la silueta.
+   La de certificación ya se reemplazó: tiene foto propia, más abajo. */
 const FONDOS_BENEFICIOS = [
   ["beneficioCertificacion", "certificacion.jpg", 1344, 896],
   ["beneficioEstudio", "estudio.jpg", 1600, 1280],
