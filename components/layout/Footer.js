@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Mail from "@/components/ui/Mail";
 import { navegacion, legales, secundarios } from "@/content/navigation";
@@ -18,6 +21,7 @@ import {
 import Logo from "./Logo";
 import estilos from "./Footer.module.css";
 import EnlaceWhatsAppPie from "./EnlaceWhatsAppPie";
+import { tienePieClaro } from "@/lib/tono";
 
 /**
  * Footer único para todas las rutas.
@@ -38,6 +42,7 @@ const REDES = {
 };
 
 export default function Footer() {
+  const ruta = usePathname();
   const anio = new Date().getFullYear();
   const { direccion, atencion, redes, email } = site;
 
@@ -57,8 +62,12 @@ export default function Footer() {
     punto
   )}&z=17&output=embed`;
 
+  /* El pie va claro en seis de las once páginas del diseño. Ver
+     `tienePieClaro` en lib/tono.js, que explica por qué en esas. */
+  const claro = tienePieClaro(ruta);
+
   return (
-    <footer className={estilos.footer}>
+    <footer className={`${estilos.footer} ${claro ? estilos.claro : ""}`}>
       <div className="contenedor">
         <div className={estilos.grilla}>
           <div className={estilos.marca}>
@@ -93,7 +102,7 @@ export default function Footer() {
           </div>
 
           <nav className={estilos.columna} aria-label="Navegación del pie">
-            <h2 className={estilos.titulo}>Navegación</h2>
+            <h4 className={estilos.titulo}>Navegación</h4>
             <ul className={estilos.lista}>
               {[
                 ...navegacion.filter(({ href }) => href !== "/"),
@@ -109,7 +118,7 @@ export default function Footer() {
           </nav>
 
           <div className={estilos.columna}>
-            <h2 className={estilos.titulo}>Contacto</h2>
+            <h4 className={estilos.titulo}>Contacto</h4>
             <ul className={estilos.lista}>
               {hayWhatsApp && (
                 <li>
@@ -141,7 +150,7 @@ export default function Footer() {
             </ul>
 
             <div className={estilos.atencion}>
-              <h2 className={estilos.titulo}>Atención</h2>
+              <h4 className={estilos.titulo}>Atención</h4>
               <p className={estilos.horario}>
                 {atencion.dias}
                 <br />

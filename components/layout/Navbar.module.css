@@ -50,12 +50,12 @@
   margin-inline: auto;
   min-height: var(--alto-nav);
   padding: 8px 22px;
-  border: 1px solid var(--vidrio-borde);
+  border: 1px solid rgb(255 255 255 / 0.18);
   border-radius: var(--radio-pleno);
   background-image: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--blanco-puro) 14%, transparent),
-    color-mix(in srgb, var(--blanco-puro) 5%, transparent)
+    rgb(255 255 255 / 0.14),
+    rgb(255 255 255 / 0.05)
   );
   /* El desenfoque es lo que hace que esto se lea como vidrio y no como
      un gris plano: lo que pasa por debajo se adivina. */
@@ -96,11 +96,11 @@
   background-color: transparent;
   backdrop-filter: blur(18px) saturate(1.6);
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  border-color: color-mix(in srgb, var(--negro) 12%, transparent);
+  border-color: rgb(38 43 48 / 0.122);
   background-image: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--blanco-puro) 55%, transparent),
-    color-mix(in srgb, var(--blanco-puro) 25%, transparent)
+    rgb(255 255 255 / 0.549),
+    rgb(255 255 255 / 0.251)
   );
   box-shadow:
     0 8px 28px rgba(13, 16, 26, 0.15),
@@ -112,16 +112,6 @@
    dentro de la lista. */
 .barra > a {
   margin-left: clamp(12px, 1.6vw, 30px);
-}
-
-/* Un halo de medio píxel alrededor del logo, para que el celeste no se
-   funda con el borde del vidrio oscuro. Sobre el vidrio claro sobra. */
-.barra img {
-  filter: drop-shadow(0 0 0.7px rgba(255, 255, 255, 0.55));
-}
-
-.claro .barra img {
-  filter: none;
 }
 
 .enlaces {
@@ -149,7 +139,7 @@
      fijo, porque las métricas de nuestra Archivo ya están igualadas a
      las de la de Google en app/fuentes.js. */
   line-height: normal;
-  color: color-mix(in srgb, var(--blanco-puro) 70%, transparent);
+  color: rgb(255 255 255 / 0.7);
   transition: color var(--vel-rapida) var(--curva);
 }
 

@@ -21,31 +21,42 @@
 }
 
 .marca {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--e-4);
+  display: block;
+}
+
+/* El logo va como bloque: siendo en línea, la caja de texto que lo
+   contiene le sumaba un par de píxeles abajo y corría todo lo que
+   sigue. */
+.marca > a {
+  display: block;
 }
 
 .bajada {
   max-width: 34ch;
-  color: var(--texto-suave);
+  margin-block: 13px;
 }
 
 .redes {
   display: flex;
-  gap: var(--e-3);
-  margin: 0;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .red {
+  /* El borde va por fuera de los 40, como en el diseño: cada círculo
+     mide 42. */
+  box-sizing: content-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
   border: 1px solid var(--celeste);
-  border-radius: var(--radio-pleno);
+  /* 50% y no el radio pleno del sitio: es lo que escribe el diseño, y
+     en una caja cuadrada da lo mismo. */
+  border-radius: 50%;
   color: var(--celeste);
   transition:
     background-color var(--vel-rapida) var(--curva),
@@ -70,7 +81,9 @@
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
   color: var(--celeste);
-  line-height: 1.1;
+  /* Sin interlineado propio: el diseño lo escribe con la forma
+     abreviada de `font`, que lo deja en `normal`. */
+  line-height: normal;
   margin: 0 0 14px;
 }
 
@@ -100,6 +113,9 @@
 .enlaceIcono svg {
   flex: none;
   margin-top: 2px;
+  /* Celeste en los dos pies, el claro y el oscuro: el diseño los pinta
+     así en la regla de base. */
+  color: var(--celeste);
 }
 
 a.enlaceIcono:hover {
@@ -115,10 +131,16 @@ a.enlaceIcono:hover {
 }
 
 .atencion {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-2);
   margin-top: 26px;
+}
+
+.horario {
+  margin: 0 0 8px;
+}
+
+.nota {
+  margin: 0;
+  font-size: 12px;
 }
 
 .horario strong {
@@ -169,7 +191,7 @@ a.enlaceIcono:hover {
   font-size: var(--t-etiqueta);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--texto) 73%, transparent);
+  color: rgb(255 255 255 / 0.733);
 }
 
 .legales {
@@ -192,4 +214,55 @@ a.enlaceIcono:hover {
     grid-template-columns: 1.3fr 0.9fr 1.4fr 1fr;
     gap: var(--e-6);
   }
+}
+
+/* ---------- El pie claro ----------
+
+   Seis de las once páginas del diseño traen un pie gris con texto
+   oscuro: las dos fichas de curso, el instituto, el director, el staff
+   y los workshops. Las otras cinco lo dejan oscuro. No sigue al tono de
+   la página —/contacto es clara y su pie es oscuro— y por eso la lista
+   vive aparte, en lib/tono.js.
+
+   Lo que cambia es el fondo y qué se lee oscuro: el celeste de los
+   títulos, los íconos y los enlaces al pasar por encima es el mismo de
+   siempre. El mapa tampoco cambia: sigue siendo una tarjeta oscura. */
+
+.claro {
+  background-color: var(--gris-claro);
+  color: var(--negro);
+}
+
+.claro .enlace,
+.claro .enlaceIcono,
+.claro .bajada,
+.claro .horario,
+.claro li,
+.claro span {
+  color: var(--negro);
+}
+
+/* El horario de atención, en negro pleno: es el dato que más se
+   consulta del pie. */
+.claro .horario {
+  color: #000;
+}
+
+/* Lo que se mantiene celeste sobre el gris. */
+.claro .titulo,
+.claro .acceso,
+.claro .nota,
+.claro .verMapa,
+.claro .enlace:hover,
+.claro a.enlaceIcono:hover {
+  color: var(--celeste);
+}
+
+.claro .legal,
+.claro .legal .enlace {
+  color: rgb(38 43 48 / 0.702);
+}
+
+.claro .legal .enlace:hover {
+  color: var(--celeste);
 }
