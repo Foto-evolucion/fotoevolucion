@@ -27,13 +27,74 @@ Lo que queda se hace en este orden, que fijó el usuario el 20/12/2026:
    Patricia Sosa, Roberto Piazza y Sebastián Dopazo), 2 de `/instituto`
    y 4 obras de Omar. Todas están con marcador, así que entran sin tocar
    maquetado.
-2. **Recién después, acomodar todo lo mobile/responsive.** Es lo último,
+2. **Revisar la tipografía de todo el sitio** — pedido el 20/12/2026, para
+   retomar el 21. Ver abajo.
+3. **Recién después, acomodar todo lo mobile/responsive.** Es lo último,
    y a propósito: las medidas de móvil dependen de las imágenes
    definitivas —recortes, relaciones de aspecto, cuántas entran en cada
    carrusel—, así que hacerlo antes sería trabajo para rehacer.
 
-Sobre el punto 2, lo que ya se sabe: la maqueta tiene **un solo corte,
-960 px** (`max-width:960px` para móvil, `min-width:961px` para
+### Punto 2 — La tipografía: qué está pasando
+
+El usuario ve **diferencias de fuente en varios lugares del sitio**: en
+el diseño "parece más una fuente negrita por momentos" y nosotros no lo
+respetamos. Lo trajo el 20/12/2026 comparando el encabezado de
+`/cursos`. Pidió **respetar a rajatabla lo del diseño** en fuente,
+tamaño y estilo, revisando el sitio entero. **Revisado y diagnosticado
+el 20/12; se resuelve el 21.**
+
+**Los títulos no son el problema: coinciden.** Diseño y sitio dibujan
+los dos con **Archivo 900**, y el mismo texto mide lo mismo en ambos
+(1508,8 px contra 1508,5 px normalizando el tamaño). Eso descarta la
+sospecha del `font-stretch: 125%`, que no tiene efecto en ninguno de los
+dos.
+
+**La diferencia está en el texto de cuerpo, y es de familia:**
+
+| | Qué pide el CSS | Qué dibuja |
+| --- | --- | --- |
+| Diseño, diez hojas | `--body: "Lexend","Helvetica Neue",Arial,sans-serif` | **Arial** |
+| Diseño, `home.css` | `--body: "Archivo",Arial,sans-serif` | **Archivo** |
+| Nuestro sitio | `archivo` local, en todas | **Archivo** |
+
+La maqueta **nunca carga Lexend** —solo le pide Archivo a Google Fonts—
+y *Helvetica Neue* no existe en Windows, así que diez de las once
+páginas del diseño caen en **Arial**. La portada es la excepción:
+`home.css` corrige `--body` a Archivo, en un bloque rotulado "Medidas y
+colores tomados del CSS de Figma".
+
+**De ahí sale lo de la negrita.** El diseño pide el cuerpo en
+`font-weight: 300`, pero **Arial no tiene 300**: solo Regular y Bold, así
+que el navegador lo dibuja en **400**. Nuestro Archivo sí tiene un 300 de
+verdad, y se ve más fino. Encima Arial es un 4 % más ancha que Archivo al
+mismo tamaño (725,6 contra 697,7 px en la frase de prueba), y por eso los
+renglones cortan en palabras distintas.
+
+**El alcance:** 168 reglas del diseño usan `var(--body)`. En las diez
+hojas que caen en Arial son unas 140; las otras 28 están en `home.css`,
+donde `--body` ya es Archivo. Otras 153 reglas nombran `"Archivo"` a
+mano —títulos, volantas, botones— y esas ya coinciden.
+
+**La decisión de mañana, que es del usuario:** el 19/12 eligió *"dejar
+Archivo, como está"* justamente sabiendo esto. Hay dos caminos y son
+excluyentes:
+
+1. **Literal a la maqueta:** poner Arial en el cuerpo de las diez páginas
+   y Archivo en la portada. Copia lo que se ve, pero copia también un
+   accidente —una fuente que la diseñadora declaró y nunca cargó— y deja
+   el sitio con dos tipografías de cuerpo distintas.
+2. **Literal a la intención:** Archivo en todas, como está hoy, y subir
+   el peso del cuerpo de 300 a 400 para igualar el aspecto más sólido que
+   el usuario ve en el diseño. Es lo que dice el único bloque de la
+   maqueta que la diseñadora marcó como tomado de Figma.
+
+Conviene **preguntarle a la diseñadora** si Lexend tenía que estar, antes
+de elegir. Es la misma consulta que ya hay abierta por la barra de la
+portada.
+
+### Punto 3 — Lo que ya se sabe de móvil
+
+La maqueta tiene **un solo corte, 960 px** (`max-width:960px` para móvil, `min-width:961px` para
 escritorio), más tres retoques sueltos que viven solo en la portada —520,
 600 y 700 px—. Nuestros módulos ya usan ese mismo corte, escrito
 `max-width: 60rem` y `min-width: 60.0625rem`, que son exactamente 960 y

@@ -948,6 +948,26 @@ diseño y el nuestro es `#262b30`, pero **las secciones lo tapan de punta
 a punta** y las dos páginas se ven iguales. Se deja como está para no
 mover algo que hoy coincide.
 
+### Nuestro CSP bloqueaba las fuentes de la maqueta, y medí mal
+
+La maqueta la servimos desde `public/`, así que **le caen los
+encabezados de seguridad del sitio**: `style-src 'self'` y `font-src
+'self'`. La maqueta pide Archivo a `fonts.googleapis.com`, y esa hoja
+nunca llegaba. Resultado: **abierta en `localhost:3000` la maqueta
+dibuja todo en Arial**, títulos incluidos, y su `document.fonts` está
+vacío.
+
+Casi diagnostico al revés por eso: medí que el título del diseño era
+Arial y el nuestro Archivo, cuando en realidad **los dos son Archivo** y
+coinciden. La pista fue que `document.fonts` no tuviera ni una cara
+cargada aunque `curl` a Google Fonts devolviera 200.
+
+**Para medir tipografía hay que sacar la maqueta de nuestro servidor**:
+se copia a una carpeta aparte, se le inyecta la sonda antes de
+`</body>` y se abre con `file:///`. Ahí sí carga Archivo y aparecen las
+siete caras. Para cajas y colores da igual, porque la fuente no cambia
+las medidas que el CSS declara —pero sí los cortes de renglón—.
+
 ---
 
 ## Decisiones
