@@ -17,6 +17,10 @@
 .titulo {
   font-size: clamp(20px, 1.67vw, 32px);
   line-height: 1.35;
+  /* Negro puro, no la tinta azulada de la sección: el diseño lo escribe
+     así en diez de sus once hojas. La restante, la portada, no le pone
+     color y lo deja heredar; va una sola regla para las once. */
+  color: #000;
 }
 
 .bajada {

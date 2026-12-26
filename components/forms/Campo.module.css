@@ -24,7 +24,9 @@
   font-weight: var(--peso-medio);
   letter-spacing: 0.06em;
   text-transform: none;
-  color: var(--texto-suave);
+  /* El gris exacto del diseño, un punto más oscuro que el suave del
+     sistema: acá va pegado al nombre del campo y conviene que se lea. */
+  color: #6b7780;
 }
 
 .control {
