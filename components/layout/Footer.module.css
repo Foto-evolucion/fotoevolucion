@@ -248,10 +248,18 @@ a.enlaceIcono:hover {
   color: #000;
 }
 
+/* La nota del horario va en negro sobre el gris, no en celeste.
+
+   El diseño la pone celeste en los dos pies, pero sobre este gris el
+   celeste da 1,75:1 de contraste donde la norma pide 4,5, y a 12 px no
+   se lee. En negro da 10,12:1. Lo pidió la escuela el 26/12/2026. */
+.claro .nota {
+  color: var(--negro);
+}
+
 /* Lo que se mantiene celeste sobre el gris. */
 .claro .titulo,
 .claro .acceso,
-.claro .nota,
 .claro .verMapa,
 .claro .enlace:hover,
 .claro a.enlaceIcono:hover {
