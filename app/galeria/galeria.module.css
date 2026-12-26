@@ -28,21 +28,32 @@
 }
 
 /*
-  El único título del sitio que no va en mayúsculas ni en el peso
-  grueso: el diseño lo escribe liviano y en caja baja, como una frase.
-  Por eso anula lo que globals.css pone para los títulos.
+  El título, en celeste y con la misma letra que el de las otras diez
+  páginas: Archivo black en mayúsculas.
 
-  El tamaño y el interlineado salen de la hoja global del diseño, que
-  los escribe con `!important` y pisa el `calc(var(--u) * 38)/1.2` de la
-  hoja de la página.
+  El montaje de la escuela lo trae en una tipografía más ancha, que no
+  es ninguna del sitio —se ve que lo escribieron encima de una captura—,
+  así que de ahí se toma qué dice y de dónde es el color, no la letra.
 */
 .titulo {
+  font-size: min(2.87vw, 55px);
+  color: var(--celeste);
+  margin: 0;
+}
+
+/*
+  La frase que la maqueta usaba como título, ahora de bajada. Mantiene
+  su medida y su peso liviano: es el único texto del sitio que no va en
+  mayúsculas ni grueso, y por eso anula lo que globals.css pone para los
+  títulos.
+*/
+.bajadaTitulo {
   font-weight: var(--peso-light);
   font-size: min(1.62vw, 31px);
   line-height: 1.45;
   letter-spacing: 0;
   text-transform: none;
-  margin: 0 0 calc(var(--u) * 56);
+  margin: calc(var(--u) * 6) 0 calc(var(--u) * 50);
 }
 
 @media (max-width: 60rem) {
@@ -55,7 +66,11 @@
   }
 
   .titulo {
-    font-size: 24px;
+    font-size: 34px;
+  }
+
+  .bajadaTitulo {
+    font-size: 17px;
     margin-bottom: 28px;
   }
 

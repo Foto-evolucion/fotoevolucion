@@ -20,6 +20,8 @@ export default function PaginaGaleria() {
       src: registrada.src,
       alt: registrada.alt || foto.titulo,
       titulo: foto.titulo,
+      ancho: registrada.ancho,
+      alto: registrada.alto,
     };
   });
 
@@ -30,7 +32,12 @@ export default function PaginaGaleria() {
       <Migas items={[{ href: "/galeria" }]} />
 
       <div className={estilos.contenido}>
-        <h1 className={estilos.titulo}>El arte de detener el tiempo.</h1>
+        {/* El encabezado no es el de la maqueta, que decía solo "El arte
+            de detener el tiempo." en una línea liviana: la escuela pidió
+            el 26/12/2026 el título con el nombre de la página y esa
+            frase convertida en bajada. */}
+        <h1 className={estilos.titulo}>Galería</h1>
+        <p className={estilos.bajadaTitulo}>Fotografías hechas en clase</p>
         <MosaicoGaleria fotos={fotos} />
       </div>
     </main>

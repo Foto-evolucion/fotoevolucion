@@ -751,38 +751,45 @@ export const fotosCarrera = [
  * Términos y Condiciones ceden los derechos de publicación "siempre
  * mencionando la autoría".
  */
-/* Las marcadas con `oculta` se registran igual —así Figura las puede
-   resolver si alguien las pide por clave— pero no salen en la galería.
-   Hoy se muestran doce, que cierra en 2, 3 y 4 columnas. */
+/*
+  Las veinticuatro del diseño, en el orden en que las pone el mosaico:
+  tres filas por bloque —tres fotos, tres fotos y dos más altas— y tres
+  bloques. El orden importa, porque cada celda tiene su proporción y la
+  escuela eligió qué foto va en cuál: las cuadradas caen en las celdas
+  cuadradas y las panorámicas en las anchas de la tercera fila.
+
+  Ya no hay ninguna `oculta`: antes había trece y se mostraban doce,
+  para que la grilla de entonces cerrara pareja. Esta cierra en 24
+  exactas, que son tres bloques completos.
+*/
 const galeriaCompleta = [
-  { archivo: "01-books.jpg", titulo: "Producción de books", ancho: 1080, alto: 1080 },
-  { archivo: "02-fotografia-macro.jpg", titulo: "Fotografía macro", ancho: 1080, alto: 1080 },
-  { archivo: "03-producciones-en-estudio.jpg", titulo: "Producción en estudio", ancho: 2048, alto: 2048 },
-  { archivo: "04-fotografia-infantil.jpg", titulo: "Fotografía infantil", ancho: 1080, alto: 1080 },
-  { archivo: "05-iluminacion.jpg", titulo: "Trabajo de iluminación", ancho: 1080, alto: 1080 },
-  { archivo: "06-fotografia-publicitaria.jpg", titulo: "Fotografía publicitaria", ancho: 1080, alto: 1080 },
-  { archivo: "07-salidas-y-fotografia-nocturna.jpg", titulo: "Salida de fotografía nocturna", ancho: 1080, alto: 1080 },
-  {
-    archivo: "08-fotografia-nocturna.jpg",
-    titulo: "Fotografía nocturna",
-    ancho: 1967,
-    alto: 1147,
-    /* Oculta, no borrada: repite el tema de la anterior y es la única
-       apaisada entre doce cuadradas, así que es la que más se recorta en
-       la grilla. Además, doce cierra en 2, 3 y 4 columnas y trece deja
-       una fila con una sola foto. Para volver a mostrarla alcanza con
-       quitar esta línea. */
-    oculta: true,
-  },
-  { archivo: "09-practicas-con-modelos.jpg", titulo: "Práctica con modelos", ancho: 2048, alto: 2048 },
-  { archivo: "10-retrato-beauty.jpg", titulo: "Retrato beauty", ancho: 1080, alto: 1080 },
-  { archivo: "11-manejo-de-camara.jpg", titulo: "Manejo de cámara", ancho: 1080, alto: 1080 },
-  { archivo: "12-cursos-de-edicion.jpg", titulo: "Clase de edición", ancho: 1080, alto: 1080 },
-  { archivo: "13-control-de-exposicion.jpg", titulo: "Control de exposición", ancho: 1080, alto: 1080 },
+  { archivo: "01-pintado-con-luz.jpg", titulo: "Pintado con luz", ancho: 2000, alto: 1318 },
+  { archivo: "02-fotografia-nocturna.jpg", titulo: "Fotografía nocturna", ancho: 1080, alto: 1080 },
+  { archivo: "03-salida-nocturna.jpg", titulo: "Salida nocturna", ancho: 1920, alto: 1280 },
+  { archivo: "04-retroproyeccion.jpg", titulo: "Retroproyección", ancho: 2000, alto: 1335 },
+  { archivo: "05-backstage-retroproyeccion.jpg", titulo: "Backstage de retroproyección", ancho: 2000, alto: 1494 },
+  { archivo: "06-congelado-deportivo.jpg", titulo: "Congelado deportivo", ancho: 1080, alto: 1080 },
+  { archivo: "07-ensayo-fotografico.jpg", titulo: "Ensayo fotográfico", ancho: 2000, alto: 1047 },
+  { archivo: "08-composicion.jpg", titulo: "Composición", ancho: 1639, alto: 1080 },
+  { archivo: "09-edicion.jpg", titulo: "Edición", ancho: 1715, alto: 1139 },
+  { archivo: "10-retrato.jpg", titulo: "Retrato", ancho: 1080, alto: 1350 },
+  { archivo: "11-macro.jpg", titulo: "Macro", ancho: 2000, alto: 1333 },
+  { archivo: "12-produccion-tematica.jpg", titulo: "Producción temática", ancho: 1551, alto: 1034 },
+  { archivo: "13-expresividad.jpg", titulo: "Expresividad", ancho: 2000, alto: 1330 },
+  { archivo: "14-book.jpg", titulo: "Book", ancho: 2000, alto: 2500 },
+  { archivo: "15-beauty.jpg", titulo: "Beauty", ancho: 2000, alto: 918 },
+  { archivo: "16-direccion-de-modelo.jpg", titulo: "Dirección de modelo", ancho: 2000, alto: 1333 },
+  { archivo: "17-alteracion-de-la-escala.jpg", titulo: "Alteración de la escala", ancho: 2000, alto: 1431 },
+  { archivo: "18-contraluz-de-objetos.jpg", titulo: "Contraluz de objetos", ancho: 2000, alto: 2000 },
+  { archivo: "19-desenfoque.jpg", titulo: "Desenfoque", ancho: 1538, alto: 1026 },
+  { archivo: "20-sentimientos.jpg", titulo: "Sentimientos", ancho: 1715, alto: 1139 },
+  { archivo: "21-high-key.jpg", titulo: "High key", ancho: 1585, alto: 1080 },
+  { archivo: "22-fotografia-infantil.jpg", titulo: "Fotografía infantil", ancho: 1614, alto: 1872 },
+  { archivo: "23-tecnicas-fotograficas.jpg", titulo: "Técnicas fotográficas", ancho: 2000, alto: 949 },
+  { archivo: "24-iluminacion.jpg", titulo: "Iluminación", ancho: 1764, alto: 1176 },
 ].map((foto, indice) => ({ ...foto, clave: `galeria-${indice + 1}`, autor: "" }));
 
-/* Se registran todas, ocultas incluidas, para que Figura pueda
-   resolverlas por clave. */
+/* Se registran todas para que Figura pueda resolverlas por clave. */
 for (const item of galeriaCompleta) {
   imagenes[item.clave] = {
     carpeta: "galeria",
@@ -796,7 +803,7 @@ for (const item of galeriaCompleta) {
   };
 }
 
-export const galeria = galeriaCompleta.filter((foto) => !foto.oculta);
+export const galeria = galeriaCompleta;
 
 /**
  * Devuelve la entrada lista para usar. Si todavía no hay archivo,

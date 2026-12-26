@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import estilos from "./MosaicoGaleria.module.css";
 
 /**
@@ -104,8 +105,15 @@ export default function MosaicoGaleria({ fotos }) {
                     aria-label={`Ampliar ${foto.titulo}`}
                     onClick={() => setAbierta(indice)}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={foto.src} alt={foto.alt} loading="lazy" />
+                    {/* La pieza recorta, así que la foto va a llenarla:
+                        `fill` y `cover`. El `sizes` cuenta cuánto del
+                        ancho ocupa la celda más grande del mosaico. */}
+                    <Image
+                      src={foto.src}
+                      alt={foto.alt}
+                      fill
+                      sizes="(max-width: 60rem) 50vw, 40vw"
+                    />
                   </button>
                 ))}
               </div>
@@ -135,8 +143,13 @@ export default function MosaicoGaleria({ fotos }) {
           }}
         >
           <div className={estilos.marco}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={foto.src} alt={foto.alt} />
+            <Image
+              src={foto.src}
+              alt={foto.alt}
+              width={foto.ancho}
+              height={foto.alto}
+              sizes="(max-width: 60rem) 94vw, min(82vw, 1100px)"
+            />
           </div>
 
           <button
