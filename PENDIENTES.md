@@ -353,8 +353,13 @@ ella. El mensaje está en el anexo, al final.
   Leído el diseño hoja por hoja: las once declaran la misma píldora
   negra de base —`background:#0d1013cc` con `blur(8px)`— y **diez la
   pisan después con el vidrio**. La portada es la única sin esa regla,
-  así que se quedó con la base. Falta decidir si se le aplica el vidrio
-  a la portada, que es lo que la respuesta implica.
+  así que se quedó con la base: de ahí que su barra sea negra y la de
+  las otras diez, vidriada.
+
+  **Decidido el 26/12/2026: queda así.** El usuario eligió no tocar la
+  portada. La barra sigue copiada tal cual la escribió la diseñadora, y
+  la inconsistencia —al pasar de la portada a cualquier otra página la
+  barra cambia de aspecto— se mantiene a sabiendas.
 - **El color de `/staff`:** "que eso lo unifique nomás". El texto sobre
   celeste pasa de `#262B30` a `#002337`, el mismo del resto del sitio.
 
