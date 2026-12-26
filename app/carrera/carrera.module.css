@@ -265,7 +265,10 @@
   padding: calc(var(--u) * 34) calc(var(--u) * 38) calc(var(--u) * 38);
 }
 
-.meta {
+/* Va dentro de .tarjeta para ganarle a `.tarjeta p`, que si no le
+   pisa el cuerpo, el tamaño y el color. El diseño gana por lo mismo:
+   su `.card .mt` es más específico que su `.card p`. */
+.tarjeta .meta {
   margin: 0 0 calc(var(--u) * 14);
   font-weight: var(--peso-bold);
   font-size: max(10px, calc(var(--u) * 12));
@@ -275,7 +278,7 @@
   color: var(--negro);
 }
 
-.meta b {
+.tarjeta .meta b {
   color: var(--celeste);
 }
 
