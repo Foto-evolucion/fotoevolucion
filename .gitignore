@@ -30,46 +30,9 @@ _diseno-nuevo/extraido/*.csv
 # Banco de medición local: una copia de la maqueta servida desde el mismo
 # origen que el sitio, para poder medir las dos con el mismo navegador y
 # compararlas pieza por pieza. No va al repositorio.
-public/_maqueta.html
-public/_medidor.html
-public/_comparar.html
-public/_sonda.html
-public/_foto.html
-public/_sonda2.html
-public/_sonda3.html
-public/_sonda4.html
-public/_lupa.html
-public/_sonda5.html
-public/_sonda6.html
-public/_sonda7.html
-public/_sonda8.html
-public/_sonda9.html
-public/_sonda10.html
-public/_sonda11.html
-public/_sonda12.html
-public/_sonda13.html
-public/_sonda14.html
-public/_sonda15.html
-public/_sonda16.html
-public/_sonda17.html
-public/_sonda18.html
-public/_sonda19.html
-public/_sonda20.html
-public/_sonda21.html
-public/_pintura.html
-public/_sonda22.html
-public/_pie.html
-public/_sonda23.html
-public/_sonda24.html
-public/_sonda25.html
-public/_sonda26.html
-public/_sonda27.html
-public/_sonda28.html
-public/_sonda29.html
-public/_sonda30.html
-public/_tmp-recursos/
-public/_sonda31.html
-public/_sonda32.html
-public/_sonda33.html
-public/_sonda34.html
-public/_sonda35.html
+#
+# Van por patrón y no una por una: acá había 43 líneas, una por sonda, y
+# cada sonda nueva se colaba al repositorio hasta que alguien se acordaba
+# de sumarla. Toda sonda empieza con guión bajo.
+public/_*.html
+public/_*/
