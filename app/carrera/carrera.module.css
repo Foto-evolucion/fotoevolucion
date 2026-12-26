@@ -64,6 +64,9 @@
   width: 100%;
   aspect-ratio: 1 / 1.02;
   border-radius: calc(var(--u) * 24);
+  /* Sin esto la foto se dibuja por encima del radio y las esquinas salen
+     en punta. El diseño lo recorta igual. */
+  overflow: hidden;
   background-color: var(--gris-claro);
 }
 
