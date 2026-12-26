@@ -514,50 +514,96 @@ const miniGalerias = {
         "Una mujer caracterizada como Harley Quinn, con el pelo teñido de dos colores",
     },
   ],
+  /* Las diez del Profesional son las del diseño, en su orden y con sus
+     rótulos, sacadas de la maqueta el 26/12/2026. Reemplazan a seis de
+     relleno que venían del sitio viejo.
+
+     Vienen ya recortadas a 4:5 y a 600×750, que es como las guardó la
+     maqueta: alcanza justo para la miniatura del abanico, que en una
+     pantalla de densidad doble pide 596. **No tienen original**, así que
+     al ampliarlas se ve ese mismo archivo y no una foto entera, como
+     pasa con las del Inicial. Si la escuela las pasa a tamaño original,
+     se agrega `original` a cada una, igual que allá. */
   profesional: [
     {
-      archivo: "01-Profesional.jpg",
-      titulo: "Retrato de autor",
-      ancho: 2048,
-      alto: 2048,
-      descripcion: "Retrato de un hombre con los ojos tapados y una rosa en la boca",
+      archivo: "01-retrato-expresivo.jpg",
+      titulo: "Retrato expresivo",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "Retrato en blanco y negro de un hombre mayor con sombrero y anteojos, con los puños apoyados en la cara",
     },
     {
-      archivo: "02-Profesional.jpg",
+      archivo: "02-book.jpg",
+      titulo: "Book",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "Una mujer de pelo azul sentada de costado en un sillón verde",
+    },
+    {
+      archivo: "03-retrato-beauty.jpg",
+      titulo: "Retrato beauty",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "Primer plano de una mujer con una corona de rosas rojas y un velo del mismo color",
+    },
+    {
+      archivo: "04-direccion-de-modelo.jpg",
+      titulo: "Dirección de modelo",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "Cuatro tomas de la misma modelo de cuerpo entero sobre fondo blanco, en distintas poses",
+    },
+    {
+      archivo: "05-fotografia-publicitaria.jpg",
+      titulo: "Fotografía publicitaria",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "Una botella de vino tinto iluminada sobre fondo oscuro",
+    },
+    {
+      archivo: "06-dominio-de-la-luz.jpg",
+      titulo: "Dominio de la luz",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "Torso de un boxeador iluminado de costado sobre fondo negro",
+    },
+    {
+      archivo: "07-edicion.jpg",
+      titulo: "Edición",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "La misma foto de un hombre caracterizado, partida al medio: a un lado el antes y al otro el después del retoque",
+    },
+    {
+      archivo: "08-fotografia-infantil.jpg",
+      titulo: "Fotografía infantil",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "Una beba dormida con vincha, apoyada sobre sus manos, sobre fondo rosa",
+    },
+    {
+      archivo: "09-destaque-tonal.jpg",
+      titulo: "Destaque tonal",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "Un hombre con los ojos vendados sostiene una manzana roja, lo único con color de la escena",
+    },
+    {
+      archivo: "10-fotografia-gastronomica.jpg",
       titulo: "Fotografía gastronómica",
-      ancho: 1080,
-      alto: 1080,
-      descripcion: "Alfajores de chocolate suspendidos junto a una copa y una botella",
-    },
-    {
-      archivo: "03-Profesional.jpg",
-      titulo: "Retrato de estudio",
-      ancho: 1050,
-      alto: 1050,
-      descripcion: "Retrato de un hombre mayor con bombín, anteojos y una cámara antigua",
-    },
-    {
-      archivo: "04-Profesional.jpg",
-      titulo: "Salida de práctica",
-      ancho: 1080,
-      alto: 1080,
-      /* No es un trabajo de alumno sino una foto de la clase, asi que
-         no lleva el cierre comun: trae su alt entero. */
-      alt: "Alumnos fotografiando a una modelo durante una salida del Curso Profesional",
-    },
-    {
-      archivo: "05-Profesional.jpg",
-      titulo: "Retrato con iluminación creativa",
-      ancho: 2048,
-      alto: 2048,
-      descripcion: "Retrato de un joven con luces en un frasco sobre su cabeza",
-    },
-    {
-      archivo: "06-Profesional.jpg",
-      titulo: "Retrato en clave baja",
-      ancho: 1080,
-      alto: 1080,
-      descripcion: "Retrato de estudio de una joven modelando",
+      ancho: 600,
+      alto: 750,
+      descripcion:
+        "Una porción de torta de chocolate en capas, servida en un plato",
     },
   ],
 };

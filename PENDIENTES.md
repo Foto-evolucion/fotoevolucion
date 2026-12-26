@@ -231,9 +231,11 @@ Con carpeta y nombre exacto en
 
 - **Instituto** — el estudio y una clase: **2 fotos**. Es todo lo que
   queda.
-- **Curso Profesional, abanico "Aprender haciendo"** — 10 fotos a tamaño
-  original, para reemplazar las seis de relleno. Ver el detalle en la
-  sección 0.
+- **Curso Profesional, abanico "Aprender haciendo"** — las diez ya están,
+  sacadas de la maqueta el 26/12/2026, pero **a 600×750**: alcanzan para
+  la miniatura y se quedan cortas al ampliar. Faltan a tamaño original,
+  como las del Inicial. No es urgente: se ven bien, solo el visor queda
+  chico.
 - **Instituto, tarjetas de beneficios** — 3 fotos: estudio equipado,
   acompañamiento docente y apuntes. Las de hoy son bocetos.
 
