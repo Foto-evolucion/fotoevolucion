@@ -128,10 +128,23 @@
   transform: translateY(8px);
 }
 
+/*
+  El Instagram del que está en cuadro, sobre la esquina de su foto.
+
+  El diseño lo pone arriba a la derecha de la columna de texto; la
+  escuela lo pidió sobre la foto el 26/12/2026. Las medidas son las
+  mismas, cambia el anclaje: va contra el borde derecho de la foto
+  grande, que mide 580 y arranca en el cero del escenario.
+
+  Lleva fondo oscuro translúcido, que en la columna de texto no hacía
+  falta: el aro celeste de un píxel se perdía contra las fotos claras,
+  y el equipo tiene retratos con cielo y con fondo blanco.
+*/
 .instagram {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: calc(var(--u) * 22);
+  left: calc(var(--u) * 580 - 46px - var(--u) * 22);
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -141,10 +154,14 @@
   height: 46px;
   border: 1px solid var(--celeste);
   border-radius: 50%;
+  background-color: rgb(13 16 19 / 0.55);
+  backdrop-filter: blur(6px);
   color: var(--celeste);
   transition:
     background-color 0.2s,
-    color 0.2s;
+    color 0.2s,
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .instagram:hover {
@@ -293,6 +310,15 @@
     width: auto;
     order: -1;
     flex-basis: 100%;
+  }
+
+  /* Acá no hay plano con coordenadas, así que el botón no puede colgarse
+     de la esquina de la foto: sale del flujo, arriba de todo y contra el
+     margen derecho. Lo angosto se revisa entero al final. */
+  .instagram {
+    position: static;
+    order: -2;
+    margin-left: auto;
   }
 
   .retrato,

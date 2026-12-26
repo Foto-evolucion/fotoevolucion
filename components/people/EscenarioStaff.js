@@ -173,6 +173,22 @@ export default function EscenarioStaff({ personas }) {
           );
         })}
 
+        {/* El enlace al Instagram del que está en cuadro. Va sobre la foto
+            grande y no en la columna de texto, que es donde lo pone el
+            diseño: lo pidió la escuela el 26/12/2026. Por eso es uno solo
+            y vive acá, fuera de las fichas. */}
+        {personas[mostrado]?.instagram ? (
+          <a
+            className={`${estilos.instagram} ${cambiando ? estilos.apagada : ""}`}
+            href={personas[mostrado].instagram}
+            target="_blank"
+            rel="noopener"
+            aria-label={`Instagram de ${personas[mostrado].nombre}`}
+          >
+            <IconoInstagram size={22} />
+          </a>
+        ) : null}
+
         {/*
           Las fichas están todas en el documento y se muestra una.
           Podría escribirse solo la elegida, pero entonces la página que
@@ -186,18 +202,6 @@ export default function EscenarioStaff({ personas }) {
         >
           {personas.map((integrante, i) => (
             <article key={integrante.nombre} hidden={i !== mostrado}>
-              {integrante.instagram ? (
-                <a
-                  className={estilos.instagram}
-                  href={integrante.instagram}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label={`Instagram de ${integrante.nombre}`}
-                >
-                  <IconoInstagram size={22} />
-                </a>
-              ) : null}
-
               <p className={estilos.numero}>#{i + 1}</p>
               <h2>{integrante.nombre}</h2>
               <p className={estilos.rol}>{integrante.especialidad}</p>
