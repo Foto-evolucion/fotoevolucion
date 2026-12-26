@@ -65,16 +65,6 @@ export const director = {
     "Reconocido internacionalmente en los 35Awards (Top 10 Buenos Aires, Top 35 Argentina, 2021-2026), con primeros puestos sostenidos en el certamen Fotógrafos Latinoamericanos entre 2016 y 2026.",
   ],
 
-  /* Las dos primeras son las que asoman en las esquinas del retrato
-     en la portada. Ver app/page.js. */
-  obras: [
-    "directorObra1",
-    "directorObra2",
-    "directorObra3",
-    "directorObra4",
-    "directorObra5",
-    "directorObra6",
-  ],
 };
 
 /**

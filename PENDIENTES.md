@@ -22,11 +22,10 @@ Lo que queda se hace en este orden, que fijó el usuario el 20/12/2026:
 
 1. **Cerrar el escritorio.** Entran las fotos reales —el usuario las va a
    ir dejando por carpetas, de a poco— y se revisa página por página con
-   el material definitivo puesto. Hoy faltan 47 imágenes: 38 de
-   `/director` (35 obras premiadas y los retratos de Patricia Sosa,
-   Roberto Piazza y Sebastián Dopazo), 4 obras de Omar, 2 de
-   `/instituto` —el estudio y una clase— y 3 más de esa misma página,
-   las tarjetas de beneficios que hoy muestran bocetos. Todas están con marcador, así que entran sin tocar
+   el material definitivo puesto. Hoy faltan 5 imágenes, todas de
+   `/instituto`: el estudio, una clase, y las tres tarjetas de
+   beneficios que hoy muestran bocetos. Las 38 de `/director` salieron
+   de la maqueta el 26/12/2026, que las traía incrustadas. Todas están con marcador, así que entran sin tocar
    maquetado.
 2. ~~Revisar la tipografía de todo el sitio.~~ **Cerrado el
    26/12/2026**: la diseñadora confirmó Archivo y no hubo que cambiar
@@ -217,7 +216,6 @@ permitir, y las páginas dejan de mandar `noindex, nofollow`. Ver
 | Qué | Por qué importa |
 | --- | --- |
 | **Bios de los cinco docentes** | Es el paso 5a del lanzamiento. La de Omar ya está; faltan las otras cinco. Sin ellas hay que sacar los textos de prueba y `/staff` queda en 101 palabras, que no es nada. |
-| **Foto propia de Omar** | Hoy su página usa el retrato del equipo. |
 | **Días y horarios del Curso Profesional** | Es el paso 5b del lanzamiento. Sin ellos, su página muestra un aviso de dato pendiente en lugar de la tabla —visible para cualquiera— y el formulario pide el horario a mano en vez de ofrecer un desplegable. |
 | **Duración y modalidad de los tres workshops** | Sus tarjetas muestran la chapa de «Próximamente» y un botón que pide aviso por WhatsApp. Con fechas, pasan a anunciar cuándo empiezan. |
 | **Fechas de inicio de cada camada** | Es una de las dos preguntas frecuentes que no podemos responder. |
@@ -226,52 +224,33 @@ permitir, y las páginas dejan de mandar `noindex, nofollow`. Ver
 | **El Instagram de Paula Olivieri** | Los otros cinco están. |
 | **Fotos propias de la carrera** | Hoy su carrusel combina material de los dos niveles, que es lo más honesto sin fotos propias. |
 
-### Las once imágenes
+### Las imágenes que faltan
 
 Con carpeta y nombre exacto en
 [`public/images/README.md`](public/images/README.md).
 
-- **Obra de Omar Perera** — 4 fotos
-- **Instituto** — el estudio y una clase: 2 fotos
+- **Instituto** — el estudio y una clase: **2 fotos**. Es todo lo que
+  queda.
 - **Curso Profesional, abanico "Aprender haciendo"** — 10 fotos a tamaño
-  original. Las que se ven hoy son seis de relleno del sitio viejo. Las
-  del Inicial ya llegaron el 20/12/2026 y quedaron hechas; esto es lo
-  mismo para el otro curso, y el usuario dijo que lo haríamos después.
-  El diseño las rotula, en este orden: retrato expresivo, book, retrato
-  beauty, dirección de modelo, fotografía publicitaria, dominio de la
-  luz, edición, fotografía infantil, destaque tonal y fotografía
-  gastronómica. Conviene pedirlas enteras, sin recortar, como las del
-  Inicial: el recorte a 4:5 de la miniatura lo hacemos acá, y así el
-  visor puede mostrarlas completas.
+  original, para reemplazar las seis de relleno. Ver el detalle en la
+  sección 0.
 - **Instituto, tarjetas de beneficios** — 3 fotos: estudio equipado,
-  acompañamiento docente y apuntes. Las que se ven hoy son bocetos,
-  tomadas prestadas de los fondos de la rueda de la portada; el cliente
-  confirmó el 20/12/2026 que va a pasar las reales. La cuarta,
-  certificación, ya llegó: es una entrega de diplomas con Omar y Pablo.
+  acompañamiento docente y apuntes. Las de hoy son bocetos.
 
-*Eran once. Bajaron a seis cuando `/instituto` pasó a seguir el diseño:
-esa página ya no tiene ni archivo histórico ni sección de equipamiento,
-así que las tres del archivo y las cuatro de equipos dejaron de hacer
-falta. En su lugar entró una foto de clase, que el diseño sí pide.*
+*Eran once, después seis, y el 26/12/2026 bajaron a dos.* El salto
+grande fue descubrir que **la maqueta traía incrustadas casi todas las
+fotos del diseño**: de ahí salieron las 38 de `/director` —35 premios,
+tres retratos y el retrato propio de Omar— y las ocho de los
+encabezados de curso. No había que pedírselas a nadie.
 
-*El registro de `content/imagenes.js` todavía tiene sus seis claves
-—`institutoArchivo1`, `institutoArchivo2` y `equipo1` a `equipo4`—, ya
-sin uso. Ya se pueden borrar: `/carrera` y `/director` se rehicieron el
-19 y el 20/12 y ninguna de las dos las usa.*
+*También se cayeron las cuatro "obras de Omar" que figuraban acá: el
+diseño de diciembre no tiene sección de obra propia en `/director`, así
+que esas fotos ya no van a ningún lado. Sus claves se borraron del
+registro.*
 
-*Los otros tres huecos —`carrera`, `cursoInicial` y `cursoProfesional`—
-son respaldos de las fichas que hoy usan carrusel. No hace falta
-pedirlos.*
-
-Eran seis obras de Omar: las dos primeras se cargaron el 09/09, así que
-quedan cuatro.
-
-**Además de las fotos, para esas cuatro hace falta una línea de qué es
-cada una.** Hoy las cuatro comparten el mismo texto, "Fotografía de
-autoría de Omar Perera". Las dos que ya están tienen el suyo propio
-—"Cobertura de prensa" y "Fotografía de recitales"—, igual que las doce
-fotos de los cursos, que se nombraron una por una el 01/09. Alcanza con
-el nombre corto de la disciplina.
+*Los tres huecos que quedan sin pedir —`carrera`, `cursoInicial` y
+`cursoProfesional`— son respaldos de las fichas que hoy usan carrusel.
+No hace falta pedirlos.*
 
 ### Preguntado, esperando respuesta
 

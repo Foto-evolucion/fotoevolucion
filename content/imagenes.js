@@ -15,8 +15,9 @@
  *
  *   landing/    hero de la Home
  *   cursos/     formaciones y mini galerías de cada curso
- *   instituto/  estudio, archivo histórico y equipamiento
- *   director/   retrato y obra de Omar Perera
+ *   instituto/  el estudio y una clase
+ *   director/   retratos y obras premiadas de Omar Perera
+ *               portada/ lleva los recortes propios de la Home
  *   staff/      retratos del equipo docente
  *   galeria/    trabajos de alumnos
  *   workshops/  talleres cortos
@@ -77,63 +78,8 @@ export const imagenes = {
        tambien. Ya no es la misma foto que la del equipo: desde el
        26/12/2026 esta tiene la suya, la del diseno. */
     alt: "Omar Perera, Director y fotógrafo profesional",
-    nota: "Retrato del director. Ideal vertical 4:5; hoy usa el del equipo.",
+    nota: "Retrato del director, en /director y en la Home.",
   },
-  /* Las seis obras van completas en "Obra propia" de /director. Las
-     dos primeras salen ademas en la portada, asomando en las esquinas
-     del retrato: la portada adelanta un par y la pagina del director
-     las tiene todas. Por eso el orden importa. */
-  directorObra1: {
-    carpeta: "director",
-    archivo: "directorobra1.jpg",
-    ancho: 1318,
-    alto: 1600,
-    titulo: "Cobertura de prensa",
-    alt: "Retrato del entonces Príncipe Carlos de Gales, hoy Rey Carlos III, durante una cobertura de prensa en 1999",
-    nota: "Obra del director. Tambien asoma en la portada.",
-  },
-  directorObra2: {
-    carpeta: "director",
-    archivo: "directorobra2.jpg",
-    ancho: 1169,
-    alto: 1600,
-    titulo: "Fotografía de recitales",
-    alt: "Guitarrista a contraluz sobre el escenario durante un recital, entre haces de luz azul",
-    nota: "Obra del director. Tambien asoma en la portada.",
-  },
-  directorObra3: {
-    carpeta: "director",
-    archivo: null,
-    ancho: 800,
-    alto: 1000,
-    alt: "Fotografía de autoría de Omar Perera",
-    nota: "Obra del director. Solo en /director.",
-  },
-  directorObra4: {
-    carpeta: "director",
-    archivo: null,
-    ancho: 800,
-    alto: 1000,
-    alt: "Fotografía de autoría de Omar Perera",
-    nota: "Obra del director. Solo en /director.",
-  },
-  directorObra5: {
-    carpeta: "director",
-    archivo: null,
-    ancho: 800,
-    alto: 1000,
-    alt: "Fotografía de autoría de Omar Perera",
-    nota: "Obra del director. Solo en /director.",
-  },
-  directorObra6: {
-    carpeta: "director",
-    archivo: null,
-    ancho: 800,
-    alto: 1000,
-    alt: "Fotografía de autoría de Omar Perera",
-    nota: "Obra del director. Solo en /director.",
-  },
-
   // ---------- Instituto ----------
   institutoEstudio: {
     carpeta: "instituto",
@@ -158,54 +104,6 @@ export const imagenes = {
     alto: 1024,
     alt: "Dos egresados de la carrera con su diploma, junto a Omar Perera y Pablo Brusco",
     nota: 'Apaisada 3:2. Tarjeta "01 Certificación" de /instituto.',
-  },
-  institutoArchivo1: {
-    carpeta: "instituto",
-    archivo: null,
-    ancho: 1000,
-    alto: 1000,
-    alt: "Material de archivo de la escuela",
-    nota: "Cuadrada.",
-  },
-  institutoArchivo2: {
-    carpeta: "instituto",
-    archivo: null,
-    ancho: 1000,
-    alto: 1000,
-    alt: "Grupo de alumnos de una camada anterior",
-    nota: "Cuadrada. Foto histórica.",
-  },
-  equipo1: {
-    carpeta: "instituto",
-    archivo: null,
-    ancho: 900,
-    alto: 1200,
-    alt: "Lentes profesionales disponibles para los alumnos",
-    nota: "Vertical 3:4.",
-  },
-  equipo2: {
-    carpeta: "instituto",
-    archivo: null,
-    ancho: 1000,
-    alto: 1000,
-    alt: "Equipo de iluminación de estudio",
-    nota: "Cuadrada.",
-  },
-  equipo3: {
-    carpeta: "instituto",
-    archivo: null,
-    ancho: 1000,
-    alto: 1000,
-    alt: "Alumno preparando el trípode en el estudio",
-    nota: "Cuadrada.",
-  },
-  equipo4: {
-    carpeta: "instituto",
-    archivo: null,
-    ancho: 900,
-    alto: 1200,
-    alt: "Puesto de edición con monitor calibrado",
-    nota: "Vertical 3:4.",
   },
 
   /* ---------- Workshops ----------
