@@ -33,6 +33,7 @@ export const horarios = {
     { dia: "Martes", desde: "09:00", hasta: "12:00", estado: "disponible" },
     { dia: "Martes", desde: "15:30", hasta: "18:30", estado: "disponible" },
     { dia: "Martes", desde: "19:00", hasta: "22:00", estado: "disponible" },
+    { dia: "Miércoles", desde: "19:00", hasta: "22:00", estado: "sin-cupos" },
   ],
 
   /* PENDIENTE_CLIENTE: días y horarios del Curso Profesional.
