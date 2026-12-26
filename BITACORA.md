@@ -970,6 +970,55 @@ las medidas que el CSS declara —pero sí los cortes de renglón—.
 
 ---
 
+### Un radio sin recorte deja las esquinas en punta — 26/12/2026
+
+La foto del encabezado de `/carrera` tenía su `border-radius` pero no
+`overflow: hidden`, así que la imagen se dibujaba por encima del radio y
+las cuatro esquinas salían cuadradas. El diseño sí lo recorta. Barrido
+el resto del sitio por el mismo descuido —contenedor con radio, foto
+adentro con `object-fit: cover`, sin recorte—: solo aparece el de las
+tarjetas de `/workshops`, donde es a propósito, porque la tarjeta
+recorta por fuera y el radio queda tapado arriba.
+
+---
+
+### La sonda de pintura empareja por estructura y se saltea medio sitio — 26/12/2026
+
+Las tarjetas de año de `/carrera` tenían el renglón «AÑO 1 · 9 MESES» a
+12,5 px en light y gris, cuando va a 10 px en bold y negro: la regla
+`.tarjeta p` le ganaba a `.meta` por especificidad y le pisaba cuerpo,
+tamaño y color. El letter-spacing y las mayúsculas sí pasaban, porque
+`.tarjeta p` no los declara, y eso disimulaba el resto. El diseño gana
+por lo mismo al revés: su `.card .mt` es más específico que su
+`.card p`.
+
+Lo grave no es el bug: es que `_pintura.html` lo tenía delante y no lo
+vio. Esa sonda empareja los elementos por su lugar en el árbol, y en
+`/carrera` dejaba **150 de 197 sin pareja**; en `/director`, 53 de 111.
+Las páginas largas pasaban «sin diferencias» midiendo un cuarto de lo
+que tienen.
+
+`public/_letra.html` empareja por el **texto** —normalizado— y compara
+cómo está escrito: cuerpo, peso, interlineado, espaciado, color,
+cursiva y alineación. Tres trampas la llenaron de ruido al principio:
+
+- **text-transform.** La maqueta escribe «FORMACIÓN» en el HTML y
+  nosotros «Formación» con `uppercase`: la propiedad difiere y lo que se
+  lee es lo mismo. Compara el texto ya transformado.
+- **line-height: normal.** No se compara con un número. Medirlo clonando
+  el elemento tampoco sirve: el clon hereda el alto fijo del botón o de
+  la fila y miente. Se deja fuera antes que informar de más.
+- **color-mix()** devuelve `color(srgb …)` donde la maqueta escribe
+  `rgba()`. Se normalizan las dos notaciones.
+
+Con eso, el barrido de las once páginas dio tres cosas más: los nombres
+sobre las fotos de la portada iban en 700 y van en 600; el título del
+cierre va en negro puro y no en la tinta azulada; el «(opcional)» de los
+campos va en `#6b7780`. Todo lo demás, idéntico.
+
+
+---
+
 ## Decisiones
 
 - **El sitio se reorganiza, no se rehace.** Ver *Etapas del rediseño*.
