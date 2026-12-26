@@ -403,8 +403,13 @@
     /* Abajo NO se descuenta ese aire, aunque la maqueta lo haga: ese
        espacio no está vacío, ahí entran las opiniones. Con el margen
        negativo, la sección siguiente sube 220 px y se les monta encima,
-       y las tarjetas quedan cortadas por la mitad. */
-    margin-bottom: 10px;
+       y las tarjetas quedan cortadas por la mitad.
+
+       Pero cero, no 10 px: el diseño cierra con `.features{margin:0}` y
+       esos 10 px dejaban una ranura por la que asomaba el fondo del
+       <main>, un #0d1013 que cortaba en seco el fundido con el que
+       arranca "Elegí tu plan". */
+    margin-bottom: 0;
   }
 
   .fijo {

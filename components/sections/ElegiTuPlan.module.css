@@ -2,10 +2,10 @@
   "Elegí tu plan". Medidas del diseño.
 
   El fondo son tres capas: el negro de la sección, la foto grupal al
-  40% y, encima, un fundido que la apaga arriba y abajo. Van las tres
-  en pseudoelementos detrás del contenido, no como una sola imagen,
-  porque así el empalme con la sección de arriba y con la de abajo
-  queda en negro puro y no se ve ninguna costura.
+  40% y, encima, un fundido que la apaga arriba y abajo. Las dos de
+  arriba van en pseudoelementos detrás del contenido, no como una sola
+  imagen, porque así el empalme con la sección anterior y con la
+  siguiente queda en negro puro y no se ve ninguna costura.
 */
 
 .seccion {
@@ -27,24 +27,24 @@
   pointer-events: none;
 }
 
-/* Dos capas encimadas.
+/* El fundido del diseño, tal cual: apaga la foto contra el negro en el
+   primer 28% y en el último 28%, para que la sección no tenga bordes.
+   Arriba empalma con la rueda de beneficios, que termina en negro puro,
+   y abajo con el cierre.
 
-   La de abajo es la del diseño: apaga la foto contra el negro arriba y
-   abajo, para que la sección no tenga bordes.
-
-   La de arriba empalma con la sección anterior, que termina en el gris
-   de las franjas y no en negro: sin ella queda un escalón marcado justo
-   en la juntura. La diseñadora había escrito este mismo fundido —está
-   su comentario en el CSS de la maqueta—, y lo perdió al reusar el
-   mismo pseudoelemento para poner la foto. */
+   Acá hubo una segunda capa, `linear-gradient(var(--negro), transparent
+   170px)`, puesta para tapar un escalón que ya no existe. Salía de una
+   regla que el diseño reescribe más abajo: en un momento la sección era
+   #262b30 con un fundido corto arriba, y después pasó a ser negra con
+   la foto y este fundido largo. Copié la primera. Como arranca en
+   #262b30 opaco y la sección de arriba termina en #000, el escalón lo
+   causaba ella. */
 .seccion::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image:
-    linear-gradient(var(--negro), transparent min(9vw, 170px)),
-    linear-gradient(#000, #0000 28%, #0000 72%, #000);
+  background-image: linear-gradient(#000, #0000 28%, #0000 72%, #000);
   pointer-events: none;
 }
 
@@ -60,7 +60,7 @@
   font-size: min(1.25vw, 24px);
   line-height: 1.4;
   /* Sobre la foto, aunque esté apagada, el texto necesita un apoyo. */
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.67);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.667);
 }
 
 .titulo {
@@ -70,7 +70,7 @@
   font-size: min(1.875vw, 36px);
   line-height: 1.3;
   margin: 0.2em 0 clamp(24px, 3.4vw, 66px);
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.67);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.667);
 }
 
 .grilla {
@@ -132,6 +132,10 @@
   justify-content: center;
   min-width: 150px;
   height: 46px;
+  /* El diseño lo escribe con la forma corta de `font`, que de paso
+     resetea el interlineado. No se ve, porque el botón centra con flex
+     y tiene alto fijo, pero así no aparece como diferencia al medir. */
+  line-height: normal;
   border-radius: var(--radio-pleno);
   background-color: var(--celeste);
   color: #49535d;
