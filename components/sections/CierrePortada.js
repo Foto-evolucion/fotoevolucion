@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
 import estilos from "./CierrePortada.module.css";
 
 /**
@@ -11,9 +12,15 @@ import estilos from "./CierrePortada.module.css";
  * brillos del ojo. La del medio se mueve, así que el ojo sigue al
  * cursor sin que haya que redibujar nada más.
  *
- * Es decorativo de punta a punta: no dice nada que no esté ya escrito
- * al lado, así que va oculto para los lectores de pantalla y no
- * aparece si la persona pidió menos movimiento.
+ * El dibujo no dice nada que no esté escrito al lado, así que sus
+ * imágenes y el globo van ocultos para los lectores de pantalla. Pero el
+ * conjunto **se puede tocar y abre WhatsApp**: lo pidió la escuela el
+ * 26/12/2026. El diseño lo deja decorativo, sin enlace.
+ *
+ * Por eso el envoltorio es un `<a>` con su propia etiqueta, y no un
+ * `<div aria-hidden>`: un enlace que recibe el foco no puede estar
+ * escondido para quien no ve. Si no hay número cargado vuelve a ser un
+ * div decorativo, para no dejar un enlace que no lleva a ningún lado.
  */
 
 /* Medidas del dibujo, sobre su tamaño original de 220×154: dónde está
@@ -107,6 +114,19 @@ export default function CierrePortada({ titulo, bajada }) {
     };
   }, []);
 
+  const Envoltorio = hayWhatsApp ? "a" : "div";
+  const propsEnvoltorio = hayWhatsApp
+    ? {
+        href: linkWhatsApp(mensajes.cierrePortada),
+        target: "_blank",
+        rel: "noopener noreferrer",
+        /* Lo que el dibujo dice sin palabras, dicho para quien no lo ve.
+           El "¡Estoy listo!" del globo no alcanza: fuera de la imagen no
+           se entiende a qué. */
+        "aria-label": "Consultanos por WhatsApp",
+      }
+    : { "aria-hidden": "true" };
+
   return (
     <section className={estilos.seccion} ref={seccionRef} id="contacto">
       <div className="contenedor">
@@ -114,12 +134,13 @@ export default function CierrePortada({ titulo, bajada }) {
         <p className={estilos.bajada}>{bajada}</p>
       </div>
 
-      <div
+      <Envoltorio
         className={`${estilos.mascota} ${asomado ? estilos.asomada : ""}`}
-        aria-hidden="true"
+        {...propsEnvoltorio}
       >
         <svg
           className={estilos.globo}
+          aria-hidden="true"
           viewBox="0 0 250 98"
           width="250"
           height="98"
@@ -149,7 +170,7 @@ export default function CierrePortada({ titulo, bajada }) {
           <img className={estilos.capa} src="/images/mascota/brillos.png" alt="" width="220" height="154" />
           {/* eslint-enable @next/next/no-img-element */}
         </div>
-      </div>
+      </Envoltorio>
     </section>
   );
 }

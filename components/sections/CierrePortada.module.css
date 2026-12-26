@@ -36,8 +36,20 @@
   width: calc(var(--u) * 220);
   height: calc(var(--u) * 154);
   z-index: 3;
-  /* No atrapa el mouse: está encima del texto y sería un agujero. */
+  /* La caja no atrapa el mouse: está encima del texto y sería un
+     agujero. Lo atrapan solo el globo y el personaje, más abajo, que es
+     lo que se ve dibujado. */
   pointer-events: none;
+  /* Es un enlace: que no se subraye ni herede el celeste. */
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Lo que sí se puede tocar. */
+.globo,
+.personaje {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .personaje {
