@@ -15,6 +15,10 @@
 
 .encabezado small {
   display: block;
+  /* El diseño la escribe con la forma corta de `font`, que de paso deja
+     el interlineado en `normal`. Heredando el de la sección, la volanta
+     ocupaba 7 px más de alto y empujaba al título hacia abajo. */
+  line-height: normal;
   margin-bottom: 14px;
   color: var(--celeste);
   font-weight: var(--peso-bold);
@@ -26,6 +30,9 @@
 .encabezado h1 {
   font-size: min(2.87vw, 55px);
   line-height: 1.1;
+  /* El aire que el diseño deja arriba y abajo del título. Sin esto la
+     bajada quedaba pegada al título. */
+  margin: calc(var(--u) * 6) 0 calc(var(--u) * 8);
 }
 
 .encabezado p {

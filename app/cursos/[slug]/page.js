@@ -8,7 +8,7 @@ import IconoBeneficio from "@/components/ui/IconoBeneficio";
 import { IconoReloj } from "@/components/ui/Iconos";
 import { cursos, cursoPorSlug, valorPublicable } from "@/content/courses";
 import { horariosVisibles, ETIQUETAS } from "@/content/horarios";
-import { clavesMiniGaleria, rotacionFormaciones, imagen } from "@/content/imagenes";
+import { clavesMiniGaleria, clavesEncabezado, imagen } from "@/content/imagenes";
 import { temarioPdf } from "@/content/temarios";
 import { linkWhatsApp, hayWhatsApp } from "@/lib/whatsapp";
 import { site } from "@/content/site";
@@ -118,17 +118,12 @@ export default async function PaginaCurso({ params }) {
      que hace la ficha del Profesional. */
   const hayTurnos = turnos.length > 0;
 
-  /* Las cuatro fotos que encabezan, como en el diseño.
-
-     PENDIENTE_CLIENTE: salen de los mismos trabajos que el abanico del
-     pie, porque el diseño pide catorce fotos distintas —cuatro arriba y
-     diez abajo— y de cada curso hay menos: diez en el Inicial y seis en
-     el Profesional. Mientras tanto se repiten cuatro, que es preferible
-     a dejar el encabezado vacío. Con fotos propias del encabezado, esto
-     se cambia acá y nada más. */
-  const fotosArriba = (rotacionFormaciones[curso.slug] ?? [])
-    .filter((clave) => imagen(clave).src)
-    .slice(0, 4);
+  /* Las cuatro fotos que encabezan: las del diseño, que son otras que
+     las del abanico del pie. La misma tanda sale en la tarjeta de este
+     curso en /cursos. */
+  const fotosArriba = (clavesEncabezado[curso.slug] ?? []).filter(
+    (clave) => imagen(clave).src
+  );
   const claves = fotosArriba.length ? fotosArriba : [curso.imagen];
 
   const trabajos = (clavesMiniGaleria[curso.slug] ?? [])

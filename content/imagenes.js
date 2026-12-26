@@ -614,6 +614,84 @@ const miniGalerias = {
   ],
 };
 
+/**
+ * Las cuatro fotos que encabezan cada curso.
+ *
+ * Son las del diseño, sacadas de la maqueta, y **no son las mismas que
+ * las de la galería de abajo**: la diseñadora eligió cuatro aparte para
+ * el carrusel del encabezado. Las mismas cuatro salen en la tarjeta del
+ * curso en /cursos y en el encabezado de su ficha.
+ *
+ * Vienen a 900×900, que es como las guardó la maqueta. El marco las
+ * muestra a 414 px, así que en una pantalla de densidad doble pide 828:
+ * alcanzan, pero sin margen. Si la escuela las tiene más grandes,
+ * conviene reemplazarlas.
+ */
+const encabezados = {
+  inicial: [
+    {
+      archivo: "01-produccion-de-retrato.jpg",
+      alt:
+        "Un docente vierte un líquido verde en una copa mientras varios alumnos lo fotografían",
+    },
+    {
+      archivo: "02-clase-en-el-estudio.jpg",
+      alt:
+        "Unas manos sostienen una maceta con una margarita blanca, en blanco y negro salvo la flor",
+    },
+    {
+      archivo: "03-trabajo-de-alumnos.jpg",
+      alt:
+        "Una mujer con sombrero y campera de cuero, con un arma apoyada sobre un baúl abierto",
+    },
+    {
+      archivo: "04-alumnos-fotografiando.jpg",
+      alt:
+        "Un frasco de perfume iluminado sobre una escalinata con columnas",
+    },
+  ],
+  profesional: [
+    {
+      archivo: "01-retrato.jpg",
+      alt:
+        "Retrato de un hombre mayor que sostiene entre las manos una pintura de un sol",
+    },
+    {
+      archivo: "02-trabajo-de-alumnos.jpg",
+      alt:
+        "Un chico sentado en una silla de madera, con una cámara en las manos",
+    },
+    {
+      archivo: "03-fotografia-de-estudio.jpg",
+      alt:
+        "Una figura encapuchada en la oscuridad, con una esfera de luz entre las manos",
+    },
+    {
+      archivo: "04-produccion.jpg",
+      alt:
+        "Un labial rojo abierto, iluminado sobre fondo negro",
+    },
+  ],
+};
+
+export const clavesEncabezado = {};
+
+for (const [curso, fotos] of Object.entries(encabezados)) {
+  const nombreCurso = curso === "inicial" ? "Inicial" : "Profesional";
+  clavesEncabezado[curso] = fotos.map((foto, indice) => {
+    const clave = `encabezado-${curso}-${indice + 1}`;
+    imagenes[clave] = {
+      carpeta: `cursos/${curso}/encabezado`,
+      archivo: foto.archivo,
+      ancho: 900,
+      alto: 900,
+      alt: foto.alt,
+      nota: `Encabezado del Curso ${nombreCurso}.`,
+    };
+    return clave;
+  });
+}
+
 /* Se registran con clave propia para que Figura las resuelva. */
 export const clavesMiniGaleria = {};
 

@@ -1,7 +1,7 @@
 import FichaFormacion from "@/components/sections/FichaFormacion";
 import CierrePortada from "@/components/sections/CierrePortada";
 import { cursos, carrera, valorPublicable } from "@/content/courses";
-import { rotacionFormaciones } from "@/content/imagenes";
+import { clavesEncabezado } from "@/content/imagenes";
 import Migas from "@/components/layout/Migas";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import { listaCursos } from "@/lib/structured-data";
@@ -13,10 +13,6 @@ export const metadata = {
     "Curso Inicial, Profesional y Carrera de Fotografía en Morón, zona oeste del Gran Buenos Aires. Clases presenciales y grupos reducidos.",
   alternates: { canonical: "/cursos" },
 };
-
-/* El diseño muestra cuatro fotos por curso. Tenemos seis cargadas de
-   cada uno; las dos restantes quedan para la ficha de cada curso. */
-const FOTOS_POR_CURSO = 4;
 
 export default function PaginaCursos() {
   const inicial = cursos.find((curso) => curso.slug === "inicial");
@@ -49,7 +45,7 @@ export default function PaginaCursos() {
         titulo={inicial.nombre}
         texto={inicial.resumen}
         puntos={inicial.destacados}
-        claves={rotacionFormaciones.inicial.slice(0, FOTOS_POR_CURSO)}
+        claves={clavesEncabezado.inicial}
         enlace={`/cursos/${inicial.slug}`}
         etiquetaEnlace="Ver detalles del curso"
       />
@@ -60,7 +56,7 @@ export default function PaginaCursos() {
         titulo={profesional.nombre}
         texto={profesional.resumen}
         puntos={profesional.destacados}
-        claves={rotacionFormaciones.profesional.slice(0, FOTOS_POR_CURSO)}
+        claves={clavesEncabezado.profesional}
         enlace={`/cursos/${profesional.slug}`}
         etiquetaEnlace="Ver detalles del curso"
         invertida
