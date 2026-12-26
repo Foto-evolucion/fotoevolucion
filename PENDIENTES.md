@@ -345,10 +345,16 @@ ella. El mensaje está en el anexo, al final.
   cambiar nada; ver sección 0, punto 2.
 - **La barra:** "la barra es transparente, el subrayado va acompañado de
   la tipografía con la variable en black. Cuando no está subrayada es
-  medium y contacto está en black". Se le sacó la píldora a las once
-  páginas —la maqueta traía dos versiones distintas de algo a medio
-  terminar— y los pesos ya eran los que ella pide: 900 el activo y el de
-  contacto, 500 el resto.
+  medium y contacto está en black". **Transparente es el vidriado**, el
+  glassmorphism que ya tienen diez de las once páginas; no es quitarle
+  el fondo. Los pesos ya eran los que pide: 900 el activo y el de
+  contacto, 500 el resto, así que ahí no había nada que hacer.
+
+  Leído el diseño hoja por hoja: las once declaran la misma píldora
+  negra de base —`background:#0d1013cc` con `blur(8px)`— y **diez la
+  pisan después con el vidrio**. La portada es la única sin esa regla,
+  así que se quedó con la base. Falta decidir si se le aplica el vidrio
+  a la portada, que es lo que la respuesta implica.
 - **El color de `/staff`:** "que eso lo unifique nomás". El texto sobre
   celeste pasa de `#262B30` a `#002337`, el mismo del resto del sitio.
 
