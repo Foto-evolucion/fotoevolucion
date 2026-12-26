@@ -348,14 +348,14 @@ const retratosPersonalidades = {
   },
   directorRetratoCristianCastro: {
     archivo: "cristian-castro.jpg",
-    ancho: 1000,
-    alto: 1000,
+    ancho: 800,
+    alto: 534,
     alt: "Cristian Castro durante su recital en La Esfinge, 2023",
   },
   directorRetratoPrincipeCarlos: {
     archivo: "principe-carlos.jpg",
-    ancho: 1000,
-    alto: 1000,
+    ancho: 659,
+    alto: 800,
     alt: "El entonces príncipe Carlos de Gales llegando a Metrogas, 1999",
   },
   directorRetratoRobertoPiazza: {

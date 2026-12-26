@@ -233,6 +233,12 @@ export const premiosPortada = [
  * Las tres fotos de la composición del director en la portada: el
  * retrato grande y las dos que lo flanquean, cada una con el nombre de
  * quién es y el encuadre que el diseño les da.
+ *
+ * Las dos que flanquean viven en `director/portada/` y no junto a las
+ * de /director, aunque sean la misma foto: **el diseño las recorta
+ * distinto en cada página**. Acá entran en un marco vertical —560×680 y
+ * 560×767— y en /director en uno apaisado. Con un solo archivo, el que
+ * sirviera para una quedaba mal encuadrado en la otra.
  */
 export const fotosDirectorPortada = {
   retrato: {
@@ -240,13 +246,13 @@ export const fotosDirectorPortada = {
     alt: "Omar Perera, director de Foto Evolución, con su cámara",
   },
   arriba: {
-    src: "/images/director/principe-carlos.jpg",
+    src: "/images/director/portada/principe-carlos.jpg",
     alt: "Fotografía de prensa del Príncipe Carlos, 1999",
     nombre: "Príncipe Carlos",
     encuadre: "40% 22%",
   },
   abajo: {
-    src: "/images/director/cristian-castro.jpg",
+    src: "/images/director/portada/cristian-castro.jpg",
     alt: "Fotografía de un recital de Cristian Castro, 2023",
     nombre: "Cristian Castro",
     encuadre: "55% 58%",
