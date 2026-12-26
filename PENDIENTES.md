@@ -134,6 +134,13 @@ tiempo de compilación, no de ejecución.
 
 Son dos, y ninguno puede quedar a la vista el día del lanzamiento.
 
+*No cuenta como tercero, pero conviene tenerlo presente:* **el estado de
+cupo de cada turno es de muestra**, puesto para ver los tres colores. El
+cliente los ajusta él mismo una vez publicado, así que no hace falta
+pedírselos antes —pero sí avisarle que lo que se ve hoy no es la
+disponibilidad real—. Confirmado el 26/12/2026. Está marcado en
+`content/horarios.js`.
+
 **a) Las bios del staff.**
 
 **Cinco** de los seis integrantes tienen un texto que empieza con "Bio de

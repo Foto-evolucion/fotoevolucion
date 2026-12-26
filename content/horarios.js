@@ -28,7 +28,13 @@ export const ETIQUETAS = {
 };
 
 export const horarios = {
-  /* Datos provistos por la escuela. */
+  /* Los días y horarios los pasó la escuela.
+
+     PENDIENTE_CLIENTE: **el estado de cupo de cada turno es de muestra**,
+     puesto para ver los tres colores. Lo confirmó el usuario el
+     26/12/2026: el cliente los va a ajustar él mismo cuando el sitio
+     esté publicado. Hasta entonces, lo que se ve no es la
+     disponibilidad real. */
   inicial: [
     { dia: "Martes", desde: "09:00", hasta: "12:00", estado: "disponible" },
     { dia: "Martes", desde: "15:30", hasta: "18:30", estado: "disponible" },
