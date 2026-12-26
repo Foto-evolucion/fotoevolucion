@@ -66,18 +66,16 @@ export const imagenes = {
 
   // ---------- Director ----------
   directorRetrato: {
-    /* Provisorio: se reutiliza el retrato del equipo hasta que llegue una
-       foto propia para esta sección. Cuando esté, se cambian carpeta,
-       archivo y medidas acá y aparece sola en la Home y en /director. */
-    carpeta: "staff",
-    archivo: "01-omar-perera.jpg",
-    ancho: 1000,
-    alto: 1000,
-    /* Mismo patron que el resto del equipo: "Nombre, Rol". Persona.js
-       lo arma con `${nombre}, ${especialidad}` y esta es la misma foto,
-       asi que con otro texto la misma cara tenia dos descripciones.
-       Si cambia la especialidad de Omar en content/personas.js, hay que
-       tocar esto tambien. */
+    /* La que usa el diseño para encabezar /director, sacada de la
+       maqueta. Antes acá se repetía el retrato del equipo. */
+    carpeta: "director",
+    archivo: "omar-perera.jpg",
+    ancho: 760,
+    alto: 760,
+    /* Mismo patron que el resto del equipo: "Nombre, Rol". Si cambia la
+       especialidad de Omar en content/personas.js, hay que tocar esto
+       tambien. Ya no es la misma foto que la del equipo: desde el
+       26/12/2026 esta tiene la suya, la del diseno. */
     alt: "Omar Perera, Director y fotógrafo profesional",
     nota: "Retrato del director. Ideal vertical 4:5; hoy usa el del equipo.",
   },
@@ -343,7 +341,9 @@ for (const item of heroHome) {
  */
 const retratosPersonalidades = {
   directorRetratoPatriciaSosa: {
-    archivo: null,
+    archivo: "patricia-sosa.jpg",
+    ancho: 693,
+    alto: 900,
     alt: "Retrato de la cantante Patricia Sosa, 2000",
   },
   directorRetratoCristianCastro: {
@@ -359,11 +359,15 @@ const retratosPersonalidades = {
     alt: "El entonces príncipe Carlos de Gales llegando a Metrogas, 1999",
   },
   directorRetratoRobertoPiazza: {
-    archivo: null,
+    archivo: "roberto-piazza.jpg",
+    ancho: 800,
+    alto: 555,
     alt: "Roberto Piazza en el lanzamiento de Windows XP, 2001",
   },
   directorRetratoSebastianDopazo: {
-    archivo: null,
+    archivo: "sebastian-dopazo.jpg",
+    ancho: 595,
+    alto: 800,
     alt: "El modelo Sebastián Dopazo en la campaña de Hoky's calzados, 2000",
   },
 };
@@ -387,13 +391,59 @@ for (const [clave, datos] of Object.entries(retratosPersonalidades)) {
  * content/director.js: la lista se lee completa aunque las fotos
  * falten, y cada hueco queda marcado con lo que tiene que ir.
  */
-for (let i = 1; i <= OBRAS_PREMIADAS; i++) {
-  const n = String(i).padStart(2, "0");
+/* Las 35, con su medida: vienen de la maqueta y cada una tiene su
+   forma. El pie de cada una —qué ganó, en qué concurso y cuándo— sale de
+   content/director.js, así que el texto alternativo no lo repite. */
+const OBRAS = [
+  ["01", 520, 386],
+  ["02", 520, 368],
+  ["03", 368, 520],
+  ["04", 520, 372],
+  ["05", 520, 372],
+  ["06", 303, 520],
+  ["07", 406, 520],
+  ["08", 393, 520],
+  ["09", 402, 520],
+  ["10", 334, 520],
+  ["11", 520, 400],
+  ["12", 520, 400],
+  ["13", 334, 520],
+  ["14", 334, 520],
+  ["15", 520, 392],
+  ["16", 520, 420],
+  ["17", 520, 420],
+  ["18", 520, 394],
+  ["19", 520, 420],
+  ["20", 520, 420],
+  ["21", 520, 418],
+  ["22", 520, 418],
+  ["23", 520, 395],
+  ["24", 520, 418],
+  ["25", 520, 393],
+  ["26", 520, 384],
+  ["27", 520, 418],
+  ["28", 520, 418],
+  ["29", 520, 418],
+  ["30", 520, 418],
+  ["31", 520, 418],
+  ["32", 520, 414],
+  ["33", 377, 520],
+  ["34", 520, 335],
+  ["35", 520, 335],
+];
+
+if (OBRAS.length !== OBRAS_PREMIADAS) {
+  throw new Error(
+    `Hay ${OBRAS.length} obras premiadas cargadas y content/director.js espera ${OBRAS_PREMIADAS}`
+  );
+}
+
+for (const [n, ancho, alto] of OBRAS) {
   imagenes["directorObraPremiada" + n] = {
     carpeta: "director/premios",
-    archivo: null,
-    ancho: 1000,
-    alto: 1000,
+    archivo: n + ".jpg",
+    ancho,
+    alto,
     alt: "Obra premiada de Omar Perera",
     nota: "Obra premiada " + n + " de " + OBRAS_PREMIADAS + ", en /director.",
   };
