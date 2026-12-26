@@ -22,6 +22,7 @@ export default function PaginaGaleria() {
       titulo: foto.titulo,
       ancho: registrada.ancho,
       alto: registrada.alto,
+      borrosa: registrada.borrosa,
     };
   });
 

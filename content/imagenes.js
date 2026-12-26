@@ -28,6 +28,7 @@
  */
 
 import { OBRAS_PREMIADAS } from "./director";
+import { borrosas } from "./galeria-borrosas";
 
 const IMG = "/images";
 
@@ -789,11 +790,16 @@ const galeriaCompleta = [
   { archivo: "24-iluminacion.jpg", titulo: "Iluminación", ancho: 1764, alto: 1176 },
 ].map((foto, indice) => ({ ...foto, clave: `galeria-${indice + 1}`, autor: "" }));
 
-/* Se registran todas para que Figura pueda resolverlas por clave. */
+/* Se registran todas para que Figura pueda resolverlas por clave.
+
+   `borrosa` es la miniatura de doce píxeles que el mosaico pinta
+   mientras baja la foto. Sale de content/galeria-borrosas.js, que
+   genera `npm run borrosas`. */
 for (const item of galeriaCompleta) {
   imagenes[item.clave] = {
     carpeta: "galeria",
     archivo: item.archivo,
+    borrosa: borrosas[item.archivo],
     ancho: item.ancho,
     alto: item.alto,
     titulo: item.titulo,

@@ -57,6 +57,19 @@
   transform: scale(0.99);
 }
 
+/*
+  El bloque que se está bajando antes de tiempo: sin alto y recortado,
+  así no empuja nada ni se ve, pero sus fotos se descargan igual.
+
+  No va `display: none`: ahí el navegador no baja nada, y el punto era
+  justamente adelantar la descarga.
+*/
+.bajando {
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 /* Los bloques que se van sumando entran con un desvanecido corto, para
    que se note que aparecieron y de dónde. */
 .sumado {

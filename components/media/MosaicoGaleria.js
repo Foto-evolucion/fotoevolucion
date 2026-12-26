@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import estilos from "./MosaicoGaleria.module.css";
 
@@ -16,6 +16,12 @@ import estilos from "./MosaicoGaleria.module.css";
  * Arranca mostrando el primer bloque de ocho y "ver más" va sumando los
  * que siguen, de a uno.
  *
+ * El bloque siguiente se baja antes de que lo pidan: en cuanto el botón
+ * "ver más" asoma en pantalla, ya se está descargando. Para cuando lo
+ * aprietan, las fotos están en la caché del navegador y aparecen de una.
+ * Antes la descarga arrancaba recién con el clic y se veían los huecos
+ * llenándose de a uno.
+ *
  * Al tocar una foto se abre a pantalla completa, con flechas para pasar
  * de una a otra y el número de cuál se está mirando.
  */
@@ -29,6 +35,16 @@ const FILAS = [
 ];
 
 const POR_BLOQUE = FILAS.reduce((n, fila) => n + fila.pesos.length, 0);
+
+/*
+  Cuánto del ancho de la ventana ocupa la celda más grande del mosaico.
+
+  El contenido mide `min(1236px, 67.6vw)` y la pieza más ancha se lleva
+  el 55% de eso: 37vw, con tope en 680. Decirlo es lo que hace que Next
+  sirva el tamaño justo; con un `sizes` de más, bajaba fotos de 1920 px
+  para celdas de 680.
+*/
+const MEDIDA_PIEZA = "(max-width: 60rem) 50vw, min(37vw, 680px)";
 
 /** Parte la lista en bloques de ocho, y cada bloque en sus tres filas. */
 function enBloques(fotos) {
@@ -46,7 +62,7 @@ function enBloques(fotos) {
           .filter(Boolean);
         desde += fila.pesos.length;
         return { ...fila, piezas };
-      }).filter((fila) => fila.piezas.length > 0)
+      }).filter((fila) => fila.piezas.length > 0),
     );
   }
   return bloques;
@@ -55,16 +71,33 @@ function enBloques(fotos) {
 export default function MosaicoGaleria({ fotos }) {
   const bloques = enBloques(fotos);
   const [visibles, setVisibles] = useState(1);
+  const [bajando, setBajando] = useState(0);
   const [abierta, setAbierta] = useState(null);
+  const boton = useRef(null);
 
   const quedan = bloques.length - visibles;
+
+  /* Mientras el botón se vea, el bloque que sigue se va bajando. No se
+     dispara antes: si nadie llega hasta abajo, nadie paga esas fotos. */
+  useEffect(() => {
+    const nodo = boton.current;
+    if (!nodo || quedan <= 0) return;
+    const observador = new IntersectionObserver(
+      ([entrada]) => {
+        if (entrada.isIntersecting) setBajando(visibles + 1);
+      },
+      { rootMargin: "300px" },
+    );
+    observador.observe(nodo);
+    return () => observador.disconnect();
+  }, [quedan, visibles]);
 
   const mover = useCallback(
     (paso) =>
       setAbierta((i) =>
-        i === null ? i : (i + paso + fotos.length) % fotos.length
+        i === null ? i : (i + paso + fotos.length) % fotos.length,
       ),
-    [fotos.length]
+    [fotos.length],
   );
 
   /* Flechas y Escape mientras la foto está abierta. */
@@ -89,41 +122,59 @@ export default function MosaicoGaleria({ fotos }) {
   return (
     <>
       <div className={estilos.mosaico}>
-        {bloques.slice(0, visibles).map((filas, b) => (
-          <div key={b} className={b === 0 ? undefined : estilos.sumado}>
-            {filas.map((fila, f) => (
-              <div
-                key={f}
-                className={`${estilos.fila} ${fila.alta ? estilos.alta : ""}`}
-              >
-                {fila.piezas.map(({ foto, peso, indice }) => (
-                  <button
-                    key={foto.src}
-                    type="button"
-                    className={estilos.pieza}
-                    style={{ "--reparto": peso }}
-                    aria-label={`Ampliar ${foto.titulo}`}
-                    onClick={() => setAbierta(indice)}
-                  >
-                    {/* La pieza recorta, así que la foto va a llenarla:
+        {bloques.slice(0, Math.max(visibles, bajando)).map((filas, b) => {
+          /* Los que pasan de `visibles` ya están en el documento, con
+             alto cero: sus fotos se bajan, pero no se ven ni empujan
+             nada. Al apretar "ver más" solo pierden esa clase, así que
+             las imágenes no se vuelven a montar y aparecen de una. */
+          const precargando = b >= visibles;
+          return (
+            <div
+              key={b}
+              className={`${
+                b === 0 || precargando ? "" : estilos.sumado
+              } ${precargando ? estilos.bajando : ""}`}
+              aria-hidden={precargando || undefined}
+            >
+              {filas.map((fila, f) => (
+                <div
+                  key={f}
+                  className={`${estilos.fila} ${fila.alta ? estilos.alta : ""}`}
+                >
+                  {fila.piezas.map(({ foto, peso, indice }) => (
+                    <button
+                      key={foto.src}
+                      type="button"
+                      className={estilos.pieza}
+                      style={{ "--reparto": peso }}
+                      aria-label={`Ampliar ${foto.titulo}`}
+                      tabIndex={precargando ? -1 : undefined}
+                      onClick={() => setAbierta(indice)}
+                    >
+                      {/* La pieza recorta, así que la foto va a llenarla:
                         `fill` y `cover`. El `sizes` cuenta cuánto del
                         ancho ocupa la celda más grande del mosaico. */}
-                    <Image
-                      src={foto.src}
-                      alt={foto.alt}
-                      fill
-                      sizes="(max-width: 60rem) 50vw, 40vw"
-                    />
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
-        ))}
+                      <Image
+                        src={foto.src}
+                        alt={foto.alt}
+                        fill
+                        sizes={MEDIDA_PIEZA}
+                        placeholder={foto.borrosa ? "blur" : "empty"}
+                        blurDataURL={foto.borrosa}
+                        loading={precargando ? "eager" : "lazy"}
+                      />
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          );
+        })}
       </div>
 
       {quedan > 0 && (
         <button
+          ref={boton}
           type="button"
           className={estilos.verMas}
           onClick={() => setVisibles((v) => v + 1)}
