@@ -28,70 +28,32 @@ Lo que queda se hace en este orden, que fijó el usuario el 20/12/2026:
    `/instituto` —el estudio y una clase— y 3 más de esa misma página,
    las tarjetas de beneficios que hoy muestran bocetos. Todas están con marcador, así que entran sin tocar
    maquetado.
-2. **Revisar la tipografía de todo el sitio** — pedido el 20/12/2026, para
-   retomar el 21. Ver abajo.
+2. ~~Revisar la tipografía de todo el sitio.~~ **Cerrado el
+   26/12/2026**: la diseñadora confirmó Archivo y no hubo que cambiar
+   nada. Ver abajo.
 3. **Recién después, acomodar todo lo mobile/responsive.** Es lo último,
    y a propósito: las medidas de móvil dependen de las imágenes
    definitivas —recortes, relaciones de aspecto, cuántas entran en cada
    carrusel—, así que hacerlo antes sería trabajo para rehacer.
 
-### Punto 2 — La tipografía: qué está pasando
+### Punto 2 — La tipografía: resuelta
 
-El usuario ve **diferencias de fuente en varios lugares del sitio**: en
-el diseño "parece más una fuente negrita por momentos" y nosotros no lo
-respetamos. Lo trajo el 20/12/2026 comparando el encabezado de
-`/cursos`. Pidió **respetar a rajatabla lo del diseño** en fuente,
-tamaño y estilo, revisando el sitio entero. **Revisado y diagnosticado
-el 20/12; se resuelve el 21.**
+**Contestó la diseñadora el 26/12/2026: "siempre Archivo es la
+tipografía".** Con eso el punto se cierra **sin tocar nada**: el sitio ya
+dibuja todo con Archivo, cuerpo incluido.
 
-**Los títulos no son el problema: coinciden.** Diseño y sitio dibujan
-los dos con **Archivo 900**, y el mismo texto mide lo mismo en ambos
-(1508,8 px contra 1508,5 px normalizando el tamaño). Eso descarta la
-sospecha del `font-stretch: 125%`, que no tiene efecto en ninguno de los
-dos.
+Lo que el usuario veía más pesado en el diseño era un defecto de la
+maqueta, no nuestro. Diez de sus once hojas declaran
+`--body: "Lexend","Helvetica Neue",Arial`, pero el documento nunca carga
+Lexend y *Helvetica Neue* no existe en Windows, así que esas diez caen en
+**Arial**. Y como Arial no tiene peso 300 —solo Regular y Bold—, el
+navegador las dibuja en 400. Nuestro Archivo sí tiene un 300 de verdad, y
+se ve más fino. La portada era la excepción: `home.css` ya corregía
+`--body` a Archivo, en el bloque rotulado "Medidas y colores tomados del
+CSS de Figma".
 
-**La diferencia está en el texto de cuerpo, y es de familia:**
-
-| | Qué pide el CSS | Qué dibuja |
-| --- | --- | --- |
-| Diseño, diez hojas | `--body: "Lexend","Helvetica Neue",Arial,sans-serif` | **Arial** |
-| Diseño, `home.css` | `--body: "Archivo",Arial,sans-serif` | **Archivo** |
-| Nuestro sitio | `archivo` local, en todas | **Archivo** |
-
-La maqueta **nunca carga Lexend** —solo le pide Archivo a Google Fonts—
-y *Helvetica Neue* no existe en Windows, así que diez de las once
-páginas del diseño caen en **Arial**. La portada es la excepción:
-`home.css` corrige `--body` a Archivo, en un bloque rotulado "Medidas y
-colores tomados del CSS de Figma".
-
-**De ahí sale lo de la negrita.** El diseño pide el cuerpo en
-`font-weight: 300`, pero **Arial no tiene 300**: solo Regular y Bold, así
-que el navegador lo dibuja en **400**. Nuestro Archivo sí tiene un 300 de
-verdad, y se ve más fino. Encima Arial es un 4 % más ancha que Archivo al
-mismo tamaño (725,6 contra 697,7 px en la frase de prueba), y por eso los
-renglones cortan en palabras distintas.
-
-**El alcance:** 168 reglas del diseño usan `var(--body)`. En las diez
-hojas que caen en Arial son unas 140; las otras 28 están en `home.css`,
-donde `--body` ya es Archivo. Otras 153 reglas nombran `"Archivo"` a
-mano —títulos, volantas, botones— y esas ya coinciden.
-
-**La decisión de mañana, que es del usuario:** el 19/12 eligió *"dejar
-Archivo, como está"* justamente sabiendo esto. Hay dos caminos y son
-excluyentes:
-
-1. **Literal a la maqueta:** poner Arial en el cuerpo de las diez páginas
-   y Archivo en la portada. Copia lo que se ve, pero copia también un
-   accidente —una fuente que la diseñadora declaró y nunca cargó— y deja
-   el sitio con dos tipografías de cuerpo distintas.
-2. **Literal a la intención:** Archivo en todas, como está hoy, y subir
-   el peso del cuerpo de 300 a 400 para igualar el aspecto más sólido que
-   el usuario ve en el diseño. Es lo que dice el único bloque de la
-   maqueta que la diseñadora marcó como tomado de Figma.
-
-Conviene **preguntarle a la diseñadora** si Lexend tenía que estar, antes
-de elegir. Es la misma consulta que ya hay abierta por la barra de la
-portada.
+Los pesos no hace falta revisarlos: la sonda de pintura compara
+`fontWeight` elemento por elemento y ya daba igual en todas las páginas.
 
 ### Punto 3 — Lo que ya se sabe de móvil
 
@@ -377,8 +339,18 @@ del 29/08. Anotadas en `content/faq.js`.
 **Consultado el 20/12/2026**, por WhatsApp al cliente, que se lo pasa a
 ella. El mensaje está en el anexo, al final.
 
-**Esperando respuesta:** la tipografía (sección 0, punto 2), la barra de
-la home y el color sobre celeste de `/staff`.
+**Contestó el 26/12/2026, y las tres quedaron hechas:**
+
+- **La tipografía:** "siempre Archivo es la tipografía". No hubo que
+  cambiar nada; ver sección 0, punto 2.
+- **La barra:** "la barra es transparente, el subrayado va acompañado de
+  la tipografía con la variable en black. Cuando no está subrayada es
+  medium y contacto está en black". Se le sacó la píldora a las once
+  páginas —la maqueta traía dos versiones distintas de algo a medio
+  terminar— y los pesos ya eran los que ella pide: 900 el activo y el de
+  contacto, 500 el resto.
+- **El color de `/staff`:** "que eso lo unifique nomás". El texto sobre
+  celeste pasa de `#262B30` a `#002337`, el mismo del resto del sitio.
 
 **Lo del logo no se insiste**, por decisión del usuario el 20/12: fue en
 el mismo mensaje, pero si no lo contestan, no se vuelve a pedir. Nada de
@@ -410,7 +382,6 @@ paleta—, así que queda anotado como mejora y nada más:
 
 | Decisión | Qué implica |
 | --- | --- |
-| **La barra de la portada es distinta a la del resto** | Medido ruta por ruta contra la maqueta, son **tres** diferencias, y todas van en el mismo sentido. Fondo de la píldora: en la portada un negro sólido al 80 % con desenfoque de 8 px y sin sombra; en las otras diez, vidrio translúcido con desenfoque de 18 px, saturación 1,6 y sombra. Color del ítem no activo: blanco pleno en la portada, blanco al 70 % en las otras diez. Subrayado del ítem activo: a 7 px del texto en la portada, a 6 px en las otras diez. La hoja de la portada es la primera que escribió la diseñadora y quedó sin los ajustes que vinieron después. Está copiado tal cual, con la clase `.portada` en `components/layout/Navbar.module.css`. **El visitante lo ve:** la barra cambia de aspecto al pasar de la portada a cualquier otra página. Falta preguntarle a la diseñadora si es a propósito o si la portada tiene que ponerse al día con las demás. |
 | **El gris secundario no pasa contraste** | `--texto-suave` es `#7a848d` y sobre el fondo claro da **3,20:1**, cuando la norma pide 4,5. Lo usan **27 reglas en 16 archivos**. El primer valor del mismo tono que pasaría es `#636b72`, con 4,56:1 — pero eso es salirse de la paleta del cliente, que fue una instrucción explícita. |
 | **El celeste sobre fondo claro tampoco pasa** | `#47aee9` sobre `#e8ecee` da **2,08:1**. Lo llevan los eyebrows y las etiquetas de dato (DURACIÓN, CURSADA, MODALIDAD), que son chicas y en mayúsculas, así que no entran en la excepción de texto grande. Sobre fondo oscuro no hay problema: ahí da 5,78:1. Mismo dilema que el gris: el color es el que pidió el cliente. Conviene decidirlo a conciencia y no por omisión. |
 | **Sumar una pregunta sobre precios** | Ahora que sabemos que no se publican, conviene una que diga "consultá por WhatsApp y te pasamos los valores". Hoy no hay ninguna, y "cuánto sale" es la duda número uno: mejor responderla derivando que dejarla en silencio. |

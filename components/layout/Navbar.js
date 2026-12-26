@@ -32,8 +32,6 @@ export default function Navbar() {
       ref={cabecera}
       className={[
         estilos.header,
-        /* La portada lleva su propia píldora: ver Navbar.module.css. */
-        ruta === "/" ? estilos.portada : "",
         claro ? estilos.claro : "",
         menuAbierto ? estilos.oculto : "",
       ]

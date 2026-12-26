@@ -194,10 +194,10 @@
   padding: calc(var(--u) * 13) calc(var(--u) * 28);
   border-radius: var(--radio-pleno);
   background-color: var(--celeste);
-  /* El diseño pone acá el negro de las franjas y no la tinta azulada
-     que el resto del sitio usa sobre el celeste. Se respeta: queda
-     anotado para preguntarle si es a propósito. */
-  color: var(--negro);
+  /* El diseño pone acá el negro de las franjas, pero la diseñadora
+     resolvió el 26/12/2026 que va la misma tinta azulada que el resto
+     del sitio usa sobre el celeste: "que eso lo unifique nomás". */
+  color: var(--tinta);
   font-weight: var(--peso-bold);
   font-size: max(12px, calc(var(--u) * 15));
   line-height: 1;
@@ -254,7 +254,7 @@
 .flecha:hover {
   background-color: var(--celeste);
   border-color: var(--celeste);
-  color: var(--negro);
+  color: var(--tinta);
 }
 
 .flecha:active {

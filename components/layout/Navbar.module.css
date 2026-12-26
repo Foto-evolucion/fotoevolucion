@@ -50,61 +50,14 @@
   margin-inline: auto;
   min-height: var(--alto-nav);
   padding: 8px 22px;
-  border: 1px solid rgb(255 255 255 / 0.18);
+  /* Sin píldora: la barra es transparente y lo único que se ve son el
+     logo y el menú, flotando sobre la página.
+
+     La maqueta la trae con fondo —negro al 80% en la portada, vidrio
+     translúcido en las otras diez—, pero eran dos versiones de algo que
+     quedó a medio terminar. Preguntado, la diseñadora lo resolvió el
+     26/12/2026: "la barra es transparente". */
   border-radius: var(--radio-pleno);
-  background-image: linear-gradient(
-    135deg,
-    rgb(255 255 255 / 0.14),
-    rgb(255 255 255 / 0.05)
-  );
-  /* El desenfoque es lo que hace que esto se lea como vidrio y no como
-     un gris plano: lo que pasa por debajo se adivina. */
-  backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  box-shadow: var(--sombra-vidrio);
-  transition:
-    background-color var(--vel) var(--curva),
-    background-image var(--vel) var(--curva),
-    border-color var(--vel) var(--curva),
-    box-shadow var(--vel) var(--curva);
-}
-
-/*
-  En la portada la barra no es de vidrio: es un negro casi opaco con un
-  desenfoque corto y sin sombra. No es un capricho mío —está medido—:
-  la hoja de la portada es la primera que escribió la diseñadora y
-  quedó con la píldora original, mientras que las diez páginas que hizo
-  después usan el vidrio de arriba.
-
-  Queda tal cual porque el pedido es copiar el diseño, pero es una
-  inconsistencia visible: al pasar de la portada a cualquier otra
-  página la barra cambia de aspecto. Está avisado y anotado.
-*/
-.portada .barra {
-  background-color: rgba(13, 16, 19, 0.8);
-  background-image: none;
-  border-color: rgba(255, 255, 255, 0.19);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: none;
-}
-
-/* El vidrio claro gana en cualquier página, portada incluida: es el que
-   se enciende cuando la barra queda sobre una franja clara. */
-.claro .barra,
-.portada.claro .barra {
-  background-color: transparent;
-  backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  border-color: rgb(38 43 48 / 0.122);
-  background-image: linear-gradient(
-    135deg,
-    rgb(255 255 255 / 0.549),
-    rgb(255 255 255 / 0.251)
-  );
-  box-shadow:
-    0 8px 28px rgba(13, 16, 26, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 /* El logo no arranca pegado al borde de la píldora: el diseño lo separa.
@@ -139,7 +92,9 @@
      fijo, porque las métricas de nuestra Archivo ya están igualadas a
      las de la de Google en app/fuentes.js. */
   line-height: normal;
-  color: rgb(255 255 255 / 0.7);
+  /* Blanco pleno. Sin píldora detrás, el blanco al 70% que llevaban las
+     otras diez páginas quedaba flojo sobre la foto. */
+  color: var(--blanco-puro);
   transition: color var(--vel-rapida) var(--curva);
 }
 
@@ -185,42 +140,6 @@
 .enlace:hover::after,
 .activo::after {
   transform: scaleX(1);
-}
-
-/*
-  Tres cosas separan la barra de la portada de la de las otras diez
-  páginas, y las tres apuntan a lo mismo: la hoja de la portada es la
-  primera que escribió la diseñadora y quedó sin los ajustes que vinieron
-  después. Está medido ruta por ruta.
-
-                      portada            las otras diez
-    fondo             negro sólido 80%   vidrio translúcido
-    enlace común      blanco pleno       blanco al 70%
-    subrayado activo  −7 px              −6 px
-
-  Queda copiado tal cual. Se lo consulta a la diseñadora: está anotado
-  en PENDIENTES.md.
-*/
-.activo::after {
-  bottom: -6px;
-}
-
-/* El `:not(.claro)` es para que, cuando la barra pase sobre una franja
-   clara de la portada, mande el tono claro y no este blanco. */
-.portada:not(.claro) .enlace {
-  color: var(--blanco-puro);
-}
-
-/* Y el celeste del activo y del de contacto se reafirma acá, porque el
-   selector de arriba es más específico que el que lo pone. */
-.portada:not(.claro) .enlace:hover,
-.portada:not(.claro) .activo,
-.portada:not(.claro) .destacado {
-  color: var(--celeste);
-}
-
-.portada .activo::after {
-  bottom: -7px;
 }
 
 .claro .enlace {
