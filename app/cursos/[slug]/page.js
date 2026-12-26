@@ -219,7 +219,7 @@ export default async function PaginaCurso({ params }) {
           />
         </div>
 
-        <div className={estilos.datos}>
+        <div className={`${estilos.datos} ${hayTurnos ? "" : estilos.datosApilados}`}>
           {hayTurnos && (
             <ul className={estilos.turnos} aria-label="Turnos disponibles">
               {turnos.map((turno) => {

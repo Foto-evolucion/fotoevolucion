@@ -33,7 +33,15 @@
 
 /* Sin turnos que mostrar, los dos paneles se reparten las mismas dos
    columnas en las que iban los turnos y los datos. Es la ficha del
-   Curso Profesional. */
+   Curso Profesional.
+
+   Ahí los dos van del mismo alto, no cada uno con el suyo: el diseño
+   cierra con `.mid{align-items:stretch}`, que pisa el `start` de más
+   arriba. El panel más corto se estira y el espacio sobrante queda
+   abajo de su contenido. */
+.datosApilados {
+  align-items: stretch;
+}
 
 /* ---------- Encabezado ---------- */
 

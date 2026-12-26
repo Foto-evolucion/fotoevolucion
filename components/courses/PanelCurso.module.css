@@ -108,3 +108,16 @@
     transition: none;
   }
 }
+
+/* Apilados, cada bloque es una columna y su panel ocupa lo que sobre.
+   Así los dos terminan midiendo lo mismo, que es lo que hace el diseño
+   en la ficha sin turnos. */
+.bloque {
+  display: flex;
+  flex-direction: column;
+}
+
+.bloque > .panel {
+  flex: 1;
+  min-height: 0;
+}
