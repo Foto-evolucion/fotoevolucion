@@ -4,11 +4,17 @@
   max-width: 56ch;
 }
 
+/* La franja clara que corta la página al medio. El fondo va acá, a todo
+   el ancho; el texto queda dentro del contenedor, como en el resto. */
+.franjaClara {
+  padding-block: var(--seccion);
+  background-color: var(--blanco);
+}
+
 .cierre {
   display: flex;
   flex-direction: column;
   gap: var(--e-4);
-  padding-block: var(--e-7) var(--seccion);
   max-width: var(--ancho-texto);
 }
 
@@ -23,9 +29,14 @@
   color: var(--texto);
 }
 
+/* El enlace va en el color del texto y el celeste queda en el subrayado.
+   Sobre el blanco de la franja, el celeste de la escuela da 2,2:1 de
+   contraste donde la norma pide 4,5, y acá es texto corrido. */
 .enlace {
-  color: var(--celeste);
+  color: var(--texto);
   text-decoration: underline;
+  text-decoration-color: var(--celeste);
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 

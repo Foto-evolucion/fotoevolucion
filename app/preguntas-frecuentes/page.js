@@ -52,20 +52,25 @@ export default function PaginaPreguntas() {
         />
       </section>
 
-      <section className={`contenedor ${estilos.cierre}`}>
-        <Migas items={[{ href: "/preguntas-frecuentes" }]} />
+      {/* En claro, para que la página no sea un solo bloque oscuro de
+          punta a punta: entre las preguntas y el cierre no había ningún
+          corte. Con `data-tono` el texto de adentro se da vuelta solo. */}
+      <section className={estilos.franjaClara} data-tono="claro">
+        <div className={`contenedor ${estilos.cierre}`}>
+          <Migas items={[{ href: "/preguntas-frecuentes" }]} />
 
-        <h2 className={estilos.cierreTitulo}>¿Te quedó alguna duda?</h2>
-        <p className={estilos.cierreTexto}>
-          Escribinos por WhatsApp y te respondemos. También podés ver el
-          detalle de cada formación en{" "}
-          <Link className={estilos.enlace} href="/cursos">
-            nuestros cursos
-          </Link>{" "}
-          o pasar por la escuela: estamos en {site.direccion.calle},{" "}
-          {site.direccion.localidad}, de {site.atencion.dias.toLowerCase()} de{" "}
-          {site.atencion.horario}.
-        </p>
+          <h2 className={estilos.cierreTitulo}>¿Te quedó alguna duda?</h2>
+          <p className={estilos.cierreTexto}>
+            Escribinos por WhatsApp y te respondemos. También podés ver el
+            detalle de cada formación en{" "}
+            <Link className={estilos.enlace} href="/cursos">
+              nuestros cursos
+            </Link>{" "}
+            o pasar por la escuela: estamos en {site.direccion.calle},{" "}
+            {site.direccion.localidad}, de {site.atencion.dias.toLowerCase()} de{" "}
+            {site.atencion.horario}.
+          </p>
+        </div>
       </section>
 
       <FranjaCTA
