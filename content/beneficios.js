@@ -10,11 +10,19 @@
  *   fondo  la clave de la foto que se ve detrás, en blanco y negro y
  *          muy tenue, mientras ese beneficio está elegido.
  *
- * PENDIENTE_CLIENTE (18/12/2026): el diseño de diciembre trae otros
- * textos para "Apuntes propios" y otro nombre para el quinto —
- * "Acompañante docente"—, y los ordena distinto. Pero la escuela
- * corrigió esos textos y fijó este orden en septiembre, así que hasta
- * que contesten queda lo suyo, que es posterior. Ver PENDIENTES.md.
+ * El orden del arreglo es el de la rueda. **Lo fijó la escuela el
+ * 26/12/2026**, junto con los textos, contestando la consulta del 18/12:
+ * certificación, préstamo de equipos, estudio equipado, apuntes propios
+ * y acompañamiento docente.
+ *
+ * No es el orden del diseño, que pone el estudio segundo y el préstamo
+ * tercero, ni su redacción: la maqueta parte de los textos de agosto y
+ * llama "Acompañante docente" al quinto. Manda lo de la escuela, que es
+ * posterior y es suyo.
+ *
+ * Esta lista solo la lee la rueda de la portada. Las cuatro tarjetas de
+ * /instituto son otra lista, en su propia página, y siguen el orden del
+ * diseño.
  */
 
 export const beneficios = [
@@ -46,8 +54,15 @@ export const beneficios = [
     titulo: "Préstamo de equipos",
     nota: "Para practicar",
     fondo: "beneficioPrestamo",
+    texto: "Cámaras, lentes y todo lo necesario para las prácticas.",
+  },
+  {
+    icono: "estudio",
+    titulo: "Estudio equipado",
+    nota: "En cada clase",
+    fondo: "beneficioEstudio",
     texto:
-      "Cámaras, lentes y todo lo necesario para la práctica a disposición durante las clases. Si todavía no tenés equipo propio, podés cursar hasta saber qué necesitás de verdad.",
+      "Luces, fondos y equipos para que pongas en práctica lo que aprendés.",
   },
   {
     icono: "apuntes",
@@ -61,14 +76,6 @@ export const beneficios = [
        clases" deja claro que el material acompaña, no reemplaza. */
     texto:
       "Material didáctico desarrollado por la escuela a partir de la experiencia de sus docentes, como apoyo teórico de las clases.",
-  },
-  {
-    icono: "estudio",
-    titulo: "Estudio equipado",
-    nota: "En cada clase",
-    fondo: "beneficioEstudio",
-    texto:
-      "Tenemos todos los accesorios y equipos necesarios para que pongas en práctica lo que aprendés en producciones dinámicas y divertidas, armando así tu portfolio fotográfico.",
   },
   {
     icono: "seguimiento",

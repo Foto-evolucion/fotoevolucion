@@ -275,22 +275,9 @@ el nombre corto de la disciplina.
 
 ### Preguntado, esperando respuesta
 
-- **Qué texto va en dos beneficios.** Preguntado el 18/12/2026. El diseño
-  de diciembre trae, para Apuntes propios, "Material de estudio elaborado
-  por nuestros docentes para cada curso", y para el quinto beneficio
-  "Acompañante docente: un docente que te guía y te da devoluciones en
-  cada trabajo".
-
-  Pero en septiembre la escuela corrigió justamente esos dos, y lo que
-  está cargado hoy es su corrección: "Material didáctico desarrollado por
-  la escuela a partir de la experiencia de sus docentes, como apoyo
-  teórico de las clases", y "Acompañamiento docente", con otro nombre.
-
-  O sea que el diseño parte de los textos viejos. Hasta que la escuela
-  conteste **queda lo que ellos corrigieron**, que es más nuevo. Si
-  responden que prefieren los del diseño, se cambian en
-  `content/beneficios.js` y nada más: la rueda de la portada los lee de
-  ahí.
+*Nada. La última que quedaba —el orden y los textos de los beneficios—
+la contestaron el 26/12/2026 y ya está aplicada. Queda abajo, en lo
+cerrado.*
 
 ### Sin pedir todavía
 
@@ -320,6 +307,19 @@ el nombre corto de la disciplina.
 
 ### Cerrado, no hace falta volver a preguntar
 
+- **El orden y los textos de los cinco beneficios.** Preguntado el
+  18/12/2026, contestado el 26/12. La escuela fijó este orden:
+  certificación, préstamo de equipos, estudio equipado, apuntes propios
+  y acompañamiento docente. No es el del diseño, que pone el estudio
+  segundo y el préstamo tercero. De los cinco textos cambiaron dos, los
+  dos para más corto: préstamo pierde la frase sobre cursar sin equipo
+  propio, y estudio la del portfolio. Está aplicado en
+  `content/beneficios.js`, que solo lee la rueda de la portada.
+
+  **Las cuatro tarjetas de `/instituto` siguen con el orden del
+  diseño** —certificación, estudio, acompañamiento, apuntes—, porque
+  son otra lista y la escuela habló de la rueda. Si conviene que vayan
+  en el mismo orden, es un renglón.
 - **Los precios no se publican.** Confirmado el 29/08.
 - **El Curso Inicial Avanzado no se publica**, es manejo interno. Ya está
   bien resuelto: su página de inscripción existe pero no se indexa ni se
