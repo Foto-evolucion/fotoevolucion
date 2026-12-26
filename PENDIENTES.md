@@ -250,9 +250,11 @@ diseño de diciembre no tiene sección de obra propia en `/director`, así
 que esas fotos ya no van a ningún lado. Sus claves se borraron del
 registro.*
 
-*Los tres huecos que quedan sin pedir —`carrera`, `cursoInicial` y
+*Los dos huecos que quedan sin pedir —`cursoInicial` y
 `cursoProfesional`— son respaldos de las fichas que hoy usan carrusel.
-No hace falta pedirlos.*
+No hace falta pedirlos. Y la carrera ya no necesita fotos propias: el
+diseño le arma el abanico con las veinte de los dos cursos, y las
+tarjetas de cada año con las del encabezado de su curso.*
 
 ### Preguntado, esperando respuesta
 

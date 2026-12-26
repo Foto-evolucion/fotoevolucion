@@ -8,7 +8,7 @@ import FotosCurso from "@/components/courses/FotosCurso";
 import AprenderHaciendo from "@/components/courses/AprenderHaciendo";
 import { cursos, carrera, valorPublicable } from "@/content/courses";
 import { temarioPdf } from "@/content/temarios";
-import { rotacionFormaciones, imagen } from "@/content/imagenes";
+import { fotosCarrera, clavesEncabezado, imagen } from "@/content/imagenes";
 import { linkWhatsApp, mensajes, hayWhatsApp } from "@/lib/whatsapp";
 import { carreraCompleta } from "@/lib/structured-data";
 import estilos from "./carrera.module.css";
@@ -50,7 +50,7 @@ export default function PaginaCarrera() {
   const foto = imagen(carrera.imagen);
   const mensaje = mensajes.carrera ?? mensajes.general;
 
-  const trabajos = (rotacionFormaciones.carrera ?? [])
+  const trabajos = fotosCarrera
     .map((clave) => imagen(clave))
     .filter((item) => item.src);
 
@@ -112,9 +112,9 @@ export default function PaginaCarrera() {
 
           <div className={estilos.anios}>
             {anios.map(({ curso, numero }) => {
-              const claves = (rotacionFormaciones[curso.slug] ?? [])
-                .filter((clave) => imagen(clave).src)
-                .slice(0, 4);
+              const claves = (clavesEncabezado[curso.slug] ?? []).filter(
+                (clave) => imagen(clave).src
+              );
               const duracion = valorPublicable(curso.duracion);
 
               return (

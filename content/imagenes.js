@@ -724,64 +724,22 @@ for (const [curso, fotos] of Object.entries(miniGalerias)) {
 }
 
 /**
- * Alterna dos listas: uno de la primera, uno de la segunda, y así.
- * Si una es más larga, el resto se agrega al final.
+ * Las fotos del abanico "Aprender haciendo" de /carrera.
+ *
+ * Son las veinte de los dos cursos, las diez del Inicial y después las
+ * diez del Profesional, en ese orden: así lo arma el diseño. Las
+ * tarjetas de cada año usan las del encabezado de su curso, también
+ * como el diseño.
+ *
+ * Acá vivía un reparto que guardaba dos fotos de cada curso para la
+ * carrera y alternaba una y otra. Hacía falta cuando de cada curso
+ * había seis; con las veinte del diseño cargadas, sobra.
  */
-function intercalar(a, b) {
-  const salida = [];
-  for (let i = 0; i < Math.max(a.length, b.length); i++) {
-    if (a[i]) salida.push(a[i]);
-    if (b[i]) salida.push(b[i]);
-  }
-  return salida;
-}
+export const fotosCarrera = [
+  ...clavesMiniGaleria.inicial,
+  ...clavesMiniGaleria.profesional,
+];
 
-/**
- * Fotos que rotan en cada bloque de formación, en la Home y en /cursos.
- *
- * Los tres bloques se ven juntos en la misma pantalla, así que no pueden
- * compartir fotos: se notaba enseguida que la Carrera repetía las mismas
- * dos imágenes con las que abrían el Inicial y el Profesional.
- *
- * Por eso cada nivel reserva sus dos últimas fotos para la Carrera, y el
- * resto queda para su propio bloque. El reparto es exclusivo: ninguna
- * foto aparece en dos tarjetas a la vez.
- *
- * Esto afecta solo a las tarjetas. La galería completa de cada curso, más
- * abajo en su página, sigue mostrando las seis.
- */
-const RESERVADAS_PARA_CARRERA = 2;
-
-/* Si un curso no tiene fotos de sobra, se prioriza que su propia tarjeta
-   no quede vacía y la carrera vuelve a compartir material. */
-const alcanzaParaRepartir = (claves) =>
-  claves.length > RESERVADAS_PARA_CARRERA;
-
-const paraNivel = (claves) =>
-  alcanzaParaRepartir(claves)
-    ? claves.slice(0, claves.length - RESERVADAS_PARA_CARRERA)
-    : claves;
-
-const paraCarrera = (claves) =>
-  alcanzaParaRepartir(claves) ? claves.slice(-RESERVADAS_PARA_CARRERA) : claves;
-
-export const rotacionFormaciones = {
-  inicial: paraNivel(clavesMiniGaleria.inicial),
-  profesional: paraNivel(clavesMiniGaleria.profesional),
-  /*
-    La carrera alterna un nivel y el otro —inicial, profesional, inicial,
-    profesional— para que se lea como los dos niveles juntos y no como dos
-    grupos separados.
-
-    PENDIENTE_CLIENTE: es provisorio, con material de los dos cursos. Si
-    la escuela pasa fotos propias de la carrera, se crea su carpeta y se
-    reemplaza acá.
-  */
-  carrera: intercalar(
-    paraCarrera(clavesMiniGaleria.inicial),
-    paraCarrera(clavesMiniGaleria.profesional)
-  ),
-};
 
 /**
  * Galería de trabajos de alumnos.
