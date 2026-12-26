@@ -210,17 +210,21 @@ export default function PaginaCarrera() {
                     </li>
                   ))}
                 </ol>
-                {/* El mismo PDF para los dos: trae los dos temarios. */}
-                <a
-                  className={estilos.descargar}
-                  href={temarioPdf.ruta}
-                  download={temarioPdf.nombre}
-                >
-                  Descargar temario completo
-                </a>
               </div>
             ))}
           </div>
+
+          {/* Uno solo y centrado, debajo de las dos columnas: el PDF trae
+              los dos temarios, así que dos botones ofrecían lo mismo. */}
+          <p className={estilos.pieDelPrograma}>
+            <a
+              className={estilos.descargar}
+              href={temarioPdf.ruta}
+              download={temarioPdf.nombre}
+            >
+              Descargar temario completo
+            </a>
+          </p>
         </div>
       </section>
 

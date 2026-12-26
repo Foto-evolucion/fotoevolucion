@@ -486,6 +486,13 @@
   color: var(--celeste);
 }
 
+/* El botón va solo y centrado: el PDF trae los dos temarios, así que
+   uno por columna ofrecía dos veces lo mismo. */
+.pieDelPrograma {
+  margin: 0;
+  text-align: center;
+}
+
 /* El mismo botón que en la ficha de curso, pero con sus medidas: acá
    es un poco más alto, con más aire a los costados y más espaciado. */
 .descargar {
