@@ -1019,6 +1019,52 @@ campos va en `#6b7780`. Todo lo demás, idéntico.
 
 ---
 
+### El virtual time no corre los IntersectionObserver — 26/12/2026
+
+Todas las sondas se miden con Chrome headless y `--virtual-time-budget`,
+que adelanta los temporizadores para no esperar. Pero **no dispara los
+IntersectionObserver ni corre las animaciones CSS**: lo que depende de
+"cuando esto asome en pantalla" da cero aunque el elemento esté a la
+vista. Costó un diagnóstico en falso: la precarga de la galería parecía
+no funcionar, y lo que no funcionaba era el banco de medición.
+
+La prueba que lo deja claro: con el botón a 447 px del borde superior de
+una ventana de 900, un observador propio registraba **cero disparos**.
+El mismo documento, medido con el reloj de verdad, registra uno.
+
+Para esos casos va `medir-real.cjs`: levanta Chrome con
+`--remote-debugging-port`, le habla por WebSocket —`WebSocket` es global
+desde Node 22— y lee el bloque de medidas después de esperar de verdad.
+Lo demás sigue con virtual time, que es mucho más rápido.
+
+---
+
+### La galería bajaba el bloque siguiente recién al apretar "ver más" — 26/12/2026
+
+Las ocho fotos que suma el botón empezaban a descargarse con el clic, así
+que los huecos se llenaban de a uno. Ahora el bloque se monta en cuanto
+el botón asoma, con alto cero, y sus fotos se bajan en segundo plano. Al
+apretar no hay **ni una petición nueva**.
+
+Dos detalles que hacen que funcione:
+
+- **`height: 0`, no `display: none`.** Con `display: none` el navegador no
+  descarga nada, que era justo lo que se quería adelantar.
+- **El bloque no cambia de lugar en el árbol.** Al mostrarlo solo pierde
+  una clase, así que React no vuelve a montar las `<img>` y lo que ya
+  está descargado se queda.
+
+De paso, el `sizes` del mosaico declaraba 40vw cuando la celda más ancha
+ocupa 37vw con tope en 680 px, y cada foto lleva ahora una miniatura
+borrosa de doce píxeles. Las veinticuatro juntas pesan tres kilobytes y
+las genera `npm run borrosas`.
+
+Las veinticuatro fotos completas se sirven en **311 KB**; los archivos en
+disco suman 5,4 MB.
+
+
+---
+
 ## Decisiones
 
 - **El sitio se reorganiza, no se rehace.** Ver *Etapas del rediseño*.
