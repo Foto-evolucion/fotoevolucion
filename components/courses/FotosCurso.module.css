@@ -92,6 +92,26 @@
 }
 
 @media (max-width: 60rem) {
+  /* El punto se sigue viendo del mismo tamaño, pero la zona que
+     responde al dedo pasa a 36x36: el relleno la agranda y
+     `background-clip` deja el color solo en el punto. Antes el blanco
+     medía 7x7 y había que apuntarle. */
+  .puntos {
+    gap: 0;
+  }
+
+  .puntos button {
+    box-sizing: content-box;
+    width: 10px;
+    height: 10px;
+    padding: 13px;
+    background-clip: content-box;
+  }
+
+  .puntos button[aria-current="true"] {
+    width: 24px;
+  }
+
   .promo {
     height: 34px;
     bottom: 34px;

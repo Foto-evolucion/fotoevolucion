@@ -96,15 +96,15 @@
    no más: así la versión angosta de más abajo, que apila todo en una
    fila, la puede dar vuelta. */
 .retrato:not(
-    :where(
-      [data-ranura="0"],
-      [data-ranura="1"],
-      [data-ranura="2"],
-      [data-ranura="3"],
-      [data-ranura="4"],
-      [data-ranura="5"]
-    )
-  ) {
+  :where(
+    [data-ranura="0"],
+    [data-ranura="1"],
+    [data-ranura="2"],
+    [data-ranura="3"],
+    [data-ranura="4"],
+    [data-ranura="5"]
+  )
+) {
   left: 0;
   opacity: 0;
   pointer-events: none;
@@ -297,6 +297,14 @@
    fila que se acomoda sola: la ficha arriba, la foto grande debajo y las
    miniaturas al pie. El orden lo pone el JS con `order`. */
 @media (max-width: 60rem) {
+  /* El relleno salía de la unidad del lienzo y acá vale 0,17 px: el
+     botón quedaba de 16 px de alto. */
+  .boton {
+    margin-top: 18px;
+    padding: 13px 26px;
+    font-size: 15px;
+  }
+
   .escenario {
     width: auto;
     height: auto;
