@@ -84,7 +84,6 @@ export default function PaginaContacto() {
               lat={direccion.lat}
               lng={direccion.lng}
               titulo={`Mapa: ${site.nombre} en ${direccion.localidad}`}
-              className={estilos.lienzoMapa}
             />
           </div>
 

@@ -159,6 +159,9 @@ a.enlaceFila:active {
 
 .mapa {
   position: relative;
+  /* Una celda, para que el mapa llene la tarjeta sin salirse del
+     flujo. */
+  display: grid;
   /* Estira para que la tarjeta termine donde termina el formulario; el
      mínimo es por si el formulario quedara más corto. */
   flex: 1;
@@ -166,11 +169,6 @@ a.enlaceFila:active {
   border-radius: calc(var(--u) * 14);
   overflow: hidden;
   background-color: var(--fondo-mapa);
-}
-
-.lienzoMapa {
-  position: absolute;
-  inset: 0;
 }
 
 /* ---------- La dirección y los horarios ---------- */

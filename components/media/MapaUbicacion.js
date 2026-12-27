@@ -33,7 +33,6 @@ export default function MapaUbicacion({
   className = "",
 }) {
   const caja = useRef(null);
-
   useEffect(() => {
     const nodo = caja.current;
     if (!nodo) return;
@@ -54,10 +53,15 @@ export default function MapaUbicacion({
            acá, bajar por el pie quedaría trabado sobre el mapa. Para
            acercar están los botones. */
         scrollWheelZoom: false,
-        /* Lo mismo con el dedo: en un teléfono el pie ocupa el ancho
-           entero, y si el mapa se llevara el arrastre no se podría
-           seguir bajando. El zoom con dos dedos sí queda. */
-        dragging: !L.Browser.mobile,
+        /* El arrastre sí, con el mouse y con el dedo: es lo que se
+           espera de un mapa y es lo que hacía el de Google. En un
+           teléfono eso significa que, para seguir bajando, el dedo va
+           al costado del mapa y no encima.
+
+           Se probó el otro camino —un dedo pasa la página, dos mueven
+           el mapa, como hace Google Maps—: Leaflet solo arranca el
+           arrastre con un dedo, con dos hace zoom, así que no sale sin
+           sumar otro agregado. */
         keyboard: true,
         /* Sin el «Leaflet |» que la librería antepone: lo que la
            licencia pide es la autoría de los mapas, no la de la
@@ -67,6 +71,16 @@ export default function MapaUbicacion({
 
       L.control.attribution({ prefix: false }).addTo(mapa);
 
+      /*
+        Con el dedo: uno pasa la página, dos mueven el mapa.
+
+        En un teléfono el mapa ocupa el ancho entero, así que si se
+        quedara con el arrastre de un dedo no se podría seguir bajando
+        por el pie. Es lo mismo que hace el mapa de Google, y por eso
+        quien intenta con un dedo recibe el aviso: si no, parece roto.
+
+        Con mouse no hay nada de esto: se arrastra y listo.
+      */
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         /* La licencia de OpenStreetMap pide la atribución a la vista. */
@@ -110,10 +124,8 @@ export default function MapaUbicacion({
   }, [lat, lng, zoom, titulo]);
 
   return (
-    <div
-      ref={caja}
-      className={`${estilos.lienzo} ${className}`}
-      aria-label={titulo}
-    />
+    <div className={`${estilos.marco} ${className}`}>
+      <div ref={caja} className={estilos.lienzo} aria-label={titulo} />
+    </div>
   );
 }

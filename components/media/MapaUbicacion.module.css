@@ -8,13 +8,22 @@
 */
 
 /*
-  Sin alto propio: lo pone quien lo usa, y no hay dos reglas peleando
-  por él. Con `height: 100%` acá, el alto que escribe el pie perdía y
-  la caja terminaba midiendo lo que midieran las piezas del mapa —289
-  donde el diseño pide 286—.
+  El marco no lleva alto propio: lo pone quien lo usa, y así no hay dos
+  reglas peleando por él. Con `height: 100%` acá, el alto que escribe
+  el pie perdía y la caja terminaba midiendo lo que midieran las piezas
+  del mapa —289 donde el diseño pide 286—.
+
+  La grilla de una celda es lo que hace que el mapa llene el marco sin
+  sacarlo del flujo: si fuera `position: absolute`, chocaría con el
+  lugar que cada página le da.
 */
+.marco {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+}
+
 .lienzo {
-  width: 100%;
   /* Lo que se ve mientras llegan las piezas del mapa. Leaflet pinta su
      propio gris claro y acá alrededor todo es oscuro. */
   background-color: var(--fondo-tarjeta);
@@ -26,8 +35,7 @@
   OpenStreetMap dibuja con bastante color —manzanas rosadas, avenidas
   naranjas, un ícono por cada comercio y cada parada—, y al lado del
   resto del sitio parece de otro lado. En gris se lee igual de bien y
-  queda como el del diseño: una referencia sobria, no un mapa para
-  explorar.
+  queda como el del diseño: una referencia sobria.
 
   Va sobre las piezas y no sobre la caja entera: así el pin conserva el
   celeste de la marca, y los mandos y la atribución se siguen leyendo.
