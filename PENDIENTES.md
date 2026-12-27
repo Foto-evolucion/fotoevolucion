@@ -30,73 +30,56 @@ Lo que queda se hace en este orden, que fijó el usuario el 20/12/2026:
 2. ~~Revisar la tipografía de todo el sitio.~~ **Cerrado el
    26/12/2026**: la diseñadora confirmó Archivo y no hubo que cambiar
    nada. Ver abajo.
-3. **Recién después, acomodar todo lo mobile/responsive.** Es lo último,
-   y a propósito: las medidas de móvil dependen de las imágenes
-   definitivas —recortes, relaciones de aspecto, cuántas entran en cada
-   carrusel—, así que hacerlo antes sería trabajo para rehacer.
+3. ~~Acomodar todo lo mobile/responsive.~~ **Cerrado el 27/12/2026**,
+   sobre el material que hay hoy. Las cinco imágenes de `/instituto`
+   que faltan entran en su hueco sin tocar maquetado; si alguna llegara
+   con una forma muy distinta a la del boceto, habría que mirar ese
+   bloque otra vez.
 
-### Punto 3 — Las etapas del móvil
+### Punto 3 — Las etapas del móvil: **terminadas el 27/12/2026**
 
-**Arrancó el 27/12/2026.** El barrido completo está más abajo, en
-*Lo que encontró el chequeo móvil*. El trabajo va en la rama `movil`,
-que se pushea a `origin/movil` para que haya respaldo pero **no toca
-`main`** hasta estar terminada: `main` alimenta la vista previa que
-mira el cliente, y el móvil a medio hacer se ve peor que el de ahora.
+Las siete etapas están hechas. El trabajo vive en la rama `movil`,
+pusheada a `origin/movil`. **Falta publicarlo**: la rama todavía no
+toca `main`, que es la que alimenta la vista previa del cliente. La
+etapa 1 es la excepción y salió el mismo día, porque no era un arreglo
+de pantallas chicas sino uno que vale para todas.
 
-La etapa 1 es la excepción: no es un arreglo de pantallas chicas sino
-uno que vale para todos, así que va en `rediseno` y sale publicada.
+| # | Etapa | Qué se hizo |
+|---|---|---|
+| 1 | El peso | La portada en móvil bajó de 2406 a 579 KB. Publicada |
+| 2 | La escala | Cada bloque recibió su maquetado de móvil. No queda texto del sitio por debajo de 12 px |
+| 3 | Bloques sin versión de móvil | Director, galería, staff, abanico y beneficios |
+| 4 | El dedo | Ninguna zona de toque por debajo de 36 px |
+| 5 | Los botones flotantes | Medido y cerrado sin tocarlos, por decisión del 27/12 |
+| 6 | `hover` | Las 72 reglas con `:hover` viven dentro de `@media (hover: hover)` |
+| 7 | Repaso | Barrido de las 16 páginas a 390x844, 360x640 y acostado |
 
-| # | Etapa | Dónde | Estado |
-|---|---|---|---|
-| 1 | El peso: las imágenes que esquivan el optimizador, y el icono | `rediseno` | **hecha** el 27/12 |
-| 2 | La escala: que ningún texto quede en 4 px | `movil` | portada y /cursos hechas |
-| 3 | Los bloques que no tienen versión de móvil | `movil` | director, galería, staff y abanico |
-| 4 | El dedo: zonas de toque chicas y pegadas | `movil` | puntos y botón de staff hechos |
-| 5 | Los botones flotantes, que tapan cosas | `movil` | por hacer |
-| 6 | Comportamiento: `hover`, `100vh`, el zoom de los campos, la lupa | `movil` | campos y `100vh` hechos |
-| 7 | Repaso: barrido otra vez, y un teléfono de verdad | `movil` | por hacer |
+**El barrido final no deja novedades.** Lo único que sigue apareciendo,
+a propósito:
 
-**Corrección del plan, 27/12:** las etapas 2 y 3 son el mismo trabajo y
-no se pueden separar. El móvil hoy «funciona» justamente porque la
-unidad del diseño es diminuta: es la maqueta de escritorio encogida,
-como una captura achicada, y por eso nada desborda y nada se lee.
-Congelar la unidad —`--u: 1px`, que es lo que ya hacen carrera,
-instituto y workshops— no alcanza en los nueve módulos que faltan:
-todos tienen anchos o grillas medidos con ella que se irían de pantalla.
-Hay que darle a cada bloque su maquetado de móvil, módulo por módulo.
+- Los marcadores de `/instituto`: son los bocetos de las cinco imágenes
+  que faltan, no texto del sitio. Se van cuando lleguen las fotos.
+- La atribución del mapa, en 11 px: es la letra chica legal que llevan
+  todos los mapas, y la licencia pide que esté a la vista.
+- El campo trampa del formulario, que está oculto y es para los robots.
+- Los dos botones flotantes. **Nada queda tapado de forma permanente**:
+  en el fondo de las cinco páginas medidas no hay un solo choque, y lo
+  demás se resuelve deslizando. Decisión del usuario el 27/12: el de
+  WhatsApp queda como se armó.
 
-**Hecho el 27/12:** la volanta de /cursos, la lista de la tarjeta de
-curso, los dos textos de «Elegí tu plan» y el bloque entero del director
-en la portada. Después de eso no queda texto por debajo de 11 px en la
-portada ni en /cursos.
-
-**Hecho también el 27/12:** el título del abanico oscuro, los puntos de
-los carruseles —que ahora tienen 36x36 de zona de toque sin cambiar de
-tamaño—, el botón de `/staff`, los campos de los formularios en 16 px y
-el `100vh` del visor.
-
-**Falta, por módulo:** `curso.module.css` (los rótulos de día, turno,
-orden e incluido quedan en 10 y 11 px), `carrera.module.css` (etiqueta,
-rótulo e incluye, en 11), el resto de `FichaFormacion`, `PanelCurso` y
-`MosaicoGaleria`.
-
-**Y una decisión pendiente, que no es un arreglo mecánico:** el abanico
-de «Aprender haciendo» se encoge al 29% en un teléfono —las fotos de los
-costados quedan en 47 px— porque está pensado para un escenario de
-1250 px y cinco fotos a la vez. Agrandarlo lo hace desbordar. Lo que
-hace falta es decidir qué muestra en un teléfono: probablemente una sola
-foto grande con las flechas, en vez del abanico. Esto es lo que además
-hace que `/carrera` baje archivos de 640 px para dibujarlos a 47.
-
-**De los tres `100vh`, dos no eran problema:** los de la rueda viven
-dentro de `@media (min-width: 60.0625rem)` y en un teléfono no se
-aplican, y el de `/contacto` es un `min-height` sobre el fondo blanco,
-que a lo sumo lo estira de más. El único que importaba era el del visor.
+**Lo que no hizo falta:** la decisión sobre el abanico de «Aprender
+haciendo» quedó resuelta el mismo día —en un teléfono muestra una sola
+foto del ancho de la pantalla, con las flechas— así que no hay nada
+pendiente ahí.
 
 **Regla de trabajo de esta etapa:** antes de cada cambio se guarda la
 huella de la página —el rectángulo de cada elemento, en escritorio y en
 móvil— y después se compara. Lo que cambia en escritorio sin que se lo
-haya pedido, es un error. La sonda está en el scratchpad de la sesión.
+haya pedido, es un error. Hay que medir primero el ruido: la rueda de
+beneficios y los carruseles se mueven solos entre corridas, y esa
+diferencia puede ser mayor que la del cambio. La sonda está en el
+scratchpad de la sesión.
+
 
 ### Lo que encontró el chequeo móvil
 

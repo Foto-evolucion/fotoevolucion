@@ -1413,6 +1413,53 @@ salía de un `flex: 1`.
 **CARTO ya no sirve sin cuenta.** Se probaron sus mapas, más sobrios:
 hoy devuelven las piezas con «API KEY REQUIRED» escrito encima.
 
+### La etapa móvil, de punta a punta (27/12/2026)
+
+**La causa raíz.** El sitio entraba perfecto en cualquier pantalla, pero
+no porque estuviera adaptado: era la maqueta de escritorio encogida,
+como una captura achicada. Las medidas del diseño salen de una unidad
+proporcional al ancho, y en un teléfono esa unidad vale 0,176 px, así
+que un `calc(var(--u) * 24)` daba 4,2. Por eso nada desbordaba nunca y
+nada se leía. La segunda variante del mismo error es
+`font-size: min(Xvw, Ypx)`, que pone techo pero no piso: así el nombre
+del director quedaba en 11,2 px, más chico que su propio epígrafe.
+
+**Lo que se tropezó cuatro veces: la especificidad.** Las consultas
+`@media` no suman especificidad. `.puntosLista li` le gana a
+`.puntosLista`, `.form :global(input)` le gana a `.control`,
+`.form :global(label)` le gana a `.etiqueta`, y la regla de puntos de
+`/carrera` le gana a la de `FotosCurso`. Cuando una regla de móvil «no
+hace nada», es esto antes que cualquier otra cosa.
+
+**Medir el ruido antes de comparar.** La huella de la página —el
+rectángulo de cada elemento— es la forma de saber si un cambio de móvil
+tocó el escritorio. Pero la rueda de beneficios se posiciona con
+JavaScript y los carruseles rotan solos: entre dos corridas idénticas
+la portada da 234 líneas distintas y `/carrera` 616. Sin medir ese
+ruido primero, cualquier diferencia parece un error. Las etapas de esta
+jornada no mostraron un solo cambio real en escritorio.
+
+**El `:hover` pegado.** En una pantalla táctil no hay puntero que se
+pose: el navegador aplica el estilo al tocar y lo deja puesto hasta que
+se toca otra cosa, así que un botón usado queda encendido. Las 72
+reglas del sitio pasaron a vivir dentro de `@media (hover: hover)`,
+envueltas en el lugar donde estaban para no mover la cascada. Se
+verificó moviendo el mouse de verdad por el protocolo de depuración:
+fingir `:hover` desde JavaScript no se puede.
+
+**Los botones flotantes, medidos y dejados.** WhatsApp y «volver
+arriba» se cruzan con cosas tocables en posiciones intermedias de
+scroll, pero en el fondo de las cinco páginas medidas no hay un solo
+choque: nada queda tapado de forma permanente. Decisión del usuario:
+quedan como están.
+
+**Falsos positivos que vuelven en cada barrido**, para no volver a
+investigarlos: los marcadores de `/instituto` (son los bocetos de las
+imágenes que faltan), la atribución del mapa (letra chica legal), el
+campo trampa del formulario (oculto, para robots), las tarjetas de
+opinión con opacidad 0 (no se ven ni se tocan) y el «contenido
+cortado» de los carruseles, que es su `overflow` de siempre.
+
 ---
 
 ## Decisiones
