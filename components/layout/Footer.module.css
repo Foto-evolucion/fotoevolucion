@@ -278,3 +278,47 @@ a.enlaceIcono:hover {
 .claro .legal .enlace:hover {
   color: var(--celeste);
 }
+
+/* ---------- Pantallas angostas ----------
+   El pie del diseño es de escritorio: cuatro columnas de texto chico y
+   renglones apretados, que con el dedo no se aciertan.
+
+   Los enlaces pasan a ocupar 44 px de alto —el mínimo para un dedo—
+   sin separarse más entre sí: el alto sale del propio renglón, que
+   antes medía 18, y el hueco de la lista se achica para compensar. Así
+   el pie no crece y cada enlace tiene su zona. */
+@media (max-width: 60rem) {
+  .titulo {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .lista {
+    gap: 0;
+  }
+
+  .lista a,
+  .legales a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .enlaceIcono,
+  .verMapa {
+    /* El renglón mide 20: doce arriba y doce abajo lo llevan a 44. */
+    padding-block: 12px;
+  }
+
+  .nota,
+  .bajada,
+  .horario,
+  .acceso {
+    font-size: 14px;
+  }
+
+  .legal {
+    margin-top: 34px;
+    font-size: 13px;
+  }
+}

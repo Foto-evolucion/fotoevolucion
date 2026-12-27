@@ -76,3 +76,13 @@
   width: auto;
   max-width: none;
 }
+
+/* ---------- Pantallas angostas ----------
+   El logo lleva al inicio, así que es un enlace que se toca. En la
+   barra mide 29 px de alto: la caja crece a 44 y el dibujo se queda
+   donde está, centrado. */
+@media (max-width: 60rem) {
+  .enlace {
+    min-height: 44px;
+  }
+}

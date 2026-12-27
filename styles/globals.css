@@ -212,7 +212,9 @@ ol {
   color: var(--blanco);
   padding: var(--e-3) var(--e-5);
   font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
+  /* 13 y no la etiqueta del diseño, que son 11: este enlace existe para
+     quien navega con el teclado, y es lo primero que lee. */
+  font-size: 13px;
   letter-spacing: var(--track-etiqueta);
   text-transform: uppercase;
   transition: top var(--vel-rapida) var(--curva);

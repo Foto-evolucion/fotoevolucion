@@ -85,3 +85,14 @@
     transition: none;
   }
 }
+
+/* ---------- Pantallas angostas ----------
+   Los botones de acercar y alejar pasan de 30 a 36: con el dedo, 30 es
+   poco, y acá son la única forma de hacer zoom. */
+@media (max-width: 60rem) {
+  .lienzo :global(.leaflet-bar a) {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+  }
+}

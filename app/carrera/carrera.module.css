@@ -617,7 +617,7 @@
   }
 
   .rotulo {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .anios,
@@ -633,7 +633,7 @@
   }
 
   .etiqueta {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .marco {
@@ -684,8 +684,28 @@
     height: 72px;
   }
 
+  /* Los puntos del carrusel: el color sigue midiendo lo mismo y la
+     zona que responde al dedo pasa a 36x36, como en el resto del
+     sitio. Sin esto, la regla de acá le gana a la de FotosCurso y
+     quedan en 35. */
+  .puntos {
+    gap: 0;
+  }
+
+  .puntos button {
+    box-sizing: content-box;
+    width: 10px;
+    height: 10px;
+    padding: 13px;
+    background-clip: content-box;
+  }
+
+  .puntos button[aria-current="true"] {
+    width: 24px;
+  }
+
   .incluyeTexto {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .programa li {

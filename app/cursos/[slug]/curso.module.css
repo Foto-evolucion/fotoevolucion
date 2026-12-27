@@ -434,7 +434,7 @@
     height: 44px;
     padding: 0 12px;
     gap: 8px;
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 0.05em;
     white-space: normal;
     line-height: 1.15;
@@ -486,16 +486,18 @@
     height: 7px;
   }
 
+  /* El botón de cada turno: 44 de alto, que es lo que necesita un
+     dedo, y el texto acompaña. */
   .turno a {
     grid-area: boton;
     width: auto;
-    height: 34px;
-    padding: 0 16px;
-    font-size: 11px;
+    height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
   }
 
   .dia {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .hora {
@@ -510,7 +512,8 @@
      menos de lo que miden dos cifras: el "01" se partía en dos
      renglones. Acá va con un mínimo; en escritorio queda el del diseño. */
   .orden {
-    width: 18px;
+    width: 20px;
+    font-size: 13px;
   }
 
   .aviso {

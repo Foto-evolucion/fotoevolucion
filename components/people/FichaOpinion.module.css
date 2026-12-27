@@ -254,3 +254,17 @@
     display: none;
   }
 }
+
+/* ---------- Pantallas angostas ----------
+   «Leer más» medía 54x20: el alto es el del renglón y con el dedo se
+   falla. El relleno lo lleva a 44 sin moverlo de lugar, porque crece
+   hacia abajo desde una línea que ya estaba pegada al pie de la
+   tarjeta. */
+@media (max-width: 60rem) {
+  .leerMas {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-right: 10px;
+  }
+}
