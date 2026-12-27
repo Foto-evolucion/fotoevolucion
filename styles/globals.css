@@ -247,6 +247,25 @@ ol {
 }
 
 /*
+  En pantallas angostas manda el borde, no el ancho del diseño.
+
+  `--ancho` vale `min(1236px, 67.6vw)`, que en un monitor es el ancho de
+  contenido de la maqueta y en un teléfono de 390 px son 264: un tercio
+  de la pantalla quedaba vacío a los costados, con el texto entrando de a
+  pocas palabras y el mapa del pie en 264 px. Acá el contenido usa todo
+  menos 32 px de aire.
+
+  Se cambia el contenedor y no `--ancho`: de esa variable sale también
+  la unidad con la que el diseño mide todo lo demás, así que tocarla
+  movería el sitio entero.
+*/
+@media (max-width: 60rem) {
+  .contenedor {
+    width: min(100% - 32px, 680px);
+  }
+}
+
+/*
   No hay utilidad para "escapar del contenedor" y es a propósito.
 
   Existió una con `width: 100vw` y márgenes negativos, y causaba un

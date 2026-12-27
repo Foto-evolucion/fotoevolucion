@@ -161,6 +161,11 @@
      contenido: su carrusel mide el 92% de la ventana a 900 px. */
   .pila {
     width: min(96vw, 1260px);
+    /* Centrado a mano: el padre es más angosto que esto, y con
+       `margin: auto` el navegador no tiene de dónde sacar el hueco, así
+       que apoyaba la caja contra el borde izquierdo del padre y la
+       dejaba asomando casi 50 px por la derecha. */
+    margin-inline: calc(50% - min(48vw, 630px));
     margin-bottom: 24px;
   }
 

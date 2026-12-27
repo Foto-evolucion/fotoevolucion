@@ -313,6 +313,12 @@
     font-size: 15px;
   }
 
+  /* Igual que `.contenedor`: acá manda el borde de la pantalla y no el
+     ancho de contenido del diseño, que a 390 px deja 264. */
+  .dos {
+    width: min(100% - 32px, 680px);
+  }
+
   .composicion {
     width: 72%;
     margin-block: 24px;

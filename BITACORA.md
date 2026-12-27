@@ -306,6 +306,48 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### Un tercio de la pantalla vacío, y un mapa que se dibujaba chico
+
+*2026-12-27, etapas 2 y 3 del móvil.*
+
+**El contenido usaba el 67,6% del ancho.** `.contenedor` mide
+`min(var(--ancho), 100% - 48px)`, y `--ancho` vale `min(1236px, 67.6vw)`:
+en un monitor es el ancho de contenido de la maqueta, pero en un
+teléfono de 390 px son **264**. El `min()` estaba puesto para que el
+contenido nunca llegue al borde, y terminaba haciendo lo contrario de lo
+que hace falta en una pantalla chica. Se ve en el pie, donde el texto
+entraba de a pocas palabras y el mapa medía 264 de 390.
+
+El arreglo va en el contenedor y **no en `--ancho`**: de esa variable
+sale también la unidad con la que el diseño mide todo lo demás, así que
+tocarla movería el sitio entero. Abajo de 960 px el contenido pasa a
+`min(100% - 32px, 680px)`.
+
+**Y el carrusel de opiniones se iba por la derecha.** Para que la reseña
+no saliera cortada le había puesto 96vw, pero su padre es el contenedor,
+más angosto: con `margin-inline: auto` el navegador no tiene de dónde
+sacar el hueco, apoya la caja contra el borde izquierdo del padre y la
+deja asomando. Se centra a mano con
+`margin-inline: calc(50% - min(48vw, 630px))`.
+
+**El mapa del pie se dibujaba a 205 px adentro de un marco de 468.** El
+marco medía bien; lo que salía chico era el mapa de Google adentro.
+
+**Causa:** el alto del `iframe` salía de `flex: 1`, así que la caja
+terminaba de resolverse después de que el mapa empezara a cargar y
+Google dibujaba su lienzo con una medida vieja. **La prueba que lo
+aisló:** en `/contacto` hay otro mapa, con la misma URL y el mismo
+`loading="lazy"`, que se ve perfecto —y tiene el alto escrito—. Dos
+marcos iguales en la misma página, uno bien y otro mal: la diferencia
+estaba en cómo se resolvía la caja, no en la URL.
+
+Antes de dar con eso probé mover el `filter` del `iframe` al contenedor,
+sospechando de la rasterización aparte. No era: quedó igual, y se
+deshizo.
+
+**Arreglo:** el alto se escribe. En pantalla ancha vuelve el `flex: 1`,
+que es lo que estira la columna del mapa hasta igualar a las otras tres.
+
 ### Cinco cosas que en un teléfono se veían mal, y una regla que se repite
 
 *2026-12-27, etapas 2 a 6 del móvil.* El cliente mandó capturas. Lo que

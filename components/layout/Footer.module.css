@@ -162,8 +162,20 @@ a.enlaceIcono:hover {
 
 .mapa iframe {
   width: 100%;
-  min-height: 230px;
-  flex: 1;
+  /*
+    El alto se escribe, en vez de salir del `flex: 1`.
+
+    Con el alto atado al flex, la caja del marco terminaba de resolverse
+    después de que el mapa empezara a cargar, y Google dibujaba su
+    lienzo con una medida vieja: quedaba de 205 px de ancho adentro de
+    un marco de 468, con el resto en gris. El mapa de /contacto, con la
+    misma URL pero con el alto escrito, nunca tuvo el problema.
+
+    En pantalla ancha vuelve el `flex: 1`, que es lo que estira la
+    columna del mapa hasta igualar a las otras tres.
+  */
+  height: 230px;
+  flex: none;
   border: 0;
   border-radius: var(--radio-chico);
   /* Google sirve el mapa en colores claros y acá alrededor todo es
@@ -213,6 +225,12 @@ a.enlaceIcono:hover {
   .grilla {
     grid-template-columns: 1.3fr 0.9fr 1.4fr 1fr;
     gap: var(--e-6);
+  }
+
+  .mapa iframe {
+    height: auto;
+    min-height: 230px;
+    flex: 1;
   }
 }
 
