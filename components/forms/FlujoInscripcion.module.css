@@ -384,3 +384,11 @@
     gap: var(--e-6);
   }
 }
+
+/* Lo mismo que en `Campo`: con menos de 16 px, Safari del iPhone hace
+   zoom solo al tocar el desplegable y deja la página ampliada. */
+@media (max-width: 60rem) {
+  .select {
+    font-size: 16px;
+  }
+}

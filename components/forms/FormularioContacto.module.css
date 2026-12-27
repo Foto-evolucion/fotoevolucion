@@ -282,3 +282,21 @@
     transition: none;
   }
 }
+
+/*
+  En pantallas angostas los campos se escriben en 16 px exactos.
+
+  Safari del iPhone hace zoom solo en cuanto uno toca un campo con letra
+  de menos de 16, y deja la página ampliada: el visitante tiene que
+  achicarla a mano para seguir llenando el formulario.
+
+  Va acá y no en `Campo`, aunque allá esté la regla equivalente: estos
+  selectores son descendentes y le ganan por especificidad, así que el
+  de allá no llegaba a aplicarse nunca.
+*/
+@media (max-width: 60rem) {
+  .form :global(input),
+  .form :global(textarea) {
+    font-size: 16px;
+  }
+}

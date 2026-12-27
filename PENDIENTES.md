@@ -51,9 +51,9 @@ uno que vale para todos, así que va en `rediseno` y sale publicada.
 | 1 | El peso: las imágenes que esquivan el optimizador, y el icono | `rediseno` | **hecha** el 27/12 |
 | 2 | La escala: que ningún texto quede en 4 px | `movil` | portada y /cursos hechas |
 | 3 | Los bloques que no tienen versión de móvil | `movil` | el del director, hecho |
-| 4 | El dedo: zonas de toque chicas y pegadas | `movil` | por hacer |
+| 4 | El dedo: zonas de toque chicas y pegadas | `movil` | puntos y botón de staff hechos |
 | 5 | Los botones flotantes, que tapan cosas | `movil` | por hacer |
-| 6 | Comportamiento: `hover`, `100vh`, el zoom de los campos, la lupa | `movil` | por hacer |
+| 6 | Comportamiento: `hover`, `100vh`, el zoom de los campos, la lupa | `movil` | campos y `100vh` hechos |
 | 7 | Repaso: barrido otra vez, y un teléfono de verdad | `movil` | por hacer |
 
 **Corrección del plan, 27/12:** las etapas 2 y 3 son el mismo trabajo y
@@ -70,9 +70,28 @@ curso, los dos textos de «Elegí tu plan» y el bloque entero del director
 en la portada. Después de eso no queda texto por debajo de 11 px en la
 portada ni en /cursos.
 
-**Falta, por módulo:** `curso.module.css` (17 medidas), `EscenarioStaff`
-(18), `FichaFormacion` el resto (7), `FotosCurso` (6), `PanelCurso`,
-`FormularioContacto`, `MosaicoGaleria`.
+**Hecho también el 27/12:** el título del abanico oscuro, los puntos de
+los carruseles —que ahora tienen 36x36 de zona de toque sin cambiar de
+tamaño—, el botón de `/staff`, los campos de los formularios en 16 px y
+el `100vh` del visor.
+
+**Falta, por módulo:** `curso.module.css` (los rótulos de día, turno,
+orden e incluido quedan en 10 y 11 px), `carrera.module.css` (etiqueta,
+rótulo e incluye, en 11), el resto de `FichaFormacion`, `PanelCurso` y
+`MosaicoGaleria`.
+
+**Y una decisión pendiente, que no es un arreglo mecánico:** el abanico
+de «Aprender haciendo» se encoge al 29% en un teléfono —las fotos de los
+costados quedan en 47 px— porque está pensado para un escenario de
+1250 px y cinco fotos a la vez. Agrandarlo lo hace desbordar. Lo que
+hace falta es decidir qué muestra en un teléfono: probablemente una sola
+foto grande con las flechas, en vez del abanico. Esto es lo que además
+hace que `/carrera` baje archivos de 640 px para dibujarlos a 47.
+
+**De los tres `100vh`, dos no eran problema:** los de la rueda viven
+dentro de `@media (min-width: 60.0625rem)` y en un teléfono no se
+aplican, y el de `/contacto` es un `min-height` sobre el fondo blanco,
+que a lo sumo lo estira de más. El único que importaba era el del visor.
 
 **Regla de trabajo de esta etapa:** antes de cada cambio se guarda la
 huella de la página —el rectángulo de cada elemento, en escritorio y en

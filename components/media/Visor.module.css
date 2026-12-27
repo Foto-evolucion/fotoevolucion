@@ -11,7 +11,9 @@
 .visor {
   width: 100%;
   max-width: 100vw;
-  max-height: 100vh;
+  /* `dvh` y no `vh`: en un teléfono la barra del navegador aparece y
+     desaparece, y con `vh` el visor queda más alto que lo que se ve. */
+  max-height: 100dvh;
   height: 100%;
   padding: 0;
   border: 0;

@@ -112,3 +112,17 @@ textarea.control {
   font-size: 0.75em;
   align-self: center;
 }
+
+/*
+  En pantallas angostas el campo se escribe en 16 px exactos.
+
+  Safari del iPhone hace zoom solo en cuanto uno toca un campo con letra
+  de menos de 16, y después deja la página ampliada: el visitante tiene
+  que achicarla a mano para seguir. El cuerpo del sitio arranca en 15,
+  así que había que decirlo acá.
+*/
+@media (max-width: 60rem) {
+  .control {
+    font-size: 16px;
+  }
+}
