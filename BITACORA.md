@@ -1373,6 +1373,46 @@ Las veinticuatro fotos completas se sirven en **311 KB**; los archivos en
 disco suman 5,4 MB.
 
 
+### El mapa de Google se dibujaba a la mitad del marco (27/12/2026)
+
+**Síntoma.** El mapa del pie y el de /contacto mostraban un recorte chico
+arriba a la izquierda y el resto en gris. El marco siempre midió lo que
+tenía que medir: lo que salía mal era lo que Google dibujaba adentro.
+
+**Qué se descartó, en orden.** La URL —se probó `maps/embed?pb=`, la
+oficial que usa la maqueta de la diseñadora, y una tercera variante: las
+tres se recortan igual—; recargar el marco con el tamaño ya resuelto;
+cambiarle el tamaño después de cargar para forzar un redibujado. Ninguna
+cambió nada, porque lo que falla pasa adentro del iframe.
+
+**Dónde aparece.** Solo cuando Chrome emula un dispositivo con densidad
+mayor que 1, que es el modo responsive de las herramientas de
+desarrollo. En ventanas reales de densidad 1, 1,25, 1,5 y 2 el mapa
+siempre llenó el marco. No depende del ancho, del modo móvil, del toque
+ni de la URL.
+
+**Corrección.** Se dejó de usar el iframe. El mapa lo dibujamos nosotros
+con Leaflet y las piezas de OpenStreetMap, en una sola pieza compartida
+—`components/media/MapaUbicacion.js`— que usan el pie y /contacto.
+Siendo imágenes nuestras dentro de nuestro HTML, miden lo que les
+decimos. De paso saca de todas las páginas el JavaScript que Google
+bajaba, porque el pie está en todas.
+
+**Lo que hubo que tocar además.** La política de seguridad: `img-src`
+bloqueaba las piezas del mapa —se armaba el mapa y quedaba vacío— y
+`frame-src` ya no necesita permitir google.com. Y el alto: con
+`height: 100%` en la pieza compartida, el alto que escribe el pie
+perdía y la caja medía lo que midieran las piezas —289 donde el diseño
+pide 286—. El alto lo pone quien la usa.
+
+**Lo que no era.** El mapa del pie es angosto en escritorio —197 px a
+1500 y 138 a 1100— porque así es el diseño: se midió la maqueta y da lo
+mismo. Lo que sí difería era el alto, que la maqueta fija en 286 y acá
+salía de un `flex: 1`.
+
+**CARTO ya no sirve sin cuenta.** Se probaron sus mapas, más sobrios:
+hoy devuelven las piezas con «API KEY REQUIRED» escrito encima.
+
 ---
 
 ## Decisiones
@@ -1382,6 +1422,12 @@ disco suman 5,4 MB.
   escuela quedan tal cual, aunque convenga al SEO cambiarlos.
 - **Dato sin confirmar no se publica.** Se marca con `PENDIENTE_CLIENTE` y los
   guardas (`publicable()`, `valorPublicable()`) lo omiten. Nunca se inventa.
+- **El mapa lo dibujamos nosotros, con OpenStreetMap.** No hay iframe de
+  Google en el sitio. Las piezas salen de `tile.openstreetmap.org`, que no
+  pide clave ni cuenta; su licencia pide la atribución a la vista, y está.
+  Su política de uso está pensada para tráfico moderado: si el sitio
+  creciera mucho, habría que pasar a un proveedor con plan propio. CARTO,
+  que era la alternativa más sobria, hoy pide clave.
 - **La ficha de Google sigue apuntando al domicilio viejo** a propósito, hasta
   que la escuela verifique el local nuevo ante Google. Está avisada al cliente.
 - **Las flechas del carrusel de opiniones van por fuera del carrusel**, no
