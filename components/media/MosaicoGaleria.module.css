@@ -143,20 +143,6 @@
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
-  transition: opacity 0.2s var(--curva);
-}
-
-/*
-  Mientras la que sigue termina de bajar, el marco conserva la forma de la
-  que se está viendo y se atenúa un poco: así se sabe que viene otra.
-
-  Antes tomaba la forma de la pedida en el acto, y la anterior —que es la
-  que el navegador sigue pintando hasta que la nueva llega— quedaba
-  encogida adentro de un marco que no era el suyo, con franjas al costado
-  o arriba y abajo. Con las vecinas precargadas casi nunca se llega a ver.
-*/
-.esperando {
-  opacity: 0.55;
 }
 
 /* Las dos vecinas bajándose: sin medida y recortadas, no se ven ni
@@ -169,15 +155,45 @@
   pointer-events: none;
 }
 
-.marco img {
+/*
+  Dos capas, una encima de la otra y las dos con la forma del marco.
+
+  Abajo, la del mosaico estirada: pesa poco y en general ya está bajada,
+  así que se ve apenas se abre. Arriba, la grande, transparente hasta que
+  termina de llegar. Así no hay nunca un marco vacío, y tampoco se llega
+  a ver la foto anterior metida en un marco que no es el suyo: hasta que
+  la grande no es la pedida, no se la deja ver.
+*/
+.previa,
+.plena {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.previa {
+  /* El marco tiene la proporción de la foto, así que `cover` no recorta
+     nada; está para que un redondeo no deje un hilo de fondo. Lo mismo
+     vale para el div con el borroneado de fondo. */
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+}
+
+.plena {
   /* `contain` y no `cover`: el marco ya tiene la proporción exacta de la
      foto, así que no deja franjas. Si alguna medida registrada no
      coincidiera, con `cover` se recortaría sin avisar y acá la foto es
      la obra; así se vería una franja mínima y se corrige. */
   object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.18s var(--curva);
+}
+
+.nitida {
+  opacity: 1;
 }
 
 .cerrar,
@@ -285,7 +301,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pieza,
   .verMas,
-  .marco,
+  .plena,
   .cerrar,
   .anterior,
   .siguiente {

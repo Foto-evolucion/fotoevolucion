@@ -23,11 +23,11 @@ import estilos from "./MosaicoGaleria.module.css";
  * llenándose de a uno.
  *
  * Al tocar una foto se abre a pantalla completa, con flechas para pasar
- * de una a otra y el número de cuál se está mirando. Las dos vecinas se
- * bajan mientras tanto, así pasar de una a otra es inmediato, y el marco
- * no cambia de forma hasta que la foto nueva está lista: si cambiara
- * antes, la anterior se quedaba pintada dentro de un marco que ya no era
- * el suyo y se veía cortada.
+ * de una a otra y el número de cuál se está mirando. Pasar de una a otra
+ * no hace esperar nunca: las dos vecinas se van bajando mientras se mira
+ * una, y debajo de la grande va la del mosaico —que ya está bajada—
+ * estirada, así que siempre hay algo que mirar y lo que se ve es la foto
+ * que corresponde. La grande aparece encima cuando termina de llegar.
  */
 
 /* El reparto de cada fila, en el orden del diseño. La tercera va más
@@ -50,11 +50,26 @@ const POR_BLOQUE = FILAS.reduce((n, fila) => n + fila.pesos.length, 0);
 */
 const MEDIDA_PIEZA = "(max-width: 60rem) 50vw, min(37vw, 680px)";
 
-/* Lo mismo para la foto ampliada. Va acá porque la piden dos lugares: la
-   que se está viendo y las dos que se bajan calladas para después. Tienen
-   que pedir la misma medida, o el navegador baja dos archivos distintos y
-   la precarga no sirve de nada. */
-const MEDIDA_LUPA = "(max-width: 60rem) 94vw, min(90vw, 1280px)";
+/*
+  La medida de la foto ampliada, que depende de la foto.
+
+  El marco mide `min(90vw, 1280px, 86vh * proporción)`: el alto de la
+  pantalla manda en casi todas, y en una vertical el marco termina siendo
+  la mitad de ancho que en una apaisada. Decirle eso al navegador es lo
+  que lo hace bajar el archivo justo: para una vertical pedía 1920 px de
+  ancho cuando en pantalla ocupa 511.
+
+  Las dos vecinas que se precargan usan esta misma función, o pedirían un
+  archivo distinto del que después pide la lupa y la precarga no serviría
+  de nada.
+*/
+function medidaLupa(foto) {
+  const p = Math.round((foto.ancho / foto.alto) * 1000) / 1000;
+  return (
+    `(max-width: 60rem) min(94vw, calc(80vh * ${p})), ` +
+    `min(90vw, 1280px, calc(86vh * ${p}))`
+  );
+}
 
 /** Parte la lista en bloques de ocho, y cada bloque en sus tres filas. */
 function enBloques(fotos) {
@@ -83,9 +98,11 @@ export default function MosaicoGaleria({ fotos }) {
   const [visibles, setVisibles] = useState(1);
   const [bajando, setBajando] = useState(0);
   const [abierta, setAbierta] = useState(null);
-  /* Cuál foto tiene los píxeles en pantalla. Al pasar de una a otra el
-     navegador sigue mostrando la anterior hasta que la nueva termina de
-     bajar, así que el marco se guía por ésta y no por la pedida. */
+  /* Cuál foto grande terminó de bajar. Hasta que no es la pedida, la
+     grande se mantiene transparente: el navegador sigue pintando ahí la
+     anterior, y si se la dejaba ver quedaba encogida dentro de un marco
+     que ya no era el suyo. Debajo se ve la previa, que sí es la que
+     corresponde. */
   const [pintada, setPintada] = useState(null);
   const boton = useRef(null);
 
@@ -145,9 +162,15 @@ export default function MosaicoGaleria({ fotos }) {
   }, [abierta, cerrar, mover]);
 
   const foto = abierta === null ? null : fotos[abierta];
-  /* La que se está viendo, que no siempre es la pedida. */
-  const enPantalla = pintada ?? foto;
-  const esperando = Boolean(foto) && enPantalla !== foto;
+  /* Si la grande que está pintada es la que se pidió, se la deja ver. */
+  const nitida = Boolean(foto) && pintada === foto;
+
+  /* Cuántas fotos pidió ya el mosaico. De ésas, la versión chica está en
+     la caché y sirve de base gratis mientras baja la grande; de las otras
+     habría que bajarla, y pesa casi lo mismo que la grande, así que no
+     vale la pena: ahí va el borroneado de doce píxeles. */
+  const yaPedidas = Math.max(visibles, bajando) * POR_BLOQUE;
+  const hayChica = abierta !== null && abierta < yaPedidas;
 
   return (
     <>
@@ -224,26 +247,55 @@ export default function MosaicoGaleria({ fotos }) {
             if (evento.target === evento.currentTarget) cerrar();
           }}
         >
-          {/* La proporción de la foto que se está viendo: la necesita el
-              CSS para que el marco calce justo, sin franjas ni recortes. */}
+          {/* La proporción de la foto abierta: la necesita el CSS para
+              que el marco calce justo, sin franjas ni recortes. */}
           <div
-            className={`${estilos.marco} ${esperando ? estilos.esperando : ""}`}
-            style={{ "--proporcion": enPantalla.ancho / enPantalla.alto }}
+            className={estilos.marco}
+            style={{ "--proporcion": foto.ancho / foto.alto }}
           >
+            {/* La base que se ve mientras baja la grande: la del mosaico
+                si ya está en la caché —aparece en el acto y sin pedir
+                nada—, y si no, el borroneado de doce píxeles, que viaja
+                dentro de la página. En los dos casos el marco nunca
+                queda vacío y lo que se ve es la foto que corresponde. */}
+            {hayChica ? (
+              <Image
+                className={estilos.previa}
+                src={foto.src}
+                alt=""
+                fill
+                sizes={MEDIDA_PIEZA}
+                quality={85}
+                placeholder={foto.borrosa ? "blur" : "empty"}
+                blurDataURL={foto.borrosa}
+              />
+            ) : (
+              <div
+                className={estilos.previa}
+                style={
+                  foto.borrosa
+                    ? { backgroundImage: `url(${foto.borrosa})` }
+                    : undefined
+                }
+              />
+            )}
             <Image
+              className={`${estilos.plena} ${nitida ? estilos.nitida : ""}`}
               src={foto.src}
               alt={foto.alt}
               width={foto.ancho}
               height={foto.alto}
-              sizes={MEDIDA_LUPA}
+              sizes={medidaLupa(foto)}
               quality={92}
+              fetchPriority="high"
               onLoad={() => setPintada(foto)}
             />
           </div>
 
           {/* Las dos vecinas, bajándose en silencio: para cuando aprieten
               la flecha ya están. Van en una caja sin alto, no en
-              `display: none`, que no bajaría nada. */}
+              `display: none`, que no bajaría nada, y en prioridad baja,
+              para no robarle ancho de banda a la que se está mirando. */}
           <div className={estilos.alVuelo} aria-hidden="true">
             {[-1, 1].map((paso) => {
               const vecina =
@@ -255,9 +307,10 @@ export default function MosaicoGaleria({ fotos }) {
                   alt=""
                   width={vecina.ancho}
                   height={vecina.alto}
-                  sizes={MEDIDA_LUPA}
+                  sizes={medidaLupa(vecina)}
                   quality={92}
                   loading="eager"
+                  fetchPriority="low"
                 />
               );
             })}

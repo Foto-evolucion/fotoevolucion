@@ -306,6 +306,47 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### La galería pedía el doble de foto de la que entraba en pantalla
+
+*2026-12-26, galería.* Pasar de una foto a otra se sentía lento aunque la
+precarga estuviera puesta. Medido en producción, con la red a 1,5 Mbps y
+apretando la flecha cada 150 ms: once de veintitrés saltos esperaban más de
+350 ms, el peor 2,3 segundos, y en todo ese rato el marco estaba vacío.
+
+**Causa, la primera:** el `sizes` de la foto ampliada decía
+`min(90vw, 1280px)` para todas. Pero el marco mide
+`min(90vw, 1280px, 86vh * proporción)`, y en casi todas manda el alto de la
+pantalla: una vertical ocupa 554 px de ancho, no 1280. El navegador pedía
+1920 px para dibujar 554. Para las panorámicas, que sí llegan al tope de
+1280, el problema era otro: la escala de anchos de Next salta de 1200 a
+1920, así que tampoco había un escalón que les sirviera.
+
+**Causa, la segunda:** mientras bajaba la grande no se veía nada. El marco
+quedaba vacío, y eso hace que 300 ms se sientan como un segundo.
+
+**Arreglo:** el `sizes` se arma por foto, con su proporción adentro —el
+atributo acepta `min()` y `calc()` con unidades de pantalla, comprobado—,
+y se sumó el escalón 1280 a `deviceSizes`. Las veinticuatro pasaron de
+2405 KB a 985 KB, de 100 KB de promedio a 41, sin tocar los archivos: ahora
+cada pantalla pide entre 1,00x y 1,16x de lo que dibuja, y una pantalla de
+alta densidad sigue pidiendo el doble, como corresponde. Comparadas pixel a
+pixel contra lo que se bajaba antes, la diferencia en pantalla es de 2 a 5
+sobre 255.
+
+Y debajo de la grande va una capa que se ve al instante: la del mosaico
+—que para las fotos ya pedidas está en la caché y no cuesta nada— o, si el
+mosaico todavía no llegó a esa foto, el borroneado de doce píxeles que
+viaja dentro de la página. La grande entra encima recién cuando terminó de
+bajar. Las vecinas que se precargan van en `fetchPriority="low"` para no
+robarle ancho de banda a la que se está mirando.
+
+**Resultado, mismas condiciones:** siempre hay algo en pantalla antes de los
+26 ms, y la nítida llega en 289 ms de promedio contra los 847 del peor caso.
+
+**La regla:** un `sizes` que no mira el alto de la pantalla miente en toda
+galería donde la foto entra a lo alto. Y antes de bajar la calidad conviene
+revisar si no se estaba pidiendo de más.
+
 ### La foto anterior se quedaba pintada en un marco que ya no era el suyo
 
 *2026-12-26, galería.* Al pasar de una foto a otra con las flechas, la que

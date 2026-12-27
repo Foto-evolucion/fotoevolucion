@@ -60,6 +60,11 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    /* La escala de anchos de Next, con 1280 agregado. Es el ancho máximo
+       de la foto ampliada, y sin ese escalón el navegador tenía que
+       saltar al siguiente —1920— y bajar un 50% de más para las
+       panorámicas, que son las que llegan a ese tope. */
+    deviceSizes: [640, 750, 828, 1080, 1200, 1280, 1920, 2048, 3840],
     /* A partir de Next 16 hay que declarar las calidades que se usan.
        75 es el valor por defecto de Next y 82 el del hero. Los dos de
        arriba son de la galería: es una escuela de fotografía y ahí las
