@@ -229,7 +229,7 @@ permitir, y las páginas dejan de mandar `noindex, nofollow`. Ver
 | **Que Omar revise las descripciones de los dos cursos** | La del Profesional dice "orientado a quienes buscan convertir la fotografía en su profesión" y **es incorrecta**: el curso no es solo para eso. |
 | **Que Omar valide la agrupación de los temarios** | Los 50 temas son textuales; los cinco bloques de cada curso los armamos nosotros. |
 | **El Instagram de Paula Olivieri** | Los otros cinco están. |
-| **Fotos propias de la carrera** | Hoy su carrusel combina material de los dos niveles, que es lo más honesto sin fotos propias. |
+| **Fotos propias de la carrera** | Su carrusel usa las que eligió la diseñadora en la maqueta, traídas el 26/12/2026. El cliente lo dio por cerrado. Si algún día hay fotos propias de la carrera, mejor; no hace falta pedirlas. |
 
 ### Las imágenes que faltan
 
@@ -310,6 +310,10 @@ cerrado.*
   diseño** —certificación, estudio, acompañamiento, apuntes—, porque
   son otra lista y la escuela habló de la rueda. Si conviene que vayan
   en el mismo orden, es un renglón.
+- **La chapa «Aprovechá 56% OFF en la inscripción».** Vigente y
+  publicada: confirmado el 26/12/2026. Vive en `content/courses.js`;
+  vaciar el campo `promo` la saca de la página cuando el descuento
+  termine.
 - **Los precios no se publican.** Confirmado el 29/08.
 - **El Curso Inicial Avanzado no se publica**, es manejo interno. Ya está
   bien resuelto: su página de inscripción existe pero no se indexa ni se

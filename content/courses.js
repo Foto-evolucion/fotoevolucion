@@ -51,10 +51,10 @@ export const cursos = [
        mismo. Vienen del diseño, y su numeración sigue en el Profesional
        —del 06 al 10— para que los dos juntos se lean como un solo
        recorrido. */
-    /* PENDIENTE_CLIENTE: la chapa que el diseño pone sobre la foto.
-       Es un descuento, y los descuentos vencen: hay que confirmar con la
-       escuela que siga vigente antes de publicar. Vaciar este campo la
-       saca de la página sin tocar nada más. */
+    /* La chapa que el diseño pone sobre la foto. Es un descuento, y los
+       descuentos vencen: lo confirmó el usuario el 26/12/2026 y queda
+       publicado. Cuando se termine, vaciar este campo lo saca de la
+       página sin tocar nada más. */
     promo: "Aprovechá 56% OFF en la inscripción",
     /* La foto del encabezado lleva sombra en esta ficha y no en la del
        Profesional, que el diseño marca como `plain`. */
