@@ -1,0 +1,85 @@
+/*
+  El mapa de la escuela.
+
+  Acá va solo lo que no cambia de un lugar a otro: el lienzo llena el
+  hueco que le den, y los mandos se visten para que no parezcan de otro
+  sitio. Las medidas —alto, radio, el gris del pie— las pone quien lo
+  usa, porque en el pie y en /contacto son distintas.
+*/
+
+/*
+  Sin alto propio: lo pone quien lo usa, y no hay dos reglas peleando
+  por él. Con `height: 100%` acá, el alto que escribe el pie perdía y
+  la caja terminaba midiendo lo que midieran las piezas del mapa —289
+  donde el diseño pide 286—.
+*/
+.lienzo {
+  width: 100%;
+  /* Lo que se ve mientras llegan las piezas del mapa. Leaflet pinta su
+     propio gris claro y acá alrededor todo es oscuro. */
+  background-color: var(--fondo-tarjeta);
+}
+
+/*
+  El mapa, en gris.
+
+  OpenStreetMap dibuja con bastante color —manzanas rosadas, avenidas
+  naranjas, un ícono por cada comercio y cada parada—, y al lado del
+  resto del sitio parece de otro lado. En gris se lee igual de bien y
+  queda como el del diseño: una referencia sobria, no un mapa para
+  explorar.
+
+  Va sobre las piezas y no sobre la caja entera: así el pin conserva el
+  celeste de la marca, y los mandos y la atribución se siguen leyendo.
+*/
+.lienzo :global(.leaflet-tile-pane) {
+  filter: grayscale(1) contrast(1.06) brightness(1.03);
+}
+
+/* El pin es un dibujo suelto: sin fondo ni borde de los que Leaflet le
+   pone a sus marcadores. */
+.pin {
+  background: none;
+  border: 0;
+  /* Una sombra corta, para que no se confunda con el mapa de abajo. */
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+/* ---------- Los mandos ---------- */
+
+.lienzo :global(.leaflet-bar) {
+  border: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.lienzo :global(.leaflet-bar a) {
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  background-color: var(--negro);
+  color: var(--blanco);
+  border-bottom-color: color-mix(in srgb, var(--blanco-puro) 18%, transparent);
+}
+
+.lienzo :global(.leaflet-bar a:hover) {
+  background-color: var(--celeste);
+  color: var(--negro);
+}
+
+/* La atribución que pide la licencia: se lee, pero no compite con el
+   mapa. */
+.lienzo :global(.leaflet-control-attribution) {
+  padding: 1px 6px;
+  background-color: color-mix(in srgb, var(--blanco-puro) 78%, transparent);
+  font-size: 10px;
+}
+
+.lienzo :global(.leaflet-control-attribution a) {
+  color: #1d4e6b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lienzo :global(.leaflet-bar a) {
+    transition: none;
+  }
+}

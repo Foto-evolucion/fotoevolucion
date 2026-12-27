@@ -32,16 +32,20 @@ const CSP = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'self'",
-  /* El mapa de la página de contacto y del pie.
+  /* Ya no se enmarca nada de afuera: el mapa del pie y el de contacto
+     dejaron de ser un iframe de Google y los dibujamos nosotros.
 
      'self' va solo en desarrollo: es lo que le permite al banco de
      medición —una página del sitio que carga la maqueta y la portada
      en dos marcos del mismo tamaño— compararlas pieza por pieza. El
-     sitio publicado no enmarca ninguna página propia. */
-  `frame-src https://www.google.com${esProduccion ? "" : " 'self'"}`,
+     sitio publicado no enmarca ninguna página, ni propia ni ajena. */
+  `frame-src ${esProduccion ? "'none'" : "'self'"}`,
   /* `data:` y `blob:` los usa el propio optimizador de imágenes de Next
-     para el borroneado que se ve mientras carga la foto. */
-  "img-src 'self' data: blob:",
+     para el borroneado que se ve mientras carga la foto.
+
+     Las piezas del mapa son imágenes de OpenStreetMap: sin esto, el
+     mapa se arma pero queda vacío. */
+  "img-src 'self' data: blob: https://tile.openstreetmap.org",
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   `script-src 'self' 'unsafe-inline'${esProduccion ? "" : " 'unsafe-eval'"}`,

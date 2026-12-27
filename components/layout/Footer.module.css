@@ -160,29 +160,14 @@ a.enlaceIcono:hover {
   min-height: 230px;
 }
 
-.mapa iframe {
-  width: 100%;
-  /*
-    El alto se escribe, en vez de salir del `flex: 1`.
-
-    Con el alto atado al flex, la caja del marco terminaba de resolverse
-    después de que el mapa empezara a cargar, y Google dibujaba su
-    lienzo con una medida vieja: quedaba de 205 px de ancho adentro de
-    un marco de 468, con el resto en gris. El mapa de /contacto, con la
-    misma URL pero con el alto escrito, nunca tuvo el problema.
-
-    En pantalla ancha vuelve el `flex: 1`, que es lo que estira la
-    columna del mapa hasta igualar a las otras tres.
-  */
+/* El alto se escribe en vez de salir de un `flex: 1`: el mapa necesita
+   saber cuánto mide su caja antes de dibujarse, y con el flex la caja
+   terminaba de resolverse después. */
+.lienzoMapa {
   height: 230px;
   flex: none;
-  border: 0;
   border-radius: var(--radio-chico);
-  /* Google sirve el mapa en colores claros y acá alrededor todo es
-     oscuro. Bajarle un poco el gris y el contraste lo integra sin
-     volverlo ilegible. */
-  filter: grayscale(0.25) contrast(0.95);
-  background-color: var(--fondo-tarjeta);
+  overflow: hidden;
 }
 
 .verMapa {
@@ -227,14 +212,11 @@ a.enlaceIcono:hover {
     gap: var(--e-6);
   }
 
-  /* El alto del diseño, que es fijo: 286 tanto a 1500 como a 1100.
-     Con `flex: 1` el mapa se estiraba hasta igualar a las columnas de
-     al lado y quedaba más chato que la maqueta —242 a 1100—, que en
-     una columna de 138 de ancho se nota. El ancho sí sale de la
-     grilla, y da lo mismo que el diseño en los dos anchos. */
-  .mapa iframe {
+  /* El alto del diseño, que es fijo: 286 tanto a 1500 como a 1100. El
+     ancho sí sale de la grilla, y da lo mismo que el diseño en los dos
+     anchos. */
+  .lienzoMapa {
     height: 286px;
-    flex: none;
   }
 }
 

@@ -1,5 +1,6 @@
 import FormularioContacto from "@/components/forms/FormularioContacto";
 import Migas from "@/components/layout/Migas";
+import MapaUbicacion from "@/components/media/MapaUbicacion";
 import Mail from "@/components/ui/Mail";
 import {
   IconoTelefono,
@@ -35,13 +36,6 @@ export default function PaginaContacto() {
   const { direccion, atencion, email } = site;
   /* Mientras el mail no esté confirmado no se publica. */
   const hayMail = email && !email.startsWith("PENDIENTE");
-
-  /* El mapa apunta a la puerta y no al centro del barrio: las
-     coordenadas salen del pin de la dirección. */
-  const punto = `${direccion.lat},${direccion.lng}`;
-  const mapaIncrustado = `https://www.google.com/maps?q=${encodeURIComponent(
-    punto
-  )}&z=17&output=embed`;
 
   return (
     <main className={estilos.pagina}>
@@ -86,12 +80,11 @@ export default function PaginaContacto() {
           )}
 
           <div className={estilos.mapa}>
-            <iframe
-              src={mapaIncrustado}
-              title={`Mapa: ${site.nombre} en ${direccion.localidad}`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
+            <MapaUbicacion
+              lat={direccion.lat}
+              lng={direccion.lng}
+              titulo={`Mapa: ${site.nombre} en ${direccion.localidad}`}
+              className={estilos.lienzoMapa}
             />
           </div>
 

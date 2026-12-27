@@ -15,6 +15,7 @@ import {
   IconoFacebook,
   IconoYouTube,
 } from "@/components/ui/Iconos";
+import MapaUbicacion from "@/components/media/MapaUbicacion";
 import Logo from "./Logo";
 import estilos from "./Footer.module.css";
 import EnlaceWhatsAppPie from "./EnlaceWhatsAppPie";
@@ -49,14 +50,11 @@ export default function Footer() {
 
   /* El mapa se centra en las coordenadas que tenemos, no en el enlace de
      la ficha: la ficha todavía apunta al domicilio anterior y el pin
-     quedaría en otra cuadra. Ver la nota en content/site.js. */
-  const punto =
-    direccion.lat && direccion.lng
-      ? `${direccion.lat},${direccion.lng}`
-      : `${direccion.calle}, ${direccion.localidad}, ${direccion.provincia}`;
-  const mapa = `https://www.google.com/maps?q=${encodeURIComponent(
-    punto
-  )}&z=17&output=embed`;
+     quedaría en otra cuadra. Ver la nota en content/site.js.
+
+     Sin coordenadas no hay mapa que dibujar, y queda el enlace a Google
+     Maps, que sí sabe buscar por calle. */
+  const hayPunto = Boolean(direccion.lat && direccion.lng);
 
   /* El `<footer>` lo pone `MarcoPie`, que es lo único que necesita
      saber en qué página estamos: el tono del pie cambia según la ruta.
@@ -156,14 +154,15 @@ export default function Footer() {
           </div>
 
           <div className={estilos.mapa}>
-            <iframe
-              src={mapa}
-              title={`Ubicación de ${site.nombre} en ${direccion.localidad}`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-            {/* Debajo del mapa y no encima: el iframe se maneja solo, y un
+            {hayPunto && (
+              <MapaUbicacion
+                lat={direccion.lat}
+                lng={direccion.lng}
+                titulo={`Ubicación de ${site.nombre} en ${direccion.localidad}`}
+                className={estilos.lienzoMapa}
+              />
+            )}
+            {/* Debajo del mapa y no encima: el mapa se maneja solo, y un
                 enlace por arriba le robaría el arrastre y el zoom. */}
             <a
               className={estilos.verMapa}
