@@ -227,10 +227,14 @@ a.enlaceIcono:hover {
     gap: var(--e-6);
   }
 
+  /* El alto del diseño, que es fijo: 286 tanto a 1500 como a 1100.
+     Con `flex: 1` el mapa se estiraba hasta igualar a las columnas de
+     al lado y quedaba más chato que la maqueta —242 a 1100—, que en
+     una columna de 138 de ancho se nota. El ancho sí sale de la
+     grilla, y da lo mismo que el diseño en los dos anchos. */
   .mapa iframe {
-    height: auto;
-    min-height: 230px;
-    flex: 1;
+    height: 286px;
+    flex: none;
   }
 }
 
