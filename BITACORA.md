@@ -306,6 +306,47 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### El móvil era la maqueta de escritorio encogida
+
+*2026-12-27, etapas 2 y 3 del móvil.* En un teléfono había textos de 3,9
+y 4,2 px. Lo llamativo era que **no desbordaba nada**: el barrido de las
+dieciséis páginas no encontró una sola barra horizontal.
+
+**Causa:** las dos cosas son la misma. El diseño mide con `--u`, una
+unidad proporcional al ancho del lienzo, y a 390 px vale 0,17 px. Todo
+—letras, anchos, separaciones— se achica junto, así que el maquetado
+entra perfecto en cualquier pantalla y es ilegible en casi todas. No
+había un error puntual: faltaba el maquetado de móvil.
+
+Hay un segundo caso con la misma forma: `font-size: min(Xvw, Ypx)`, que
+pone techo pero no piso. A 390 px, `min(1.25vw, 24px)` da 4,9.
+
+**Lo que no funcionó:** congelar la unidad con `--u: 1px` en el bloque de
+móvil, que es lo que ya hacían carrera, instituto y workshops. De los
+nueve módulos que faltaban, ninguno lo aguanta: todos tienen anchos o
+grillas medidos con `--u` —`width: calc(var(--u) * 1200)`,
+`grid-template-columns: calc(var(--u) * 741) calc(var(--u) * 611)`— que
+con la unidad en 1px se van de pantalla. Hoy entran por accidente.
+
+**Arreglo, módulo por módulo.** En el bloque del director, que era el
+peor, las dos fotos de los costados pasaron de medirse con `--u` a
+medirse en porcentaje de la composición: el 359 sobre 465 de la maqueta
+es el 77%, el 186 es el 40%. Es la misma composición, sin depender del
+ancho de la ventana. Y la composición se angosta al 72% para que las
+dos, que asoman por fuera a propósito, tengan de dónde asomar sin
+empujar la página.
+
+**Una trampa que volvió a aparecer:** en la tarjeta de curso, el bloque
+de móvil fijaba `.puntosLista` y la regla de base apuntaba a
+`.puntosLista li`, que le gana por especificidad. Es el mismo tropiezo
+del renglón de años en /carrera, del 26/12. Cuando un override de móvil
+no hace efecto, lo primero que hay que mirar es si la regla de base es
+más específica.
+
+**Cómo se verificó que el escritorio no se movió:** todo lo nuevo vive
+dentro de `@media (max-width: 60rem)`, así que no puede alcanzarlo; y la
+huella de la portada a 1500 px, antes y después, dio **cero diferencias**.
+
 ### La portada bajaba 2 MB de fotos por fuera del optimizador
 
 *2026-12-27, etapa 1 del móvil.* Medida en producción con la caché

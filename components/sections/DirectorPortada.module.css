@@ -272,6 +272,73 @@
 }
 
 /* ---------- Pantallas anchas ---------- */
+/* ---------- Pantallas angostas ----------
+
+   Acá la unidad del lienzo vale 0,17 px y todo lo que mida con ella
+   queda en nada: el párrafo salía en 4,5 px y el botón en 4,2. Los
+   tamaños se fijan en píxeles.
+
+   Las dos fotos de los costados pasan de medirse con la unidad a
+   medirse en porcentaje de la composición, que es lo mismo que hace el
+   diseño pero sin depender del ancho de la ventana: el 359 sobre 465 de
+   la maqueta es el 77%, el 186 es el 40%, y así. Y la composición se
+   angosta al 72% para que las dos, que asoman por fuera a propósito,
+   tengan de dónde asomar sin empujar la página. */
+@media (max-width: 60rem) {
+  .seccion {
+    padding-block: 56px 48px;
+  }
+
+  .nombre {
+    font-size: 30px;
+    margin-bottom: 14px;
+  }
+
+  .parrafo,
+  .parrafo:first-of-type {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    max-width: none;
+  }
+
+  .boton {
+    /* Sin el 86%: acá el alto del botón es también la zona que se toca
+       con el dedo, y conviene que los 46 px sean 46 de verdad. */
+    zoom: 1;
+    height: 46px;
+    line-height: 46px;
+    padding-inline: 26px;
+    margin-top: 22px;
+    font-size: 15px;
+  }
+
+  .composicion {
+    width: 72%;
+    margin-block: 24px;
+  }
+
+  .arriba {
+    left: 77%;
+    top: -9%;
+    width: 40%;
+    height: 44.5%;
+  }
+
+  .abajo {
+    left: -14%;
+    top: 73.4%;
+    width: 40%;
+    height: 43.4%;
+  }
+
+  .arriba figcaption,
+  .abajo figcaption {
+    padding: 16px 6px 6px;
+    font-size: 11px;
+  }
+}
+
 @media (min-width: 60.0625rem) {
   .dos {
     grid-template-columns: calc(var(--u) * 893) calc(var(--u) * 465);

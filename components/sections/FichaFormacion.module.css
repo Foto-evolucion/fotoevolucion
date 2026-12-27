@@ -243,6 +243,10 @@
   }
 
   .puntosLista li {
+    /* El tamaño va acá y no solo en `.puntosLista`: la regla de base
+       apunta al `li`, así que le gana a la de la lista y dejaba estos
+       renglones en 3,9 px. */
+    font-size: 15px;
     line-height: 1.35;
     margin-bottom: 10px;
   }

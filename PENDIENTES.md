@@ -49,12 +49,30 @@ uno que vale para todos, así que va en `rediseno` y sale publicada.
 | # | Etapa | Dónde | Estado |
 |---|---|---|---|
 | 1 | El peso: las imágenes que esquivan el optimizador, y el icono | `rediseno` | **hecha** el 27/12 |
-| 2 | La escala: que ningún texto quede en 4 px | `movil` | por hacer |
-| 3 | Los bloques que no tienen versión de móvil | `movil` | por hacer |
+| 2 | La escala: que ningún texto quede en 4 px | `movil` | portada y /cursos hechas |
+| 3 | Los bloques que no tienen versión de móvil | `movil` | el del director, hecho |
 | 4 | El dedo: zonas de toque chicas y pegadas | `movil` | por hacer |
 | 5 | Los botones flotantes, que tapan cosas | `movil` | por hacer |
 | 6 | Comportamiento: `hover`, `100vh`, el zoom de los campos, la lupa | `movil` | por hacer |
 | 7 | Repaso: barrido otra vez, y un teléfono de verdad | `movil` | por hacer |
+
+**Corrección del plan, 27/12:** las etapas 2 y 3 son el mismo trabajo y
+no se pueden separar. El móvil hoy «funciona» justamente porque la
+unidad del diseño es diminuta: es la maqueta de escritorio encogida,
+como una captura achicada, y por eso nada desborda y nada se lee.
+Congelar la unidad —`--u: 1px`, que es lo que ya hacen carrera,
+instituto y workshops— no alcanza en los nueve módulos que faltan:
+todos tienen anchos o grillas medidos con ella que se irían de pantalla.
+Hay que darle a cada bloque su maquetado de móvil, módulo por módulo.
+
+**Hecho el 27/12:** la volanta de /cursos, la lista de la tarjeta de
+curso, los dos textos de «Elegí tu plan» y el bloque entero del director
+en la portada. Después de eso no queda texto por debajo de 11 px en la
+portada ni en /cursos.
+
+**Falta, por módulo:** `curso.module.css` (17 medidas), `EscenarioStaff`
+(18), `FichaFormacion` el resto (7), `FotosCurso` (6), `PanelCurso`,
+`FormularioContacto`, `MosaicoGaleria`.
 
 **Regla de trabajo de esta etapa:** antes de cada cambio se guarda la
 huella de la página —el rectángulo de cada elemento, en escritorio y en

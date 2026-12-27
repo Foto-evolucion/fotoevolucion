@@ -149,6 +149,22 @@
   filter: brightness(1.08);
 }
 
+/* En pantallas angostas los tamaños se fijan en píxeles: los de arriba
+   salen de `min(Xvw, Ypx)`, que pone techo pero no piso, y a 390 px
+   daban 4,9 y 7,3 px. El `zoom` del título se queda —es lo que lo
+   empareja con el resto de los títulos del diseño—, así que el valor
+   escrito es el que, multiplicado por 0,86, da lo que se ve. */
+@media (max-width: 60rem) {
+  .bajada {
+    font-size: 15px;
+  }
+
+  .titulo {
+    font-size: 30px;
+    margin-bottom: 28px;
+  }
+}
+
 @media (min-width: 60.0625rem) {
   .grilla {
     grid-template-columns: 1fr 1fr;
