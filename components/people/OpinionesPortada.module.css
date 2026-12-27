@@ -33,14 +33,17 @@
   width: min(100% - 24px, 1260px);
   margin: clamp(30px, 3vw, 52px) auto 0;
   padding: 26px 0;
-  /* Lo que se va de los costados no se ve: es lo que deja a las dos
-     tarjetas laterales asomando y no desbordando la página. */
-  overflow: hidden;
 }
 
 .celda {
   display: grid;
   justify-items: center;
+  /* Lo que se va de los costados no se ve: es lo que deja a las dos
+     tarjetas laterales asomando y no desbordando la página. El recorte
+     va acá y no en la pila para que las flechas, que son hermanas de
+     esta celda, puedan quedar por fuera de las tarjetas sin que las
+     corte. */
+  overflow: hidden;
 }
 
 /* Una a cada lado de las tarjetas, a media altura. Debajo y juntas van
@@ -71,13 +74,22 @@
   color: var(--celeste);
 }
 
+/*
+  Afuera de las tarjetas, no encima.
+
+  El diseño las pone a 6px de adentro del carrusel, y ahí caen justo
+  sobre la tarjeta lateral: en la maqueta pasa igual —medido, el círculo
+  va de x=258 a 298 y la tarjeta se ve desde x=252—. Acá se corren para
+  afuera, al margen que queda libre a los costados, que nunca baja de
+  120 px en las pantallas donde las flechas van al costado.
+*/
 .anterior {
-  left: 6px;
+  left: -52px;
   right: auto;
 }
 
 .siguiente {
-  right: 6px;
+  right: -52px;
   left: auto;
 }
 
@@ -134,17 +146,24 @@
   }
 }
 
-/* Debajo de 700 px no entra una flecha al costado de las tarjetas: van
-   las dos juntas debajo, y el bloque hace lugar para ellas. */
+/* Debajo de 700 px no entra una flecha ni al costado de las tarjetas ni
+   afuera: van las dos juntas debajo. El hueco tiene que ser más alto que
+   el círculo, o la tarjeta le queda encima: el diseño le deja 26 px para
+   un círculo de 40. El lugar se lo hace la celda y no el relleno de la
+   pila, que en pantallas bajas lo pisa otra regla de más abajo. El total
+   que separa de lo que sigue queda igual. */
 @media (max-width: 43.75rem) {
   .pila {
-    margin-bottom: 64px;
-    padding-bottom: 26px;
+    margin-bottom: 24px;
+  }
+
+  .celda {
+    margin-bottom: 52px;
   }
 
   .flecha {
     top: auto;
-    bottom: -6px;
+    bottom: 0;
     translate: none;
   }
 

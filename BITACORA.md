@@ -306,6 +306,40 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### Las flechas del carrusel de opiniones caían encima de las reseñas
+
+*2026-12-26, portada.* Los dos círculos con `‹` y `›` quedaban apoyados
+sobre las tarjetas laterales, tapando texto. Lo vio el cliente.
+
+**Causa:** el diseño las pone a 6 px de adentro del carrusel
+(`.sa.prev{left:6px}`), y ahí es justo donde se ve la tarjeta de al lado.
+**No es un error de la copia: la maqueta hace exactamente lo mismo.**
+Medido a 1484 px de ventana, en las dos: el carrusel va de x=252 a 1232,
+la tarjeta de la izquierda se ve recortada desde x=252, y el círculo cae
+entre 258 y 298. Encima, en los dos.
+
+Abajo de 700 px el diseño las manda debajo de las tarjetas, pero tampoco
+alcanza: les deja 26 px de hueco para un círculo de 40.
+
+**Arreglo, apartándose del diseño:** las flechas se corren al margen
+libre que queda afuera del carrusel (`left: -52px` / `right: -52px`). Ese
+margen nunca baja de 120 px en las pantallas donde van al costado, porque
+el contenido mide `min(1236px, 67.6vw)`. Para que no las recorte, el
+`overflow: hidden` pasó de la pila a la celda: las tarjetas se siguen
+recortando igual y las flechas, que son hermanas de la celda, quedan
+afuera. Y en pantallas angostas el hueco de abajo se lo hace la celda con
+un `margin-bottom`, no el relleno de la pila: el relleno se lo pisa la
+regla de pantallas bajas, que lo baja a 18 px.
+
+**Verificado** en once anchos de 1484 a 400: cero píxeles de tarjeta
+debajo de cada flecha. Antes eran los 40 del círculo entero, en todos.
+
+**La trampa de medir esto:** `elementFromPoint` decía que debajo de la
+flecha no había ninguna tarjeta, y era mentira. Las tarjetas llevan
+`pointer-events: none` en pantallas grandes, así que el pulsado las
+atraviesa. Para saber si dos cosas se tapan hay que cruzar rectángulos
+—recortados por quien recorta—, no preguntarle al pulsado.
+
 ### La galería pedía el doble de foto de la que entraba en pantalla
 
 *2026-12-26, galería.* Pasar de una foto a otra se sentía lento aunque la
@@ -1142,6 +1176,9 @@ disco suman 5,4 MB.
   guardas (`publicable()`, `valorPublicable()`) lo omiten. Nunca se inventa.
 - **La ficha de Google sigue apuntando al domicilio viejo** a propósito, hasta
   que la escuela verifique el local nuevo ante Google. Está avisada al cliente.
+- **Las flechas del carrusel de opiniones van por fuera del carrusel**, no
+  a 6 px de adentro como el diseño. Pedido del cliente el 26/12/2026: en
+  el diseño caen encima de las reseñas laterales.
 - **La barra de la portada no se parece a la de las otras diez páginas**, porque
   el diseño las hace distintas. Copiado tal cual y en consulta con la
   diseñadora. Junto con la ficha de Google, son las dos cosas que hoy un
