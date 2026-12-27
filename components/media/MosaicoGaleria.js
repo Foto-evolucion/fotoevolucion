@@ -144,6 +144,41 @@ export default function MosaicoGaleria({ fotos }) {
     [fotos.length],
   );
 
+  /*
+    Deslizar con el dedo para pasar de una foto a otra, que es el gesto
+    que ya espera cualquiera que mire fotos en un teléfono.
+
+    Se mide de punta a punta y no sobre la marcha: alcanza para saber a
+    dónde fue el dedo y evita trabajar en cada cuadro del movimiento.
+
+    Tres cosas lo descartan: un recorrido corto, que es un toque mal
+    apoyado; uno más vertical que horizontal, que es alguien tratando
+    de arrastrar la página; y uno con más de un dedo, que es un pellizco
+    para agrandar.
+  */
+  const dedo = useRef(null);
+
+  const alApoyar = (evento) => {
+    if (evento.touches.length !== 1) {
+      dedo.current = null;
+      return;
+    }
+    const punto = evento.touches[0];
+    dedo.current = { x: punto.clientX, y: punto.clientY };
+  };
+
+  const alLevantar = (evento) => {
+    const inicio = dedo.current;
+    dedo.current = null;
+    if (!inicio) return;
+    const punto = evento.changedTouches[0];
+    const anduvo = punto.clientX - inicio.x;
+    const desvio = Math.abs(punto.clientY - inicio.y);
+    if (Math.abs(anduvo) < 45 || Math.abs(anduvo) < desvio * 1.5) return;
+    /* Hacia la izquierda es la siguiente: la foto se va para ese lado. */
+    mover(anduvo < 0 ? 1 : -1);
+  };
+
   /* Flechas y Escape mientras la foto está abierta. */
   useEffect(() => {
     if (abierta === null) return;
@@ -246,6 +281,8 @@ export default function MosaicoGaleria({ fotos }) {
           onClick={(evento) => {
             if (evento.target === evento.currentTarget) cerrar();
           }}
+          onTouchStart={alApoyar}
+          onTouchEnd={alLevantar}
         >
           {/* La proporción de la foto abierta: la necesita el CSS para
               que el marco calce justo, sin franjas ni recortes. */}
