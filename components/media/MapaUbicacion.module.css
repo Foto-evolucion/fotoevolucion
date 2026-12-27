@@ -30,19 +30,13 @@
 }
 
 /*
-  El mapa, en gris.
+  El mapa va a color.
 
-  OpenStreetMap dibuja con bastante color —manzanas rosadas, avenidas
-  naranjas, un ícono por cada comercio y cada parada—, y al lado del
-  resto del sitio parece de otro lado. En gris se lee igual de bien y
-  queda como el del diseño: una referencia sobria.
-
-  Va sobre las piezas y no sobre la caja entera: así el pin conserva el
-  celeste de la marca, y los mandos y la atribución se siguen leyendo.
+  Se probó en gris, para que pegara con el resto del sitio: sin color no
+  se distinguen las avenidas de las calles, ni las plazas de las
+  manzanas, y el mapa deja de servir para lo único que está, que es
+  ubicar la escuela de un vistazo.
 */
-.lienzo :global(.leaflet-tile-pane) {
-  filter: grayscale(1) contrast(1.06) brightness(1.03);
-}
 
 /* El pin es un dibujo suelto: sin fondo ni borde de los que Leaflet le
    pone a sus marcadores. */
