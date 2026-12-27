@@ -184,7 +184,7 @@ export default function MosaicoGaleria({ fotos }) {
           return (
             <div
               key={b}
-              className={`${
+              className={`${estilos.bloque} ${
                 b === 0 || precargando ? "" : estilos.sumado
               } ${precargando ? estilos.bajando : ""}`}
               aria-hidden={precargando || undefined}

@@ -329,15 +329,31 @@
     margin-left: auto;
   }
 
+  /*
+    Las miniaturas se reparten el renglón en tres: antes eran de 72 px
+    fijos y entraban cuatro, con 32 px sobrantes a la derecha que dejaban
+    el bloque dentado.
+
+    Y acá no se anima el tamaño. En pantalla ancha cada foto viaja de una
+    posición a otra del plano y por eso el cambio se mira bien; en móvil
+    no hay plano: las fotos están en fila y, al cambiar de integrante,
+    una pasa de miniatura a foto grande mientras el resto se reacomoda.
+    Animar el alto y el ancho ahí hace que todo salte. Queda solo el
+    desvanecido, que es el que acompaña al texto.
+  */
   .retrato,
   .retrato[data-ranura] {
     position: relative;
     left: auto;
     top: auto;
-    width: 72px;
-    height: 100px;
+    flex: 1 1 calc((100% - 20px) / 3);
+    max-width: calc((100% - 20px) / 3);
+    width: auto;
+    height: auto;
+    aspect-ratio: 3 / 4;
     opacity: 0.85;
     pointer-events: auto;
+    transition: opacity 0.3s;
   }
 
   .retrato[data-ranura="0"] {
@@ -345,7 +361,7 @@
     max-width: 340px;
     height: auto;
     aspect-ratio: 1;
-    flex-basis: 100%;
+    flex: 0 0 100%;
     opacity: 1;
   }
 
@@ -365,8 +381,10 @@
     font-size: 14px;
   }
 
+  /* Separadas de las fotos: pegadas al borde de la última miniatura se
+     leían como parte de ella. */
   .mandos {
-    margin: 0;
+    margin: 18px 0 0;
   }
 
   .flecha {

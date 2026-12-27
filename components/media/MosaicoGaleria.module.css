@@ -258,15 +258,24 @@
 
 /* ---------- Pantallas angostas ----------
    Dos columnas parejas y fotos en 4:3: el reparto del diseño necesita
-   ancho para leerse, y acá no lo hay. */
+   ancho para leerse, y acá no lo hay.
+
+   Las filas desaparecen como caja —`display: contents`— y las ocho
+   fotos del bloque caen directamente en una sola grilla de dos
+   columnas. Antes cada fila armaba su propia grilla y, como la primera
+   y la segunda traen tres fotos, quedaban dos arriba y una abajo con un
+   hueco al lado: el mosaico se veía dentado. */
 @media (max-width: 60rem) {
-  .fila,
-  .alta {
+  .bloque {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    height: auto;
     gap: 12px;
     margin-bottom: 12px;
+  }
+
+  .fila,
+  .alta {
+    display: contents;
   }
 
   .pieza {

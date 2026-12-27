@@ -62,5 +62,9 @@
 
   .encabezado p {
     font-size: 16px;
+    /* El ancho máximo salía de `calc(var(--u) * 660)`, que acá vale
+       116 px: el párrafo entraba de a tres palabras por renglón
+       teniendo la pantalla entera al lado. */
+    max-width: 34ch;
   }
 }

@@ -146,14 +146,21 @@
   }
 }
 
-/* Debajo de 700 px no entra una flecha ni al costado de las tarjetas ni
+/* Debajo de 960 px no entra una flecha ni al costado de las tarjetas ni
    afuera: van las dos juntas debajo. El hueco tiene que ser más alto que
    el círculo, o la tarjeta le queda encima: el diseño le deja 26 px para
    un círculo de 40. El lugar se lo hace la celda y no el relleno de la
    pila, que en pantallas bajas lo pisa otra regla de más abajo. El total
    que separa de lo que sigue queda igual. */
-@media (max-width: 43.75rem) {
+@media (max-width: 60rem) {
+  /* El carrusel deja de depender del ancho de contenido del sitio.
+
+     La tarjeta mide `min(400px, 78vw)` —304 px en un teléfono— y la
+     caja que la recorta medía 240: el texto de la reseña salía cortado
+     por los dos costados. El diseño tampoco la encierra en el ancho de
+     contenido: su carrusel mide el 92% de la ventana a 900 px. */
   .pila {
+    width: min(96vw, 1260px);
     margin-bottom: 24px;
   }
 

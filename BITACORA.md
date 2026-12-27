@@ -306,6 +306,58 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### Cinco cosas que en un teléfono se veían mal, y una regla que se repite
+
+*2026-12-27, etapas 2 a 6 del móvil.* El cliente mandó capturas. Lo que
+había, medido:
+
+- **La reseña salía cortada.** La tarjeta mide `min(400px, 78vw)` —304 px
+  en un teléfono— y la caja que la recorta medía 240: el texto se
+  perdía por los dos costados. La caja heredaba el ancho de contenido
+  del sitio, `min(1236px, 67.6vw)`, que a 390 px deja 264. El diseño no
+  la encierra ahí: su carrusel mide el 92% de la ventana. Ahora el
+  nuestro mide el 96%.
+- **La bajada de /cursos entraba de a tres palabras por renglón.** Su
+  `max-width` salía de `calc(var(--u) * 660)`, que a 390 px vale 116. Es
+  el mismo problema de la letra chica, aplicado al ancho: **todos** los
+  anchos medidos con la unidad del lienzo colapsan en un teléfono. Hay
+  cuarenta y tantos en el sitio; los demás estaban tapados por reglas de
+  móvil que ya existían.
+- **La galería se veía dentada.** Cada fila armaba su propia grilla de
+  dos columnas, y la primera y la segunda traen tres fotos: quedaban dos
+  arriba y una abajo con un hueco al lado. Ahora las filas desaparecen
+  como caja —`display: contents`— y las ocho fotos del bloque caen en
+  una sola grilla. En escritorio el reparto del diseño queda igual.
+- **En /staff sobraban 32 px a la derecha.** Las miniaturas eran de 72 px
+  fijos y entraban cuatro por renglón. Ahora se reparten el renglón en
+  tres y llegan justo al borde.
+- **Y el cambio de integrante saltaba.** `.retrato` anima `left`, `top`,
+  `width` y `height`: en pantalla ancha cada foto viaja de un lugar a
+  otro del plano y se mira bien, pero en móvil no hay plano —están en
+  fila— y al cambiar, una pasa de miniatura a foto grande mientras el
+  resto se reacomoda. Animar el tamaño ahí hace que todo salte. En móvil
+  queda solo el desvanecido.
+
+**El abanico de «Aprender haciendo» se rehízo para móvil.** Son cinco
+fotos a lo ancho pensadas para un escenario de 1250 px: encogerlo dejaba
+las de los costados en 47 px, y además hacía bajar archivos de 640 px
+para dibujarlos en 47. Ahora muestra una sola foto del ancho de la
+pantalla, con las mismas flechas redondas y el mismo rótulo sobre el
+degradado. Las demás siguen en el documento, transparentes y en el mismo
+lugar, así pasar de una a otra es un fundido y no un salto.
+
+**La regla que se repitió tres veces en un día:** cuando un override de
+móvil no hace efecto, es porque otra regla le gana. Dos formas:
+
+1. *Más específica.* `.puntosLista` contra `.puntosLista li`; `.control`
+   contra `.form input`. La de base gana aunque la otra esté en un
+   `@media`, porque las consultas no suman especificidad.
+2. *Más abajo en el mismo bloque.* Había un `.rol` y un
+   `.foto figcaption` duplicados dentro del mismo `@media`, y el segundo
+   ganaba. Los dos quedaron como código muerto hasta que se los buscó.
+
+Lo primero que hay que mirar, entonces, no es el valor sino quién gana.
+
 ### El móvil era la maqueta de escritorio encogida
 
 *2026-12-27, etapas 2 y 3 del móvil.* En un teléfono había textos de 3,9

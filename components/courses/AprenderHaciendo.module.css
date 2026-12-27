@@ -215,13 +215,19 @@
     font-size: clamp(22px, 6vw, 30px);
   }
 
+  /* Con una sola foto a lo ancho, el rótulo tiene lugar para leerse. */
+  .foto figcaption,
+  .foto .centrado {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
   .flecha {
     width: 36px;
     height: 36px;
-  }
-
-  .foto figcaption {
-    font-size: 9px;
   }
 }
 

@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import Image from "next/image";
 import { useVisor } from "@/components/media/Visor";
 import estilos from "./AprenderHaciendo.module.css";
@@ -49,12 +55,32 @@ export default function AprenderHaciendo({
   const { abrir, visor } = useVisor(fotos.map((foto) => foto.clave));
   const [centro, setCentro] = useState(0);
   const [escala, setEscala] = useState(1);
+  const [caja, setCaja] = useState(LIENZO);
   const escenario = useRef(null);
   const total = fotos.length;
+
+  /*
+    En un teléfono el abanico no entra: son cinco fotos a lo ancho
+    pensadas para un escenario de 1250 px, y encogerlo todo dejaba las
+    de los costados en 47 px —ilegibles, y además hacía bajar archivos
+    de 640 px para dibujarlos en 47—. Ahí se muestra una sola foto, del
+    ancho de la pantalla, y se pasa de una a otra con las mismas flechas.
+    Las demás siguen en el documento, transparentes y en el mismo lugar,
+    así el cambio es un fundido y no un salto.
+  */
+  const [sola, setSola] = useState(false);
+  useEffect(() => {
+    const consulta = window.matchMedia("(max-width: 60rem)");
+    const mirar = () => setSola(consulta.matches);
+    mirar();
+    consulta.addEventListener("change", mirar);
+    return () => consulta.removeEventListener("change", mirar);
+  }, []);
 
   /* Cuánto hay que encoger para entrar en el ancho disponible. */
   const medir = useCallback(() => {
     const ancho = escenario.current?.clientWidth ?? LIENZO;
+    setCaja(ancho);
     setEscala(Math.min(1, ancho / LIENZO));
   }, []);
 
@@ -66,7 +92,7 @@ export default function AprenderHaciendo({
 
   const mover = useCallback(
     (paso) => setCentro((c) => (((c + paso) % total) + total) % total),
-    [total]
+    [total],
   );
 
   /* Las flechas del teclado mueven el abanico cuando está enfocado. */
@@ -80,7 +106,11 @@ export default function AprenderHaciendo({
     }
   }
 
-  const alto = ALTO_BASE * escala;
+  /* Con una sola foto manda el ancho de la pantalla; con el abanico,
+     la escala. */
+  const anchoSolo = caja;
+  const altoSolo = (anchoSolo * LUGARES[0].h) / LUGARES[0].w;
+  const alto = sola ? altoSolo : ALTO_BASE * escala;
 
   return (
     <section
@@ -117,17 +147,24 @@ export default function AprenderHaciendo({
           /* Cuántos lugares hay entre esta foto y la del medio, contando
              por el camino más corto: así las de la izquierda dan números
              negativos y las de la derecha, positivos. */
-          let paso = ((i - centro) % total + total) % total;
+          let paso = (((i - centro) % total) + total) % total;
           if (paso > total / 2) paso -= total;
 
           const distancia = Math.abs(paso);
           const lado = Math.sign(paso) || 1;
           const lugar = LUGARES[distancia] ?? AFUERA;
           const visible = distancia < LUGARES.length;
-          const x = distancia < LUGARES.length ? lugar.x * Math.sign(paso) : AFUERA.x * lado;
+          const x =
+            distancia < LUGARES.length
+              ? lugar.x * Math.sign(paso)
+              : AFUERA.x * lado;
 
-          const ancho = lugar.w * escala;
-          const alto = lugar.h * escala;
+          const ancho = sola ? anchoSolo : lugar.w * escala;
+          const alto = sola ? altoSolo : lugar.h * escala;
+          /* Con una sola foto, todas comparten el lugar del medio: la
+             que está en turno se ve y las demás quedan transparentes
+             detrás, listas para el fundido. */
+          const seVe = sola ? distancia === 0 : visible;
 
           return (
             <figure
@@ -136,9 +173,9 @@ export default function AprenderHaciendo({
               style={{
                 width: `${ancho}px`,
                 height: `${alto}px`,
-                left: `calc(50% + ${x * escala}px)`,
-                opacity: visible ? 1 : 0,
-                pointerEvents: visible ? "auto" : "none",
+                left: sola ? "50%" : `calc(50% + ${x * escala}px)`,
+                opacity: seVe ? 1 : 0,
+                pointerEvents: seVe ? "auto" : "none",
               }}
             >
               <button
@@ -158,7 +195,9 @@ export default function AprenderHaciendo({
                   alt={foto.alt}
                   width={foto.ancho}
                   height={foto.alto}
-                  sizes="(max-width: 60rem) 60vw, 300px"
+                  /* En pantallas angostas la foto ocupa el ancho
+                      entero, no el 60% que ocupaba en el abanico. */
+                  sizes="(max-width: 60rem) 96vw, 300px"
                 />
               </button>
 
@@ -166,7 +205,9 @@ export default function AprenderHaciendo({
                   se lee en las que tienen tamaño para mostrarlo. */}
               <figcaption
                 className={distancia === 0 ? estilos.centrado : ""}
-                style={{ opacity: visible && (distancia === 0 || ancho >= 90) ? 1 : 0 }}
+                style={{
+                  opacity: visible && (distancia === 0 || ancho >= 90) ? 1 : 0,
+                }}
               >
                 {foto.titulo}
               </figcaption>

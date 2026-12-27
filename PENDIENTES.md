@@ -50,7 +50,7 @@ uno que vale para todos, así que va en `rediseno` y sale publicada.
 |---|---|---|---|
 | 1 | El peso: las imágenes que esquivan el optimizador, y el icono | `rediseno` | **hecha** el 27/12 |
 | 2 | La escala: que ningún texto quede en 4 px | `movil` | portada y /cursos hechas |
-| 3 | Los bloques que no tienen versión de móvil | `movil` | el del director, hecho |
+| 3 | Los bloques que no tienen versión de móvil | `movil` | director, galería, staff y abanico |
 | 4 | El dedo: zonas de toque chicas y pegadas | `movil` | puntos y botón de staff hechos |
 | 5 | Los botones flotantes, que tapan cosas | `movil` | por hacer |
 | 6 | Comportamiento: `hover`, `100vh`, el zoom de los campos, la lupa | `movil` | campos y `100vh` hechos |
