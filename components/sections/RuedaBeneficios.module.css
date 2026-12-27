@@ -446,3 +446,20 @@
     will-change: transform;
   }
 }
+
+/* ---------- Pantallas angostas ----------
+   Un beneficio por renglón.
+
+   En dos columnas cada botón tiene 127 px útiles —el resto se lo lleva
+   el relleno de la píldora—, así que tres de los cinco nombres se
+   parten en dos líneas y las píldoras quedan de dos alturas distintas,
+   dentadas. No alcanza con achicar el relleno: "acompañamiento
+   docente" no entra en una línea ni sin él.
+
+   Así los cinco empiezan en la misma vertical, ninguno se parte y las
+   píldoras miden todas lo mismo. */
+@media (max-width: 60rem) {
+  .lista ul {
+    grid-template-columns: 1fr;
+  }
+}
