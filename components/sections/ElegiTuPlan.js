@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { planes } from "@/content/courses";
 import estilos from "./ElegiTuPlan.module.css";
 
@@ -12,6 +13,18 @@ import estilos from "./ElegiTuPlan.module.css";
 export default function ElegiTuPlan() {
   return (
     <section className={estilos.seccion}>
+      {/* La foto del fondo. Estuvo como `background-image` de un
+          pseudoelemento y por ahí no pasa el optimizador: se bajaba el
+          archivo entero, 279 KB, igual en un monitor que en un teléfono.
+          Como elemento, se sirve del tamaño que hace falta y en AVIF.
+          El fundido que la apaga arriba y abajo sigue en `::after`. */}
+      <Image
+        className={estilos.fondo}
+        src="/images/planes/grupo.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+      />
       <div className={estilos.contenido}>
         <p className={estilos.bajada}>¿Curso o Carrera?</p>
         <h2 className={estilos.titulo}>Elegí tu plan más adecuado</h2>

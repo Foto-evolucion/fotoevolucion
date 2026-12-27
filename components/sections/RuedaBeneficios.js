@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import IconoBeneficio from "@/components/ui/IconoBeneficio";
 import estilos from "./RuedaBeneficios.module.css";
 
@@ -55,7 +56,6 @@ const GRADO = Math.PI / 180;
    práctica se las ve siempre a medio camino, cortadas por abajo. */
 const SALIDA_RUEDA = 0.6;
 const ENTRADA_OPINIONES = { desde: 0.15, hasta: 0.75 };
-
 
 /** Qué tan visible está un beneficio según cuánto se alejó del centro. */
 function opacidadSegunAngulo(grados) {
@@ -134,7 +134,7 @@ export default function RuedaBeneficios({ items, fondos, children }) {
             `translate(${(CENTRO.x - RADIO_ARCO * cos).toFixed(1)} ${(
               CENTRO.y +
               RADIO_ARCO * sen
-            ).toFixed(1)})`
+            ).toFixed(1)})`,
           );
           punto.style.opacity = o;
         }
@@ -152,7 +152,7 @@ export default function RuedaBeneficios({ items, fondos, children }) {
       setElegido(Math.round(centrado));
       acomodarSalida(t);
     },
-    [items.length]
+    [items.length],
   );
 
   /** La rueda se retira hacia arriba y las opiniones suben a ocupar su
@@ -176,7 +176,7 @@ export default function RuedaBeneficios({ items, fondos, children }) {
     const saleRueda = suave(r / SALIDA_RUEDA);
     const entranOpiniones = suave(
       (r - ENTRADA_OPINIONES.desde) /
-        (ENTRADA_OPINIONES.hasta - ENTRADA_OPINIONES.desde)
+        (ENTRADA_OPINIONES.hasta - ENTRADA_OPINIONES.desde),
     );
 
     const alto = rueda.offsetHeight;
@@ -223,7 +223,10 @@ export default function RuedaBeneficios({ items, fondos, children }) {
       const recorrido = seccion.offsetHeight - window.innerHeight;
       const avance =
         recorrido > 0
-          ? Math.min(1, Math.max(0, -seccion.getBoundingClientRect().top / recorrido))
+          ? Math.min(
+              1,
+              Math.max(0, -seccion.getBoundingClientRect().top / recorrido),
+            )
           : 0;
       destino.current = Math.min(1, avance / RECORRIDO_UTIL) * TRAMOS;
       arrancar();
@@ -265,20 +268,51 @@ export default function RuedaBeneficios({ items, fondos, children }) {
     arrancar();
   };
 
+  /*
+    Las fotos de fondo existen solo con la rueda, que aparece a partir de
+    961 px. Antes se dibujaban siempre: el CSS las tiene en
+    `display: none` en pantallas angostas, pero el navegador baja igual
+    cualquier <img> que esté en el documento, lo vea o no. Eran 370 KB
+    que en un teléfono no se usan nunca.
+
+    Son decorativas —`aria-hidden`, sin texto alternativo—, así que no
+    estar en el HTML inicial no le quita nada a nadie.
+  */
+  const [conRueda, setConRueda] = useState(false);
+  useEffect(() => {
+    const consulta = window.matchMedia("(min-width: 60.0625rem)");
+    const mirar = () => setConRueda(consulta.matches);
+    mirar();
+    consulta.addEventListener("change", mirar);
+    return () => consulta.removeEventListener("change", mirar);
+  }, []);
+
   const actualItem = items[Math.min(elegido, items.length - 1)];
 
   return (
     <section className={estilos.seccion} ref={seccionRef} id="beneficios">
       <div className={estilos.fijo}>
         <div className={estilos.fondos} aria-hidden="true">
-          {items.map((item, k) => {
-            const foto = fondos[item.fondo];
-            if (!foto?.src) return null;
-            return (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img key={item.titulo} data-fondo={k} src={foto.src} alt="" decoding="async" />
-            );
-          })}
+          {conRueda &&
+            items.map((item, k) => {
+              const foto = fondos[item.fondo];
+              if (!foto?.src) return null;
+              return (
+                /* Con `width` y `height`, y no con `fill`: la hoja de
+                   estilos coloca estas fotos a mano —la mitad izquierda,
+                   desvanecidas hacia la derecha— y `fill` escribe su
+                   propio posicionado en línea, que le ganaría. */
+                <Image
+                  key={item.titulo}
+                  data-fondo={k}
+                  src={foto.src}
+                  alt=""
+                  width={foto.ancho}
+                  height={foto.alto}
+                  sizes="56vw"
+                />
+              );
+            })}
         </div>
 
         {/* ---------- La rueda, solo en pantallas anchas ---------- */}
@@ -300,7 +334,10 @@ export default function RuedaBeneficios({ items, fondos, children }) {
             </button>
           ))}
 
-          <svg viewBox={`0 0 ${LIENZO.ancho} ${LIENZO.alto}`} aria-hidden="true">
+          <svg
+            viewBox={`0 0 ${LIENZO.ancho} ${LIENZO.alto}`}
+            aria-hidden="true"
+          >
             {/* El arco pasa por el centro de la rueda. Va de punta a
                 punta del lienzo para que no se vea dónde empieza. */}
             <path

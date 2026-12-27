@@ -2,10 +2,10 @@
   "Elegí tu plan". Medidas del diseño.
 
   El fondo son tres capas: el negro de la sección, la foto grupal al
-  40% y, encima, un fundido que la apaga arriba y abajo. Las dos de
-  arriba van en pseudoelementos detrás del contenido, no como una sola
-  imagen, porque así el empalme con la sección anterior y con la
-  siguiente queda en negro puro y no se ve ninguna costura.
+  40% y, encima, un fundido que la apaga arriba y abajo. El fundido va
+  en un pseudoelemento aparte, y no pintado sobre la misma imagen,
+  porque así el empalme con la sección anterior y con la siguiente
+  queda en negro puro y no se ve ninguna costura.
 */
 
 .seccion {
@@ -17,12 +17,13 @@
   background-color: #000;
 }
 
-.seccion::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+/* La foto, que es un elemento y no un fondo de CSS: así pasa por el
+   optimizador. Lo demás —dónde se recorta, cuánto se apaga— es lo
+   mismo que tenía como pseudoelemento. */
+.fondo {
   z-index: -1;
-  background: url("/images/planes/grupo.jpg") center 58% / cover no-repeat;
+  object-fit: cover;
+  object-position: center 58%;
   opacity: 0.4;
   pointer-events: none;
 }

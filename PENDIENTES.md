@@ -48,7 +48,7 @@ uno que vale para todos, así que va en `rediseno` y sale publicada.
 
 | # | Etapa | Dónde | Estado |
 |---|---|---|---|
-| 1 | El peso: las imágenes que esquivan el optimizador, y el icono | `rediseno` | por hacer |
+| 1 | El peso: las imágenes que esquivan el optimizador, y el icono | `rediseno` | **hecha** el 27/12 |
 | 2 | La escala: que ningún texto quede en 4 px | `movil` | por hacer |
 | 3 | Los bloques que no tienen versión de móvil | `movil` | por hacer |
 | 4 | El dedo: zonas de toque chicas y pegadas | `movil` | por hacer |

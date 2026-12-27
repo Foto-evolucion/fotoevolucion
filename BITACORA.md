@@ -306,6 +306,57 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### La portada bajaba 2 MB de fotos por fuera del optimizador
+
+*2026-12-27, etapa 1 del móvil.* Medida en producción con la caché
+apagada, la portada pesaba **2406 KB**, de los cuales 2014 KB eran 28
+imágenes servidas crudas: sin achicar, sin AVIF, el mismo archivo para
+un teléfono que para un monitor. A 1,5 Mbps, 12,5 segundos.
+
+**Causa:** cuatro lugares esquivaban `next/image`, cada uno por su
+motivo, y ninguno estaba mal a propósito.
+
+- Las miniaturas de las reseñas eran `<img>` a mano. Miden 84 px y
+  bajaban el archivo entero: `naty-3.jpg` son 1100x733 y 117 KB.
+- La cinta de «Hecho en clase» también, con un comentario que explicaba
+  por qué: diferir veintiocho imágenes en movimiento deja casillas
+  vacías. Era cierto, pero el problema era la carga diferida, no el
+  optimizador: con `loading="eager"` se consiguen las dos cosas.
+- Los fondos de la rueda de beneficios. **Y estos no se ven nunca en un
+  teléfono:** la hoja los tiene en `display: none` por debajo de 961 px.
+  Pero el navegador baja igual cualquier `<img>` que esté en el
+  documento, lo vea o no —es el mismo mecanismo que usa la galería para
+  adelantar el bloque siguiente—, así que eran 370 KB tirados.
+- El fondo de «Elegí tu plan» era un `background-image` de CSS, y por
+  ahí no pasa el optimizador. 279 KB, el archivo más pesado del sitio.
+
+Aparte, `app/icon.png` eran 512x512 y 85 KB para dibujar el icono de la
+pestaña. Comprimirlo no servía: con paleta baja a 54 KB pero el degradado
+del logo se escalona (RMSE 5,3 sobre 255, el peor píxel a 102).
+
+**Arreglo:** las tres primeras a `next/image` con su `sizes` real —84 px
+las miniaturas, `clamp(130px, 17vw, 480px)` la cinta, 56vw los fondos—;
+los fondos de la rueda además solo se dibujan cuando la rueda existe,
+mirando el `matchMedia` del mismo corte que usa la hoja; y el fondo de
+los planes pasa de pseudoelemento a elemento, con el fundido todavía en
+`::after`. El icono se partió en dos: `icon.png` de 64x64 y 3,2 KB para
+la pestaña, y el de 512 pasa a `icon1.png`, que el navegador solo pide
+si lo necesita.
+
+**Resultado:** la portada en un teléfono pasa de **2406 a 579 KB**, de
+12,5 a 3,0 segundos. En escritorio queda en 749 KB.
+
+**Cómo se comprobó que no se rompió nada:** una huella de la página
+—tag, clase, rectángulo y tamaño de letra de cada elemento— tomada antes
+y después, en escritorio y en móvil. Primero hay que medir dos veces sin
+tocar nada para saber cuánto ruido tiene: la rueda se posiciona por JS y
+se mueve uno o dos píxeles entre corridas. Con eso descontado, las únicas
+diferencias fueron las buscadas: cinco `<img>` menos en móvil y el fondo
+de los planes, que ahora es un elemento.
+
+**La regla:** `display: none` no evita una descarga. Si algo no se usa en
+una pantalla, no tiene que estar en el documento.
+
 ### Las flechas del carrusel de opiniones caían encima de las reseñas
 
 *2026-12-26, portada.* Los dos círculos con `‹` y `›` quedaban apoyados

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import estilos from "./FichaOpinion.module.css";
 
 /**
@@ -17,8 +18,18 @@ import estilos from "./FichaOpinion.module.css";
 /* Lo que Google muestra como fecha es cuánto pasó, no el día. Acá se
    publica el mes y el año, que es lo que se transcribió. */
 const MESES = [
-  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
+  "Enero",
+  "Febrero",
+  "Marzo",
+  "Abril",
+  "Mayo",
+  "Junio",
+  "Julio",
+  "Agosto",
+  "Septiembre",
+  "Octubre",
+  "Noviembre",
+  "Diciembre",
 ];
 
 function mesYAnio(iso) {
@@ -73,7 +84,10 @@ export default function FichaOpinion({
         </header>
 
         <div className={estilos.puntuacion}>
-          <span className={estilos.estrellas} aria-label={`${opinion.puntuacion} estrellas`}>
+          <span
+            className={estilos.estrellas}
+            aria-label={`${opinion.puntuacion} estrellas`}
+          >
             {"★".repeat(opinion.puntuacion)}
           </span>
           {fecha && <time dateTime={opinion.fecha}>{fecha}</time>}
@@ -93,12 +107,15 @@ export default function FichaOpinion({
                   onAmpliar?.(foto);
                 }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                {/* La miniatura mide 84 px y hay que decirlo: sin eso el
+                    navegador bajaba el archivo entero —hasta 118 KB de
+                    1100 px de ancho— para dibujarlo en un cuadradito. */}
+                <Image
                   src={`/images/opiniones/${foto.archivo}`}
                   alt={foto.alt}
+                  fill
+                  sizes="84px"
                   style={{ objectPosition: foto.encuadre }}
-                  loading="lazy"
                 />
                 {i === aMostrar.length - 1 && deMas > 0 && <em>+{deMas}</em>}
               </button>

@@ -1,4 +1,8 @@
-import { hechoEnClaseArriba, hechoEnClaseAbajo } from "@/content/hecho-en-clase";
+import Image from "next/image";
+import {
+  hechoEnClaseArriba,
+  hechoEnClaseAbajo,
+} from "@/content/hecho-en-clase";
 import estilos from "./HechoEnClase.module.css";
 
 /**
@@ -26,21 +30,26 @@ function Cinta({ fotos, haciaLaDerecha = false }) {
               className={estilos.pieza}
               aria-hidden={tanda === 1 ? "true" : undefined}
             >
-              {/* Sin next/image y sin carga diferida: son veintiocho
-                  imágenes en movimiento continuo, todas al mismo tamaño
-                  y recortadas en cuadrado. Diferirlas deja casillas
-                  vacías que se llenan de golpe cuando ya entraron en
-                  pantalla, que es justo lo que se ve. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              {/* Sin carga diferida, y a propósito: son veintiocho
+                  imágenes en movimiento continuo. Diferirlas deja
+                  casillas vacías que se llenan de golpe cuando ya
+                  entraron en pantalla, que es justo lo que se ve.
+
+                  Lo que sí hace falta es decir cuánto miden: la pieza es
+                  un cuadrado de `clamp(130px, 17vw, 480px)` y antes se
+                  bajaba el archivo entero —hasta 149 KB de 1000 px— para
+                  dibujarlo a 130 en un teléfono. */}
+              <Image
                 src={`/images/hecho-en-clase/${foto.archivo}`}
                 alt={tanda === 0 ? foto.alt : ""}
+                fill
+                sizes="clamp(130px, 17vw, 480px)"
+                loading="eager"
                 style={{ objectPosition: foto.encuadre }}
-                decoding="async"
               />
               <figcaption>{foto.rotulo}</figcaption>
             </figure>
-          ))
+          )),
         )}
       </div>
     </div>
