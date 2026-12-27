@@ -159,6 +159,7 @@ export default function MosaicoGaleria({ fotos }) {
                         alt={foto.alt}
                         fill
                         sizes={MEDIDA_PIEZA}
+                      quality={85}
                         placeholder={foto.borrosa ? "blur" : "empty"}
                         blurDataURL={foto.borrosa}
                         loading={precargando ? "eager" : "lazy"}
@@ -193,13 +194,19 @@ export default function MosaicoGaleria({ fotos }) {
             if (evento.target === evento.currentTarget) setAbierta(null);
           }}
         >
-          <div className={estilos.marco}>
+          {/* La proporción de la foto abierta: la necesita el CSS para
+              que el marco calce justo, sin franjas ni recortes. */}
+          <div
+            className={estilos.marco}
+            style={{ "--proporcion": foto.ancho / foto.alto }}
+          >
             <Image
               src={foto.src}
               alt={foto.alt}
               width={foto.ancho}
               height={foto.alto}
-              sizes="(max-width: 60rem) 94vw, min(82vw, 1100px)"
+              sizes="(max-width: 60rem) 94vw, min(90vw, 1280px)"
+              quality={92}
             />
           </div>
 

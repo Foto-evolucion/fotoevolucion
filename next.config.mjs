@@ -61,8 +61,11 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     /* A partir de Next 16 hay que declarar las calidades que se usan.
-       82 es el valor del hero; 75 es el que Next aplica por defecto. */
-    qualities: [75, 82],
+       75 es el valor por defecto de Next y 82 el del hero. Los dos de
+       arriba son de la galería: es una escuela de fotografía y ahí las
+       fotos son la obra, no la decoración. 92 para la foto ampliada,
+       que es donde se la mira de verdad; 85 para el mosaico. */
+    qualities: [75, 82, 85, 92],
   },
   async headers() {
     return [

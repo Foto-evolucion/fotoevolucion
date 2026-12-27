@@ -9,51 +9,51 @@
  */
 export const borrosas = {
   "01-pintado-con-luz.jpg":
-    "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoMAAgAA8BgJagCdAELTaXJwwAA/vfGukGAfQgHZ2fY87QadGel85DeZxP/HpvbnZDAAA==",
+    "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoMAAgAA8BgJagCdAELTaXJwwAA/vfGukGAfQgHZ2fY87QadGel85DeZxP/Hpvbm4AAAA==",
   "02-fotografia-nocturna.jpg":
-    "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoMAAwAA8BgJQAAXOhMk6JIAP72qLs3vJMVbmpX0tU8Szh1bh49ftQaOAzCy9NJ74AAAA==",
+    "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACQAQCdASoMAAwAA8BgJQAAXNKykvgA/vaouze8kxVt3ciaU0cjXCwK3Dx6/ag0cBex96AF4AA=",
   "03-salida-nocturna.jpg":
     "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoMAAgAA8BgJQBOgCHgUWfBgAD+8O2/Sw6tbGF3jl9q4mfASy3GtBW1hIdnbPNQgd8AAA==",
   "04-retroproyeccion.jpg":
-    "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoMAAgAA8BgJbACdLoAAnMkJoafAAD+yGljJE4yLyILkIYJkNI+xlwi+F+j4b3PFBwMZsi8X//jC7rWz9WnhJio9nuz+3A4XqglDIrvMAA=",
+    "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoMAAgAA8BgJbACdLoAAs3UDRn7wAD+yNXDcBeVFfn0B6IysB7R1DTaRGC4ESHpOpbbfB/4wu61s/Vp4SYqPZ7s/twOF6oJQyK7zAAA",
   "05-backstage-retroproyeccion.jpg":
     "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAAkAA8BgJZQAAvwVeXPEyAD9A2JukmuQlaj+aPGh/q83vtHYgsnqB2NCPP+ofjOk/e3cAAA=",
   "06-congelado-deportivo.jpg":
-    "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACwAQCdASoMAAwAA8BgJQBOgBtHsCYAAP7vkrcgfApVQ05jgka0fjVbFcL+iWme/KunNAK1uL3wPgAA",
+    "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACwAQCdASoMAAwAA8BgJQBOgBrRjDpIAP7vkrcgfApVQ05jgka0fjVbFcL+iWm+xzx5rNUXlCl/wqAA",
   "07-ensayo-fotografico.jpg":
-    "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoMAAYAA8BgJaQAAluWCwAA/sDUReBxVTIp7/k5AvjkIcuLPWh46Zwwql8AAA==",
+    "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACQAQCdASoMAAYAA8BgJaQAAp1HI1AA/sDQbaSZ5kUHvfiNUVxBAhZr7Y7AAAAA",
   "08-composicion.jpg":
     "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoMAAgAA8BgJZwAAtz3FViHJAD+932bqF6Hr4wb8M9D4GMM6U3bfAVsqc6PcwoAAAA=",
   "09-edicion.jpg":
-    "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAAgAA8BgJbACdAC9jQmqwADOPSg5/FzAIDLDRE1tI9i2qiLRQmdzyGxsJN+6sdSfnoZAAAA=",
+    "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoMAAgAA8BgJbACdACUgJgKAADOPSg5/FzAIDLDRE164ZMacpd9/edYgdPSd1OZT/dWOpPz0MgAAA==",
   "10-retrato.jpg":
-    "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoKAAwAA8BgJQBYdiFrvfUCUAD+815rPRZVECxfbl9MqUhJitWe8Q3bcCkScYpxEh+AjdyES4AAAA==",
+    "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoKAAwAA8BgJQBYdiFsqyANJuAA/vNeaz0WVRAsX25fTLWvevczDRVe6XYIBu7gjH3C4fAEbuQiXAAA",
   "11-macro.jpg":
-    "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoMAAgAA8BgJaACdAEDnMHNH94AAP7qOm4msi8Ae64IycKq/tNCNzok5UNeqXLPsd6Bh6JZyyERcZpr3hHysAKNVOwAAA==",
+    "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoMAAgAA8BgJaACdAEDnL55R4AA/uo6biayLwB7rgjJwqr+00I3OiTlQ16pcs+x3oGHolnLIRFxqdlntb+74Gwf2kAAAA==",
   "12-produccion-tematica.jpg":
     "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoMAAgAA8BgJaACdADdLcMF7kAA/vbXm1JSOqX8xDRIBrkW8Zc1VzkOLUFxEZTZAAA=",
   "13-expresividad.jpg":
-    "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoMAAgAA8BgJaQAAsQzQ5B0AAD7xmT6ROZy2izRkI9FpLDkHZHwKIHJSROEyhv8v8h6kXB3//IcMAAAAAA=",
+    "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoMAAgAA8BgJaQAAsQzMZJOAAD7x1d417lQi+8Wx/XYiSouoWhZjkmDnSNTDCv1T9YRMkpdZSf+7AAA",
   "14-book.jpg":
-    "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoKAAwAA8BgJZQC7AEVzCzQAAD+8YCpHVTEMguJl3hmt7/MixApwUIWrPt4+6xP/JU++oAA",
+    "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoKAAwAA8BgJZQC7AEVzTceAAD+8YCpHVTEMguJl3hmt5J2LFWicFURJoaHlyRO6E90DWSSAAA=",
   "15-beauty.jpg":
-    "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoMAAUAA8BgJbACdAEQFDU0AAD+0NsLAG/funnp+Aqr+Aej69ONauRoJqgHoA0APPYFGTregq9/HmpHon2twAAA",
+    "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoMAAYAA8BgJbACdH8AGAt1qqAA/tB0sExJhN0Tk+UGWM/0m6bEFyt0VZN/ZzUwcyAoFxnQ3FCz62tq+7gREZrxfggAAA==",
   "16-direccion-de-modelo.jpg":
-    "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoMAAgAA8BgJaQAAp1vPR4gAP7zYtK/VpVXrcqBBf43USXUSH/5nAFYuZ19meGGyhwAAA==",
+    "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoMAAgAA8BgJaQAAp1vPSVQAP7zYtK/VpVXrcqBBf43USXUSBUamotLoZ1+/ovoDRA4AA==",
   "17-alteracion-de-la-escala.jpg":
     "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoMAAkAA8BgJaQAAsf3vD+AAP73v0qVAS4+Y7CtGxZrsDZC1GoAAA==",
   "18-contraluz-de-objetos.jpg":
-    "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQAgCdASoMAAwAA8BgJYwCdAYrdnYlg/Gz2AAA/P7BMUBEwtF/Nn/sky88hae32ePG8cs2QbHGEsWWjF2Ojf3j5uc4Krxq4nFyUBy0eVqB3d9TRnP/ysjMTynH+6QKYjH0QhcgAAA=",
+    "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoMAAwAA8BgJYwCdAYrdnYlg/Gz2AAA/P7BMUBEwtF/Nn/sky88hae32ePG8cs2QbHGEsWWjF2Ojf3j5uc4Krxq4nFyUBY4KGz5sep2FE3/lZGYnlOP91BsDL64hcgA",
   "19-desenfoque.jpg":
-    "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoMAAgAA8BgJbACdADca15AAP66U20cyttdgr6lADq73MoG6GXgM8we9M1fNwLTN70tiWmcCStuGlAA",
+    "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoMAAgAA8BgJbACdADcgbGIAAD+ulNtHMrbXYK+pQA6u9zKBuhl4DO82pgZ2r35Gve9LYl+XdJ+tWuQAAA=",
   "20-sentimientos.jpg":
-    "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoMAAgAA8BgJQBOgBsyHigA/upUvOaK60nus1788rsoTOWh4zS5yBazykAAAA==",
+    "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoMAAgAA8BgJQBOgBsyHigA/upUvOaDgA6TZ6wV3iPqqkScxoyaNCD9d0AAAA==",
   "21-high-key.jpg":
-    "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoMAAgAA8BgJZwAAppaMvAA9dVEJ27UWrA0KgEnLPkJg4ze20lie2gAAAA=",
+    "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoMAAgAA8BgJZwAAppaMvAA9dUvh1QqtWXipzTf+jMNvBrjMlki+QAAAAA=",
   "22-fotografia-infantil.jpg":
-    "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoKAAwAA8BgJaQAAudZ9M0AAP70m9+Q64rkY4gocdXMRs+x/AmNvSsuNMhAAA==",
+    "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoKAAwAA8BgJaQAAudZ9M0AAP70m9+Q64rkY4gocdXMRs+x/AmNvSsuKXQAAA==",
   "23-tecnicas-fotograficas.jpg":
-    "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoMAAYAA8BgJZgCdAEanqbuNwAA/vF0SnNYSx46stn5KHWW5pu1gdDQC0nc4MjuOfeRQZKGpR8TAIo+tPdMr8kPAAA=",
+    "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoMAAYAA8BgJZgCdAEanqbvtvAAAP7xdEpzWEseOrLZ+Sh0/abtYHQ0AtJ3N+kGd+FQnziWsEasq3oO0YEYdHwAAAA=",
   "24-iluminacion.jpg":
     "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoMAAgAA8BgJaQAAl2CDQI4AAD++FZryDCQsRfG4VDZqG7TxcWifcrIpl6tagUu4AAAAA==",
 };
