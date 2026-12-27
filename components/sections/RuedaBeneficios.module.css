@@ -232,8 +232,10 @@
       font-size var(--vel) var(--curva);
   }
 
-  .etiqueta:hover {
-    color: color-mix(in srgb, var(--blanco-puro) 50%, transparent);
+  @media (hover: hover) {
+    .etiqueta:hover {
+      color: color-mix(in srgb, var(--blanco-puro) 50%, transparent);
+    }
   }
 
   .elegida {

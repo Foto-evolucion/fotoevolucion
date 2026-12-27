@@ -148,9 +148,11 @@
     border-color 0.2s;
 }
 
-.flecha:hover {
-  background-color: rgb(255 255 255 / 0.133);
-  border-color: var(--blanco-puro);
+@media (hover: hover) {
+  .flecha:hover {
+    background-color: rgb(255 255 255 / 0.133);
+    border-color: var(--blanco-puro);
+  }
 }
 
 .flecha:focus-visible {
@@ -203,9 +205,11 @@
   color: var(--negro);
 }
 
-.claro .flecha:hover {
-  background-color: var(--blanco-puro);
-  border-color: var(--negro);
+@media (hover: hover) {
+  .claro .flecha:hover {
+    background-color: var(--blanco-puro);
+    border-color: var(--negro);
+  }
 }
 
 @media (max-width: 60rem) {

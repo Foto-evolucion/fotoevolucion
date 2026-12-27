@@ -48,9 +48,11 @@
   display: block;
 }
 
-.pieza:hover {
-  transform: scale(1.015);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+@media (hover: hover) {
+  .pieza:hover {
+    transform: scale(1.015);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
 }
 
 .pieza:active {
@@ -98,8 +100,10 @@
     filter var(--vel) var(--curva);
 }
 
-.verMas:hover {
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .verMas:hover {
+    filter: brightness(1.08);
+  }
 }
 
 .verMas:active {
@@ -216,10 +220,12 @@
     transform 0.12s ease-out;
 }
 
-.cerrar:hover,
-.anterior:hover,
-.siguiente:hover {
-  background-color: color-mix(in srgb, var(--blanco-puro) 25%, transparent);
+@media (hover: hover) {
+  .cerrar:hover,
+  .anterior:hover,
+  .siguiente:hover {
+    background-color: color-mix(in srgb, var(--blanco-puro) 25%, transparent);
+  }
 }
 
 .cerrar:active,

@@ -21,6 +21,16 @@
   position: relative;
   display: grid;
   overflow: hidden;
+  /*
+    El mapa queda en su propia capa.
+
+    Leaflet apila lo suyo hasta 1000 —los mandos y la atribución van
+    ahí—, y el botón de WhatsApp del sitio está en 150: sin esto, el
+    mapa le pasa por encima y le come la esquina. Aislándolo, todo ese
+    apilamiento es asunto interno del marco, que participa del resto de
+    la página con un solo nivel, el suyo.
+  */
+  isolation: isolate;
 }
 
 .lienzo {
@@ -63,9 +73,11 @@
   border-bottom-color: color-mix(in srgb, var(--blanco-puro) 18%, transparent);
 }
 
-.lienzo :global(.leaflet-bar a:hover) {
-  background-color: var(--celeste);
-  color: var(--negro);
+@media (hover: hover) {
+  .lienzo :global(.leaflet-bar a:hover) {
+    background-color: var(--celeste);
+    color: var(--negro);
+  }
 }
 
 /* La atribución que pide la licencia: se lee, pero no compite con el

@@ -74,8 +74,10 @@
   transition: filter var(--vel-rapida) var(--curva);
 }
 
-.boton:hover {
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .boton:hover {
+    filter: brightness(1.08);
+  }
 }
 
 /* ---------- La composición de fotos ---------- */
@@ -216,17 +218,21 @@
   transition: stroke var(--vel-rapida) var(--curva);
 }
 
-.premio:hover,
-.premio:focus-visible,
-.premioAbierto {
-  transform: scale(1.12);
-  background-color: #3a424b;
+@media (hover: hover) {
+  .premio:hover,
+  .premio:focus-visible,
+  .premioAbierto {
+    transform: scale(1.12);
+    background-color: #3a424b;
+  }
 }
 
-.premio:hover svg,
-.premio:focus-visible svg,
-.premioAbierto svg {
-  stroke: var(--celeste);
+@media (hover: hover) {
+  .premio:hover svg,
+  .premio:focus-visible svg,
+  .premioAbierto svg {
+    stroke: var(--celeste);
+  }
 }
 
 .globo {
@@ -263,12 +269,14 @@
   font-size: 14px;
 }
 
-.premio:hover .globo,
-.premio:focus-visible .globo,
-.premioAbierto .globo {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
+@media (hover: hover) {
+  .premio:hover .globo,
+  .premio:focus-visible .globo,
+  .premioAbierto .globo {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
 }
 
 /* ---------- Pantallas anchas ---------- */
@@ -410,10 +418,12 @@
     transform: translateY(-50%) rotate(45deg);
   }
 
-  .premio:hover .globo,
-  .premio:focus-visible .globo,
-  .premioAbierto .globo {
-    transform: translate(0, -50%);
+  @media (hover: hover) {
+    .premio:hover .globo,
+    .premio:focus-visible .globo,
+    .premioAbierto .globo {
+      transform: translate(0, -50%);
+    }
   }
 }
 

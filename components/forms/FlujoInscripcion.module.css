@@ -136,9 +136,11 @@
     opacity var(--vel-rapida) var(--curva);
 }
 
-.continuar:hover:not(:disabled) {
-  background-color: var(--negro);
-  color: var(--blanco);
+@media (hover: hover) {
+  .continuar:hover:not(:disabled) {
+    background-color: var(--negro);
+    color: var(--blanco);
+  }
 }
 
 .continuar:disabled {
@@ -212,8 +214,10 @@
     box-shadow var(--vel-rapida) var(--curva);
 }
 
-.select:hover {
-  border-color: var(--gris);
+@media (hover: hover) {
+  .select:hover {
+    border-color: var(--gris);
+  }
 }
 
 .select:focus {
@@ -271,9 +275,11 @@
     color var(--vel-rapida) var(--curva);
 }
 
-.enviar:hover:not(:disabled) {
-  background-color: var(--negro);
-  color: var(--blanco);
+@media (hover: hover) {
+  .enviar:hover:not(:disabled) {
+    background-color: var(--negro);
+    color: var(--blanco);
+  }
 }
 
 .enviar:disabled {
@@ -364,8 +370,10 @@
   transition: background-color var(--vel-rapida) var(--curva);
 }
 
-.exitoWhatsapp:hover {
-  background-color: var(--blanco);
+@media (hover: hover) {
+  .exitoWhatsapp:hover {
+    background-color: var(--blanco);
+  }
 }
 
 @media (min-width: 40rem) {

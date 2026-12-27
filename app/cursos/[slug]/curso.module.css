@@ -269,8 +269,10 @@
   transition: filter 0.2s;
 }
 
-.turno a:hover {
-  filter: brightness(1.1);
+@media (hover: hover) {
+  .turno a:hover {
+    filter: brightness(1.1);
+  }
 }
 
 .turno a:focus-visible {
@@ -347,9 +349,11 @@
     transform 0.12s ease-out;
 }
 
-.descargar:hover {
-  background-color: var(--celeste);
-  color: var(--negro);
+@media (hover: hover) {
+  .descargar:hover {
+    background-color: var(--celeste);
+    color: var(--negro);
+  }
 }
 
 .descargar:active {

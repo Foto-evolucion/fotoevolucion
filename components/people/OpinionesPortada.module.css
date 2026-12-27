@@ -68,10 +68,12 @@
     color var(--vel-rapida) var(--curva);
 }
 
-.flecha:hover {
-  background-color: color-mix(in srgb, var(--blanco-puro) 15%, transparent);
-  border-color: var(--celeste);
-  color: var(--celeste);
+@media (hover: hover) {
+  .flecha:hover {
+    background-color: color-mix(in srgb, var(--blanco-puro) 15%, transparent);
+    border-color: var(--celeste);
+    color: var(--celeste);
+  }
 }
 
 /*
@@ -112,14 +114,18 @@
   transition: transform var(--vel-rapida) var(--curva);
 }
 
-.verMas:hover,
-.verMas:focus-visible {
-  border-bottom-color: var(--celeste);
+@media (hover: hover) {
+  .verMas:hover,
+  .verMas:focus-visible {
+    border-bottom-color: var(--celeste);
+  }
 }
 
-.verMas:hover span,
-.verMas:focus-visible span {
-  transform: translate(2px, -2px);
+@media (hover: hover) {
+  .verMas:hover span,
+  .verMas:focus-visible span {
+    transform: translate(2px, -2px);
+  }
 }
 
 .completa {

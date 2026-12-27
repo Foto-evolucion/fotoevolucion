@@ -54,8 +54,10 @@
   animation-name: desfileDerecha;
 }
 
-.cinta:hover .riel {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .cinta:hover .riel {
+    animation-play-state: paused;
+  }
 }
 
 /* La mitad del riel es la segunda tanda, idéntica a la primera: al
@@ -113,8 +115,10 @@
   pointer-events: none;
 }
 
-.pieza:hover figcaption {
-  opacity: 1;
+@media (hover: hover) {
+  .pieza:hover figcaption {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

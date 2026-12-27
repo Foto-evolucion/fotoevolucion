@@ -45,9 +45,11 @@
   pointer-events: auto;
 }
 
-.boton:hover {
-  background-color: var(--celeste);
-  color: var(--negro);
+@media (hover: hover) {
+  .boton:hover {
+    background-color: var(--celeste);
+    color: var(--negro);
+  }
 }
 
 .flecha {

@@ -63,9 +63,11 @@
     color var(--vel-rapida) var(--curva);
 }
 
-.red:hover {
-  background-color: var(--celeste);
-  color: var(--sobre-celeste);
+@media (hover: hover) {
+  .red:hover {
+    background-color: var(--celeste);
+    color: var(--sobre-celeste);
+  }
 }
 
 /* Sin `gap`: el aire lo pone el margen del título, que es el que
@@ -97,8 +99,10 @@
   transition: color var(--vel-rapida) var(--curva);
 }
 
-.enlace:hover {
-  color: var(--celeste);
+@media (hover: hover) {
+  .enlace:hover {
+    color: var(--celeste);
+  }
 }
 
 /* El ícono no se encoge ni se separa del renglón: queda alineado con la
@@ -118,8 +122,10 @@
   color: var(--celeste);
 }
 
-a.enlaceIcono:hover {
-  color: var(--celeste);
+@media (hover: hover) {
+  a.enlaceIcono:hover {
+    color: var(--celeste);
+  }
 }
 
 /* Cómo se entra al local. Va pegado a la dirección y en celeste porque
@@ -175,8 +181,10 @@ a.enlaceIcono:hover {
   transition: text-decoration-color var(--vel-rapida) var(--curva);
 }
 
-.verMapa:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .verMapa:hover {
+    text-decoration: underline;
+  }
 }
 
 .legal {
@@ -261,13 +269,15 @@ a.enlaceIcono:hover {
   color: var(--negro);
 }
 
-/* Lo que se mantiene celeste sobre el gris. */
-.claro .titulo,
-.claro .acceso,
-.claro .verMapa,
-.claro .enlace:hover,
-.claro a.enlaceIcono:hover {
-  color: var(--celeste);
+@media (hover: hover) {
+  /* Lo que se mantiene celeste sobre el gris. */
+  .claro .titulo,
+  .claro .acceso,
+  .claro .verMapa,
+  .claro .enlace:hover,
+  .claro a.enlaceIcono:hover {
+    color: var(--celeste);
+  }
 }
 
 .claro .legal,
@@ -275,8 +285,10 @@ a.enlaceIcono:hover {
   color: rgb(38 43 48 / 0.702);
 }
 
-.claro .legal .enlace:hover {
-  color: var(--celeste);
+@media (hover: hover) {
+  .claro .legal .enlace:hover {
+    color: var(--celeste);
+  }
 }
 
 /* ---------- Pantallas angostas ----------

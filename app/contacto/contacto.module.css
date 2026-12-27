@@ -99,11 +99,13 @@
     border-color 0.2s;
 }
 
-/* Se pinta la fila entera y no solo el enlace: así se lee como un botón
-   ancho con su rótulo adentro, que es lo que es. */
-.fila:hover {
-  background-color: var(--celeste);
-  border-color: var(--celeste);
+@media (hover: hover) {
+  /* Se pinta la fila entera y no solo el enlace: así se lee como un botón
+     ancho con su rótulo adentro, que es lo que es. */
+  .fila:hover {
+    background-color: var(--celeste);
+    border-color: var(--celeste);
+  }
 }
 
 .clave {
@@ -138,11 +140,13 @@
   color: inherit;
 }
 
-.fila:hover .clave,
-.fila:hover .enlaceFila,
-.fila:hover .enlaceFila svg,
-.fila:hover .enlaceFila a {
-  color: var(--blanco-puro);
+@media (hover: hover) {
+  .fila:hover .clave,
+  .fila:hover .enlaceFila,
+  .fila:hover .enlaceFila svg,
+  .fila:hover .enlaceFila a {
+    color: var(--blanco-puro);
+  }
 }
 
 a.enlaceFila:active {

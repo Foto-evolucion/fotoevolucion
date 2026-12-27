@@ -48,8 +48,10 @@
   color: var(--gris);
 }
 
-.control:hover {
-  border-color: var(--gris);
+@media (hover: hover) {
+  .control:hover {
+    border-color: var(--gris);
+  }
 }
 
 .control:focus {

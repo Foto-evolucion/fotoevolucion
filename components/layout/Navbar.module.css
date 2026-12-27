@@ -171,10 +171,12 @@
   transition: transform var(--vel) var(--curva);
 }
 
-.enlace:hover,
-.activo,
-.destacado {
-  color: var(--celeste);
+@media (hover: hover) {
+  .enlace:hover,
+  .activo,
+  .destacado {
+    color: var(--celeste);
+  }
 }
 
 .activo,
@@ -182,9 +184,11 @@
   font-weight: var(--peso-black);
 }
 
-.enlace:hover::after,
-.activo::after {
-  transform: scaleX(1);
+@media (hover: hover) {
+  .enlace:hover::after,
+  .activo::after {
+    transform: scaleX(1);
+  }
 }
 
 /*
@@ -211,12 +215,14 @@
   color: var(--blanco-puro);
 }
 
-/* Y el celeste del activo y del de contacto se reafirma acá, porque el
-   selector de arriba es más específico que el que lo pone. */
-.portada:not(.claro) .enlace:hover,
-.portada:not(.claro) .activo,
-.portada:not(.claro) .destacado {
-  color: var(--celeste);
+@media (hover: hover) {
+  /* Y el celeste del activo y del de contacto se reafirma acá, porque el
+     selector de arriba es más específico que el que lo pone. */
+  .portada:not(.claro) .enlace:hover,
+  .portada:not(.claro) .activo,
+  .portada:not(.claro) .destacado {
+    color: var(--celeste);
+  }
 }
 
 .portada .activo::after {
@@ -227,13 +233,15 @@
   color: var(--negro);
 }
 
-/* Sobre el vidrio blanco el celeste de marca pierde contraste, así que
-   el diseño usa acá un celeste un paso más oscuro. Va el valor tal cual
-   lo escribió la diseñadora. */
-.claro .enlace:hover,
-.claro .activo,
-.claro .destacado {
-  color: #1b8fd0;
+@media (hover: hover) {
+  /* Sobre el vidrio blanco el celeste de marca pierde contraste, así que
+     el diseño usa acá un celeste un paso más oscuro. Va el valor tal cual
+     lo escribió la diseñadora. */
+  .claro .enlace:hover,
+  .claro .activo,
+  .claro .destacado {
+    color: #1b8fd0;
+  }
 }
 
 /* ---------- Desktop ----------

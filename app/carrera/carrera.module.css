@@ -104,8 +104,10 @@
     filter 0.2s;
 }
 
-.boton:hover {
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .boton:hover {
+    filter: brightness(1.08);
+  }
 }
 
 .boton:active {
@@ -369,9 +371,11 @@
     transform 0.12s ease-out;
 }
 
-.verCurso:hover {
-  background-color: var(--negro);
-  color: var(--blanco-puro);
+@media (hover: hover) {
+  .verCurso:hover {
+    background-color: var(--negro);
+    color: var(--blanco-puro);
+  }
 }
 
 .verCurso:active {
@@ -517,9 +521,11 @@
     transform 0.12s ease-out;
 }
 
-.descargar:hover {
-  background-color: var(--celeste);
-  color: var(--negro);
+@media (hover: hover) {
+  .descargar:hover {
+    background-color: var(--celeste);
+    color: var(--negro);
+  }
 }
 
 .descargar:active {

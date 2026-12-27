@@ -43,8 +43,10 @@
   object-fit: cover;
 }
 
-.retrato:hover {
-  opacity: 1;
+@media (hover: hover) {
+  .retrato:hover {
+    opacity: 1;
+  }
 }
 
 .retrato:active {
@@ -164,9 +166,11 @@
     transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.instagram:hover {
-  background-color: var(--celeste);
-  color: var(--negro-hondo);
+@media (hover: hover) {
+  .instagram:hover {
+    background-color: var(--celeste);
+    color: var(--negro-hondo);
+  }
 }
 
 .numero {
@@ -225,8 +229,10 @@
     filter 0.2s;
 }
 
-.boton:hover {
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .boton:hover {
+    filter: brightness(1.08);
+  }
 }
 
 .boton:active {
@@ -268,10 +274,12 @@
     transform 0.12s ease-out;
 }
 
-.flecha:hover {
-  background-color: var(--celeste);
-  border-color: var(--celeste);
-  color: var(--tinta);
+@media (hover: hover) {
+  .flecha:hover {
+    background-color: var(--celeste);
+    border-color: var(--celeste);
+    color: var(--tinta);
+  }
 }
 
 .flecha:active {

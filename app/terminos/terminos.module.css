@@ -27,10 +27,12 @@
     color var(--vel-rapida) var(--curva);
 }
 
-.indiceEnlace:hover {
-  background-color: var(--celeste);
-  border-color: var(--celeste);
-  color: var(--negro);
+@media (hover: hover) {
+  .indiceEnlace:hover {
+    background-color: var(--celeste);
+    border-color: var(--celeste);
+    color: var(--negro);
+  }
 }
 
 .documento {

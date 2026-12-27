@@ -121,8 +121,10 @@
     filter 0.2s;
 }
 
-.enviar:hover:not(:disabled) {
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .enviar:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
 }
 
 .enviar:active:not(:disabled) {
@@ -232,8 +234,10 @@
   color: var(--blanco-puro);
 }
 
-.exitoWhatsapp:hover {
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .exitoWhatsapp:hover {
+    filter: brightness(1.08);
+  }
 }
 
 .exitoOtra {
@@ -242,9 +246,11 @@
   color: var(--negro);
 }
 
-.exitoOtra:hover {
-  background-color: var(--negro);
-  color: var(--blanco-puro);
+@media (hover: hover) {
+  .exitoOtra:hover {
+    background-color: var(--negro);
+    color: var(--blanco-puro);
+  }
 }
 
 .exitoWhatsapp:active,

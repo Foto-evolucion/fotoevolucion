@@ -162,9 +162,11 @@
   color: var(--celeste);
 }
 
-.verTodas:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .verTodas:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 /* ---------- Respuesta con estructura ----------

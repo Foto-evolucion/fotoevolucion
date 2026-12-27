@@ -36,9 +36,11 @@
   color: var(--negro);
 }
 
-.solido:hover {
-  background-color: var(--negro);
-  color: var(--blanco);
+@media (hover: hover) {
+  .solido:hover {
+    background-color: var(--negro);
+    color: var(--blanco);
+  }
 }
 
 /* ---------- Contorno: acción secundaria ---------- */
@@ -48,9 +50,11 @@
   border-color: var(--texto);
 }
 
-.contorno:hover {
-  background-color: var(--texto);
-  color: var(--fondo);
+@media (hover: hover) {
+  .contorno:hover {
+    background-color: var(--texto);
+    color: var(--fondo);
+  }
 }
 
 /* ---------- Inverso: sobre fondo oscuro o imagen ---------- */
@@ -60,10 +64,12 @@
   border-color: rgba(232, 236, 238, 0.45);
 }
 
-.inverso:hover {
-  background-color: var(--blanco);
-  color: var(--negro);
-  border-color: var(--blanco);
+@media (hover: hover) {
+  .inverso:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+    border-color: var(--blanco);
+  }
 }
 
 .boton :global(svg) {

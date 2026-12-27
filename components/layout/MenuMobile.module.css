@@ -16,8 +16,10 @@
   color: var(--negro);
 }
 
-.disparador:hover {
-  background-color: var(--celeste-tenue);
+@media (hover: hover) {
+  .disparador:hover {
+    background-color: var(--celeste-tenue);
+  }
 }
 
 .capa {
@@ -98,8 +100,10 @@
   transition: background-color var(--vel-rapida) var(--curva);
 }
 
-.cerrar:hover {
-  background-color: rgba(232, 236, 238, 0.1);
+@media (hover: hover) {
+  .cerrar:hover {
+    background-color: rgba(232, 236, 238, 0.1);
+  }
 }
 
 .lista {
@@ -138,9 +142,11 @@
   transition: color var(--vel-rapida) var(--curva);
 }
 
-.enlace:hover,
-.activo {
-  color: var(--celeste);
+@media (hover: hover) {
+  .enlace:hover,
+  .activo {
+    color: var(--celeste);
+  }
 }
 
 .cta {
@@ -165,8 +171,10 @@
   transition: background-color var(--vel-rapida) var(--curva);
 }
 
-.cta:hover {
-  background-color: var(--blanco);
+@media (hover: hover) {
+  .cta:hover {
+    background-color: var(--blanco);
+  }
 }
 
 /* En desktop la navegación completa está en la barra: el menú sobra.

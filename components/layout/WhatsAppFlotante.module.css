@@ -39,10 +39,12 @@
     transform var(--vel-rapida) var(--curva);
 }
 
-.boton:hover {
-  background-color: var(--blanco-puro);
-  color: var(--negro);
-  --elevacion: -2px;
+@media (hover: hover) {
+  .boton:hover {
+    background-color: var(--blanco-puro);
+    color: var(--negro);
+    --elevacion: -2px;
+  }
 }
 
 /* Pulso, de a tandas y no continuo.
@@ -62,8 +64,10 @@
     animation: pulso 9s var(--curva) infinite;
   }
 
-  .boton:hover {
-    animation: none;
+  @media (hover: hover) {
+    .boton:hover {
+      animation: none;
+    }
   }
 }
 

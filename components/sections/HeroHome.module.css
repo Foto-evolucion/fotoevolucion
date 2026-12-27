@@ -152,9 +152,11 @@
   will-change: transform;
 }
 
-.promo:hover {
-  background-color: var(--blanco-puro);
-  animation-play-state: paused;
+@media (hover: hover) {
+  .promo:hover {
+    background-color: var(--blanco-puro);
+    animation-play-state: paused;
+  }
 }
 
 @keyframes latido {
@@ -179,9 +181,11 @@
   color: var(--blanco-puro);
 }
 
-.secundario:hover {
-  background-color: var(--blanco-puro);
-  color: var(--negro);
+@media (hover: hover) {
+  .secundario:hover {
+    background-color: var(--blanco-puro);
+    color: var(--negro);
+  }
 }
 
 /* ---------- Las dos cifras ----------

@@ -199,8 +199,10 @@
   stroke-width: 2;
 }
 
-.aviso:hover {
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .aviso:hover {
+    filter: brightness(1.08);
+  }
 }
 
 .aviso:active {

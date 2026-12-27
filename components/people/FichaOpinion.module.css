@@ -191,10 +191,12 @@
     border-color var(--vel-rapida) var(--curva);
 }
 
-.fotos button:hover,
-.fotos button:focus-visible {
-  transform: scale(1.04);
-  border-color: var(--celeste);
+@media (hover: hover) {
+  .fotos button:hover,
+  .fotos button:focus-visible {
+    transform: scale(1.04);
+    border-color: var(--celeste);
+  }
 }
 
 .fotos img {

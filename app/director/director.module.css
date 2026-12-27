@@ -62,8 +62,10 @@
   transition: opacity 0.2s;
 }
 
-.volver:hover {
-  opacity: 0.7;
+@media (hover: hover) {
+  .volver:hover {
+    opacity: 0.7;
+  }
 }
 
 /* El tamaño sale de la hoja global del diseño, que lo escribe con
@@ -272,8 +274,10 @@
   color: rgb(255 255 255 / 0.6);
 }
 
-.concurso summary:hover .titulo b {
-  color: var(--celeste);
+@media (hover: hover) {
+  .concurso summary:hover .titulo b {
+    color: var(--celeste);
+  }
 }
 
 /* Con el concurso cerrado, sus obras no se ven. Hay que decirlo: el
@@ -381,8 +385,10 @@
   transition: background-color 0.2s;
 }
 
-.verTodo:hover {
-  background-color: #3d464e;
+@media (hover: hover) {
+  .verTodo:hover {
+    background-color: #3d464e;
+  }
 }
 
 /* La flechita que apunta abajo y se da vuelta al desplegar. */

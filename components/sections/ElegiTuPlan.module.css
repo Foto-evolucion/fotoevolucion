@@ -103,11 +103,13 @@
     box-shadow 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.plan:hover {
-  background-color: color-mix(in srgb, var(--blanco-puro) 18%, transparent);
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+@media (hover: hover) {
+  .plan:hover {
+    background-color: color-mix(in srgb, var(--blanco-puro) 18%, transparent);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
 }
 
 .plan h3 {
@@ -145,8 +147,10 @@
   transition: filter var(--vel-rapida) var(--curva);
 }
 
-.verMas:hover {
-  filter: brightness(1.08);
+@media (hover: hover) {
+  .verMas:hover {
+    filter: brightness(1.08);
+  }
 }
 
 /* En pantallas angostas los tamaños se fijan en píxeles: los de arriba

@@ -174,10 +174,12 @@
     color 0.2s;
 }
 
-.boton:hover {
-  background-color: var(--celeste);
-  border-color: var(--celeste);
-  color: var(--blanco-puro);
+@media (hover: hover) {
+  .boton:hover {
+    background-color: var(--celeste);
+    border-color: var(--celeste);
+    color: var(--blanco-puro);
+  }
 }
 
 /* ---------- Pantallas angostas ----------

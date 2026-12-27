@@ -55,9 +55,11 @@
   stroke-linecap: round;
 }
 
-.cerrar:hover,
-.cerrar:focus-visible {
-  background-color: color-mix(in srgb, var(--blanco-puro) 20%, transparent);
-  border-color: var(--celeste);
-  color: var(--celeste);
+@media (hover: hover) {
+  .cerrar:hover,
+  .cerrar:focus-visible {
+    background-color: color-mix(in srgb, var(--blanco-puro) 20%, transparent);
+    border-color: var(--celeste);
+    color: var(--celeste);
+  }
 }
