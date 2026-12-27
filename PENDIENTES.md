@@ -194,20 +194,105 @@ listo antes del 6, que es el que abre el sitio a Google.
 
 ### Paso 1 — Confirmar cuál es el dominio
 
-**Bloqueante de todo lo demás.** El cliente ya lo compró, pero falta
-confirmar cuál es exactamente. Todo el sitio asume
-`fotoevolucion.com.ar`: el sitemap, las URLs canónicas, los datos
-estructurados y el remitente de los mails. Si compraron otro, hay que
-cambiarlo antes de indexar y son varios lugares.
+**El dominio existe y está en línea.** Consultado el 27/12/2026:
+`fotoevolucion.com.ar` responde, con el sitio anterior publicado
+—«Curso de Fotografía en Zona Oeste | Escuela Foto Evolución»— sobre
+Apache. Así que no hay que comprar nada: hay que apuntarlo.
 
-El valor por defecto está en `content/site.js`, y se pisa con la variable
-`NEXT_PUBLIC_SITIO`.
+Todo el sitio nuevo asume ese dominio: el sitemap, las URLs canónicas,
+los datos estructurados y el remitente de los mails. El valor por
+defecto está en `content/site.js` y se pisa con `NEXT_PUBLIC_SITIO`.
+
+**Cómo está armado hoy, medido:**
+
+| Qué | Dónde |
+| --- | --- |
+| Registro del dominio | **NIC Argentina**. Todo `.com.ar` se administra ahí, con Clave Fiscal del titular |
+| Delegación de DNS | **Hostmar** (`ns3.hostmar.com`, `ns4.hostmar.com`) |
+| Sitio anterior | Hostmar, `200.58.111.66`, servidor `c175.dattaweb.com` |
+| Correo del dominio | **Existe y funciona.** MX a `mail.` y `mx1.fotoevolucion.com.ar`, con un servidor SMTP respondiendo |
+
+**Hostmar es Proytec**: `proytec.com.ar` usa los mismos nameservers y el
+mismo rango de IPs. Un directorio de terceros da +54 351 441-4873 y
+`proytec.com.ar`; **sin verificar**. Ni `hostmar.com` ni `proytec.com.ar`
+tienen HTTPS funcionando —el saludo de seguridad falla, no es un
+certificado vencido— y sus páginas están casi vacías, sin panel de
+clientes visible. Tampoco responde un cPanel estándar en el hosting
+(ni el puerto 2083, ni `/cpanel`, ni el webmail en 2096).
+
+**Por eso no conviene entrar al panel de Hostmar aunque aparezca**: si
+el acceso es por `http://`, la contraseña viaja sin cifrar.
+
+### Paso 1b — Lo que hay que preguntarle a la escuela
+
+1. **¿Usan algún correo que termine en `@fotoevolucion.com.ar`, o solo
+   el de Hotmail?** Es la pregunta que decide el camino del paso 2. Si
+   nadie lo usa, el tema desaparece y se puede mover el dominio sin
+   cuidado. Ojo igual con las direcciones publicadas en tarjetas, en la
+   ficha de Google o en redes: los mails que lleguen ahí se perderían.
+2. **¿A nombre de quién está el dominio en NIC.ar?** Si está a nombre de
+   la escuela, con su Clave Fiscal se puede cambiar la delegación sin
+   depender de Hostmar. Si está a nombre de un tercero —quien hizo el
+   sitio anterior, por ejemplo—, mejor saberlo ahora.
+3. **¿Quién les hizo y les mantiene el sitio actual, y a quién le pagan
+   el hosting?** La vía más rápida: que busquen «hostmar», «proytec»,
+   «dominio» o «renovación» en su correo. Los avisos de vencimiento
+   traen el número de cliente y el mail de soporte.
+4. **¿Cuál es el correo bueno de cara al público?** El sitio anterior
+   publica `escuelafotoevolucion@gmail.com` y el nuevo usa
+   `foto-escuela@hotmail.com`. Son dos direcciones distintas.
 
 ### Paso 2 — Apuntar el dominio a Vercel
 
-En el panel de Vercel, agregar el dominio al proyecto y cargar en el
-registrador los DNS que Vercel indique. Hasta que propague, el sitio
-sigue respondiendo por `fotoevolucion.vercel.app`.
+En el panel de Vercel, agregar el dominio al proyecto. Vercel muestra
+ahí los valores exactos a cargar. **La IP varía según el proyecto** —
+suele ser `76.76.21.21`, los proyectos nuevos reciben otra—, así que se
+usa la del panel y no una copiada de un tutorial.
+
+Hasta que propague, el sitio sigue respondiendo por
+`fotoevolucion.vercel.app`. El certificado HTTPS lo emite Vercel recién
+cuando el DNS ya apunta, así que es normal ver un aviso de seguridad
+por unos minutos.
+
+**Hay dos caminos, y la respuesta a la pregunta 1 decide cuál.**
+
+**Camino corto, sin tocar NIC.ar.** Pedirle a Hostmar por mail que
+cambie, en la zona de `fotoevolucion.com.ar`:
+
+- el registro **A** de `@`, a la IP que indique Vercel;
+- **www**, por CNAME al destino que indique Vercel;
+- **borrar el registro AAAA** (`2800:6c0:2::9b`). Esto es obligatorio:
+  Vercel no soporta IPv6 desde DNS de terceros y la verificación falla
+  si queda. Es el detalle que hace fallar una migración bien hecha;
+- **sin tocar los MX ni `mail`/`mx1`**, que son el correo.
+
+Así el correo ni se entera. El pedido tiene que salir del titular o
+estar autorizado por él.
+
+**Camino largo, desde NIC.ar.** Sirve para dejar de depender de
+Hostmar. NIC.ar **no guarda los registros**: guarda a quién se le
+delegan los DNS. Así que desde ahí no se edita el registro A, pero sí
+se le puede sacar la delegación a Hostmar.
+
+Lo recomendado es delegar a **Cloudflare** (gratis, panel seguro) y no
+a Vercel: Cloudflare escanea y copia los registros que ya existen,
+correo incluido, mientras que en Vercel hay que recrear los MX a mano.
+
+**Regla de oro: primero se arma la zona nueva completa y se verifica
+que los MX estén, después se cambia la delegación en NIC.ar.** Nunca al
+revés: si se cambia primero, hay un rato sin sitio y sin correo.
+
+### Paso 2b — Antes de cortar
+
+- **No dar de baja el hosting anterior** hasta confirmar que todo anda.
+  El correo sigue viviendo ahí.
+- El día del cambio **el sitio anterior deja de verse y aparece el
+  nuevo**. Es un corte visible: conviene avisarle a la escuela y elegir
+  el momento.
+- El sitio anterior está indexado en Google. Antes del cambio conviene
+  revisar qué direcciones tiene publicadas, para que las que anden dando
+  vueltas no caigan en un error.
+
 
 ### Paso 3 — Configurar Resend
 
@@ -223,6 +308,18 @@ remitente**, y el sitio envía desde `web@fotoevolucion.com.ar`.
 **No es problema del Hotmail.** La verificación aplica al remitente,
 nunca al destinatario. El correo de la escuela puede seguir siendo el
 que es.
+
+**Dos trampas, que salieron al revisar el dominio el 27/12/2026:**
+
+- **Solo puede existir un registro SPF por dominio.** El dominio ya
+  tiene correo propio y es probable que tenga el suyo. Si se agrega un
+  segundo SPF para Resend en vez de combinar ambos en una sola línea,
+  **se rompen los dos**: el que ya estaba y el nuevo.
+- **A dónde van las respuestas.** El sitio envía desde
+  `web@fotoevolucion.com.ar`, así que quien responda una notificación
+  escribe a esa casilla. Si nadie la lee, la respuesta se pierde. Las
+  notificaciones tienen que llevar como dirección de respuesta el
+  correo que la escuela sí mira.
 
 ### Paso 4 — Cargar las variables de entorno en Vercel
 
