@@ -245,6 +245,12 @@
   margin-top: -24px;
 }
 
+/* La caja de los mandos no dibuja nada acá: cada uno se coloca solo,
+   como pide el diseño. Solo existe como caja en pantallas angostas. */
+.mandos {
+  display: contents;
+}
+
 .cuenta {
   position: absolute;
   bottom: 22px;
@@ -289,16 +295,55 @@
     font-size: 15px;
   }
 
+  /*
+    Los mandos bajan a una barra colgada de la foto.
+
+    A los costados no entran: acá la foto ocupa el 94% del ancho, así
+    que una flecha apoyada contra el borde de la pantalla le cae encima
+    y tapa justo lo que se vino a mirar. Alto, en cambio, sobra: ni la
+    más vertical llena la pantalla, porque el ancho la frena antes.
+
+    La barra va pegada a la foto y no al pie de la pantalla: así los dos
+    se leen como una sola cosa, en vez de quedar la foto flotando en el
+    medio y los botones solos abajo.
+
+    Para eso la lupa deja de centrar una pieza y pasa a apilar dos: la
+    foto y los mandos, que recuperan su caja. El conjunto queda
+    centrado, que es como estaba la foto sola.
+  */
+  .lupa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
   .marco {
-    width: min(94vw, calc(80vh * var(--proporcion)));
+    /* 76vh y no 80: lo que baja es el lugar que ocupan los mandos. */
+    width: min(94vw, calc(76vh * var(--proporcion)));
+    flex: none;
   }
 
-  .anterior {
-    left: 10px;
+  .mandos {
+    display: flex;
+    align-items: center;
+    gap: 20px;
   }
 
+  .anterior,
+  .siguiente,
+  .cuenta {
+    position: static;
+    inset: auto;
+    margin: 0;
+    transform: none;
+  }
+
+  .anterior,
   .siguiente {
-    right: 10px;
+    width: 44px;
+    height: 44px;
   }
 
   .cerrar {

@@ -66,7 +66,7 @@ const MEDIDA_PIEZA = "(max-width: 60rem) 50vw, min(37vw, 680px)";
 function medidaLupa(foto) {
   const p = Math.round((foto.ancho / foto.alto) * 1000) / 1000;
   return (
-    `(max-width: 60rem) min(94vw, calc(80vh * ${p})), ` +
+    `(max-width: 60rem) min(94vw, calc(76vh * ${p})), ` +
     `min(90vw, 1280px, calc(86vh * ${p}))`
   );
 }
@@ -325,25 +325,34 @@ export default function MosaicoGaleria({ fotos }) {
           >
             ✕
           </button>
-          <button
-            type="button"
-            className={estilos.anterior}
-            onClick={() => mover(-1)}
-            aria-label="Foto anterior"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            className={estilos.siguiente}
-            onClick={() => mover(1)}
-            aria-label="Foto siguiente"
-          >
-            →
-          </button>
-          <span className={estilos.cuenta}>
-            {abierta + 1} / {fotos.length}
-          </span>
+          {/* Las dos flechas y el contador, juntos.
+              En pantallas grandes el envoltorio no existe para el
+              dibujo —`display: contents`— y cada uno se sienta donde lo
+              manda el diseño: las flechas contra los bordes y el
+              contador abajo del todo. En un teléfono no hay lugar a los
+              costados, así que el envoltorio se vuelve una barra que
+              cuelga de la foto. */}
+          <div className={estilos.mandos}>
+            <button
+              type="button"
+              className={estilos.anterior}
+              onClick={() => mover(-1)}
+              aria-label="Foto anterior"
+            >
+              ←
+            </button>
+            <span className={estilos.cuenta}>
+              {abierta + 1} / {fotos.length}
+            </span>
+            <button
+              type="button"
+              className={estilos.siguiente}
+              onClick={() => mover(1)}
+              aria-label="Foto siguiente"
+            >
+              →
+            </button>
+          </div>
         </div>
       )}
     </>
