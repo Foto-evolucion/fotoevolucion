@@ -23,7 +23,11 @@ import estilos from "./MosaicoGaleria.module.css";
  * llenándose de a uno.
  *
  * Al tocar una foto se abre a pantalla completa, con flechas para pasar
- * de una a otra y el número de cuál se está mirando.
+ * de una a otra y el número de cuál se está mirando. Las dos vecinas se
+ * bajan mientras tanto, así pasar de una a otra es inmediato, y el marco
+ * no cambia de forma hasta que la foto nueva está lista: si cambiara
+ * antes, la anterior se quedaba pintada dentro de un marco que ya no era
+ * el suyo y se veía cortada.
  */
 
 /* El reparto de cada fila, en el orden del diseño. La tercera va más
@@ -45,6 +49,12 @@ const POR_BLOQUE = FILAS.reduce((n, fila) => n + fila.pesos.length, 0);
   para celdas de 680.
 */
 const MEDIDA_PIEZA = "(max-width: 60rem) 50vw, min(37vw, 680px)";
+
+/* Lo mismo para la foto ampliada. Va acá porque la piden dos lugares: la
+   que se está viendo y las dos que se bajan calladas para después. Tienen
+   que pedir la misma medida, o el navegador baja dos archivos distintos y
+   la precarga no sirve de nada. */
+const MEDIDA_LUPA = "(max-width: 60rem) 94vw, min(90vw, 1280px)";
 
 /** Parte la lista en bloques de ocho, y cada bloque en sus tres filas. */
 function enBloques(fotos) {
@@ -73,6 +83,10 @@ export default function MosaicoGaleria({ fotos }) {
   const [visibles, setVisibles] = useState(1);
   const [bajando, setBajando] = useState(0);
   const [abierta, setAbierta] = useState(null);
+  /* Cuál foto tiene los píxeles en pantalla. Al pasar de una a otra el
+     navegador sigue mostrando la anterior hasta que la nueva termina de
+     bajar, así que el marco se guía por ésta y no por la pedida. */
+  const [pintada, setPintada] = useState(null);
   const boton = useRef(null);
 
   const quedan = bloques.length - visibles;
@@ -92,6 +106,19 @@ export default function MosaicoGaleria({ fotos }) {
     return () => observador.disconnect();
   }, [quedan, visibles]);
 
+  const abrir = useCallback(
+    (indice) => {
+      setPintada(fotos[indice]);
+      setAbierta(indice);
+    },
+    [fotos],
+  );
+
+  const cerrar = useCallback(() => {
+    setAbierta(null);
+    setPintada(null);
+  }, []);
+
   const mover = useCallback(
     (paso) =>
       setAbierta((i) =>
@@ -104,7 +131,7 @@ export default function MosaicoGaleria({ fotos }) {
   useEffect(() => {
     if (abierta === null) return;
     const alTeclear = (evento) => {
-      if (evento.key === "Escape") setAbierta(null);
+      if (evento.key === "Escape") cerrar();
       if (evento.key === "ArrowLeft") mover(-1);
       if (evento.key === "ArrowRight") mover(1);
     };
@@ -115,9 +142,12 @@ export default function MosaicoGaleria({ fotos }) {
       window.removeEventListener("keydown", alTeclear);
       document.body.style.overflow = overflowPrevio;
     };
-  }, [abierta, mover]);
+  }, [abierta, cerrar, mover]);
 
   const foto = abierta === null ? null : fotos[abierta];
+  /* La que se está viendo, que no siempre es la pedida. */
+  const enPantalla = pintada ?? foto;
+  const esperando = Boolean(foto) && enPantalla !== foto;
 
   return (
     <>
@@ -149,7 +179,7 @@ export default function MosaicoGaleria({ fotos }) {
                       style={{ "--reparto": peso }}
                       aria-label={`Ampliar ${foto.titulo}`}
                       tabIndex={precargando ? -1 : undefined}
-                      onClick={() => setAbierta(indice)}
+                      onClick={() => abrir(indice)}
                     >
                       {/* La pieza recorta, así que la foto va a llenarla:
                         `fill` y `cover`. El `sizes` cuenta cuánto del
@@ -159,7 +189,7 @@ export default function MosaicoGaleria({ fotos }) {
                         alt={foto.alt}
                         fill
                         sizes={MEDIDA_PIEZA}
-                      quality={85}
+                        quality={85}
                         placeholder={foto.borrosa ? "blur" : "empty"}
                         blurDataURL={foto.borrosa}
                         loading={precargando ? "eager" : "lazy"}
@@ -191,29 +221,52 @@ export default function MosaicoGaleria({ fotos }) {
           aria-modal="true"
           aria-label="Foto ampliada"
           onClick={(evento) => {
-            if (evento.target === evento.currentTarget) setAbierta(null);
+            if (evento.target === evento.currentTarget) cerrar();
           }}
         >
-          {/* La proporción de la foto abierta: la necesita el CSS para
-              que el marco calce justo, sin franjas ni recortes. */}
+          {/* La proporción de la foto que se está viendo: la necesita el
+              CSS para que el marco calce justo, sin franjas ni recortes. */}
           <div
-            className={estilos.marco}
-            style={{ "--proporcion": foto.ancho / foto.alto }}
+            className={`${estilos.marco} ${esperando ? estilos.esperando : ""}`}
+            style={{ "--proporcion": enPantalla.ancho / enPantalla.alto }}
           >
             <Image
               src={foto.src}
               alt={foto.alt}
               width={foto.ancho}
               height={foto.alto}
-              sizes="(max-width: 60rem) 94vw, min(90vw, 1280px)"
+              sizes={MEDIDA_LUPA}
               quality={92}
+              onLoad={() => setPintada(foto)}
             />
+          </div>
+
+          {/* Las dos vecinas, bajándose en silencio: para cuando aprieten
+              la flecha ya están. Van en una caja sin alto, no en
+              `display: none`, que no bajaría nada. */}
+          <div className={estilos.alVuelo} aria-hidden="true">
+            {[-1, 1].map((paso) => {
+              const vecina =
+                fotos[(abierta + paso + fotos.length) % fotos.length];
+              return (
+                <Image
+                  key={paso}
+                  src={vecina.src}
+                  alt=""
+                  width={vecina.ancho}
+                  height={vecina.alto}
+                  sizes={MEDIDA_LUPA}
+                  quality={92}
+                  loading="eager"
+                />
+              );
+            })}
           </div>
 
           <button
             type="button"
             className={estilos.cerrar}
-            onClick={() => setAbierta(null)}
+            onClick={cerrar}
             aria-label="Cerrar"
             autoFocus
           >

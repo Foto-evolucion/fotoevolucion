@@ -306,6 +306,33 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### La foto anterior se quedaba pintada en un marco que ya no era el suyo
+
+*2026-12-26, galería.* Al pasar de una foto a otra con las flechas, la que
+se venía mirando quedaba un momento encogida adentro del marco, con franjas
+al costado o arriba y abajo: se veía cortada.
+
+**Causa:** el marco toma la proporción de la foto abierta —`--proporcion`,
+que es lo que arregló el reborde—, y esa proporción cambiaba en el acto, en
+cuanto se apretaba la flecha. Pero el navegador sigue pintando la foto vieja
+hasta que la nueva termina de bajar. En esa ventana, el marco ya tenía la
+forma de la que viene y adentro todavía estaba la anterior, que con
+`object-fit: contain` se encoge para entrar. Medido con la red a 3 Mbps: la
+ventana duraba unos 360 ms contra el servidor local, y en una conexión de
+verdad son segundos.
+
+**Arreglo:** dos cosas. El marco se guía por la foto que de verdad está en
+pantalla —estado `pintada`, que se actualiza en el `onLoad` de la imagen—,
+así que no cambia de forma hasta que hay con qué llenarlo. Y las dos vecinas
+se bajan mientras se mira una, pidiendo exactamente la misma URL que va a
+pedir la lupa: para cuando aprietan la flecha, ya están en la caché y el
+cambio es inmediato. Verificado: con la primera abierta, el navegador ya
+pidió la 24 y la 02 a `w=1920&q=92`, y el segundo salto sale sin espera.
+
+**La regla:** cuando una medida del CSS sale de los datos de una imagen, esa
+medida tiene que seguir a la imagen que está pintada, no a la que se pidió.
+Son dos cosas distintas y el navegador no las cambia al mismo tiempo.
+
 ### Un regex de limpieza se comió un archivo entero
 
 *2026-12-19, etapa 10.* Al sacar tres funciones muertas de

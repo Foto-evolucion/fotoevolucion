@@ -143,6 +143,30 @@
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+  transition: opacity 0.2s var(--curva);
+}
+
+/*
+  Mientras la que sigue termina de bajar, el marco conserva la forma de la
+  que se está viendo y se atenúa un poco: así se sabe que viene otra.
+
+  Antes tomaba la forma de la pedida en el acto, y la anterior —que es la
+  que el navegador sigue pintando hasta que la nueva llega— quedaba
+  encogida adentro de un marco que no era el suyo, con franjas al costado
+  o arriba y abajo. Con las vecinas precargadas casi nunca se llega a ver.
+*/
+.esperando {
+  opacity: 0.55;
+}
+
+/* Las dos vecinas bajándose: sin medida y recortadas, no se ven ni
+   estorban. Como el bloque que se precarga, no va `display: none`. */
+.alVuelo {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .marco img {
@@ -261,6 +285,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pieza,
   .verMas,
+  .marco,
   .cerrar,
   .anterior,
   .siguiente {
