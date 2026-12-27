@@ -223,6 +223,43 @@ clientes visible. Tampoco responde un cPanel estándar en el hosting
 **Por eso no conviene entrar al panel de Hostmar aunque aparezca**: si
 el acceso es por `http://`, la contraseña viaja sin cifrar.
 
+### Paso 1a — Quién controla el dominio
+
+**Consultado en NIC.ar el 27/12/2026.** El titular es **Omar Aníbal
+Perera**, el director de la escuela. El dominio está registrado desde
+diciembre de 2018 y **vence el 13 de abril de 2027**.
+
+Esto destraba lo principal: **con la Clave Fiscal de Omar se entra a
+nic.ar y se maneja la delegación del dominio sin depender de nadie.**
+
+**El sitio anterior lo hizo un desarrollador que falleció.** Por eso es
+probable que nadie tenga hoy las credenciales del panel de Hostmar, y
+hay que averiguar quién paga ese hosting y hasta cuándo está pagado.
+
+**De ahí sale el riesgo que conviene atender primero.** Los
+nameservers del dominio son de Hostmar. Si esa cuenta deja de
+renovarse, el dominio **deja de resolver** y se cae todo lo que cuelgue
+de él, incluido el sitio nuevo si lo dejamos apuntado ahí. No alcanza
+con que el dominio esté al día en NIC.ar.
+
+Por eso, de los dos caminos del paso 2, **conviene el de NIC.ar**: no
+es solo para evitar un panel inseguro, es para dejar de depender de una
+cuenta de hosting que nadie controla.
+
+**Y un matiz que importa si usan el correo del dominio: mover los DNS
+no mueve el correo.** Aunque la delegación pase a Cloudflare, los
+buzones siguen viviendo en el servidor de Hostmar y siguen dependiendo
+de que esa cuenta esté paga. Si el correo del dominio importa, hay que
+migrarlo a otro proveedor, que es un trabajo aparte.
+
+**Dos fechas para no perder de vista:**
+
+- **13/04/2027** — vence el dominio en NIC.ar. Lo renueva Omar con su
+  Clave Fiscal. Si se vence, se pierde.
+- **Sin confirmar** — hasta cuándo está pagado el hosting de Hostmar.
+  Es lo que hay que averiguar.
+
+
 ### Paso 1b — Lo que hay que preguntarle a la escuela
 
 1. **¿Usan algún correo que termine en `@fotoevolucion.com.ar`, o solo
@@ -230,14 +267,14 @@ el acceso es por `http://`, la contraseña viaja sin cifrar.
    nadie lo usa, el tema desaparece y se puede mover el dominio sin
    cuidado. Ojo igual con las direcciones publicadas en tarjetas, en la
    ficha de Google o en redes: los mails que lleguen ahí se perderían.
-2. **¿A nombre de quién está el dominio en NIC.ar?** Si está a nombre de
-   la escuela, con su Clave Fiscal se puede cambiar la delegación sin
-   depender de Hostmar. Si está a nombre de un tercero —quien hizo el
-   sitio anterior, por ejemplo—, mejor saberlo ahora.
-3. **¿Quién les hizo y les mantiene el sitio actual, y a quién le pagan
-   el hosting?** La vía más rápida: que busquen «hostmar», «proytec»,
-   «dominio» o «renovación» en su correo. Los avisos de vencimiento
-   traen el número de cliente y el mail de soporte.
+2. ~~¿A nombre de quién está el dominio?~~ **Resuelto el 27/12/2026**:
+   está a nombre de Omar. Lo que falta es que tenga a mano su Clave
+   Fiscal de AFIP, que es con lo que se entra a nic.ar.
+3. **¿Quién paga el hosting de Hostmar y hasta cuándo está pagado?** El
+   desarrollador que hizo el sitio anterior falleció, así que puede que
+   lo pagara él y que nadie tenga las credenciales. La vía más rápida:
+   que busquen «hostmar», «proytec» o «renovación» en su correo. **Es
+   urgente**: si esa cuenta cae, el dominio deja de resolver.
 4. **¿Cuál es el correo bueno de cara al público?** El sitio anterior
    publica `escuelafotoevolucion@gmail.com` y el nuevo usa
    `foto-escuela@hotmail.com`. Son dos direcciones distintas.
