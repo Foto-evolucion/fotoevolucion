@@ -35,6 +35,99 @@ Lo que queda se hace en este orden, que fijó el usuario el 20/12/2026:
    definitivas —recortes, relaciones de aspecto, cuántas entran en cada
    carrusel—, así que hacerlo antes sería trabajo para rehacer.
 
+### Punto 3 — Las etapas del móvil
+
+**Arrancó el 27/12/2026.** El barrido completo está más abajo, en
+*Lo que encontró el chequeo móvil*. El trabajo va en la rama `movil`,
+que se pushea a `origin/movil` para que haya respaldo pero **no toca
+`main`** hasta estar terminada: `main` alimenta la vista previa que
+mira el cliente, y el móvil a medio hacer se ve peor que el de ahora.
+
+La etapa 1 es la excepción: no es un arreglo de pantallas chicas sino
+uno que vale para todos, así que va en `rediseno` y sale publicada.
+
+| # | Etapa | Dónde | Estado |
+|---|---|---|---|
+| 1 | El peso: las imágenes que esquivan el optimizador, y el icono | `rediseno` | por hacer |
+| 2 | La escala: que ningún texto quede en 4 px | `movil` | por hacer |
+| 3 | Los bloques que no tienen versión de móvil | `movil` | por hacer |
+| 4 | El dedo: zonas de toque chicas y pegadas | `movil` | por hacer |
+| 5 | Los botones flotantes, que tapan cosas | `movil` | por hacer |
+| 6 | Comportamiento: `hover`, `100vh`, el zoom de los campos, la lupa | `movil` | por hacer |
+| 7 | Repaso: barrido otra vez, y un teléfono de verdad | `movil` | por hacer |
+
+**Regla de trabajo de esta etapa:** antes de cada cambio se guarda la
+huella de la página —el rectángulo de cada elemento, en escritorio y en
+móvil— y después se compara. Lo que cambia en escritorio sin que se lo
+haya pedido, es un error. La sonda está en el scratchpad de la sesión.
+
+### Lo que encontró el chequeo móvil
+
+Barrido del 27/12/2026 sobre las 16 páginas, a 390x844 con emulación
+táctil, y repetido a 360x640 y acostado a 844x390.
+
+**Lo que ya está bien, y conviene no romper:** ninguna página se corre al
+costado en ningún ancho; nada se sale de los bordes; el menú abre con un
+botón de 44x44 y enlaces de 66 px de alto; el `viewport` no bloquea el
+zoom del visitante; la muesca del iPhone ya está contemplada en la barra
+y en las ventanas; los formularios tienen `autoComplete` e `inputMode`
+completos; las anclas de `/terminos` tienen `scroll-margin-top`.
+
+**Etapa 1 — el peso.** La portada baja 2406 KB, de los cuales **2014 KB
+son 28 imágenes que no pasan por el optimizador**: se sirven crudas, sin
+achicar y sin AVIF, el mismo archivo para un teléfono que para un
+monitor. A 1,5 Mbps son 12,5 segundos. Vienen de cuatro lugares:
+`ElegiTuPlan.module.css` (el fondo `grupo.jpg`, 279 KB), `RuedaBeneficios`
+(5 fotos, 184+107+79 KB), `HechoEnClase` (la cinta, 150+86+64+55 KB) y
+`FichaOpinion` / `OpinionesPortada` (las fotos de las reseñas,
+118+117+110+100 KB). Aparte, `app/icon.png` pesa **85 KB**: es un PNG de
+512x512 y es el cuarto archivo más pesado de la portada. El resto de las
+páginas van de 419 a 964 KB, que está bien.
+
+**Etapa 2 — la escala.** El diseño mide con una unidad proporcional al
+ancho (`--u`), y a 390 px esa unidad vale 0,176: un `calc(var(--u) * 24)`
+da 4,2 px. La segunda variante del mismo error es `font-size: min(Xvw,
+Ypx)`, que pone techo pero no piso. Son 53 declaraciones que se aplican
+en móvil, 43 por debajo de 10 px. Visto en pantalla: las viñetas de
+`/cursos` a 3,9 px, el párrafo del director a 4,5, su botón a 4,2, el
+«¿Curso o Carrera?» a 4,9, «Elegí tu plan» a 7,3, «Aprender haciendo» a
+8,7 y los pies de foto a 9. Concentrado en `curso` (9), `FichaFormacion`
+(6), `carrera` (6), `EscenarioStaff`, `DirectorPortada`, `instituto` y
+`workshops` (3 cada uno).
+
+**Etapa 3 — los bloques sin versión de móvil.** El del director en la
+portada es el peor: está entero en escala de escritorio, con el retrato
+enorme y el rótulo «Cristian Castro» cortado y saliéndose de su recuadro.
+De paso, esto es lo que hace que `/carrera` baje archivos de 640 px para
+dibujarlos a 47: seis veces y media de más, en 22 imágenes.
+
+**Etapa 4 — el dedo.** Entre 15 y 25 zonas de toque por página por debajo
+de los 36 px: los 10 enlaces del pie (41x18, en todas), los puntos del
+carrusel de cursos (9x9 y 20x7), el «Leer más» de las reseñas (54x20), el
+«descargar el temario» del Profesional (220x**9**) y el botón de
+trayectoria de `/staff` (181x16). Y entre 7 y 13 pares de cosas tocables
+a menos de 8 px una de otra.
+
+**Etapa 5 — los botones flotantes.** WhatsApp y «volver arriba» tapan
+cosas que se tocan: una foto del mosaico en `/galeria` (52x52, y dos
+botones a la vez cuando el teléfono está acostado), el retrato en
+`/staff`, el teléfono en `/contacto` —justo el enlace que uno quiere
+tocar— y un «Consultar» en `/cursos/inicial`.
+
+**Etapa 6 — comportamiento.** 31 hojas usan `:hover` y solo 3 lo encierran
+en `@media (hover: hover)`: en un teléfono el efecto queda pegado después
+de tocar. Tres `height: 100vh` —contacto, el visor y la rueda— que en
+móvil saltan cuando aparece y desaparece la barra del navegador; el menú
+y las ventanas ya usan `dvh`. Los campos tienen letra de 15 px y Safari
+hace zoom solo en cualquier campo por debajo de 16. Y la foto ampliada de
+la galería usa 242 px de alto en una pantalla de 844.
+
+**Cómo medirlo, para no perder tiempo:** Chrome en Windows no abre
+ventanas de menos de 500 px, así que el ancho hay que emularlo con
+`Emulation.setDeviceMetricsOverride`; y hay que recorrer la página antes
+de medir, porque los bloques entran con un desvanecido al asomar y lo que
+no asomó se mide como invisible.
+
 ### Punto 2 — La tipografía: resuelta
 
 **Contestó la diseñadora el 26/12/2026: "siempre Archivo es la
