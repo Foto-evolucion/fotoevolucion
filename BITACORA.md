@@ -306,6 +306,28 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### El botón de Instagram se quedaba solo en un renglón, en /staff móvil
+
+*2026-12-27.* En pantalla angosta el escenario del staff era una fila
+flexible, y ahí el botón de Instagram no tenía de dónde colgarse: salía
+del flujo y se quedaba arriba de todo contra el margen derecho, con unos
+sesenta píxeles de vacío al lado. Costaba alto y se leía como un botón
+huérfano. Además la foto grande llevaba `max-width: 340px` y quedaba más
+angosta que la fila de miniaturas de abajo, que llega hasta el borde.
+
+**Arreglo:** el escenario pasa a ser una grilla de tres columnas, que es
+lo que necesitan las miniaturas. La ficha y la foto grande ocupan el
+renglón entero —así la foto mide exactamente lo mismo que las tres
+miniaturas juntas— y **el botón comparte casilla con la foto**, apoyado
+en su esquina superior derecha, como en pantalla ancha. Va a 38 px en
+vez de 46, para guardar proporción con una foto que acá mide bastante
+menos.
+
+**Por qué grilla y no fila flexible:** compartir casilla es algo que la
+grilla hace sola. Con flex habría que sacar el botón del flujo y
+calcularle una posición que depende de dónde terminó la ficha, que es
+justo lo que no se puede saber de antemano.
+
 ### Un tercio de la pantalla vacío, y un mapa que se dibujaba chico
 
 *2026-12-27, etapas 2 y 3 del móvil.*

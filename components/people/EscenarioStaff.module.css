@@ -305,28 +305,43 @@
     font-size: 15px;
   }
 
+  /*
+    Una grilla de tres columnas, que es lo que necesitan las miniaturas.
+    La ficha y la foto grande ocupan el renglón entero.
+
+    Es grilla y no fila flexible porque así el botón de Instagram puede
+    compartir casilla con la foto grande y apoyarse en su esquina, como
+    en pantalla ancha. Antes se quedaba solo en un renglón propio, con
+    sesenta píxeles de vacío al lado.
+  */
   .escenario {
     width: auto;
     height: auto;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
   }
 
   .ficha {
     position: static;
     width: auto;
-    order: -1;
-    flex-basis: 100%;
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
 
-  /* Acá no hay plano con coordenadas, así que el botón no puede colgarse
-     de la esquina de la foto: sale del flujo, arriba de todo y contra el
-     margen derecho. Lo angosto se revisa entero al final. */
+  /* Misma casilla que la foto grande, arriba a la derecha. Más chico que
+     en pantalla ancha —38 contra 46— para que guarde proporción con una
+     foto que acá mide bastante menos. */
   .instagram {
     position: static;
-    order: -2;
-    margin-left: auto;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: end;
+    align-self: start;
+    margin: 12px;
+    width: 38px;
+    height: 38px;
+    z-index: 2;
   }
 
   /*
@@ -346,9 +361,8 @@
     position: relative;
     left: auto;
     top: auto;
-    flex: 1 1 calc((100% - 20px) / 3);
-    max-width: calc((100% - 20px) / 3);
     width: auto;
+    max-width: none;
     height: auto;
     aspect-ratio: 3 / 4;
     opacity: 0.85;
@@ -356,12 +370,15 @@
     transition: opacity 0.3s;
   }
 
+  /* La foto grande ocupa el renglón entero, así que mide exactamente lo
+     mismo que las tres miniaturas de abajo juntas. */
   .retrato[data-ranura="0"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
     width: 100%;
-    max-width: 340px;
+    max-width: none;
     height: auto;
     aspect-ratio: 1;
-    flex: 0 0 100%;
     opacity: 1;
   }
 
