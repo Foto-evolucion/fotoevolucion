@@ -504,6 +504,15 @@
     font-size: 13px;
   }
 
+  /* El boton de bajar el temario: el alto salia de la unidad del
+     diseno y a 390 px quedaba en 9. */
+  .descargar {
+    height: 46px;
+    margin-top: 20px;
+    padding: 0 24px;
+    font-size: 14px;
+  }
+
   .hora {
     font-size: 17px;
   }

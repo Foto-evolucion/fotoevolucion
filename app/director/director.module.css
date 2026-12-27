@@ -493,6 +493,36 @@
 
   .verTodo {
     margin-left: 0;
+    /* El rotulo del boton estaba en 11: el ancho de pantalla no da
+       para medir la letra en vw. */
+    font-size: 13px;
+  }
+
+  /*
+    El nombre del director quedaba en 11,2 px.
+
+    El diseno lo mide en `min(2.87vw, 55px)`, que pone techo pero no
+    piso: en una pantalla de 390 el 2,87% son once pixeles, y el titulo
+    de la pagina terminaba mas chico que su propio epigrafe.
+  */
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .cargo {
+    font-size: 15px;
+  }
+
+  .anio {
+    font-size: 13px;
+  }
+
+  /* Vuelve al listado: el renglon medido daba 17 px de alto. */
+  .volver {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 13px;
   }
 }
 

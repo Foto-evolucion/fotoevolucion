@@ -94,6 +94,10 @@ export default function MapaUbicacion({
       L.marker([lat, lng], {
         title: titulo,
         alt: titulo,
+        /* El pin no hace nada al activarlo: es una marca, no un botón.
+           Sin esto Leaflet lo deja en el recorrido del tabulador y
+           quien navega con el teclado se topa con una parada muda. */
+        keyboard: false,
         icon: L.divIcon({
           className: estilos.pin,
           html: `<svg viewBox="0 0 24 32" width="30" height="40" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12c0 8.4 12 20 12 20s12-11.6 12-20c0-6.6-5.4-12-12-12z" fill="var(--celeste)"/><circle cx="12" cy="12" r="4.4" fill="#fff"/></svg>`,

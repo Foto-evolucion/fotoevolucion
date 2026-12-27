@@ -63,3 +63,12 @@
 .centro .bajada {
   max-width: 52ch;
 }
+
+/* ---------- Pantallas angostas ----------
+   La volanta en 11 px es la etiqueta del diseño, medida para una
+   pantalla grande. */
+@media (max-width: 60rem) {
+  .eyebrow {
+    font-size: 13px;
+  }
+}

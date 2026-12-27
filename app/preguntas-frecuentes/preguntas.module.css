@@ -56,3 +56,14 @@
 .franjaOscura :is(p, li, dd, summary) {
   color: var(--blanco-puro);
 }
+
+/* ---------- Pantallas angostas ----------
+   El enlace dentro del texto medía 23 px de alto, que es el renglón.
+   El relleno lo lleva a 44 sin separar los párrafos, porque crece
+   sobre el interlineado que ya está. */
+@media (max-width: 60rem) {
+  .enlace {
+    display: inline-block;
+    padding-block: 11px;
+  }
+}

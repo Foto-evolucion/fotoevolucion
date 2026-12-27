@@ -93,3 +93,12 @@
   font-size: var(--t-chico);
   color: var(--texto);
 }
+
+/* ---------- Pantallas angostas ----------
+   Los atajos del índice usan la etiqueta del diseño, que son 11 px:
+   acá son enlaces que se leen y se tocan. */
+@media (max-width: 60rem) {
+  .indiceEnlace {
+    font-size: 13px;
+  }
+}

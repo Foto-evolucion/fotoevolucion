@@ -85,7 +85,7 @@
 .lienzo :global(.leaflet-control-attribution) {
   padding: 1px 6px;
   background-color: color-mix(in srgb, var(--blanco-puro) 78%, transparent);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .lienzo :global(.leaflet-control-attribution a) {

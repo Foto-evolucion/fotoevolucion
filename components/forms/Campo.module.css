@@ -127,4 +127,11 @@ textarea.control {
   .control {
     font-size: 16px;
   }
+
+  /* El rotulo de cada campo y su aclaracion: 11 px es la etiqueta del
+     diseno, pensada para una pantalla grande. */
+  .etiqueta,
+  .opcional {
+    font-size: 13px;
+  }
 }

@@ -301,6 +301,13 @@
   de allá no llegaba a aplicarse nunca.
 */
 @media (max-width: 60rem) {
+  /* El rotulo de cada campo: el 11 del diseno es para una pantalla
+     grande. Va con el mismo selector que la regla de arriba, que por
+     ser mas especifica le gana a la clase de `Campo`. */
+  .form :global(label) {
+    font-size: 13px;
+  }
+
   .form :global(input),
   .form :global(textarea) {
     font-size: 16px;

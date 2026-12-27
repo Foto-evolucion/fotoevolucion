@@ -56,3 +56,14 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ---------- Pantallas angostas ----------
+   Los enlaces dentro del texto miden lo que mide el renglón: 23 px.
+   El relleno los lleva a 44 aprovechando el interlineado, sin separar
+   los párrafos. */
+@media (max-width: 60rem) {
+  .pagina a {
+    display: inline-block;
+    padding-block: 11px;
+  }
+}

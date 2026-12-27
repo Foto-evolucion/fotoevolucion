@@ -246,6 +246,18 @@ a.enlaceFila:active {
     padding: 0 16px;
   }
 
+  .clave {
+    font-size: 13px;
+  }
+
+  /* El mail es un enlace dentro del renglon: 23 px de alto es lo que
+     mide la linea, no una zona para el dedo. */
+  .enlaceFila a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .mapa {
     min-height: 260px;
     border-radius: 22px;
