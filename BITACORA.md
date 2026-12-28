@@ -1418,6 +1418,53 @@ al incrustado de Google y se volvió. Ver «Vuelve el mapa incrustado de
 Google», acá abajo, que además corrige dos datos de esta: el ancho del
 marco en escritorio y de dónde sale exactamente el recorte.
 
+### Las diez del Curso Profesional, a tamaño original (28/12/2026)
+
+**Qué pasaba.** En el abanico «Aprender haciendo» las fotos del
+Profesional se veían bien en miniatura, pero al ampliarlas quedaban
+cortas. Estaban a 600×750, que es como las guardó la maqueta: alcanza
+para la miniatura y nada más. Las del Inicial no tenían el problema
+porque van dos veces, recortadas para la miniatura y enteras en
+`originales/`. También se notaba en /carrera, que muestra las de los
+dos cursos juntas.
+
+**Lo que mandó la escuela.** Las diez a tamaño original, de 864×1080 a
+2920×2920. Sin rotación EXIF y en sRGB, así que no hubo sorpresas.
+
+**El recorte del diseño no es al centro.** Recortar 4:5 al centro
+coincidía en siete de las diez, pero no en «Dirección de modelo»,
+«Dominio de la luz» ni «Fotografía infantil»: la diseñadora corrió el
+encuadre, y en las apaisadas bastante. Como el cliente ya aprobó ese
+encuadre, en vez de recortar al centro se buscó cuál había usado ella.
+
+**Cómo se buscó.** Para cada foto se recorre el espacio de recortes 4:5
+—ancho, x, y— y se compara cada candidato con la miniatura aprobada. La
+huella de cada candidato sale de una tabla de sumas acumuladas, que da
+el promedio de cada celda en cuatro lecturas y permite barrer fino; la
+comparación es por correlación normalizada, que no se mueve si cambian
+brillo o contraste. Barrido grueso, tres refinados y el recorte al
+centro como candidato explícito.
+
+**Resultado.** Ocho de las diez por encima del 97% de parecido, y la
+comparación visual no las distingue. Las otras dos —la botella y
+«Destaque tonal»— se quedan en 84% y 77%, y no es el método: la
+miniatura aprobada muestra más campo del que tiene la foto original que
+mandaron, así que ningún recorte la reproduce. Esas dos quedan con un
+poco más de acercamiento que antes.
+
+**Primer intento, descartado.** La misma búsqueda con huella chica por
+vecino cercano y diferencia absoluta arreglaba las tres que fallaban
+pero corría un poco las que ya estaban bien. Lo que lo resolvió fue
+subir la huella a 64×80, promediar por área y pasar a correlación.
+
+**Medido después.** El visor sirve 1510×1843 para mostrar 637×778,
+igual que el Inicial. Las miniaturas van de 859×1074 a 1200×1500.
+
+**De paso.** Las dos tablas de curso del README de imágenes estaban
+viejas: listaban seis fotos cada una, con nombres que ya no existen
+—`01-Profesional.jpg`, `01-Avanzado.jpg`—. Se regeneraron desde los
+archivos reales, con las dos medidas de cada foto.
+
 ### Las flechas de los carruseles estaban 2,5 px bajas (28/12/2026)
 
 **Síntoma.** El dibujo de la flecha no caía en el centro de su círculo:

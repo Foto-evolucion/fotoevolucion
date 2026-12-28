@@ -125,25 +125,43 @@ taller, no de una clase suya.
 
 ### Trabajos del Curso Inicial
 
-| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+Cada una va dos veces: recortada a 4:5 en la carpeta del curso, que
+es la que se ve en el abanico «Aprender haciendo», y entera en
+`originales/`, con el mismo nombre, que es la que muestra el visor al
+ampliar.
+
+| Dónde va | Clave en el código | Recorte 4:5 | Entera, en `originales/` | Estado |
 | --- | --- | --- | --- | --- |
-| `cursos/inicial/01-Avanzado.jpg` | `mini-inicial-1` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
-| `cursos/inicial/02-Avanzado.jpg` | `mini-inicial-2` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
-| `cursos/inicial/03-Avanzado.jpg` | `mini-inicial-3` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
-| `cursos/inicial/04-Avanzado.jpg` | `mini-inicial-4` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
-| `cursos/inicial/05-Avanzado.jpg` | `mini-inicial-5` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
-| `cursos/inicial/06-Avanzado.jpg` | `mini-inicial-6` | 1080×1080 | Cargada | Mini galería del Curso Inicial. |
+| `cursos/inicial/01-composicion.jpg` | `mini-inicial-1` | 985×1231 | 1844×1231 | Cargada |
+| `cursos/inicial/02-fotografia-conceptual.jpg` | `mini-inicial-2` | 1200×1500 | 1611×2048 | Cargada |
+| `cursos/inicial/03-manejo-de-camara.jpg` | `mini-inicial-3` | 851×1064 | 852×1064 | Cargada |
+| `cursos/inicial/04-desenfoque.jpg` | `mini-inicial-4` | 1071×1339 | 1680×1339 | Cargada |
+| `cursos/inicial/05-planos.jpg` | `mini-inicial-5` | 1200×1500 | 1589×1986 | Cargada |
+| `cursos/inicial/06-foto-producto.jpg` | `mini-inicial-6` | 1200×1500 | 1260×1600 | Cargada |
+| `cursos/inicial/07-salida-fotografica.jpg` | `mini-inicial-7` | 1024×1280 | 1920×1280 | Cargada |
+| `cursos/inicial/08-nivel-de-camara.jpg` | `mini-inicial-8` | 1071×1339 | 2006×1339 | Cargada |
+| `cursos/inicial/09-iluminacion.jpg` | `mini-inicial-9` | 1200×1500 | 5736×3111 | Cargada |
+| `cursos/inicial/10-produccion-tematica.jpg` | `mini-inicial-10` | 1200×1500 | 1522×1902 | Cargada |
 
 ### Trabajos del Curso Profesional
 
-| Dónde va | Clave en el código | Medida mínima | Estado | Qué va ahí |
+Cada una va dos veces: recortada a 4:5 en la carpeta del curso, que
+es la que se ve en el abanico «Aprender haciendo», y entera en
+`originales/`, con el mismo nombre, que es la que muestra el visor al
+ampliar.
+
+| Dónde va | Clave en el código | Recorte 4:5 | Entera, en `originales/` | Estado |
 | --- | --- | --- | --- | --- |
-| `cursos/profesional/01-Profesional.jpg` | `mini-profesional-1` | 2048×2048 | Cargada | Mini galería del Curso Profesional. |
-| `cursos/profesional/02-Profesional.jpg` | `mini-profesional-2` | 1080×1080 | Cargada | Mini galería del Curso Profesional. |
-| `cursos/profesional/03-Profesional.jpg` | `mini-profesional-3` | 1050×1050 | Cargada | Mini galería del Curso Profesional. |
-| `cursos/profesional/04-Profesional.jpg` | `mini-profesional-4` | 1080×1080 | Cargada | Mini galería del Curso Profesional. |
-| `cursos/profesional/05-Profesional.jpg` | `mini-profesional-5` | 2048×2048 | Cargada | Mini galería del Curso Profesional. |
-| `cursos/profesional/06-Profesional.jpg` | `mini-profesional-6` | 1080×1080 | Cargada | Mini galería del Curso Profesional. |
+| `cursos/profesional/01-retrato-expresivo.jpg` | `mini-profesional-1` | 1200×1500 | 1678×2048 | Cargada |
+| `cursos/profesional/02-book.jpg` | `mini-profesional-2` | 1200×1500 | 1501×1875 | Cargada |
+| `cursos/profesional/03-retrato-beauty.jpg` | `mini-profesional-3` | 1200×1500 | 2920×2920 | Cargada |
+| `cursos/profesional/04-direccion-de-modelo.jpg` | `mini-profesional-4` | 1161×1451 | 2048×1453 | Cargada |
+| `cursos/profesional/05-fotografia-publicitaria.jpg` | `mini-profesional-5` | 1200×1500 | 1339×2006 | Cargada |
+| `cursos/profesional/06-dominio-de-la-luz.jpg` | `mini-profesional-6` | 859×1074 | 1080×1080 | Cargada |
+| `cursos/profesional/07-edicion.jpg` | `mini-profesional-7` | 860×1075 | 864×1080 | Cargada |
+| `cursos/profesional/08-fotografia-infantil.jpg` | `mini-profesional-8` | 1021×1276 | 1926×1284 | Cargada |
+| `cursos/profesional/09-destaque-tonal.jpg` | `mini-profesional-9` | 1200×1500 | 2048×2048 | Cargada |
+| `cursos/profesional/10-fotografia-gastronomica.jpg` | `mini-profesional-10` | 1200×1500 | 1456×2048 | Cargada |
 
 ### Galería de alumnos
 

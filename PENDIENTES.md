@@ -483,17 +483,14 @@ permitir, y las páginas dejan de mandar `noindex, nofollow`. Ver
 Con carpeta y nombre exacto en
 [`public/images/README.md`](public/images/README.md).
 
-- **Instituto** — el estudio y una clase: **2 fotos**. Es todo lo que
-  queda.
-- **Curso Profesional, abanico "Aprender haciendo"** — las diez ya están,
-  sacadas de la maqueta el 26/12/2026, pero **a 600×750**: alcanzan para
-  la miniatura y se quedan cortas al ampliar. Faltan a tamaño original,
-  como las del Inicial. No es urgente: se ven bien, solo el visor queda
-  chico.
+- **Instituto** — el estudio y una clase: **2 fotos**.
 - **Instituto, tarjetas de beneficios** — 3 fotos: estudio equipado,
   acompañamiento docente y apuntes. Las de hoy son bocetos.
 
-*Eran once, después seis, y el 26/12/2026 bajaron a dos.* El salto
+*Lo que falta son cinco fotos, todas de Instituto. Eran once, después
+seis, y el 26/12/2026 bajaron a dos renglones; el 28/12/2026 se cerró el
+tercero, las diez del Curso Profesional, cuando la escuela las pasó a
+tamaño original.* El salto
 grande fue descubrir que **la maqueta traía incrustadas casi todas las
 fotos del diseño**: de ahí salieron las 38 de `/director` —35 premios,
 tres retratos y el retrato propio de Omar— y las ocho de los

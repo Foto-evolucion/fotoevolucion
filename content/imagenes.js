@@ -516,93 +516,113 @@ const miniGalerias = {
     },
   ],
   /* Las diez del Profesional son las del diseño, en su orden y con sus
-     rótulos, sacadas de la maqueta el 26/12/2026. Reemplazan a seis de
-     relleno que venían del sitio viejo.
+     rótulos. Reemplazan a seis de relleno que venían del sitio viejo.
 
-     Vienen ya recortadas a 4:5 y a 600×750, que es como las guardó la
-     maqueta: alcanza justo para la miniatura del abanico, que en una
-     pantalla de densidad doble pide 596. **No tienen original**, así que
-     al ampliarlas se ve ese mismo archivo y no una foto entera, como
-     pasa con las del Inicial. Si la escuela las pasa a tamaño original,
-     se agrega `original` a cada una, igual que allá. */
+     Van dos veces, igual que las del Inicial. En la carpeta del curso,
+     recortadas a 4:5, que es el encuadre del diseño; y enteras en
+     `originales/`, que es lo que muestra el visor al ampliar.
+
+     Hasta el 28/12/2026 estaban solo una vez y a 600×750, que es como
+     las guardó la maqueta: alcanzaba para la miniatura y se quedaba
+     corta al ampliar. Ese día la escuela pasó las diez a tamaño
+     original y se rehicieron las dos versiones desde ahí.
+
+     El recorte no es al centro. El del diseño tampoco lo es: en cuatro
+     de las diez está corrido, y en las apaisadas bastante. Se buscó el
+     encuadre de cada una comparando contra la miniatura que ya estaba
+     aprobada, y ocho dan más del 97% de parecido. Las otras dos —la
+     botella y «Destaque tonal»— se quedan en 84% y 77%, y no por el
+     método: la miniatura aprobada muestra más campo del que tiene la
+     foto original que mandaron, así que ningún recorte la reproduce.
+     Esas dos quedan con un poco más de acercamiento que antes. */
   profesional: [
     {
       archivo: "01-retrato-expresivo.jpg",
       titulo: "Retrato expresivo",
-      ancho: 600,
-      alto: 750,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/profesional/originales", archivo: "01-retrato-expresivo.jpg", ancho: 1678, alto: 2048 },
       descripcion:
         "Retrato en blanco y negro de un hombre mayor con sombrero y anteojos, con los puños apoyados en la cara",
     },
     {
       archivo: "02-book.jpg",
       titulo: "Book",
-      ancho: 600,
-      alto: 750,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/profesional/originales", archivo: "02-book.jpg", ancho: 1501, alto: 1875 },
       descripcion:
         "Una mujer de pelo azul sentada de costado en un sillón verde",
     },
     {
       archivo: "03-retrato-beauty.jpg",
       titulo: "Retrato beauty",
-      ancho: 600,
-      alto: 750,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/profesional/originales", archivo: "03-retrato-beauty.jpg", ancho: 2920, alto: 2920 },
       descripcion:
         "Primer plano de una mujer con una corona de rosas rojas y un velo del mismo color",
     },
     {
       archivo: "04-direccion-de-modelo.jpg",
       titulo: "Dirección de modelo",
-      ancho: 600,
-      alto: 750,
+      ancho: 1161,
+      alto: 1451,
+      original: { carpeta: "cursos/profesional/originales", archivo: "04-direccion-de-modelo.jpg", ancho: 2048, alto: 1453 },
       descripcion:
         "Cuatro tomas de la misma modelo de cuerpo entero sobre fondo blanco, en distintas poses",
     },
     {
       archivo: "05-fotografia-publicitaria.jpg",
       titulo: "Fotografía publicitaria",
-      ancho: 600,
-      alto: 750,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/profesional/originales", archivo: "05-fotografia-publicitaria.jpg", ancho: 1339, alto: 2006 },
       descripcion:
         "Una botella de vino tinto iluminada sobre fondo oscuro",
     },
     {
       archivo: "06-dominio-de-la-luz.jpg",
       titulo: "Dominio de la luz",
-      ancho: 600,
-      alto: 750,
+      ancho: 859,
+      alto: 1074,
+      original: { carpeta: "cursos/profesional/originales", archivo: "06-dominio-de-la-luz.jpg", ancho: 1080, alto: 1080 },
       descripcion:
         "Torso de un boxeador iluminado de costado sobre fondo negro",
     },
     {
       archivo: "07-edicion.jpg",
       titulo: "Edición",
-      ancho: 600,
-      alto: 750,
+      ancho: 860,
+      alto: 1075,
+      original: { carpeta: "cursos/profesional/originales", archivo: "07-edicion.jpg", ancho: 864, alto: 1080 },
       descripcion:
         "La misma foto de un hombre caracterizado, partida al medio: a un lado el antes y al otro el después del retoque",
     },
     {
       archivo: "08-fotografia-infantil.jpg",
       titulo: "Fotografía infantil",
-      ancho: 600,
-      alto: 750,
+      ancho: 1021,
+      alto: 1276,
+      original: { carpeta: "cursos/profesional/originales", archivo: "08-fotografia-infantil.jpg", ancho: 1926, alto: 1284 },
       descripcion:
         "Una beba dormida con vincha, apoyada sobre sus manos, sobre fondo rosa",
     },
     {
       archivo: "09-destaque-tonal.jpg",
       titulo: "Destaque tonal",
-      ancho: 600,
-      alto: 750,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/profesional/originales", archivo: "09-destaque-tonal.jpg", ancho: 2048, alto: 2048 },
       descripcion:
         "Un hombre con los ojos vendados sostiene una manzana roja, lo único con color de la escena",
     },
     {
       archivo: "10-fotografia-gastronomica.jpg",
       titulo: "Fotografía gastronómica",
-      ancho: 600,
-      alto: 750,
+      ancho: 1200,
+      alto: 1500,
+      original: { carpeta: "cursos/profesional/originales", archivo: "10-fotografia-gastronomica.jpg", ancho: 1456, alto: 2048 },
       descripcion:
         "Una porción de torta de chocolate en capas, servida en un plato",
     },
