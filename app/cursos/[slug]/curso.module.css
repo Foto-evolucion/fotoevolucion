@@ -444,7 +444,16 @@
     line-height: 1.15;
   }
 
-  .incluido svg {
+  /*
+    El ícono, con medida propia en el teléfono.
+
+    En escritorio sale de la unidad del diseño, y ahí da unos 21 px;
+    con la unidad del teléfono daba 4,4 y era un punto. Acá decía
+    `.incluido svg`, que no alcanzaba a nada: el ícono no es un dibujo
+    suelto sino un `<span>` que usa el PNG del diseño como máscara, así
+    que toma el color del CSS. Por eso sobrevivió a la etapa móvil.
+  */
+  .icono {
     width: 18px;
     height: 18px;
   }

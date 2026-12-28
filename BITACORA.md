@@ -1418,6 +1418,34 @@ al incrustado de Google y se volvió. Ver «Vuelve el mapa incrustado de
 Google», acá abajo, que además corrige dos datos de esta: el ancho del
 marco en escritorio y de dónde sale exactamente el recorte.
 
+### Los íconos de la ficha de curso, de 4,4 px (28/12/2026)
+
+**Síntoma.** En el teléfono, los cinco íconos de «lo que viene
+incluido» —certificación, préstamo de equipos, estudio equipado,
+apuntes, acompañante— eran puntos. Lo vio el cliente en su propio
+teléfono.
+
+**Qué era.** La causa raíz de la etapa móvil, sobreviviendo en una
+regla: `width: calc(var(--u) * 24)`, que en escritorio da unos 21 px
+y con la unidad del teléfono da 4,4.
+
+**Por qué se escapó del barrido de la etapa móvil.** La etapa móvil sí
+lo había visto y había escrito la corrección, pero apuntada al
+elemento equivocado: `.incluido svg { width: 18px }`. El ícono no es
+un dibujo suelto sino un `<span>` que usa el PNG del diseño como
+máscara, para tomar el color del CSS. La regla no alcanzaba a nada y
+nadie lo notó, porque una regla que no aplica no da error.
+
+**La misma razón por la que no lo encontré al primer intento.** El
+barrido de íconos minúsculos buscaba `svg` e `img`. Se rehízo para
+que mire cualquier cosa que dibuje: eso incluye los `<span>` con
+máscara o con fondo. Con ese barrido las doce páginas quedan limpias;
+el único caso era este, cinco veces en las dos fichas de curso.
+
+**Para la próxima.** Una regla de media query que apunta a `svg`
+cuando el ícono es un `<span>` no se queja: simplemente no hace nada.
+Conviene medir el resultado y no dar por hecho que la regla aplicó.
+
 ### Las diez del Curso Profesional, a tamaño original (28/12/2026)
 
 **Qué pasaba.** En el abanico «Aprender haciendo» las fotos del
