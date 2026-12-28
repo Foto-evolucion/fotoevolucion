@@ -1588,8 +1588,11 @@ Dos cláusulas que van en la propuesta y no son letra chica:
 
 ### Cómo plantearlo
 
-**Después de cobrar el saldo**, no antes: con los 750 abiertos, una
-propuesta nueva se lee distinto por buena que sea.
+**Al final de todo**, y en este orden, que fijó el usuario el
+27/12/2026: primero se resuelve el dominio, después se les pasa el
+repositorio y las cuentas, ahí se cobra el saldo de 750, y recién
+entonces se propone esto. Con el saldo abierto, una propuesta nueva se
+lee distinto por buena que sea.
 
 Si dice que no a todo, no se insiste. Se vuelve a mencionar en marzo,
 cuando arranquen las inscripciones y el sitio tenga movimiento de
