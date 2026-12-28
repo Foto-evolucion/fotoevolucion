@@ -658,6 +658,53 @@ Nada de esto rompe el sitio hoy. Está anotado para que no se pierda.
 
 ---
 
+
+## 6. El traspaso: que todo quede a nombre de la escuela
+
+**Decidido el 27/12/2026.** El código, el repositorio y el hosting pasan
+a cuentas de la escuela. El desarrollador queda como quien administra,
+invitado a las dos cuentas, no como dueño.
+
+Esto ordena la relación y resuelve de paso dos cosas: el plan gratuito
+de Vercel es solo para uso no comercial —y un sitio que capta alumnos
+no lo es—, y hoy el proyecto vive en una cuenta personal, así que
+cualquier aviso llega a quien no es el dueño.
+
+### Antes de entregar nada
+
+**Sacar de `BITACORA.md` el apartado «Post-entrega del sitio».** Tiene
+la tarifa por hora, lo que se cobró el sitio y los precios que se van a
+proponer. Si el repositorio pasa tal cual, queda a la vista del
+cliente. Va a un archivo `*.local.md`, que el proyecto ya ignora.
+
+Repasar también que no quede ninguna credencial en el historial: las
+claves viven en variables de entorno y nunca se commitearon, pero
+conviene mirarlo una vez antes de ceder el repositorio.
+
+### El orden, que importa
+
+1. **La escuela crea sus cuentas**: GitHub y Vercel. Conviene que el
+   usuario y la contraseña queden en manos de Omar, aunque no las use.
+2. **Transferir el repositorio** desde la configuración de GitHub. Se
+   conserva el historial completo.
+3. **Importar el proyecto en el Vercel de ellos** y cargar las seis
+   variables de entorno. Están en `.env.example`.
+4. **Comprobar que el sitio compila y anda** en el proyecto nuevo,
+   todavía con la dirección de Vercel.
+5. **Recién ahí, apuntar el dominio** al proyecto nuevo. Si se hace
+   antes, hay un rato sin sitio.
+6. **Que inviten al desarrollador** como colaborador en el repositorio
+   y como miembro en Vercel, para poder seguir manteniéndolo.
+7. **Dar de baja el proyecto viejo**, una vez confirmado que todo anda.
+
+### Las cuentas de servicios
+
+Las que se creen de acá en más —Resend para los formularios, y
+Supabase y la analítica si contratan la puesta a punto— van **a nombre
+de la escuela desde el principio**. Es más fácil crearlas bien que
+transferirlas después.
+
+
 ## Anexo — Las consultas abiertas, para mandar por WhatsApp
 
 **Enviado el 20/12/2026.** Queda acá por si hay que repreguntar.
