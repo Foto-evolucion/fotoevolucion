@@ -1513,3 +1513,102 @@ cortado» de los carruseles, que es su `overflow` de siempre.
 - **La consola de PowerShell muestra mal los acentos** (`EvoluciÃ³n`). Los
   archivos están bien en UTF-8; es la consola. Para revisar contenido con
   acentos, leer el archivo, no mirar la salida del comando.
+
+---
+
+## Post-entrega del sitio
+
+Lo acordado el 27/12/2026 para proponerle al cliente una vez entregado
+el sitio y cobrado el saldo. **Nada de esto está vendido todavía.**
+
+El sitio se cobró 1500 USD, con 750 pagados y 750 pendientes. La idea
+de cobrar la demora del cliente se descartó: lo que se ofrece es
+trabajo real, no previsto en el alcance original.
+
+### Lo que se ofrece
+
+| Servicio | Precio | Qué incluye |
+| --- | --- | --- |
+| **Las inscripciones ordenadas** | 200 USD, una vez | Tabla en Supabase, que la ruta del formulario escriba ahí además de mandar el mail, y una página del sitio con clave donde se ven y se exportan |
+| **Las estadísticas** | 170 USD, una vez | Analítica autoalojada, eventos en los botones de WhatsApp, y los ajustes de CSP y política de privacidad que eso pide |
+| **Las dos juntas** | 330 USD | Hay ahorro real: una sola puesta en marcha |
+| **Mantenimiento** | 60 USD/mes | Actualizaciones, respaldo, arreglos, control de que siga en línea, resumen mensual, respuesta en 48 h hábiles |
+
+### De dónde salen los números
+
+La hora se fijó en **30 USD**. Las inscripciones son 6 o 7 horas
+—Supabase, la integración y la página con clave—; las estadísticas, 5
+o 6, contando instalarlas autoalojadas, marcar los eventos en los
+**trece** mensajes distintos de WhatsApp que tiene el sitio, abrir el
+CSP y actualizar la política de privacidad, que hoy describe con
+exactitud lo que el sitio hace.
+
+El abono equivale a dos horas. El trabajo real ronda una hora y media
+promediando meses tranquilos con meses de incidente, así que el margen
+está y cubre los malos.
+
+### Tarifas para los trabajos sueltos
+
+Con el mantenimiento al día, **20% de descuento**.
+
+| Pedido | Normal | Abonado |
+| --- | --- | --- |
+| Chico, hasta 1 hora | 30 | 24 |
+| Mediano, 2 o 3 horas | 60 a 90 | 48 a 72 |
+| Grande, media jornada o más | desde 150 | desde 120 |
+
+Casi todo lo que van a pedir es chico: una bio, un dato, publicar un
+precio, tocar la promo del 56%. Por eso el mínimo es una hora y se
+cobra por tarea, no por tiempo real.
+
+### Decisiones técnicas que condicionan el precio
+
+**Las herramientas van por el camino gratuito.** Supabase pago son
+unos 25 USD/mes y la analítica en la nube unos 9: juntos se comen la
+mitad del abono. Entonces, analítica **autoalojada** y Supabase en su
+plan libre, con un pedido automático cada tanto para que el proyecto
+no se duerma por inactividad. Son un par de horas más al inicio y
+dejan los 60 limpios todos los meses.
+
+**La lista de inscripciones es una página propia, no el panel de
+Supabase.** El panel no cuesta horas pero es una pantalla de
+programador, en inglés y con nombres técnicos: si el cliente no la
+usa, se pierde el valor igual. Por eso las 3 o 4 horas de la vista
+están dentro del precio.
+
+### Lo que protege el abono
+
+Dos cláusulas que van en la propuesta y no son letra chica:
+
+- **Los arreglos de lo que ya existe entran; rehacer algo porque cambió
+  un servicio externo, no.** Sin ese límite, una versión de Next o un
+  cambio de Supabase pueden costar ocho horas cobrando sesenta dólares.
+- **Al año se revisa.** Dicho desde el principio, subir el precio no es
+  una discusión; dicho recién cuando se quiere subir, sí.
+
+### Cómo plantearlo
+
+**Después de cobrar el saldo**, no antes: con los 750 abiertos, una
+propuesta nueva se lee distinto por buena que sea.
+
+Si dice que no a todo, no se insiste. Se vuelve a mencionar en marzo,
+cuando arranquen las inscripciones y el sitio tenga movimiento de
+verdad: ahí el mantenimiento se entiende solo.
+
+### Lo que se descartó, y por qué
+
+- **Un panel de administración completo.** El cliente edita el código
+  con una guía y sabe HTML. Lo único que cambia seguido son los cupos y
+  los horarios, que son cuatro renglones en `content/horarios.js`. No
+  hay precios publicados en el sitio: el 56% está para que pregunten.
+- **El mail automático al alumno.** El flujo real pasa por WhatsApp: la
+  escuela manda el enlace y confirma por ahí mismo. No hay silencio que
+  llenar.
+- **El aviso automático por WhatsApp a la escuela.** Encajaría con cómo
+  trabajan, pero la vía oficial exige registrar el número en la API de
+  Meta y tiene costo por conversación, y los atajos no oficiales
+  arriesgan el número del que vive la escuela.
+- **Vender "configurar Search Console".** Es gratis y lleva veinte
+  minutos. Va adentro de las estadísticas, nunca como producto.
+- **Cobrar la demora disfrazada de otra cosa.** Un precio inflado es
+  más frágil que un cobro directo, porque el directo se puede defender.
