@@ -39,6 +39,29 @@ const LUGARES = [
 ];
 const AFUERA = { w: 162, h: 203, x: 520 };
 
+/* La proporción de la foto, que es la misma en todos los lugares. */
+const PROPORCION = LUGARES[0].h / LUGARES[0].w;
+
+/*
+  Los lugares del teléfono, en fracción del ancho disponible y no en
+  píxeles del lienzo: ahí lo que manda es la pantalla.
+
+  Son tres y no cinco. Con cinco, encogidos para entrar en 390, los de
+  los costados quedaban en 47 px: ilegibles, y además bajaban archivos
+  de 640 para dibujarlos en 47. Con tres, la del medio se lee y las
+  vecinas asoman lo suficiente para que se vea que hay más y para que
+  el rótulo se alcance a leer.
+
+  Las vecinas se salen del borde, igual que las del tercer lugar en
+  escritorio: eso es lo que hace que el abanico se lea como abanico y
+  no como tres fotos sueltas.
+*/
+const LUGARES_ANGOSTO = [
+  { w: 0.6, x: 0 },
+  { w: 0.42, x: 0.45 },
+];
+const AFUERA_ANGOSTO = { w: 0.42, x: 0.52 };
+
 /* Todo está pensado para un escenario de 1250 de ancho. Más angosto,
    encoge; más ancho, no crece: las fotos se verían infladas. */
 const LIENZO = 1250;
@@ -60,18 +83,16 @@ export default function AprenderHaciendo({
   const total = fotos.length;
 
   /*
-    En un teléfono el abanico no entra: son cinco fotos a lo ancho
-    pensadas para un escenario de 1250 px, y encogerlo todo dejaba las
-    de los costados en 47 px —ilegibles, y además hacía bajar archivos
-    de 640 px para dibujarlos en 47—. Ahí se muestra una sola foto, del
-    ancho de la pantalla, y se pasa de una a otra con las mismas flechas.
-    Las demás siguen en el documento, transparentes y en el mismo lugar,
-    así el cambio es un fundido y no un salto.
+    En un teléfono el abanico de cinco no entra, así que va el de tres
+    de `LUGARES_ANGOSTO`. Antes acá se mostraba una sola foto del ancho
+    de la pantalla: se veía bien, pero dejaba de funcionar como lo que
+    es, un vistazo a los temas del curso, porque no se leía más que un
+    rótulo por vez.
   */
-  const [sola, setSola] = useState(false);
+  const [angosto, setAngosto] = useState(false);
   useEffect(() => {
     const consulta = window.matchMedia("(max-width: 60rem)");
-    const mirar = () => setSola(consulta.matches);
+    const mirar = () => setAngosto(consulta.matches);
     mirar();
     consulta.addEventListener("change", mirar);
     return () => consulta.removeEventListener("change", mirar);
@@ -106,11 +127,53 @@ export default function AprenderHaciendo({
     }
   }
 
-  /* Con una sola foto manda el ancho de la pantalla; con el abanico,
-     la escala. */
-  const anchoSolo = caja;
-  const altoSolo = (anchoSolo * LUGARES[0].h) / LUGARES[0].w;
-  const alto = sola ? altoSolo : ALTO_BASE * escala;
+  /*
+    Deslizar con el dedo, que en un teléfono es lo que se intenta antes
+    que las flechas.
+
+    Se mide de punta a punta al levantar el dedo, en vez de seguirlo en
+    vivo: el abanico ya viaja solo con una transición del CSS, y
+    moverlo a mano pelearía con ella. Es el mismo gesto que la lupa de
+    la galería, con los mismos descartes, así que se comporta igual en
+    todo el sitio.
+  */
+  const dedo = useRef(null);
+  const arrastro = useRef(false);
+
+  function alApoyar(evento) {
+    arrastro.current = false;
+    if (evento.touches.length !== 1) {
+      dedo.current = null;
+      return;
+    }
+    const toque = evento.touches[0];
+    dedo.current = { x: toque.clientX, y: toque.clientY };
+  }
+
+  function alLevantar(evento) {
+    const inicio = dedo.current;
+    dedo.current = null;
+    if (!inicio || evento.changedTouches.length !== 1) return;
+
+    const toque = evento.changedTouches[0];
+    const recorrido = toque.clientX - inicio.x;
+    const desvio = Math.abs(toque.clientY - inicio.y);
+
+    /* Un toque corto es un toque, no un gesto. */
+    if (Math.abs(recorrido) < 45) return;
+    /* Más vertical que horizontal: está bajando por la página. */
+    if (Math.abs(recorrido) < desvio * 1.5) return;
+
+    /* Para que el toque que cierra el gesto no abra además la foto. */
+    arrastro.current = true;
+    mover(recorrido < 0 ? 1 : -1);
+  }
+
+  /* El alto del escenario: en el teléfono lo da la foto del medio; en
+     escritorio, el lienzo del diseño. */
+  const alto = angosto
+    ? caja * LUGARES_ANGOSTO[0].w * PROPORCION
+    : ALTO_BASE * escala;
 
   return (
     <section
@@ -125,6 +188,8 @@ export default function AprenderHaciendo({
         ref={escenario}
         style={{ height: `${alto + 64}px`, "--centro-y": `${alto / 2}px` }}
         onKeyDown={alApretar}
+        onTouchStart={alApoyar}
+        onTouchEnd={alLevantar}
       >
         <button
           type="button"
@@ -152,19 +217,20 @@ export default function AprenderHaciendo({
 
           const distancia = Math.abs(paso);
           const lado = Math.sign(paso) || 1;
-          const lugar = LUGARES[distancia] ?? AFUERA;
-          const visible = distancia < LUGARES.length;
-          const x =
-            distancia < LUGARES.length
-              ? lugar.x * Math.sign(paso)
-              : AFUERA.x * lado;
 
-          const ancho = sola ? anchoSolo : lugar.w * escala;
-          const alto = sola ? altoSolo : lugar.h * escala;
-          /* Con una sola foto, todas comparten el lugar del medio: la
-             que está en turno se ve y las demás quedan transparentes
-             detrás, listas para el fundido. */
-          const seVe = sola ? distancia === 0 : visible;
+          /* Los lugares del teléfono van en fracción del ancho; los de
+             escritorio, en píxeles del lienzo por la escala. */
+          const tabla = angosto ? LUGARES_ANGOSTO : LUGARES;
+          const afuera = angosto ? AFUERA_ANGOSTO : AFUERA;
+          const unidad = angosto ? caja : escala;
+
+          const lugar = tabla[distancia] ?? afuera;
+          const visible = distancia < tabla.length;
+          const x = (visible ? lugar.x : afuera.x) * lado * unidad;
+
+          const ancho = lugar.w * unidad;
+          const alto = angosto ? ancho * PROPORCION : lugar.h * escala;
+          const seVe = visible;
 
           return (
             <figure
@@ -173,15 +239,26 @@ export default function AprenderHaciendo({
               style={{
                 width: `${ancho}px`,
                 height: `${alto}px`,
-                left: sola ? "50%" : `calc(50% + ${x * escala}px)`,
+                left: `calc(50% + ${x}px)`,
                 opacity: seVe ? 1 : 0,
                 pointerEvents: seVe ? "auto" : "none",
               }}
             >
               <button
                 type="button"
-                /* De los costados, al centro; la del medio, ampliada. */
-                onClick={() => (paso ? mover(paso) : abrir(foto.clave))}
+                /* De los costados, al centro; la del medio, ampliada.
+
+                   Si el toque viene de cerrar un deslizamiento, no
+                   hace nada: el dedo ya movió el abanico y abrir
+                   además la foto sería una sorpresa. */
+                onClick={() => {
+                  if (arrastro.current) {
+                    arrastro.current = false;
+                    return;
+                  }
+                  if (paso) mover(paso);
+                  else abrir(foto.clave);
+                }}
                 aria-label={
                   distancia === 0
                     ? `Ampliar ${foto.titulo}`
@@ -195,18 +272,29 @@ export default function AprenderHaciendo({
                   alt={foto.alt}
                   width={foto.ancho}
                   height={foto.alto}
-                  /* En pantallas angostas la foto ocupa el ancho
-                      entero, no el 60% que ocupaba en el abanico. */
-                  sizes="(max-width: 60rem) 96vw, 300px"
+                  /* Lo que mide la del medio en cada caso: en el
+                     teléfono, el 60% de la pantalla; en escritorio,
+                     los 298 del lienzo. */
+                  sizes="(max-width: 60rem) 60vw, 300px"
                 />
               </button>
 
               {/* El rótulo va encima de la foto, sobre el degradado. Solo
-                  se lee en las que tienen tamaño para mostrarlo. */}
+                  se lee en las que tienen tamaño para mostrarlo.
+
+                  En el teléfono, solo en la del medio: las vecinas
+                  asoman cortadas por el borde de la pantalla, y el
+                  rótulo se cortaba con ellas —«Fotografía
+                  gastronómica» se leía «astronómica»—. Las fotos solas
+                  ya dicen que hay más, y el nombre se lee al traerlas
+                  al centro. */}
               <figcaption
                 className={distancia === 0 ? estilos.centrado : ""}
                 style={{
-                  opacity: visible && (distancia === 0 || ancho >= 90) ? 1 : 0,
+                  opacity:
+                    visible && (distancia === 0 || (!angosto && ancho >= 90))
+                      ? 1
+                      : 0,
                 }}
               >
                 {foto.titulo}

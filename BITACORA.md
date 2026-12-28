@@ -1418,6 +1418,45 @@ al incrustado de Google y se volvió. Ver «Vuelve el mapa incrustado de
 Google», acá abajo, que además corrige dos datos de esta: el ancho del
 marco en escritorio y de dónde sale exactamente el recorte.
 
+### El abanico del teléfono vuelve a ser abanico (28/12/2026)
+
+**Lo que pidió el cliente.** En el teléfono «Aprender haciendo»
+mostraba una sola foto del ancho de la pantalla. Se veía bien, pero
+dejaba de funcionar como lo que es: un vistazo a los temas del curso.
+Con un solo rótulo por vez no se percibe que hay diez. También pidió
+poder arrastrar, que en un teléfono es lo que se intenta antes que las
+flechas.
+
+**Cómo quedó.** Un abanico de tres en vez de cinco: la del medio al
+60% del ancho y las vecinas al 42%, asomando por los costados. Los
+lugares del teléfono van en fracción del ancho disponible, no en
+píxeles del lienzo de 1250: ahí lo que manda es la pantalla. Con cinco
+no entraba —era el motivo de haber puesto una sola— porque los de los
+costados quedaban en 47 px.
+
+**El arrastre.** Se mide de punta a punta al levantar el dedo, en vez
+de seguirlo en vivo: el abanico ya viaja con una transición del CSS y
+moverlo a mano pelearía con ella. Mismos descartes que la lupa de la
+galería —menos de 45 px es un toque, y más vertical que horizontal es
+alguien bajando por la página—, así el gesto se comporta igual en todo
+el sitio. El escenario lleva `touch-action: pan-y` para quedarse con
+el movimiento horizontal y dejarle el vertical al navegador.
+
+**Un detalle que hubo que resolver.** El toque que cierra el
+deslizamiento llega después como clic, y abría la foto ampliada además
+de mover el abanico. Se marca el gesto y el clic siguiente lo ignora.
+
+**El rótulo de las vecinas no se muestra acá.** Asoman cortadas por el
+borde de la pantalla y el rótulo se cortaba con ellas: «Fotografía
+gastronómica» se leía «astronómica». Las fotos solas ya dicen que hay
+más, y el nombre se lee al traerlas al centro.
+
+**Medido.** A 390: escenario 366×340, la del medio 222×278 y las
+vecinas 156×195. El gesto: a la izquierda avanza, a la derecha vuelve,
+20 px no hacen nada y 60 px horizontales con 140 verticales tampoco.
+Escritorio sin cambios: cinco fotos, 300×376 la del medio, y tocar una
+lateral la sigue trayendo al centro.
+
 ### Los íconos de la ficha de curso, de 4,4 px (28/12/2026)
 
 **Síntoma.** En el teléfono, los cinco íconos de «lo que viene

@@ -237,8 +237,17 @@
     font-size: clamp(22px, 6vw, 30px);
   }
 
-  /* Con una sola foto a lo ancho, el rótulo tiene lugar para leerse. */
-  .foto figcaption,
+  /*
+    El escenario se queda con el gesto horizontal y le deja al
+    navegador el vertical, que es el de bajar por la página. Sin esto
+    un deslizamiento en diagonal puede terminar en las dos cosas.
+  */
+  .escenario {
+    touch-action: pan-y;
+  }
+
+  /* Acá el rótulo es solo el de la foto del medio: las vecinas asoman
+     cortadas por el borde y el suyo no se muestra. */
   .foto .centrado {
     font-size: 12px;
     letter-spacing: 0.12em;
