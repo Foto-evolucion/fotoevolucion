@@ -220,6 +220,25 @@
     transform 0.12s ease-out;
 }
 
+/*
+  Las dos flechas, centradas en su círculo de verdad.
+
+  «→» y «←» son caracteres, y lo que se centra es la caja del texto, no
+  el dibujo. Esa caja reserva una cola abajo que ninguna de las dos
+  usa, así que el dibujo quedaba 2,5 px por debajo del centro. El
+  `padding-bottom` descuenta esa cola, en `em` para que siga valiendo
+  si cambia el tamaño de la letra.
+
+  La «✕» de cerrar queda afuera a propósito: es simétrica y ya está
+  centrada. Aplicarle lo mismo la subía 2,6 px, que es el mismo error
+  al revés. Lo mismo se corrigió en AprenderHaciendo y en el carrusel
+  de /staff.
+*/
+.anterior,
+.siguiente {
+  padding-bottom: 0.278em;
+}
+
 @media (hover: hover) {
   .cerrar:hover,
   .anterior:hover,

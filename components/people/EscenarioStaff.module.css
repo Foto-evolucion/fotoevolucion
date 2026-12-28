@@ -256,6 +256,18 @@
 .flecha {
   display: grid;
   place-items: center;
+  /*
+    La flecha, centrada en el círculo de verdad.
+
+    «→» y «←» son caracteres, y lo que se centra es la caja del texto,
+    no el dibujo. Esa caja reserva una cola abajo que estas dos flechas
+    no usan, así que el dibujo quedaba 3 px por debajo del centro del
+    círculo. El `padding-bottom` descuenta esa cola; va en `em` para
+    que acompañe al tamaño de la letra, que acá es proporcional al
+    ancho de la pantalla. Lo mismo en AprenderHaciendo y en la lupa de
+    la galería, que traían el mismo desvío.
+  */
+  padding-bottom: 0.278em;
   width: max(40px, calc(var(--u) * 52));
   height: max(40px, calc(var(--u) * 52));
   border: 1.5px solid rgb(255 255 255 / 0.333);

@@ -1418,6 +1418,41 @@ al incrustado de Google y se volvió. Ver «Vuelve el mapa incrustado de
 Google», acá abajo, que además corrige dos datos de esta: el ancho del
 marco en escritorio y de dónde sale exactamente el recorte.
 
+### Las flechas de los carruseles estaban 2,5 px bajas (28/12/2026)
+
+**Síntoma.** El dibujo de la flecha no caía en el centro de su círculo:
+quedaba un toque hacia abajo. Pasaba en los tres lugares que tienen
+flechas redondas —el abanico «Aprender haciendo», que sale en
+/cursos/inicial, /cursos/profesional y /carrera; el carrusel de /staff;
+y la lupa de la galería—.
+
+**Qué era.** Las flechas son caracteres, «→» y «←», y lo que el
+navegador centra es la caja del texto, no el dibujo. A 18 px de letra
+esa caja mide 25: va de 20 por encima de la línea de base a 5 por
+debajo. Las dos flechas ocupan de +9 a +1, así que su centro está 2,5
+px más arriba que el de la caja. El círculo centraba la caja y el
+dibujo quedaba bajo.
+
+**Cómo se midió.** No sirve medir el elemento: su caja está centrada,
+y por eso el desvío daba cero. Lo que hay que medir es el glifo
+pintado, con `measureText` en un lienzo y la misma tipografía:
+`actualBoundingBoxAscent` y `actualBoundingBoxDescent` dan dónde
+cae el dibujo, y `fontBoundingBox…` dónde cae la caja.
+
+**Medido.** Abanico 2,5 px; /staff 2,99; la lupa 2,45. Después del
+arreglo: 0,5, 0,74 y −0,11, en escritorio y en teléfono.
+
+**Corrección.** Un `padding-bottom` de 0,278 em —los 5 px de cola
+divididos por los 18 de la letra— descuenta la cola que las flechas no
+usan, y el centrado reparte lo que queda. Va en `em` para que siga
+valiendo donde el tamaño de la letra cambia, que en /staff es
+proporcional al ancho de la pantalla.
+
+**La «✕» de cerrar queda afuera.** Comparte la regla con las flechas de
+la lupa, y de entrada le apliqué lo mismo: es simétrica, ya estaba
+centrada, y el ajuste la subió 2,61 px, el mismo error al revés. Se
+separó en su propia regla.
+
 ### Vuelve el mapa incrustado de Google (28/12/2026)
 
 **Por qué.** A la escuela no le gustó el mapa dibujado con Leaflet y

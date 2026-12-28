@@ -133,6 +133,24 @@
   z-index: 3;
   width: 44px;
   height: 44px;
+  /*
+    La flecha, centrada en el círculo de verdad.
+
+    «→» y «←» son caracteres, y el navegador centra la caja del texto,
+    no el dibujo. Esa caja reserva una cola abajo —5 px de los 25 que
+    mide a 18 px de fuente— que estas dos flechas no usan: medido,
+    el dibujo quedaba 2,5 px por debajo del centro del círculo, y se
+    notaba.
+
+    La cola se descuenta con el `padding-bottom`, que al ser `em` sigue
+    valiendo si cambia el tamaño de la letra, y el `flex` centra lo que
+    queda. Por eso el valor no es redondo: son los 5 px de cola
+    divididos por los 18 de la fuente.
+  */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0.278em;
   border: 1px solid rgb(255 255 255 / 0.333);
   border-radius: 50%;
   background-color: rgb(38 43 48 / 0.667);
