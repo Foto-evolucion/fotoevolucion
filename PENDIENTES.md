@@ -697,6 +697,36 @@ conviene mirarlo una vez antes de ceder el repositorio.
    y como miembro en Vercel, para poder seguir manteniéndolo.
 7. **Dar de baja el proyecto viejo**, una vez confirmado que todo anda.
 
+
+### Dejar el repositorio listo para auditoría
+
+Antes de ceder el repositorio, una pasada de limpieza. **Lo más grueso
+ya está hecho**: las 56 sondas y la maqueta de 12,8 MB que viven en
+`public/` están fuera del repositorio por el patrón `public/_*.html`
+del `.gitignore`, y no llegan a producción.
+
+Lo que queda por revisar:
+
+- **El apartado «Post-entrega del sitio» de `BITACORA.md`**, que tiene
+  la tarifa por hora, lo cobrado y los precios a proponer. Va a un
+  `*.local.md`.
+- **Imágenes versionadas que ya no usa nadie.** Hoy `public/` pesa 40 MB
+  en el repositorio. Conviene cruzar lo que hay contra lo que referencia
+  `content/imagenes.js` y sacar lo que sobró de pruebas.
+- **Código muerto**: componentes, utilidades y estilos sin uso. Hay una
+  sonda que lo busca; en el último control estaba limpio salvo falsos
+  positivos conocidos, pero se repasa al final.
+- **Que no haya credenciales en el historial.** Nunca se commiteó
+  ninguna —viven en variables de entorno— pero se mira una vez antes de
+  ceder el repositorio, porque después no se puede deshacer.
+- **Los dos documentos de trabajo.** `BITACORA.md` y `PENDIENTES.md`
+  son útiles para quien herede el proyecto, pero están escritos para
+  adentro. Decidir si se entregan como están, se podan, o se reemplazan
+  por un README de arquitectura.
+- **Las dependencias**: `npm audit` y `npm outdated`, para que el
+  proyecto se ceda al día.
+
+
 ### Las cuentas de servicios
 
 Las que se creen de acá en más —Resend para los formularios, y
