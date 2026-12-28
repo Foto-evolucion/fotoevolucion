@@ -166,9 +166,10 @@
   min-height: 230px;
 }
 
-/* El alto se escribe en vez de salir de un `flex: 1`: el mapa necesita
-   saber cuánto mide su caja antes de dibujarse, y con el flex la caja
-   terminaba de resolverse después. */
+/* El alto se escribe en vez de salir de un `flex: 1`: con el flex el
+   mapa se estiraba hasta igualar a las columnas de al lado y quedaba
+   más chato que la maqueta —242 donde el diseño pide 286—, que en una
+   columna de 138 de ancho se nota. */
 .lienzoMapa {
   height: 230px;
   flex: none;

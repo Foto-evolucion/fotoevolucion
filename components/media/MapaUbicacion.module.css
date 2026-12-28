@@ -1,17 +1,14 @@
 /*
-  El mapa de la escuela.
+  El mapa de la escuela: el incrustado de Google.
 
-  Acá va solo lo que no cambia de un lugar a otro: el lienzo llena el
-  hueco que le den, y los mandos se visten para que no parezcan de otro
-  sitio. Las medidas —alto, radio, el gris del pie— las pone quien lo
-  usa, porque en el pie y en /contacto son distintas.
+  Acá va solo lo que no cambia de un lugar a otro. Las medidas —alto,
+  radio, el gris de atrás— las pone quien lo usa, porque en el pie y en
+  /contacto son distintas.
 */
 
 /*
   El marco no lleva alto propio: lo pone quien lo usa, y así no hay dos
-  reglas peleando por él. Con `height: 100%` acá, el alto que escribe
-  el pie perdía y la caja terminaba midiendo lo que midieran las piezas
-  del mapa —289 donde el diseño pide 286—.
+  reglas peleando por él.
 
   La grilla de una celda es lo que hace que el mapa llene el marco sin
   sacarlo del flujo: si fuera `position: absolute`, chocaría con el
@@ -21,90 +18,19 @@
   position: relative;
   display: grid;
   overflow: hidden;
-  /*
-    El mapa queda en su propia capa.
-
-    Leaflet apila lo suyo hasta 1000 —los mandos y la atribución van
-    ahí—, y el botón de WhatsApp del sitio está en 150: sin esto, el
-    mapa le pasa por encima y le come la esquina. Aislándolo, todo ese
-    apilamiento es asunto interno del marco, que participa del resto de
-    la página con un solo nivel, el suyo.
-  */
-  isolation: isolate;
 }
 
-.lienzo {
-  /* Lo que se ve mientras llegan las piezas del mapa. Leaflet pinta su
-     propio gris claro y acá alrededor todo es oscuro. */
+.marco iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Sin esto el marco queda con unos píxeles de más abajo del mapa: un
+     iframe es de línea y se apoya sobre la línea de base del texto. */
+  display: block;
+}
+
+/* Lo que se ve en el hueco hasta que Google sirve el mapa. Quien lo usa
+   puede taparlo con el suyo: /contacto lo hace. */
+.marco {
   background-color: var(--fondo-tarjeta);
-}
-
-/*
-  El mapa va a color.
-
-  Se probó en gris, para que pegara con el resto del sitio: sin color no
-  se distinguen las avenidas de las calles, ni las plazas de las
-  manzanas, y el mapa deja de servir para lo único que está, que es
-  ubicar la escuela de un vistazo.
-*/
-
-/* El pin es un dibujo suelto: sin fondo ni borde de los que Leaflet le
-   pone a sus marcadores. */
-.pin {
-  background: none;
-  border: 0;
-  /* Una sombra corta, para que no se confunda con el mapa de abajo. */
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
-}
-
-/* ---------- Los mandos ---------- */
-
-.lienzo :global(.leaflet-bar) {
-  border: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-
-.lienzo :global(.leaflet-bar a) {
-  width: 30px;
-  height: 30px;
-  line-height: 30px;
-  background-color: var(--negro);
-  color: var(--blanco);
-  border-bottom-color: color-mix(in srgb, var(--blanco-puro) 18%, transparent);
-}
-
-@media (hover: hover) {
-  .lienzo :global(.leaflet-bar a:hover) {
-    background-color: var(--celeste);
-    color: var(--negro);
-  }
-}
-
-/* La atribución que pide la licencia: se lee, pero no compite con el
-   mapa. */
-.lienzo :global(.leaflet-control-attribution) {
-  padding: 1px 6px;
-  background-color: color-mix(in srgb, var(--blanco-puro) 78%, transparent);
-  font-size: 11px;
-}
-
-.lienzo :global(.leaflet-control-attribution a) {
-  color: #1d4e6b;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lienzo :global(.leaflet-bar a) {
-    transition: none;
-  }
-}
-
-/* ---------- Pantallas angostas ----------
-   Los botones de acercar y alejar pasan de 30 a 36: con el dedo, 30 es
-   poco, y acá son la única forma de hacer zoom. */
-@media (max-width: 60rem) {
-  .lienzo :global(.leaflet-bar a) {
-    width: 36px;
-    height: 36px;
-    line-height: 36px;
-  }
 }

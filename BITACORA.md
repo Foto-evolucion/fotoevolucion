@@ -1413,6 +1413,65 @@ salía de un `flex: 1`.
 **CARTO ya no sirve sin cuenta.** Se probaron sus mapas, más sobrios:
 hoy devuelven las piezas con «API KEY REQUIRED» escrito encima.
 
+**Esta entrada quedó atrás.** Al día siguiente la escuela pidió volver
+al incrustado de Google y se volvió. Ver «Vuelve el mapa incrustado de
+Google», acá abajo, que además corrige dos datos de esta: el ancho del
+marco en escritorio y de dónde sale exactamente el recorte.
+
+### Vuelve el mapa incrustado de Google (28/12/2026)
+
+**Por qué.** A la escuela no le gustó el mapa dibujado con Leaflet y
+pidió volver al incrustado de Google, que es el que trae el diseño.
+
+**Lo que se midió antes de tocar nada.** El recorte de la entrada
+anterior se reprodujo, y esta vez quedó cerrado de dónde sale. El mapa
+no se dibuja «chico»: se dibuja a exactamente 1/densidad del marco —185
+× 115 adentro de 370 × 230 con densidad 2—, y a densidad 3 da un
+tercio. Con densidad 1 llena el marco. En una ventana de verdad, aun
+forzando densidad 2, llena el marco. Pasa igual con las dos direcciones
+de incrustado que publica Google. Es el modo «Dispositivo» de las
+herramientas de desarrollo de Chrome, no el sitio.
+
+**Las seis cosas que no lo arreglan**, todas probadas una por una:
+quitar el `loading="lazy"`, poner los atributos `width` y `height` en
+el marco, un pulso de tamaño después de cargar, volver a montar el
+marco entero, insertarlo recién cuando la página terminó de acomodarse,
+y dejar que el marco crezca después —este último caso se sospechaba
+culpable y resultó inocente: el mapa se redibuja bien al crecer—.
+No hay nada que corregir de este lado.
+
+**Cómo quedó.** Se conserva la pieza compartida
+`components/media/MapaUbicacion.js`, que usan el pie y /contacto, pero
+ahora no lleva JavaScript propio: es un `<iframe>` con el
+`loading="lazy"` del navegador, que ya hace lo que hacía el observador
+a mano. El mapa se sirve desde `site.mapaIncrustado`, en
+`content/site.js`, que es donde van los datos que puede querer cambiar
+la escuela.
+
+**Qué incrustado.** El oficial, `maps/embed?pb=`, que es el del diseño:
+muestra el pin con el nombre de la escuela al lado, mientras que el
+incrustado por coordenadas pone un pin mudo. Se le cambiaron la
+longitud y la latitud del encuadre por las de Morón, porque el enlace
+que da Google todavía venía con las del domicilio anterior. El
+identificador del lugar es el mismo de `site.fichaGoogle`.
+
+**La ficha de Google ya está mudada.** Se verificó: figura «República
+Oriental del Uruguay 27» y su pin cae en el mismo punto que las
+coordenadas del sitio. Había dos comentarios diciendo lo contrario —en
+`content/site.js` y en `Footer.js`— y quedaron al día.
+
+**Lo que se midió después.** El marco da 200 × 286 a 1500 y 141 × 286 a
+1100, que es **exactamente** lo que da la maqueta a esos dos anchos. La
+entrada anterior decía 197 y 138: esa medición era del lienzo de
+Leaflet adentro del marco, que iba tres píxeles corto. El incrustado
+llena el marco en los seis casos probados —el pie y /contacto, a 1500,
+a 1100 y a 390—.
+
+**Lo que se sacó.** Leaflet, de las dependencias y del todo. La
+política de seguridad vuelve a permitir enmarcar `www.google.com` y
+`img-src` deja de permitir las piezas de OpenStreetMap: las imágenes
+del mapa ahora las pide Google adentro de su propio marco.
+
 ### La etapa móvil, de punta a punta (27/12/2026)
 
 **La causa raíz.** El sitio entraba perfecto en cualquier pantalla, pero

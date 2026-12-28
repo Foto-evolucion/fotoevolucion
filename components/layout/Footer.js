@@ -48,14 +48,6 @@ export default function Footer() {
   const calleCargada =
     direccion.calle && !direccion.calle.startsWith("PENDIENTE");
 
-  /* El mapa se centra en las coordenadas que tenemos, no en el enlace de
-     la ficha: la ficha todavía apunta al domicilio anterior y el pin
-     quedaría en otra cuadra. Ver la nota en content/site.js.
-
-     Sin coordenadas no hay mapa que dibujar, y queda el enlace a Google
-     Maps, que sí sabe buscar por calle. */
-  const hayPunto = Boolean(direccion.lat && direccion.lng);
-
   /* El `<footer>` lo pone `MarcoPie`, que es lo único que necesita
      saber en qué página estamos: el tono del pie cambia según la ruta.
      Todo esto se arma en el servidor. */
@@ -154,14 +146,10 @@ export default function Footer() {
           </div>
 
           <div className={estilos.mapa}>
-            {hayPunto && (
-              <MapaUbicacion
-                lat={direccion.lat}
-                lng={direccion.lng}
-                titulo={`Ubicación de ${site.nombre} en ${direccion.localidad}`}
-                className={estilos.lienzoMapa}
-              />
-            )}
+            <MapaUbicacion
+              titulo={`Ubicación de ${site.nombre} en ${direccion.localidad}`}
+              className={estilos.lienzoMapa}
+            />
             {/* Debajo del mapa y no encima: el mapa se maneja solo, y un
                 enlace por arriba le robaría el arrastre y el zoom. */}
             <a

@@ -81,8 +81,6 @@ export default function PaginaContacto() {
 
           <div className={estilos.mapa}>
             <MapaUbicacion
-              lat={direccion.lat}
-              lng={direccion.lng}
               titulo={`Mapa: ${site.nombre} en ${direccion.localidad}`}
             />
           </div>

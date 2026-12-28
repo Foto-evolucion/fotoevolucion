@@ -76,10 +76,15 @@ export const site = {
        Maps: en esas URL el punto real va al final, en `!3d` y `!4d`; el
        par que sigue a la arroba es solo el centro del encuadre.
 
-       Son las de la dirección, no las de la ficha de la escuela, que
-       todavía está en el domicilio anterior porque Google pide verificar
-       el nuevo antes de moverla. Cuando esté mudada conviene retomarlas
-       de ahí: la ficha puede tener el pin corrido a la entrada. */
+       Comprobado el 2026-12-28: la ficha de la escuela en Google ya
+       está en el domicilio nuevo —figura «República Oriental del
+       Uruguay 27»— y su pin cae en el mismo punto que estas
+       coordenadas. Antes no era así, y por eso acá dice «las de la
+       dirección, no las de la ficha»: ahora dan lo mismo.
+
+       Las usan los datos estructurados y el enlace a Google Maps. El
+       mapa que se ve en pantalla no las lee: va por `mapaIncrustado`,
+       que es el incrustado de la ficha. */
     lat: -34.6486826,
     lng: -58.6174784,
     /** Dato de accesibilidad: se comunica en Contacto, en el pie, junto
@@ -150,18 +155,36 @@ export const site = {
    * copiar desde el navegador: esos sí se pueden quitar, porque van
    * después del `?` y no forman parte de la estructura.
    */
-  /* Apunta a la ficha del negocio, no a una dirección, así que sigue
-     sirviendo después de la mudanza: cuando la escuela la actualice,
-     este mismo enlace va a mostrar el domicilio nuevo.
+  /* Apunta a la ficha del negocio, no a una dirección: así abre con el
+     nombre de la escuela, sus fotos, sus horarios y sus opiniones, en
+     vez de un pin suelto sobre la calle.
 
-     Las coordenadas son las de Morón, no las que venían con el enlace
-     copiado de la ficha: deciden dónde se centra el mapa al abrirlo, y
-     así el enlace deja a la persona en la cuadra correcta aunque la
-     ficha todavía diga el domicilio anterior. El identificador del
-     lugar, que es lo que la hace aparecer con su nombre, sus fotos y
-     sus opiniones, no cambia. */
+     Las coordenadas que van después de la arroba deciden dónde se
+     centra el mapa al abrirlo, y son las de Morón. */
   fichaGoogle:
     "https://www.google.com/maps/place/Foto+Evoluci%C3%B3n+-+Escuela+de+Fotograf%C3%ADa/@-34.6486826,-58.6200533,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcbf51388fe651:0x42632d05429719c!8m2!3d-34.6486826!4d-58.6174784!16s%2Fg%2F11b5w1ntrs",
+
+  /**
+   * El mapa que se ve en pantalla, en el pie y en /contacto.
+   *
+   * Es el incrustado que da Google en «Compartir → Insertar un mapa»
+   * sobre la ficha de la escuela, y es el mismo que trae el diseño de
+   * la diseñadora. Muestra el pin con el nombre de la escuela al lado,
+   * que es lo que lo distingue del incrustado por coordenadas: ese pone
+   * un pin mudo.
+   *
+   * Dos partes importan si alguna vez hay que rehacerlo. El `!1s…`
+   * lleva el identificador del lugar —el mismo de `fichaGoogle`— y es
+   * lo que trae el nombre y las opiniones. El `!2d` y el `!3d` son la
+   * longitud y la latitud del encuadre, y acá están puestas en las de
+   * Morón: el enlace que da Google todavía venía con las del domicilio
+   * anterior.
+   *
+   * Vacío, no se dibuja ningún mapa y queda el enlace a Google Maps,
+   * que sabe llegar igual.
+   */
+  mapaIncrustado:
+    "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1641.1041865413538!2d-58.6174784!3d-34.6486826!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcbf51388fe651%3A0x42632d05429719c!2sFoto%20Evoluci%C3%B3n%20-%20Escuela%20de%20Fotograf%C3%ADa!5e0!3m2!1ses!2sar!4v1730057368087!5m2!1ses!2sar",
 };
 
 /**
