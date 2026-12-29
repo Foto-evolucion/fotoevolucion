@@ -81,8 +81,13 @@ export default function PaginaInstituto() {
       <section className={estilos.hero}>
         <div className={estilos.ancho}>
           <p className={estilos.eyebrow}>Instituto</p>
+          {/* El `{" "}` antes del salto no se ve —un espacio al final de
+              un renglón no ocupa nada— pero sin él el título se lee
+              «La escuelapor dentro» para cualquiera que extraiga el
+              texto sin interpretar el `<br>`: un buscador, un lector de
+              pantalla, el portapapeles. */}
           <h1>
-            La escuela
+            La escuela{" "}
             <br />
             por dentro
           </h1>

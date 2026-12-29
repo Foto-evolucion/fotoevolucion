@@ -34,7 +34,7 @@ export default function ElegiTuPlan() {
             <article key={plan.id} className={estilos.plan} id={plan.id}>
               <h3>{plan.titulo}</h3>
               <p>
-                {plan.texto[0]}
+                {plan.texto[0]}{" "}
                 <br />
                 {plan.texto[1]}
               </p>

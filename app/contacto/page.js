@@ -44,7 +44,7 @@ export default function PaginaContacto() {
       <div className={estilos.encabezado}>
         <h1>Contacto</h1>
         <p>
-          Estamos para responder todas tus dudas.
+          Estamos para responder todas tus dudas.{" "}
           <br />
           Escribinos o vení a conocer la escuela.
         </p>
@@ -95,7 +95,7 @@ export default function PaginaContacto() {
                 </span>
               )}
               <strong>Atención al público</strong>
-              {atencion.dias} de {atencion.horario}
+              {atencion.dias} de {atencion.horario}{" "}
               <br />
               {atencion.nota}
             </span>

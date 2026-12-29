@@ -65,8 +65,10 @@ export default function PaginaCarrera() {
             <p className={estilos.eyebrow}>
               {carrera.eyebrow} . {carrera.duracion}
             </p>
+            {/* Ver la nota del mismo caso en /instituto: sin el `{" "}`
+                el título se extrae como «Carrerade Fotografía». */}
             <h1>
-              Carrera
+              Carrera{" "}
               <br />
               de Fotografía
             </h1>
@@ -197,9 +199,12 @@ export default function PaginaCarrera() {
           <div className={estilos.programa}>
             {anios.map(({ curso, numero }) => (
               <div key={curso.slug}>
-                <h4>
+                {/* `h3` y no `h4`: cuelga del «Todo lo que necesitás
+                    saber» de acá arriba, que es un `h2`. Con `h4` el
+                    documento saltaba un nivel. */}
+                <h3>
                   Año {numero} · <b>{curso.nombre}</b>
-                </h4>
+                </h3>
                 <ol>
                   {curso.temarioBreve.map((tema, i) => (
                     <li key={tema}>

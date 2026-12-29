@@ -446,7 +446,7 @@
   margin-top: calc(var(--u) * 46);
 }
 
-.programa h4 {
+.programa h3 {
   margin: 0 0 calc(var(--u) * 6);
   padding-bottom: calc(var(--u) * 14);
   border-bottom: 2px solid var(--negro);
@@ -458,7 +458,7 @@
   color: var(--negro);
 }
 
-.programa h4 b {
+.programa h3 b {
   font-weight: var(--peso-bold);
   color: var(--celeste);
 }

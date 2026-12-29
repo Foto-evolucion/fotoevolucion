@@ -45,6 +45,18 @@ export default function PreguntasFrecuentes({
   const visibles = limite ? preguntas.slice(0, limite) : preguntas;
   const restantes = preguntas.length - visibles.length;
 
+  /*
+    Los títulos de adentro de una respuesta cuelgan del encabezado de la
+    sección, así que su nivel depende de cuál sea ese.
+
+    Estaban fijos en `h3`, y eso funcionaba en la portada, donde el
+    encabezado es un `h2`. Pero en /preguntas-frecuentes el encabezado es
+    el `h1` de la página, y entonces el documento saltaba de h1 a h3 sin
+    pasar por h2. Un lector de pantalla que navega por títulos se pierde
+    un nivel, y los rastreadores leen la jerarquía igual que él.
+  */
+  const NivelBloque = nivelTitulo === "h1" ? "h2" : "h3";
+
   return (
     <section
       className={`contenedor ${sinRelleno ? "" : estilos.seccion}`}
@@ -79,7 +91,9 @@ export default function PreguntasFrecuentes({
 
                   {item.detalle.bloques.map((bloque) => (
                     <div key={bloque.titulo} className={estilos.bloque}>
-                      <h3 className={estilos.bloqueTitulo}>{bloque.titulo}</h3>
+                      <NivelBloque className={estilos.bloqueTitulo}>
+                        {bloque.titulo}
+                      </NivelBloque>
                       <ol className={estilos.condiciones}>
                         {bloque.puntos.map((punto) => (
                           <li key={punto}>{punto}</li>

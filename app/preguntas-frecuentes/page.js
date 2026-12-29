@@ -2,7 +2,7 @@ import Link from "next/link";
 import PreguntasFrecuentes from "@/components/sections/PreguntasFrecuentes";
 import DatosEstructurados from "@/components/DatosEstructurados";
 import FranjaCTA from "@/components/sections/FranjaCTA";
-import { faq, migas } from "@/lib/structured-data";
+import { faq } from "@/lib/structured-data";
 import { site } from "@/content/site";
 import estilos from "./preguntas.module.css";
 import { mensajes } from "@/lib/whatsapp";
@@ -19,6 +19,11 @@ import Migas from "@/components/layout/Migas";
  * El FAQPage de los datos estructurados vive acá y solo acá: declararlo
  * en dos páginas cuenta como contenido duplicado. En /cursos quedó un
  * resumen sin marcado que enlaza hasta acá.
+ *
+ * El rastro de navegación lo emite `<Migas>`, abajo, como en todas las
+ * páginas. Acá arriba había además una llamada suelta a `migas()` que
+ * publicaba un segundo BreadcrumbList, y encima incompleto: el tramo
+ * final iba sin nombre, que es un campo obligatorio. Se sacó.
  */
 export const metadata = {
   title: "Preguntas frecuentes sobre los cursos",
@@ -31,12 +36,6 @@ export default function PaginaPreguntas() {
   return (
     <main>
       <DatosEstructurados datos={faq()} />
-      <DatosEstructurados
-        datos={migas([
-          { nombre: "Inicio", href: "/" },
-          { href: "/preguntas-frecuentes" },
-        ])}
-      />
 
       {/* El encabezado va DENTRO de la franja oscura, igual que en
           /cursos: antes vivía afuera sobre fondo claro y las dos

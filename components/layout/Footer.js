@@ -86,8 +86,18 @@ export default function Footer() {
             )}
           </div>
 
+          {/*
+            Los tres títulos del pie son `h2` y no `h4`.
+
+            El pie cuelga del documento, no de la última sección de la
+            página, así que su nivel es el de arriba de todo. Con `h4`
+            cualquier página que no llegara a tener un `h3` —/contacto y
+            /galeria terminan en el `h1`— saltaba dos niveles de golpe, y
+            un lector de pantalla que navega por títulos se pierde en ese
+            hueco. El tamaño no cambia: lo fija `.titulo`, no la etiqueta.
+          */}
           <nav className={estilos.columna} aria-label="Navegación del pie">
-            <h4 className={estilos.titulo}>Navegación</h4>
+            <h2 className={estilos.titulo}>Navegación</h2>
             <ul className={estilos.lista}>
               {[
                 ...navegacion.filter(({ href }) => href !== "/"),
@@ -103,7 +113,7 @@ export default function Footer() {
           </nav>
 
           <div className={estilos.columna}>
-            <h4 className={estilos.titulo}>Contacto</h4>
+            <h2 className={estilos.titulo}>Contacto</h2>
             <ul className={estilos.lista}>
               {hayWhatsApp && (
                 <li>
@@ -135,9 +145,9 @@ export default function Footer() {
             </ul>
 
             <div className={estilos.atencion}>
-              <h4 className={estilos.titulo}>Atención</h4>
+              <h2 className={estilos.titulo}>Atención</h2>
               <p className={estilos.horario}>
-                {atencion.dias}
+                {atencion.dias}{" "}
                 <br />
                 <strong>{atencion.horario}</strong>
               </p>

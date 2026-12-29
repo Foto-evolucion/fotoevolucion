@@ -38,12 +38,22 @@ export const metadata = {
     template: `%s | ${site.nombre}`,
   },
   description: site.descripcion,
+  /*
+    Sin `title` ni `description` propios acá adentro, a propósito.
+
+    Los tenía, y eso hacía que al compartir cualquier página el recuadro
+    dijera siempre «Foto Evolución | Escuela de Fotografía en Morón».
+    Next hereda el bloque `openGraph` entero cuando la página no lo
+    declara, y solo la portada y las de curso lo declaraban: al pasar
+    /director o /carrera por WhatsApp se perdía de qué eran.
+
+    Omitiéndolos, Next completa `og:title` y `og:description` con el
+    `title` y la `description` de cada página, que ya son los correctos.
+  */
   openGraph: {
     type: "website",
     locale: "es_AR",
     siteName: site.nombre,
-    title: `${site.nombre} | Escuela de Fotografía en Morón`,
-    description: site.descripcion,
   },
   /* Apagado por defecto: solo se indexa cuando NEXT_PUBLIC_INDEXAR
      vale "true". Ver lib/indexacion.js */

@@ -306,6 +306,69 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### Cinco cosas del SEO, encontradas en la revisión del 29/12
+
+*2026-12-29.* Repaso de SEO sobre el sitio ya terminado, midiendo el HTML
+servido de las quince rutas en producción. Salieron cinco cosas, ninguna
+grave, todas arregladas en el mismo pasada. Lo que las une es que
+**ninguna se ve en pantalla**: son todas de lo que el sitio le dice a un
+rastreador o a un lector de pantalla, que es lo que no se mira nunca.
+
+**1. Dos `h1` con las palabras pegadas.** En /instituto el título se
+extraía como «La escuelapor dentro», y en /carrera como «Carrerade
+Fotografía». La causa es de JSX, no de HTML: cuando un `<br />` va solo
+en su renglón, JSX descarta los espacios de los extremos de las líneas
+vecinas y los dos textos quedan uno contra el otro. En pantalla no se
+nota, porque el salto de línea separa igual. Lo nota cualquiera que lea
+el texto sin interpretar el `<br>`: un buscador, un lector de pantalla,
+el portapapeles. Se arregla con un `{" "}` antes del salto, que no ocupa
+nada al final de un renglón. Había seis casos en total; los otros cuatro
+son párrafos, en /contacto —dos—, en `ElegiTuPlan` y en el pie.
+
+**2. Siete páginas se compartían con el título genérico.** Al pasar
+/director, /carrera, /staff, /galeria, /workshops, /contacto o
+/preguntas-frecuentes por WhatsApp, el recuadro decía «Foto Evolución |
+Escuela de Fotografía en Morón», sin decir de qué era la página. El
+layout raíz declaraba `openGraph.title` y `openGraph.description`, y Next
+**hereda el bloque `openGraph` entero** cuando la página no lo declara.
+Solo la portada y las fichas de curso lo declaraban. Sacándole esos dos
+campos al layout, Next los completa con el `title` y la `description` de
+cada página, que ya estaban bien escritos. Verificado en las seis rutas.
+
+**3. Saltos de nivel en los títulos, en nueve de once páginas.** El pie
+ponía sus tres títulos como `h4`. Como /contacto y /galeria terminan en
+el `h1`, el documento saltaba de h1 a h4 de una. Pasaron a `h2`, que es
+lo que corresponde: el pie cuelga del documento, no de la última sección.
+El tamaño no cambió, lo fija `.titulo` y no la etiqueta. Había dos saltos
+más adentro del contenido: el «Año 1 · Curso Inicial» de /carrera era
+`h4` colgando de un `h2`, y los títulos de adentro de una respuesta del
+FAQ estaban fijos en `h3`, lo que funcionaba en la portada —donde el
+encabezado es `h2`— pero en /preguntas-frecuentes colgaban del `h1`. Ese
+se arregló haciendo que el nivel se derive del encabezado de la sección.
+
+**4. Un BreadcrumbList duplicado y roto.** /preguntas-frecuentes emitía
+dos: el del componente `<Migas>`, como todas las páginas, y además uno
+suelto de una llamada directa a `migas()` que había quedado arriba. El
+suelto estaba incompleto: el tramo final iba sin `name`, que es
+obligatorio. Se sacó la llamada suelta.
+
+**5. Lo que no se tocó y queda como pregunta.** El `aggregateRating` de
+los datos estructurados declara 4,9 con 153 opiniones, que es el dato
+real de la ficha de Google. El problema no es el dato, es de dónde viene:
+Google pide que las opiniones marcadas en un sitio se hayan recogido en
+ese sitio, y estas se recogieron en Google Maps. Lo más probable es que
+simplemente lo ignore. Queda anotado en `PENDIENTES.md`, sección 4, como
+decisión del cliente: sacarlo y perder la chance de estrellas, o dejarlo
+y asumir que puede no servir.
+
+**Lo que estaba bien y no hizo falta tocar:** las quince rutas tienen un
+solo `h1`, title y description propios —salvo /terminos e /inscripcion,
+que son privadas a propósito—, canónicas correctas, ninguna imagen sin
+`alt` entre 178, el sitemap con las 13 públicas, y datos estructurados
+completos de escuela, cursos, FAQ, personas y listados. Los 32 `alt`
+vacíos son decorativos o redundantes con el `aria-label` del botón que
+los contiene, que es lo correcto.
+
 ### El botón de Instagram se quedaba solo en un renglón, en /staff móvil
 
 *2026-12-27.* En pantalla angosta el escenario del staff era una fila
