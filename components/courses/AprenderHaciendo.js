@@ -52,15 +52,32 @@ const PROPORCION = LUGARES[0].h / LUGARES[0].w;
   vecinas asoman lo suficiente para que se vea que hay más y para que
   el rótulo se alcance a leer.
 
-  Las vecinas se salen del borde, igual que las del tercer lugar en
-  escritorio: eso es lo que hace que el abanico se lea como abanico y
-  no como tres fotos sueltas.
+  En un teléfono las vecinas asoman cortadas por el borde: no hay lugar
+  para las tres enteras sin dejar la del medio en 145 px. De 520 para
+  arriba sí entran, y entran solas, porque lo que crece es la
+  separación y no la foto.
 */
 const LUGARES_ANGOSTO = [
   { w: 0.6, x: 0 },
   { w: 0.42, x: 0.45 },
 ];
 const AFUERA_ANGOSTO = { w: 0.42, x: 0.52 };
+
+/*
+  Y las fracciones se miden contra esto, no contra el ancho a secas.
+
+  Sin tope el abanico crecía con la pantalla hasta cualquier tamaño: a
+  960 px —el último antes de que entre el de cinco— la del medio salía
+  en 564×707 y las vecinas en 395, cortadas por la mitad contra el
+  borde. Un píxel más y pasaba a medir 228: el salto era de más del
+  doble.
+
+  El número es el ancho del escenario en una pantalla de 390, que es
+  donde se eligió esta geometría. Por debajo todo encoge con la
+  pantalla; por encima el abanico se queda quieto y se centra, y
+  empalma con los 228 del de cinco sin que se note el cambio.
+*/
+const ANGOSTO_TOPE = 366;
 
 /* Todo está pensado para un escenario de 1250 de ancho. Más angosto,
    encoge; más ancho, no crece: las fotos se verían infladas. */
@@ -169,10 +186,14 @@ export default function AprenderHaciendo({
     mover(recorrido < 0 ? 1 : -1);
   }
 
+  /* Con qué se miden los lugares: en el teléfono, el ancho disponible
+     hasta el tope; en escritorio, la escala del lienzo. */
+  const unidad = angosto ? Math.min(caja, ANGOSTO_TOPE) : escala;
+
   /* El alto del escenario: en el teléfono lo da la foto del medio; en
      escritorio, el lienzo del diseño. */
   const alto = angosto
-    ? caja * LUGARES_ANGOSTO[0].w * PROPORCION
+    ? unidad * LUGARES_ANGOSTO[0].w * PROPORCION
     : ALTO_BASE * escala;
 
   return (
@@ -186,7 +207,16 @@ export default function AprenderHaciendo({
       <div
         className={estilos.escenario}
         ref={escenario}
-        style={{ height: `${alto + 64}px`, "--centro-y": `${alto / 2}px` }}
+        style={{
+          height: `${alto + 64}px`,
+          "--centro-y": `${alto / 2}px`,
+          /* El escenario se angosta con el abanico: si no, en una
+             tablet las flechas se quedaban contra los bordes de la
+             pantalla, a trescientos píxeles de la foto más cercana.
+             Medirlo angostado es lo que queremos: la cuenta de arriba
+             ya no lo deja crecer más que esto. */
+          maxWidth: angosto ? `${ANGOSTO_TOPE}px` : undefined,
+        }}
         onKeyDown={alApretar}
         onTouchStart={alApoyar}
         onTouchEnd={alLevantar}
@@ -219,10 +249,11 @@ export default function AprenderHaciendo({
           const lado = Math.sign(paso) || 1;
 
           /* Los lugares del teléfono van en fracción del ancho; los de
-             escritorio, en píxeles del lienzo por la escala. */
+             escritorio, en píxeles del lienzo por la escala. La unidad
+             de los dos casos está arriba, que también la usa el alto
+             del escenario. */
           const tabla = angosto ? LUGARES_ANGOSTO : LUGARES;
           const afuera = angosto ? AFUERA_ANGOSTO : AFUERA;
-          const unidad = angosto ? caja : escala;
 
           const lugar = tabla[distancia] ?? afuera;
           const visible = distancia < tabla.length;

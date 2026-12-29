@@ -334,9 +334,20 @@
     en pantalla ancha. Antes se quedaba solo en un renglón propio, con
     sesenta píxeles de vacío al lado.
   */
+  /*
+    Con tope, y centrado.
+
+    La foto grande es cuadrada y ocupa el renglón entero, así que sin
+    tope crecía con la pantalla: a 960 px —el último antes de que vuelva
+    el plano de escritorio— media 920 de lado y el bloque entero
+    terminaba en 1961 px de alto. Un píxel más y pasaba a 317. El tope
+    es el ancho que tiene la ficha en pantalla grande.
+  */
   .escenario {
     width: auto;
+    max-width: 480px;
     height: auto;
+    margin-inline: auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
