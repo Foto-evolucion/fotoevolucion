@@ -185,8 +185,14 @@ dentro de la página de la sonda.
 ## 1. Secuencia de lanzamiento
 
 Los pasos 1 a 4 van encadenados: cada uno necesita el anterior, y el
-primero está trabado esperando al cliente, así que hoy no se puede
+primero sigue trabado esperando al cliente, así que hoy no se puede
 avanzar por ahí.
+
+**Lo que falta para destrabar el paso 1 son dos cosas, y ninguna es
+técnica:** que Omar tenga a mano su Clave Fiscal de AFIP, y saber hasta
+cuándo está pagado el hosting de Hostmar. El resto ya está decidido y
+medido. La pregunta del correo del dominio se respondió el 29/12/2026
+—no usan ninguna casilla— y con eso quedó elegido el camino del paso 2.
 
 El paso 5 es la excepción: no depende del dominio ni de nada técnico y
 se puede hacer en cualquier momento. Lo único obligatorio es que esté
@@ -210,7 +216,7 @@ defecto está en `content/site.js` y se pisa con `NEXT_PUBLIC_SITIO`.
 | Registro del dominio | **NIC Argentina**. Todo `.com.ar` se administra ahí, con Clave Fiscal del titular |
 | Delegación de DNS | **Hostmar** (`ns3.hostmar.com`, `ns4.hostmar.com`) |
 | Sitio anterior | Hostmar, `200.58.111.66`, servidor `c175.dattaweb.com` |
-| Correo del dominio | **Existe y funciona.** MX a `mail.` y `mx1.fotoevolucion.com.ar`, con un servidor SMTP respondiendo |
+| Correo del dominio | **Existe pero no lo usa nadie.** Hay MX a `mail.` y `mx1.fotoevolucion.com.ar` con un servidor SMTP respondiendo, pero la escuela confirmó el 29/12/2026 que no usa ninguna casilla del dominio |
 
 **Hostmar es Proytec**: `proytec.com.ar` usa los mismos nameservers y el
 mismo rango de IPs. Un directorio de terceros da +54 351 441-4873 y
@@ -246,11 +252,12 @@ Por eso, de los dos caminos del paso 2, **conviene el de NIC.ar**: no
 es solo para evitar un panel inseguro, es para dejar de depender de una
 cuenta de hosting que nadie controla.
 
-**Y un matiz que importa si usan el correo del dominio: mover los DNS
-no mueve el correo.** Aunque la delegación pase a Cloudflare, los
-buzones siguen viviendo en el servidor de Hostmar y siguen dependiendo
-de que esa cuenta esté paga. Si el correo del dominio importa, hay que
-migrarlo a otro proveedor, que es un trabajo aparte.
+**Y el correo ya no ata nada.** Mover los DNS no mueve el correo: los
+buzones viven en el servidor de Hostmar y dependen de que esa cuenta
+esté paga. Eso habría obligado a migrarlos como trabajo aparte, pero la
+escuela confirmó el 29/12/2026 que no usa ninguna casilla del dominio,
+así que no hay nada que migrar. Los MX se pueden dejar morir con el
+hosting viejo.
 
 **Dos fechas para no perder de vista:**
 
@@ -262,11 +269,19 @@ migrarlo a otro proveedor, que es un trabajo aparte.
 
 ### Paso 1b — Lo que hay que preguntarle a la escuela
 
-1. **¿Usan algún correo que termine en `@fotoevolucion.com.ar`, o solo
-   el de Hotmail?** Es la pregunta que decide el camino del paso 2. Si
-   nadie lo usa, el tema desaparece y se puede mover el dominio sin
-   cuidado. Ojo igual con las direcciones publicadas en tarjetas, en la
-   ficha de Google o en redes: los mails que lleguen ahí se perderían.
+1. ~~¿Usan algún correo que termine en `@fotoevolucion.com.ar`?~~
+   **Resuelto el 29/12/2026**: no usan ninguno. Era la pregunta que
+   decidía el camino del paso 2, así que el dominio se puede mover sin
+   cuidado por el correo.
+
+   Verificado además que no quede ninguna dirección del dominio dando
+   vueltas: el sitio anterior publica una sola dirección,
+   `escuelafotoevolucion@gmail.com`, y el sitio nuevo usa
+   `web@fotoevolucion.com.ar` solamente como remitente —el `reply_to`
+   de los dos formularios apunta al visitante que escribe, así que
+   nadie necesita recibir nada ahí—. Queda sin revisar lo que esté
+   impreso en tarjetas o cargado en la ficha de Google, que es lo único
+   que no se puede medir desde acá.
 2. ~~¿A nombre de quién está el dominio?~~ **Resuelto el 27/12/2026**:
    está a nombre de Omar. Lo que falta es que tenga a mano su Clave
    Fiscal de AFIP, que es con lo que se entra a nic.ar.
@@ -276,8 +291,14 @@ migrarlo a otro proveedor, que es un trabajo aparte.
    que busquen «hostmar», «proytec» o «renovación» en su correo. **Es
    urgente**: si esa cuenta cae, el dominio deja de resolver.
 4. **¿Cuál es el correo bueno de cara al público?** El sitio anterior
-   publica `escuelafotoevolucion@gmail.com` y el nuevo usa
-   `foto-escuela@hotmail.com`. Son dos direcciones distintas.
+   publica `escuelafotoevolucion@gmail.com` —medido el 29/12/2026: es la
+   única dirección que aparece en toda la página— y el nuevo usa
+   `foto-escuela@hotmail.com`. Son dos direcciones distintas. Ahora que
+   el correo del dominio quedó descartado, esta es la única pregunta
+   abierta sobre correo, y decide dos cosas: qué dirección se publica en
+   el sitio (`content/site.js`) y a dónde llegan los formularios
+   (`CONTACTO_DESTINO` e `INSCRIPCION_DESTINO`, que son variables de
+   entorno y se cambian sin tocar código).
 
 ### Paso 2 — Apuntar el dominio a Vercel
 
@@ -291,7 +312,16 @@ Hasta que propague, el sitio sigue respondiendo por
 cuando el DNS ya apunta, así que es normal ver un aviso de seguridad
 por unos minutos.
 
-**Hay dos caminos, y la respuesta a la pregunta 1 decide cuál.**
+**Había dos caminos y la pregunta 1 decidía cuál. Ya está decidido: va
+el de NIC.ar, con la zona en Cloudflare.**
+
+La única razón del camino corto era no tocar el correo del dominio. Si
+nadie lo usa, esa razón no existe, y queda en pie la otra: mientras la
+delegación siga en Hostmar, el dominio depende de una cuenta de hosting
+que nadie controla y que nadie sabe hasta cuándo está paga.
+
+El camino corto queda anotado abajo por si Omar no consigue la Clave
+Fiscal y hay que salir del paso igual.
 
 **Camino corto, sin tocar NIC.ar.** Pedirle a Hostmar por mail que
 cambie, en la zona de `fotoevolucion.com.ar`:
@@ -301,28 +331,65 @@ cambie, en la zona de `fotoevolucion.com.ar`:
 - **borrar el registro AAAA** (`2800:6c0:2::9b`). Esto es obligatorio:
   Vercel no soporta IPv6 desde DNS de terceros y la verificación falla
   si queda. Es el detalle que hace fallar una migración bien hecha;
-- **sin tocar los MX ni `mail`/`mx1`**, que son el correo.
+- los MX y `mail`/`mx1` da igual si quedan o no: no los usa nadie.
 
-Así el correo ni se entera. El pedido tiene que salir del titular o
-estar autorizado por él.
+El pedido tiene que salir del titular o estar autorizado por él.
 
-**Camino largo, desde NIC.ar.** Sirve para dejar de depender de
-Hostmar. NIC.ar **no guarda los registros**: guarda a quién se le
-delegan los DNS. Así que desde ahí no se edita el registro A, pero sí
-se le puede sacar la delegación a Hostmar.
+**Camino largo, desde NIC.ar. Es el elegido.** Sirve para dejar de
+depender de Hostmar. NIC.ar **no guarda los registros**: guarda a quién
+se le delegan los DNS. Así que desde ahí no se edita el registro A,
+pero sí se le puede sacar la delegación a Hostmar.
 
-Lo recomendado es delegar a **Cloudflare** (gratis, panel seguro) y no
-a Vercel: Cloudflare escanea y copia los registros que ya existen,
-correo incluido, mientras que en Vercel hay que recrear los MX a mano.
+Se delega a **Cloudflare** (gratis, panel seguro) y no a Vercel.
+Cloudflare escanea y copia los registros que ya existen, así que al
+armar la zona van a aparecer los MX de Hostmar: **hay que borrarlos**,
+junto con `mail` y `mx1`. No es que no haga falta copiarlos, es que
+conviene sacarlos, para que nada quede apuntando a un servidor que en
+algún momento se va a apagar.
 
-**Regla de oro: primero se arma la zona nueva completa y se verifica
-que los MX estén, después se cambia la delegación en NIC.ar.** Nunca al
-revés: si se cambia primero, hay un rato sin sitio y sin correo.
+Dejar el dominio sin ningún MX es lo correcto acá: el que escriba a una
+dirección del dominio recibe un rebote claro en vez de que el mail
+caiga en una casilla que nadie lee. Existe el MX nulo de la RFC 7505
+para declararlo explícito, pero **no conviene usarlo**: está pensado
+para dominios que tampoco envían, y este envía los formularios desde
+`web@fotoevolucion.com.ar`.
+
+**Regla de oro: primero se arma la zona nueva completa y se verifica,
+después se cambia la delegación en NIC.ar.** Nunca al revés: si se
+cambia primero, hay un rato sin sitio.
+
+**Un registro que sí hay que copiar.** Medido el 29/12/2026, la zona
+actual tiene un `google-site-verification` en TXT:
+
+```
+google-site-verification=h1pRo9wjrfRw39Py9tXNXWAf3XOZG8Y66jvr2BPlAPg
+```
+
+Eso es una verificación de propiedad del dominio ante Google, casi
+seguro de Search Console —no es Workspace: los MX apuntan a Hostmar, no
+a Google—. Si se borra, la cuenta que la tenga pierde la propiedad
+verificada, y eso pega justo en el paso 6, que es el que abre el sitio a
+Google. **Conviene copiarlo a la zona nueva**: no cuesta nada y puede
+estar sosteniendo un Search Console o una ficha de Google que la escuela
+usa. Si al final resulta que era del desarrollador anterior, se borra
+después, sin apuro.
+
+**Los registros de la zona actual, medidos el 29/12/2026:**
+
+| Tipo | Valor | Qué hacer |
+| --- | --- | --- |
+| NS | `ns3.hostmar.com`, `ns4.hostmar.com` | Se reemplazan en NIC.ar por los de Cloudflare |
+| A `@` | `200.58.111.66` | Se reemplaza por la IP que indique Vercel |
+| AAAA `@` | `2800:6c0:2::9b` | **Se borra.** Vercel no soporta IPv6 desde DNS de terceros |
+| MX | `mail.` (0) y `mx1.fotoevolucion.com.ar` (20) | Se borran: no los usa nadie |
+| TXT SPF | `v=spf1 include:comp.hostmar.com -all` | Se reemplaza por el de Resend, no se combina |
+| TXT Google | `google-site-verification=h1pRo9…` | **Se copia tal cual** |
 
 ### Paso 2b — Antes de cortar
 
 - **No dar de baja el hosting anterior** hasta confirmar que todo anda.
-  El correo sigue viviendo ahí.
+  Ya no es por el correo —no lo usa nadie—, es para poder volver atrás
+  si el cambio sale mal.
 - El día del cambio **el sitio anterior deja de verse y aparece el
   nuevo**. Es un corte visible: conviene avisarle a la escuela y elegir
   el momento.
@@ -346,17 +413,22 @@ remitente**, y el sitio envía desde `web@fotoevolucion.com.ar`.
 nunca al destinatario. El correo de la escuela puede seguir siendo el
 que es.
 
-**Dos trampas, que salieron al revisar el dominio el 27/12/2026:**
+**Las dos trampas que salieron al revisar el dominio el 27/12/2026 ya
+no son trampas. Quedan anotadas con el motivo:**
 
-- **Solo puede existir un registro SPF por dominio.** El dominio ya
-  tiene correo propio y es probable que tenga el suyo. Si se agrega un
-  segundo SPF para Resend en vez de combinar ambos en una sola línea,
-  **se rompen los dos**: el que ya estaba y el nuevo.
+- **Solo puede existir un registro SPF por dominio**, y el dominio ya
+  tiene uno: `v=spf1 include:comp.hostmar.com -all`, medido el
+  29/12/2026. Si se agregara un segundo SPF para Resend se romperían los
+  dos. Pero como la zona nueva se arma de cero en Cloudflare y el correo
+  de Hostmar no se copia, ese SPF **no se combina: se reemplaza** por el
+  de Resend y listo. Lo que no hay que hacer es arrastrar el viejo.
 - **A dónde van las respuestas.** El sitio envía desde
-  `web@fotoevolucion.com.ar`, así que quien responda una notificación
-  escribe a esa casilla. Si nadie la lee, la respuesta se pierde. Las
-  notificaciones tienen que llevar como dirección de respuesta el
-  correo que la escuela sí mira.
+  `web@fotoevolucion.com.ar`, una casilla que nadie lee. **Ya está
+  resuelto en el código**: los dos formularios mandan
+  `reply_to` con el correo del visitante que escribió, así que cuando la
+  escuela le da «responder» a una notificación le contesta directamente
+  a la persona, no a la casilla del dominio. Está en
+  `app/api/contacto/route.js` y `app/api/inscripcion/route.js`.
 
 ### Paso 4 — Cargar las variables de entorno en Vercel
 
@@ -455,6 +527,11 @@ permitir, y las páginas dejan de mandar `noindex, nofollow`. Ver
 - **El sitemap**, entrando a `/sitemap.xml`: tienen que salir 13 URLs con
   el dominio nuevo, no con el de Vercel.
 - **Search Console**: dar de alta la propiedad y enviar el sitemap.
+  Ojo que el dominio ya trae un `google-site-verification` desde antes
+  —ver el paso 2—, así que puede haber una propiedad verificada en una
+  cuenta de Google que no es la de la escuela. Si la propiedad nueva se
+  da de alta con la cuenta de la escuela, lo más limpio es verificarla
+  por su propio método y no apoyarse en ese registro viejo.
 - **La ficha de Google Business**: que apunte al dominio nuevo.
 - **HSTS con `preload`**, una vez que el dominio esté firme y andando.
   Hoy va sin eso a propósito, porque inscribe el dominio en una lista que
