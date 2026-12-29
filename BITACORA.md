@@ -1463,7 +1463,8 @@ también salía chica.
 **Y la segunda regla.** El cliente lo ve en su teléfono y acá no se
 reproduce. Cuando pasa eso, la máquina donde el problema es real es la
 del cliente, y la prueba va ahí: se le arma una página con los casos
-numerados y se le pide una foto. Es lo que se hizo, en /prueba-mapa.
+numerados y se le pide una foto. Es lo que se hizo, en una página
+`/prueba-mapa` que después se borró.
 
 **Y en un teléfono de verdad no pasa.** La pregunta que quedaba
 abierta la contestó el cliente en una línea: lo que estaba mirando era
@@ -1494,6 +1495,14 @@ por eso se salva: es el control que faltaba.
 desarrollo, en el modo Dispositivo, poner la densidad —DPR— en 1. El
 mapa llena el marco. Subirla a 2 o 3 y se vuelve a arrinconar, con
 cualquier mapa.
+
+**Confirmado por el cliente** el 29/12/2026, mirándolo en su teléfono:
+se ve bien. La página de prueba y el permiso de OpenStreetMap en la
+CSP se borraron el mismo día; el `'self'` de `frame-src` volvió a
+quedar sólo en desarrollo, como estaba.
+
+**Lo que queda de todo esto** no es una línea de código: es la regla
+del control. El mapa nunca estuvo roto.
 
 **El mapa sigue siendo el de Google.** Se deja dicho porque la página
 de prueba lleva un caso con OpenStreetMap y se presta a confusión: ese
