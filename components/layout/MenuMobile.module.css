@@ -142,9 +142,15 @@
   transition: color var(--vel-rapida) var(--curva);
 }
 
+/* La página en la que se está. Va afuera del `hover: hover` de abajo:
+   es un estado del enlace, no una reacción al mouse, y este menú se
+   abre justamente donde no hay mouse. Adentro no se marcaba nunca. */
+.activo {
+  color: var(--celeste);
+}
+
 @media (hover: hover) {
-  .enlace:hover,
-  .activo {
+  .enlace:hover {
     color: var(--celeste);
   }
 }

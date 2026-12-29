@@ -218,19 +218,32 @@
   transition: stroke var(--vel-rapida) var(--curva);
 }
 
-@media (hover: hover) {
-  .premio:hover,
-  .premio:focus-visible,
-  .premioAbierto {
-    transform: scale(1.12);
-    background-color: #3a424b;
-  }
+/*
+  El círculo encendido.
+
+  `premioAbierto` va aparte de las dos que piden mouse: la clase la pone
+  el clic, que es lo único que hay en una pantalla táctil. Estaba
+  adentro del `hover: hover` y en el teléfono no llegaba a aplicarse
+  nunca, así que tocar un premio no mostraba nada.
+*/
+.premioAbierto {
+  transform: scale(1.12);
+  background-color: #3a424b;
+}
+
+.premioAbierto svg {
+  stroke: var(--celeste);
 }
 
 @media (hover: hover) {
+  .premio:hover,
+  .premio:focus-visible {
+    transform: scale(1.12);
+    background-color: #3a424b;
+  }
+
   .premio:hover svg,
-  .premio:focus-visible svg,
-  .premioAbierto svg {
+  .premio:focus-visible svg {
     stroke: var(--celeste);
   }
 }
@@ -269,10 +282,15 @@
   font-size: 14px;
 }
 
+.premioAbierto .globo {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
 @media (hover: hover) {
   .premio:hover .globo,
-  .premio:focus-visible .globo,
-  .premioAbierto .globo {
+  .premio:focus-visible .globo {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -357,6 +375,51 @@
   .premios {
     --d: 44px;
   }
+
+  /*
+    El globo se cuelga de la fila de los tres círculos y no de cada
+    círculo.
+
+    Medía 44 px de ancho: el `min(320px, 100%)` se resolvía contra el
+    botón, que es el que lleva `position: relative`. Soltándolo de ahí
+    el ancla pasa a ser la fila entera, que está centrada en la
+    pantalla, y el globo puede ocuparla casi toda sin salirse por
+    ningún costado. Los tres se dibujan en el mismo lugar, uno encima
+    del otro, y como nunca hay dos abiertos a la vez no se estorban.
+  */
+  .premio {
+    position: static;
+  }
+
+  /*
+    Y el agrandado pasa del círculo al ícono que tiene adentro.
+
+    Cualquier elemento con `transform` se vuelve el marco de referencia
+    de lo que lleve posicionado adentro, aunque no esté posicionado él:
+    el `scale` del círculo volvía a colgarse el globo, lo sacaba un
+    12 % más grande y lo mandaba 44 px afuera de la pantalla.
+  */
+  .premio:hover,
+  .premio:focus-visible,
+  .premioAbierto {
+    transform: none;
+  }
+
+  .premioAbierto svg {
+    transform: scale(1.12);
+  }
+
+  .globo {
+    left: 50%;
+    right: auto;
+    margin-inline: 0;
+    width: min(320px, calc(100vw - 40px));
+    transform: translate(-50%, 6px);
+  }
+
+  .premioAbierto .globo {
+    transform: translate(-50%, 0);
+  }
 }
 
 @media (min-width: 60.0625rem) {
@@ -418,10 +481,16 @@
     transform: translateY(-50%) rotate(45deg);
   }
 
+  /* Acá el globo sale de costado, así que el reposo ya lleva el `-50%`
+     vertical y el abierto tiene que conservarlo: el `transform: none`
+     de la regla general lo dejaría caído media altura. */
+  .premioAbierto .globo {
+    transform: translate(0, -50%);
+  }
+
   @media (hover: hover) {
     .premio:hover .globo,
-    .premio:focus-visible .globo,
-    .premioAbierto .globo {
+    .premio:focus-visible .globo {
       transform: translate(0, -50%);
     }
   }

@@ -171,10 +171,18 @@
   transition: transform var(--vel) var(--curva);
 }
 
+/* El celeste de la página en la que se está y el del enlace a contacto
+   son estados del enlace, no reacciones al mouse: van afuera del
+   `hover: hover`. Adentro, una tablet ancha —que muestra esta barra y
+   no la hamburguesa— se quedaba sin saber en qué página estaba. Lo
+   mismo vale para los tres pares que vienen más abajo. */
+.activo,
+.destacado {
+  color: var(--celeste);
+}
+
 @media (hover: hover) {
-  .enlace:hover,
-  .activo,
-  .destacado {
+  .enlace:hover {
     color: var(--celeste);
   }
 }
@@ -184,9 +192,12 @@
   font-weight: var(--peso-black);
 }
 
+.activo::after {
+  transform: scaleX(1);
+}
+
 @media (hover: hover) {
-  .enlace:hover::after,
-  .activo::after {
+  .enlace:hover::after {
     transform: scaleX(1);
   }
 }
@@ -215,12 +226,15 @@
   color: var(--blanco-puro);
 }
 
+/* Y el celeste del activo y del de contacto se reafirma acá, porque el
+   selector de arriba es más específico que el que lo pone. */
+.portada:not(.claro) .activo,
+.portada:not(.claro) .destacado {
+  color: var(--celeste);
+}
+
 @media (hover: hover) {
-  /* Y el celeste del activo y del de contacto se reafirma acá, porque el
-     selector de arriba es más específico que el que lo pone. */
-  .portada:not(.claro) .enlace:hover,
-  .portada:not(.claro) .activo,
-  .portada:not(.claro) .destacado {
+  .portada:not(.claro) .enlace:hover {
     color: var(--celeste);
   }
 }
@@ -233,13 +247,16 @@
   color: var(--negro);
 }
 
+/* Sobre el vidrio blanco el celeste de marca pierde contraste, así que
+   el diseño usa acá un celeste un paso más oscuro. Va el valor tal cual
+   lo escribió la diseñadora. */
+.claro .activo,
+.claro .destacado {
+  color: #1b8fd0;
+}
+
 @media (hover: hover) {
-  /* Sobre el vidrio blanco el celeste de marca pierde contraste, así que
-     el diseño usa acá un celeste un paso más oscuro. Va el valor tal cual
-     lo escribió la diseñadora. */
-  .claro .enlace:hover,
-  .claro .activo,
-  .claro .destacado {
+  .claro .enlace:hover {
     color: #1b8fd0;
   }
 }
