@@ -1465,14 +1465,35 @@ reproduce. Cuando pasa eso, la máquina donde el problema es real es la
 del cliente, y la prueba va ahí: se le arma una página con los casos
 numerados y se le pide una foto. Es lo que se hizo, en /prueba-mapa.
 
-**Lo que no se sabe todavía.** Por qué pasa en un teléfono de verdad.
-La búsqueda del defecto de Chromium lo documenta para la densidad
-forzada desde afuera —automatización, headless— y en un teléfono no
-hay nada forzado. Hay una pista en uno de esos informes: el marco se
-dibuja con la escala de la pantalla dividida por la escala de la
-página, así que un zoom de página —el de accesibilidad de Chrome en
-Android, o un pellizco que quedó puesto— lo dispararía. Está por
-confirmar con la foto.
+**Y en un teléfono de verdad no pasa.** La pregunta que quedaba
+abierta la contestó el cliente en una línea: lo que estaba mirando era
+el modo responsive de su computadora, no el teléfono. Su propia foto
+del teléfono, la de /contacto del 28, muestra el mapa entero llenando
+el marco.
+
+**El control, con los nueve casos medidos.** La página de prueba se
+midió a las dos densidades. A 3, los ocho marcos de otro dominio
+—siete de Google y uno de OpenStreetMap— dibujan el 12 % del marco, y
+el noveno, que es una página del propio sitio, dibuja el 100 %. A 1,
+los nueve dibujan el 100 %, incluido el caso 1, que es el mapa tal
+como está en el sitio.
+
+Eso cierra el diagnóstico sin lugar a dudas:
+
+| densidad | marcos de otro dominio | marco del propio sitio |
+|---|---|---|
+| 3 | 12 % del marco | 100 % |
+| 1 | 100 % | 100 % |
+
+El mapa del sitio está bien. Lo que falla es el modo responsive
+cuando la densidad está en más de 1, y falla con cualquier marco que
+corra en otro proceso. El del propio sitio corre en el mismo proceso y
+por eso se salva: es el control que faltaba.
+
+**Cómo comprobarlo en diez segundos.** En las herramientas de
+desarrollo, en el modo Dispositivo, poner la densidad —DPR— en 1. El
+mapa llena el marco. Subirla a 2 o 3 y se vuelve a arrinconar, con
+cualquier mapa.
 
 **El mapa sigue siendo el de Google.** Se deja dicho porque la página
 de prueba lleva un caso con OpenStreetMap y se presta a confusión: ese
