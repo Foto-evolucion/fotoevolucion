@@ -1418,6 +1418,67 @@ al incrustado de Google y se volvió. Ver «Vuelve el mapa incrustado de
 Google», acá abajo, que además corrige dos datos de esta: el ancho del
 marco en escritorio y de dónde sale exactamente el recorte.
 
+**Y el recorte seguía abierto.** Lo de «de dónde sale el recorte» que
+promete la entrada de abajo también resultó falso. Ver «El banco de
+medición mentía sobre el mapa», del 29.
+
+### El banco de medición mentía sobre el mapa (29/12/2026)
+
+**Esta es la entrada importante de las tres del mapa.** Las otras dos
+dieron el caso por cerrado dos veces, y las dos veces estaba abierto.
+El error no fue de CSS: fue de método.
+
+**Qué se había concluido.** Que el mapa dibujado a 1/densidad del
+marco era cosa del modo «Dispositivo» de Chrome y no del sitio. Con
+densidad 1 llenaba el marco, con densidad 2 salía a la mitad y con 3 a
+un tercio; en una ventana de verdad llenaba el marco. De ahí salió la
+frase «no hay nada que corregir de este lado», y se cerró.
+
+**Por qué estaba mal.** Nunca se corrió un control. El banco mide
+poniendo un marco de otro dominio en una página y fotografiando el
+resultado, y resulta que **a densidad mayor que 1 dibuja mal cualquier
+marco de otro dominio, sea cual sea**. Se comprobó recién ahora, con
+tres controles en la misma corrida: un mapa de OpenStreetMap sale a
+116 × 66 de 350 × 200, idéntico al de Google; y una página de error de
+Google —texto negro sobre blanco, sin mapa ninguno— sale exactamente
+igual. Una página de error no tiene nada que escalar.
+
+Es un defecto conocido de Chromium con los marcos que corren en otro
+proceso cuando se les fuerza la densidad desde afuera, y el remedio es
+medir con densidad 1. No tiene relación con Google Maps.
+
+**Las ocho variantes que se probaron encima de eso no prueban nada.**
+Quitar la carga diferida, poner las medidas en el atributo, el marco
+sin recorte, el marco por proporción, el truco del ancho de un píxel,
+el iframe en píxeles fijos, las dos direcciones de incrustado de
+Google: las ocho daban 116 × 66, porque las ocho medían el defecto del
+banco y no el del sitio. Las seis de la entrada del 28 tampoco valen.
+
+**La regla, que es lo que hay que recordar.** Antes de creerle a una
+medición, hay que correr un control que tenga que dar distinto. Si el
+control da igual que el caso, lo que falla es el instrumento. Acá
+alcanzaba con poner una página cualquiera en un marco y ver que
+también salía chica.
+
+**Y la segunda regla.** El cliente lo ve en su teléfono y acá no se
+reproduce. Cuando pasa eso, la máquina donde el problema es real es la
+del cliente, y la prueba va ahí: se le arma una página con los casos
+numerados y se le pide una foto. Es lo que se hizo, en /prueba-mapa.
+
+**Lo que no se sabe todavía.** Por qué pasa en un teléfono de verdad.
+La búsqueda del defecto de Chromium lo documenta para la densidad
+forzada desde afuera —automatización, headless— y en un teléfono no
+hay nada forzado. Hay una pista en uno de esos informes: el marco se
+dibuja con la escala de la pantalla dividida por la escala de la
+página, así que un zoom de página —el de accesibilidad de Chrome en
+Android, o un pellizco que quedó puesto— lo dispararía. Está por
+confirmar con la foto.
+
+**El mapa sigue siendo el de Google.** Se deja dicho porque la página
+de prueba lleva un caso con OpenStreetMap y se presta a confusión: ese
+caso está sólo para saber si el marco se achica por ser de Google o
+por ser de otro dominio. El del sitio no se toca: lo pidió la escuela.
+
 ### En el teléfono el abanico pasa a ser una sola foto (28/12/2026)
 
 **Por qué.** Con el tope puesto, la escuela lo miró de nuevo y las
@@ -1770,6 +1831,12 @@ tercio. Con densidad 1 llena el marco. En una ventana de verdad, aun
 forzando densidad 2, llena el marco. Pasa igual con las dos direcciones
 de incrustado que publica Google. Es el modo «Dispositivo» de las
 herramientas de desarrollo de Chrome, no el sitio.
+
+**Atención: lo que sigue de esta entrada no vale.** Se midió con un
+banco que dibuja mal cualquier marco de otro dominio, así que ni el
+diagnóstico ni los descartes prueban nada. Ver «El banco de medición
+mentía sobre el mapa», del 29/12/2026. Se deja escrito para que no se
+vuelva a dar por bueno.
 
 **Las seis cosas que no lo arreglan**, todas probadas una por una:
 quitar el `loading="lazy"`, poner los atributos `width` y `height` en

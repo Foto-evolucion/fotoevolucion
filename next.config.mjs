@@ -35,10 +35,14 @@ const CSP = [
   /* Lo único de afuera que el sitio enmarca es el mapa de Google, en
      el pie —que está en todas las páginas— y en /contacto.
 
-     'self' se suma solo en desarrollo: es lo que le permite al banco de
-     medición —una página del sitio que carga la maqueta y la portada
-     en dos marcos del mismo tamaño— compararlas pieza por pieza. */
-  `frame-src https://www.google.com${esProduccion ? "" : " 'self'"}`,
+     'self' permite enmarcar páginas del propio sitio: lo usa el banco
+     de medición en desarrollo, y también el caso 7 de /prueba-mapa.
+
+     TEMPORAL: OpenStreetMap está acá solo por el caso 6 de esa misma
+     página, que es el que dice si el mapa se achica por ser de Google
+     o por ser un marco de otro dominio. Las dos cosas —el permiso y la
+     página— se van en cuanto el mapa esté resuelto. */
+  "frame-src https://www.google.com https://www.openstreetmap.org 'self'",
   /* `data:` y `blob:` los usa el propio optimizador de imágenes de Next
      para el borroneado que se ve mientras carga la foto.
 
