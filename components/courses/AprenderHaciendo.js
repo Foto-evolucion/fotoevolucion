@@ -16,8 +16,11 @@ import estilos from "./AprenderHaciendo.module.css";
  *
  * El del medio se ve grande y los demás se van achicando y corriendo
  * hacia los costados; el que queda más allá del tercer lugar sale de
- * cuadro. Se mueve con las flechas o tocando cualquiera de los
- * costados, que trae esa foto al centro. Tocando la del medio se abre
+ * cuadro. En un teléfono el abanico no entra y se ve una sola foto,
+ * que se cruza con la siguiente en un fundido.
+ *
+ * Se mueve con las flechas, deslizando el dedo, o tocando cualquiera de
+ * los costados, que trae esa foto al centro. Tocando la del medio se abre
  * ampliada, en el original sin recortar: en el abanico va recortada a
  * 4:5 para que entre en el cuadro del diseño, y así se puede ver
  * entera. El diseño no trae esta parte —ahí el clic en la del medio no
@@ -43,39 +46,38 @@ const AFUERA = { w: 162, h: 203, x: 520 };
 const PROPORCION = LUGARES[0].h / LUGARES[0].w;
 
 /*
-  Los lugares del teléfono, en fracción del ancho disponible y no en
-  píxeles del lienzo: ahí lo que manda es la pantalla.
+  En el teléfono no hay abanico: hay una sola foto, y las otras se
+  cruzan con ella al cambiar.
 
-  Son tres y no cinco. Con cinco, encogidos para entrar en 390, los de
-  los costados quedaban en 47 px: ilegibles, y además bajaban archivos
-  de 640 para dibujarlos en 47. Con tres, la del medio se lee y las
-  vecinas asoman lo suficiente para que se vea que hay más y para que
-  el rótulo se alcance a leer.
+  Se probaron los dos abanicos que entran en 390 px y los dos tienen el
+  mismo problema. Con cinco, los de los costados quedan en 47 px:
+  ilegibles. Con tres, las vecinas asoman cortadas contra el borde de
+  la pantalla, y meterlas enteras obliga a bajar la del medio a 145 px.
+  Lo pidió la escuela después de verlo: una sola, y las demás aparecen
+  al apretar la flecha.
 
-  En un teléfono las vecinas asoman cortadas por el borde: no hay lugar
-  para las tres enteras sin dejar la del medio en 145 px. De 520 para
-  arriba sí entran, y entran solas, porque lo que crece es la
-  separación y no la foto.
+  Un solo lugar en la tabla, entonces, y el de afuera en el mismo
+  punto: las que esperan turno están apiladas debajo de la que se ve,
+  del mismo tamaño y en la misma posición, con opacidad cero. Así el
+  cambio es un fundido y no un viaje, sin que haya que tocar nada más.
+
+  El ancho es fracción del escenario, no píxeles del lienzo: acá lo que
+  manda es la pantalla.
 */
-const LUGARES_ANGOSTO = [
-  { w: 0.6, x: 0 },
-  { w: 0.42, x: 0.45 },
-];
-const AFUERA_ANGOSTO = { w: 0.42, x: 0.52 };
+const LUGARES_ANGOSTO = [{ w: 0.82, x: 0 }];
+const AFUERA_ANGOSTO = { w: 0.82, x: 0 };
 
 /*
-  Y las fracciones se miden contra esto, no contra el ancho a secas.
+  Y esa fracción se mide contra esto, no contra el ancho a secas.
 
-  Sin tope el abanico crecía con la pantalla hasta cualquier tamaño: a
-  960 px —el último antes de que entre el de cinco— la del medio salía
-  en 564×707 y las vecinas en 395, cortadas por la mitad contra el
-  borde. Un píxel más y pasaba a medir 228: el salto era de más del
+  Sin tope la foto crecía con la pantalla hasta cualquier tamaño: a
+  960 px —el último antes de que entre el abanico de cinco— salía en
+  564×707. Un píxel más y pasaba a medir 228: el salto era de más del
   doble.
 
   El número es el ancho del escenario en una pantalla de 390, que es
-  donde se eligió esta geometría. Por debajo todo encoge con la
-  pantalla; por encima el abanico se queda quieto y se centra, y
-  empalma con los 228 del de cinco sin que se note el cambio.
+  para la que está pensada esta vista. Por debajo encoge con la
+  pantalla; por encima se queda quieta y se centra.
 */
 const ANGOSTO_TOPE = 366;
 
@@ -99,13 +101,8 @@ export default function AprenderHaciendo({
   const escenario = useRef(null);
   const total = fotos.length;
 
-  /*
-    En un teléfono el abanico de cinco no entra, así que va el de tres
-    de `LUGARES_ANGOSTO`. Antes acá se mostraba una sola foto del ancho
-    de la pantalla: se veía bien, pero dejaba de funcionar como lo que
-    es, un vistazo a los temas del curso, porque no se leía más que un
-    rótulo por vez.
-  */
+  /* En un teléfono el abanico no entra y va la vista de una sola foto
+     de `LUGARES_ANGOSTO`, que se cruzan con un fundido. */
   const [angosto, setAngosto] = useState(false);
   useEffect(() => {
     const consulta = window.matchMedia("(max-width: 60rem)");
@@ -273,6 +270,12 @@ export default function AprenderHaciendo({
                 left: `calc(50% + ${x}px)`,
                 opacity: seVe ? 1 : 0,
                 pointerEvents: seVe ? "auto" : "none",
+                /* En el teléfono las fotos están una encima de otra, y
+                   la que entra tiene que quedar arriba: si no, la que
+                   sale la tapa mientras se desvanece y el fundido se
+                   ve sucio. En escritorio el apilado lo da el orden,
+                   que es el que el abanico necesita. */
+                zIndex: angosto ? (seVe ? 2 : 1) : undefined,
               }}
             >
               <button

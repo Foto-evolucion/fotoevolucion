@@ -246,8 +246,8 @@
     touch-action: pan-y;
   }
 
-  /* Acá el rótulo es solo el de la foto del medio: las vecinas asoman
-     cortadas por el borde y el suyo no se muestra. */
+  /* El rótulo de la única foto que se ve. Las que esperan turno están
+     apiladas debajo con opacidad cero, rótulo incluido. */
   .foto .centrado {
     font-size: 12px;
     letter-spacing: 0.12em;
