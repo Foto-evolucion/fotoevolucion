@@ -184,6 +184,20 @@ dentro de la página de la sonda.
 
 ## 1. Secuencia de lanzamiento
 
+> **El traspaso va primero. Decidido el 29/12/2026.** La escuela crea sus
+> cuentas de GitHub y Vercel, el proyecto se muda ahí, y **recién después
+> se apunta el dominio**. Así Omar hace el trámite de nic.ar una sola vez
+> y el sitio nace en la cuenta de ellos.
+>
+> Se evaluó el orden inverso —dominio ya, traspaso después— para que el
+> sitio estuviera en vivo esta semana, pero obligaba a mover el dominio
+> dos veces y a dejarlo un tiempo en una cuenta personal con plan
+> gratuito, que es para uso no comercial.
+>
+> **Entonces el paso 2 de acá abajo no se ejecuta hasta que esté hecho el
+> punto 6, «El traspaso».** Lo de acá sigue siendo la referencia de qué
+> hay que hacer y en qué orden, pero el disparador está allá.
+
 Los pasos 1 a 4 van encadenados: cada uno necesita el anterior, y el
 primero sigue trabado esperando al cliente, así que hoy no se puede
 avanzar por ahí.
@@ -854,6 +868,16 @@ conviene mirarlo una vez antes de ceder el repositorio.
 
 1. **La escuela crea sus cuentas**: GitHub y Vercel. Conviene que el
    usuario y la contraseña queden en manos de Omar, aunque no las use.
+
+   **Este es el paso que destraba todo lo demás, y es lo que hay pedido
+   al 29/12/2026.** Conviene que creen primero la de GitHub y después
+   entren a Vercel con el botón de «Continuar con GitHub»: así es una
+   sola contraseña y quedan vinculadas, que es como el proyecto se
+   importa.
+
+   Las dos tienen que ir a un correo que la escuela controle y vaya a
+   seguir usando. No al del desarrollador anterior. Cuál es ese correo
+   es la pregunta 4 del paso 1b, todavía abierta.
 2. **Transferir el repositorio** desde la configuración de GitHub. Se
    conserva el historial completo.
 3. **Importar el proyecto en el Vercel de ellos** y cargar las seis
