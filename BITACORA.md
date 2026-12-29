@@ -306,6 +306,65 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### Tercera pasada de SEO: qué falta para que esté excelente
+
+*2026-12-29.* Las dos pasadas anteriores buscaban errores. Esta buscaba
+techo: qué se puede sumar. El resultado más útil es lo que **no** hay que
+hacer, porque son dos caminos que parecían obvios y están cerrados.
+
+**Los resultados enriquecidos de cursos no existen en español.** El sitio
+declara `Course` completo —`provider`, `hasCourseInstance`, `offers`,
+`courseMode`, `courseWorkload`, ubicación— y está bien declarado. Pero la
+documentación de Google dice que el carrusel de cursos «is available in
+English in all regions where Google Search is available». En español no
+sale. Y el otro formato, *Course info*, Google lo dio de baja: sacó la
+página de documentación en septiembre de 2025 con el motivo de que esos
+tipos «are no longer shown in Google Search results».
+
+**Las preguntas frecuentes tampoco.** Google restringió el resultado
+enriquecido de FAQ a sitios de gobierno y salud en agosto de 2023, y
+terminó de sacarlo en mayo de 2026.
+
+El marcado de los dos se deja igual: no molesta, le sirve a Google para
+entender de qué se trata el sitio, y si algún día lo reactivan ya está.
+Lo que cambia es la expectativa: **no hay que esperar estrellas ni
+acordeones en el resultado de búsqueda**, así que no tiene sentido
+invertir tiempo en pulir ese marcado. El esfuerzo rinde en otro lado.
+
+**Lo que sí se sumó, que es poco porque había poco para sumar:**
+
+- **`logo` en los datos estructurados de la escuela.** Faltaba, y es
+  distinto de `image`: `image` es lo que se muestra al compartir, `logo`
+  es la marca que Google puede poner en el panel lateral cuando reconoce
+  a la escuela como entidad. Va el isotipo, de 1400x1400, porque Google
+  pide que el logo se lea recortado en cuadrado y el horizontal se corta.
+- **Nombre accesible en los dos «Ver más» de la portada.** El texto
+  visible no se toca, lo dice la maqueta. Pero quien navega salteando de
+  enlace en enlace escuchaba «Ver más, Ver más» sin saber adónde iba
+  ninguno. Un `aria-label` lo resuelve sin cambiar lo que se ve, y es el
+  mismo recurso que usa la maqueta en el enlace a las opiniones.
+
+**Dos cosas que medí porque parecían problemas y no lo eran:**
+
+- **El 37% del HTML de la portada son listas de `srcset`**: 56 KB de 150.
+  Suena mal hasta que se mide comprimido, que es como viaja: el HTML
+  entero pesa **15,3 KB en brotli**, porque esas listas son texto
+  repetitivo y se comprimen casi del todo. Verificado además que Vercel
+  sirve brotli. No se toca `deviceSizes`: bajarlo degradaría las fotos de
+  la galería en pantallas de alta densidad a cambio de nada.
+- **Las fuentes parecían no precargarse.** Era mi medición: buscaba
+  `as="font"` antes del `href` y están al revés. Se precargan las dos,
+  con `display: swap` y métricas de respaldo ajustadas para que el
+  cambio de fuente no mueva el texto.
+
+**Lo que queda, y no es de código:** el contenido de /galeria son 91
+palabras, /contacto 145 y /workshops 169. Para Google es poco. Y la
+imagen que se ve al compartir cualquier página es el logo sobre negro;
+siendo una escuela de fotografía, una foto real convertiría mejor, sobre
+todo porque la escuela manda los enlaces por WhatsApp todo el tiempo.
+Las dos cosas están anotadas en `PENDIENTES.md`; ninguna se hizo acá
+porque son decisiones de contenido, no arreglos.
+
 ### La portada precargaba 383 KB de fotos que están abajo de todo
 
 *2026-12-29.* Segunda pasada de la revisión de SEO, esta vez mirando

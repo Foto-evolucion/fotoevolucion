@@ -38,7 +38,23 @@ export default function ElegiTuPlan() {
                 <br />
                 {plan.texto[1]}
               </p>
-              <Link className={estilos.verMas} href={plan.href}>
+              {/*
+                El texto visible dice «Ver más» porque así lo dice la
+                maqueta, y eso no se toca. Lo que falta es el contexto:
+                en pantalla se entiende por la tarjeta en la que está,
+                pero quien navega salteando de enlace en enlace —un
+                lector de pantalla tiene ese atajo— escucha «Ver más,
+                Ver más» sin saber hacia dónde va ninguno.
+
+                El `aria-label` le pone nombre sin cambiar lo que se ve.
+                La maqueta usa el mismo recurso en el enlace a las
+                opiniones de Google, así que tampoco es ajeno al diseño.
+              */}
+              <Link
+                className={estilos.verMas}
+                href={plan.href}
+                aria-label={`Ver más sobre ${plan.titulo}`}
+              >
                 Ver más
               </Link>
             </article>
