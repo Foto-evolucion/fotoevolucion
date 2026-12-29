@@ -164,10 +164,25 @@ export default function CierrePortada({ titulo, bajada }) {
         </svg>
 
         <div className={estilos.personaje} ref={personajeRef}>
+          {/*
+            Las tres van con `fetchPriority="low"`, igual que las cintas
+            de «Hecho en clase» y por el mismo motivo: React 19 precarga
+            sola toda imagen que se renderiza en el servidor sin diferir,
+            y estas están en el cierre de la portada, abajo de todo. Son
+            32 KB pidiéndose con la misma prioridad que la foto del
+            encabezado, que es la única que importa para el LCP.
+
+            Con `low`, React saltea el preload pero las sigue pidiendo
+            igual, que es lo que hace falta: la pupila la mueve un `ref`
+            apenas carga, así que diferirlas no es opción.
+
+            No aparecían al medir en local: el servidor de desarrollo no
+            emite estos preloads. Salieron recién midiendo producción.
+          */}
           {/* eslint-disable @next/next/no-img-element */}
-          <img className={estilos.capa} src="/images/mascota/cuerpo.png" alt="" width="220" height="154" />
-          <img className={estilos.pupila} ref={pupilaRef} src="/images/mascota/pupila.png" alt="" width="63" height="64" />
-          <img className={estilos.capa} src="/images/mascota/brillos.png" alt="" width="220" height="154" />
+          <img className={estilos.capa} src="/images/mascota/cuerpo.png" alt="" width="220" height="154" fetchPriority="low" />
+          <img className={estilos.pupila} ref={pupilaRef} src="/images/mascota/pupila.png" alt="" width="63" height="64" fetchPriority="low" />
+          <img className={estilos.capa} src="/images/mascota/brillos.png" alt="" width="220" height="154" fetchPriority="low" />
           {/* eslint-enable @next/next/no-img-element */}
         </div>
       </Envoltorio>

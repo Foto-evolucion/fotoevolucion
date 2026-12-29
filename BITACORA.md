@@ -402,8 +402,15 @@ veintiocho `<img>` de las cintas siguen los veintiocho en `eager`, cero
 en `lazy`.
 
 No era un caso nuevo: `MosaicoGaleria` ya usaba este mismo par para las
-dos fotos vecinas que precarga el visor. Era el único lugar del proyecto
-donde faltaba.
+dos fotos vecinas que precarga el visor.
+
+**Y faltaba un tercer lugar, que apareció recién al medir producción.**
+Las tres imágenes de la mascota del cierre de la portada —`cuerpo`,
+`pupila` y `brillos`, 32 KB entre las tres— también se precargaban. Son
+`<img>` pelados, no `next/image`, y React los precarga igual. Lo
+importante es por qué no los había visto: **el servidor de desarrollo no
+emite estos preloads**, así que midiendo en local daban 2 y en producción
+5. Conviene recordarlo: para contar preloads, local miente.
 
 ### Cinco cosas del SEO, encontradas en la revisión del 29/12
 
