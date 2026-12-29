@@ -303,9 +303,11 @@ hosting viejo.
 ### Paso 2 — Apuntar el dominio a Vercel
 
 En el panel de Vercel, agregar el dominio al proyecto. Vercel muestra
-ahí los valores exactos a cargar. **La IP varía según el proyecto** —
-suele ser `76.76.21.21`, los proyectos nuevos reciben otra—, así que se
-usa la del panel y no una copiada de un tutorial.
+ahí los valores exactos: los nameservers si el dominio se delega a
+Vercel, que es el camino elegido, o la IP si el DNS queda en manos de
+otro. **Los dos varían según el proyecto** —la IP suele ser
+`76.76.21.21` y los proyectos nuevos reciben otra—, así que se usan los
+del panel y no los de un tutorial.
 
 Hasta que propague, el sitio sigue respondiendo por
 `fotoevolucion.vercel.app`. El certificado HTTPS lo emite Vercel recién
@@ -313,12 +315,20 @@ cuando el DNS ya apunta, así que es normal ver un aviso de seguridad
 por unos minutos.
 
 **Había dos caminos y la pregunta 1 decidía cuál. Ya está decidido: va
-el de NIC.ar, con la zona en Cloudflare.**
+el de NIC.ar, delegando a Vercel.**
 
 La única razón del camino corto era no tocar el correo del dominio. Si
 nadie lo usa, esa razón no existe, y queda en pie la otra: mientras la
 delegación siga en Hostmar, el dominio depende de una cuenta de hosting
 que nadie controla y que nadie sabe hasta cuándo está paga.
+
+**Y la zona va en Vercel, no en Cloudflare. Lo decidió el usuario el
+29/12/2026.** La recomendación de Cloudflare se apoyaba en que copia
+sola los registros que ya existen, el correo incluido; sin correo que
+conservar, esa ventaja se cae y queda una cuenta de más que administrar.
+Lo que se resigna es tener el DNS separado del hosting: si algún día el
+sitio se va de Vercel, hay que volver a cambiar la delegación en nic.ar
+en vez de tocar un registro. El usuario lo dio por aceptable.
 
 El camino corto queda anotado abajo por si Omar no consigue la Clave
 Fiscal y hay que salir del paso igual.
@@ -340,19 +350,32 @@ depender de Hostmar. NIC.ar **no guarda los registros**: guarda a quién
 se le delegan los DNS. Así que desde ahí no se edita el registro A,
 pero sí se le puede sacar la delegación a Hostmar.
 
-Se delega a **Cloudflare** (gratis, panel seguro) y no a Vercel.
-Cloudflare escanea y copia los registros que ya existen, así que al
-armar la zona van a aparecer los MX de Hostmar: **hay que borrarlos**,
-junto con `mail` y `mx1`. No es que no haga falta copiarlos, es que
-conviene sacarlos, para que nada quede apuntando a un servidor que en
-algún momento se va a apagar.
+Se delega a **Vercel**, que hace de DNS del dominio además de servir el
+sitio. Los nameservers los muestra el panel al agregar el dominio.
+Medido el 29/12/2026, los genéricos son `ns1.vercel-dns.com`
+(`198.51.44.13`) y `ns2.vercel-dns.com` (`198.51.45.13`), pero **hay que
+usar los que indique el panel y no estos**: algunos proyectos reciben un
+par distinto.
 
-Dejar el dominio sin ningún MX es lo correcto acá: el que escriba a una
-dirección del dominio recibe un rebote claro en vez de que el mail
-caiga en una casilla que nadie lee. Existe el MX nulo de la RFC 7505
-para declararlo explícito, pero **no conviene usarlo**: está pensado
+Vercel **no copia nada de la zona vieja**: arranca vacía. Esa es la
+diferencia con Cloudflare, y acá juega a favor, porque de la zona vieja
+no se quiere conservar casi nada. Lo único que hay que cargar a mano es
+el TXT de Google, que está más abajo, y más adelante los de Resend en el
+paso 3.
+
+Los MX, `mail` y `mx1` **simplemente no se cargan**, y con eso
+desaparecen. Dejar el dominio sin ningún MX es lo correcto acá: el que
+escriba a una dirección del dominio recibe un rebote claro en vez de que
+el mail caiga en una casilla que nadie lee. Existe el MX nulo de la RFC
+7505 para declararlo explícito, pero **no conviene usarlo**: está pensado
 para dominios que tampoco envían, y este envía los formularios desde
 `web@fotoevolucion.com.ar`.
+
+El registro A y el AAAA tampoco se cargan a mano: con el dominio
+delegado a Vercel, los maneja Vercel solo cuando el dominio está
+agregado al proyecto. El problema del AAAA del paso corto —que Vercel no
+soporta IPv6 desde DNS de terceros— **no aplica por este camino**,
+porque el DNS deja de ser de terceros.
 
 **Regla de oro: primero se arma la zona nueva completa y se verifica,
 después se cambia la delegación en NIC.ar.** Nunca al revés: si se
@@ -369,20 +392,21 @@ Eso es una verificación de propiedad del dominio ante Google, casi
 seguro de Search Console —no es Workspace: los MX apuntan a Hostmar, no
 a Google—. Si se borra, la cuenta que la tenga pierde la propiedad
 verificada, y eso pega justo en el paso 6, que es el que abre el sitio a
-Google. **Conviene copiarlo a la zona nueva**: no cuesta nada y puede
-estar sosteniendo un Search Console o una ficha de Google que la escuela
-usa. Si al final resulta que era del desarrollador anterior, se borra
-después, sin apuro.
+Google. **Hay que cargarlo a mano en la zona de Vercel**, que arranca
+vacía: no cuesta nada y puede estar sosteniendo un Search Console o una
+ficha de Google que la escuela usa. Si al final resulta que era del
+desarrollador anterior, se borra después, sin apuro.
 
-**Los registros de la zona actual, medidos el 29/12/2026:**
+**Los registros de la zona actual, medidos el 29/12/2026, y qué pasa con
+cada uno por el camino elegido:**
 
 | Tipo | Valor | Qué hacer |
 | --- | --- | --- |
-| NS | `ns3.hostmar.com`, `ns4.hostmar.com` | Se reemplazan en NIC.ar por los de Cloudflare |
-| A `@` | `200.58.111.66` | Se reemplaza por la IP que indique Vercel |
-| AAAA `@` | `2800:6c0:2::9b` | **Se borra.** Vercel no soporta IPv6 desde DNS de terceros |
-| MX | `mail.` (0) y `mx1.fotoevolucion.com.ar` (20) | Se borran: no los usa nadie |
-| TXT SPF | `v=spf1 include:comp.hostmar.com -all` | Se reemplaza por el de Resend, no se combina |
+| NS | `ns3.hostmar.com`, `ns4.hostmar.com` | Se reemplazan en NIC.ar por los de Vercel |
+| A `@` | `200.58.111.66` | No se carga: lo maneja Vercel solo |
+| AAAA `@` | `2800:6c0:2::9b` | No se carga, y desaparece |
+| MX | `mail.` (0) y `mx1.fotoevolucion.com.ar` (20) | No se cargan: no los usa nadie |
+| TXT SPF | `v=spf1 include:comp.hostmar.com -all` | No se carga. En su lugar va el de Resend, en el paso 3 |
 | TXT Google | `google-site-verification=h1pRo9…` | **Se copia tal cual** |
 
 ### Paso 2b — Antes de cortar
@@ -419,7 +443,7 @@ no son trampas. Quedan anotadas con el motivo:**
 - **Solo puede existir un registro SPF por dominio**, y el dominio ya
   tiene uno: `v=spf1 include:comp.hostmar.com -all`, medido el
   29/12/2026. Si se agregara un segundo SPF para Resend se romperían los
-  dos. Pero como la zona nueva se arma de cero en Cloudflare y el correo
+  dos. Pero como la zona nueva se arma de cero en Vercel y el correo
   de Hostmar no se copia, ese SPF **no se combina: se reemplaza** por el
   de Resend y listo. Lo que no hay que hacer es arrastrar el viejo.
 - **A dónde van las respuestas.** El sitio envía desde
