@@ -1418,6 +1418,92 @@ al incrustado de Google y se volvió. Ver «Vuelve el mapa incrustado de
 Google», acá abajo, que además corrige dos datos de esta: el ancho del
 marco en escritorio y de dónde sale exactamente el recorte.
 
+### Los globos de los premios no se abrían en el teléfono (28/12/2026)
+
+**Síntoma.** Los tres círculos de reconocimientos de Omar en la portada
+no mostraban nada al tocarlos. Lo vio el cliente: «pierde un poco la
+gracia, no se puede ver lo que hay en esos iconos».
+
+**Causa.** Dos, encadenadas.
+
+La clase `premioAbierto`, que es la que pone el clic, estaba escrita
+adentro de un `@media (hover: hover)` junto al `:hover` y al
+`:focus-visible`. En una pantalla táctil esa consulta no se cumple, así
+que el estado que existe justamente para el toque no llegaba a
+aplicarse nunca. El componente ya hacía su parte: alterna la clase al
+tocar y cierra al tocar fuera o con Escape.
+
+Y aun mostrándolo, el globo habría medido 44 px de ancho. Su regla es
+`width: min(320px, 100%)`, y ese 100% se resuelve contra el círculo,
+que es el que lleva `position: relative`. En escritorio no se nota
+porque ahí el globo sale de costado con su propio ancho.
+
+**Cómo quedó.** El estado abierto sale de las consultas de mouse, en
+esta sección y de paso en la barra y el menú, donde pasaba lo mismo con
+la página actual. En el teléfono el globo se cuelga de la fila de los
+tres círculos y no de cada uno, así que queda centrado en la pantalla y
+puede ocupar `min(320px, 100vw - 40px)`.
+
+**Lo que costó un segundo intento.** Al abrirse, el círculo crece un
+12 % con un `transform`, y un elemento transformado pasa a ser el marco
+de referencia de lo que tenga posicionado adentro aunque no esté
+posicionado él. El globo volvía a colgarse del botón, salía un 12 % más
+grande —358 px— y se iba 44 px afuera de la pantalla. El agrandado pasó
+del círculo al ícono.
+
+**Medido.** A 390: globo de 320 px, de 35 a 355, visible y sin
+desbordar la página. A 1500 sigue saliendo de costado, 262 px, igual
+que antes.
+
+### El menú no marcaba en qué página estaba (28/12/2026)
+
+Sale de lo anterior y es el mismo error escrito en otros dos lugares.
+En `MenuMobile` y en `Navbar`, el celeste de la página actual
+—`.activo`— y el del enlace a contacto —`.destacado`— vivían adentro
+de `@media (hover: hover)`, junto al `:hover` con el que compartían la
+declaración. El del menú no se veía en ningún teléfono, que es el único
+lugar donde ese menú se abre. El de la barra se perdía en una tablet
+ancha, que muestra la barra entera y no la hamburguesa. El subrayado
+del activo, lo mismo.
+
+No es una reacción al mouse: es el estado del enlace. Va afuera.
+
+**Medido.** En /contacto a 390, el menú marca «Contacto» en el celeste
+de marca; a 1500 la barra lo marca en el celeste oscuro que el diseño
+usa sobre vidrio claro.
+
+### El formulario de contacto corría la página en el teléfono (28/12/2026)
+
+**Síntoma.** Tres cosas en la misma captura del cliente: la página
+entera desplazada hacia la derecha, los textos de ejemplo de los campos
+pegados al borde, y la palabra WHATSAPP tocando el ícono del teléfono.
+
+**El desplazamiento.** Un campo de texto no se achica por debajo del
+ancho de su atributo `size`, que son veinte caracteres, y la columna de
+una grilla arranca en el ancho mínimo de lo que tiene adentro. Con
+`grid-template-columns: 1fr` las dos tarjetas medían 393 px en una
+pantalla de 390 y la página quedaba con 23 px de más para correr. La
+barra flotante los seguía, porque su `100%` se mide contra la página y
+no contra la ventana: por eso se veía corrida ella también. Se escribe
+`minmax(0, 1fr)` en las dos grillas.
+
+**Los textos pegados.** El aire de adentro de los campos son 28
+unidades del diseño. En una pantalla grande dan 19 px; con la unidad
+del teléfono, que vale 0,0427vw, daban 4,7. Es el mismo caso de los
+íconos de 4,4 px de ayer. Van 20 px escritos en píxeles, y el separador
+de la tarjeta de datos, que daba 2,3 px, va en 12.
+
+**WhatsApp contra el ícono.** La columna del rótulo mide 150 unidades,
+que acá son 90 px, y la palabra WHATSAPP mide 94: se pasaba y no
+quedaba ni un píxel de aire. Subirla no alcanzaba: adentro de la fila
+quedan 278 px y el mail solo ya mide 197. En el teléfono el rótulo pasa
+arriba y el dato abajo, con sus 44 px de alto para el dedo.
+
+**Medido.** A 390 la página mide 390 y no 413, las dos tarjetas 350, el
+aire de los campos 20 px y el mail entra entero. A 1500 nada cambió:
+los campos siguen con sus 18,9 px, las filas en dos columnas y el
+rótulo a 22 px del ícono.
+
 ### El abanico del teléfono vuelve a ser abanico (28/12/2026)
 
 **Lo que pidió el cliente.** En el teléfono «Aprender haciendo»
