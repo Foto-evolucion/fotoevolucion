@@ -1418,6 +1418,43 @@ al incrustado de Google y se volvió. Ver «Vuelve el mapa incrustado de
 Google», acá abajo, que además corrige dos datos de esta: el ancho del
 marco en escritorio y de dónde sale exactamente el recorte.
 
+### En el teléfono el abanico pasa a ser una sola foto (28/12/2026)
+
+**Por qué.** Con el tope puesto, la escuela lo miró de nuevo y las
+vecinas le seguían quedando cortadas contra el borde. Se le ofrecieron
+las dos geometrías que entran en 390 px y eligió una tercera: «que en
+mobile se vea una sola, y las demás aparezcan cuando se aprieta la
+flecha, como un fade in fade out».
+
+**Lo que no entraba.** Con cinco fotos, las de los costados quedan en
+47 px. Con tres, o las vecinas se cortan contra el borde o hay que
+bajar la del medio de 222 a 145 px para meterlas enteras. No hay una
+tercera geometría de abanico que entre.
+
+**Cómo quedó.** Un solo lugar en la tabla del teléfono, y el lugar de
+afuera en el mismo punto: las que esperan turno están apiladas debajo
+de la que se ve, del mismo tamaño y en la misma posición, con opacidad
+cero. El cambio es entonces un fundido y no un viaje, y sale de la
+misma transición de opacidad que ya tenía el componente, sin lógica
+nueva.
+
+**Lo único que hubo que agregar.** El apilado. La que entra tiene que
+quedar arriba: si no, la que sale la tapa mientras se desvanece y el
+fundido se ve sucio. En escritorio el apilado lo sigue dando el orden
+del DOM, que es el que el abanico necesita.
+
+**No se perdió nada.** Las flechas, el deslizar con el dedo, el rótulo
+de la foto y el toque que la abre ampliada funcionan igual. El tope
+del escenario también sigue: la foto mide 302 px de 390 a 960, y 278
+en una pantalla de 360.
+
+**Medido.** A 390 la foto va de 44 a 346, con las flechas en 12 y 342;
+a mitad del fundido la que sale está al 27 % detrás y la que entra al
+73 % adelante, las dos en el mismo lugar y del mismo tamaño. De 970
+para arriba el abanico de cinco está intacto: 228 px la del medio a
+970 y 300 a 1500. El gesto, probado en /carrera: a la izquierda
+avanza, a la derecha vuelve, un toque corto no hace nada.
+
 ### Los dos carruseles crecían sin tope hasta los 960 px (28/12/2026)
 
 **Síntoma.** «Esto está horrible así, quedó bug el deslizar.» La
