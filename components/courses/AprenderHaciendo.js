@@ -62,10 +62,15 @@ const PROPORCION = LUGARES[0].h / LUGARES[0].w;
   cambio es un fundido y no un viaje, sin que haya que tocar nada más.
 
   El ancho es fracción del escenario, no píxeles del lienzo: acá lo que
-  manda es la pantalla.
+  manda es la pantalla. Y es 0,75 y no todo lo que entra porque las
+  flechas van a los costados, por fuera de la foto: en un escenario de
+  366 son dos círculos de 36 que dejan 274 px en el medio, y los diez
+  de aire que hay de cada lado son los que separan una cosa de la otra.
+  Con 0,82 la foto medía 302 y las flechas quedaban encajadas entre el
+  borde de la pantalla y la foto, tocando las dos.
 */
-const LUGARES_ANGOSTO = [{ w: 0.82, x: 0 }];
-const AFUERA_ANGOSTO = { w: 0.82, x: 0 };
+const LUGARES_ANGOSTO = [{ w: 0.75, x: 0 }];
+const AFUERA_ANGOSTO = { w: 0.75, x: 0 };
 
 /*
   Y esa fracción se mide contra esto, no contra el ancho a secas.

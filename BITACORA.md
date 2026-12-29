@@ -1445,11 +1445,19 @@ del DOM, que es el que el abanico necesita.
 
 **No se perdió nada.** Las flechas, el deslizar con el dedo, el rótulo
 de la foto y el toque que la abre ampliada funcionan igual. El tope
-del escenario también sigue: la foto mide 302 px de 390 a 960, y 278
+del escenario también sigue: la foto mide 276 px de 390 a 960, y 254
 en una pantalla de 360.
 
-**Medido.** A 390 la foto va de 44 a 346, con las flechas en 12 y 342;
-a mitad del fundido la que sale está al 27 % detrás y la que entra al
+**El ancho se eligió por las flechas.** El primer intento fue 0,82 del
+escenario y lo vio la escuela: con la foto en 302 px, los dos círculos
+de 36 quedaban encajados entre el borde de la pantalla y la foto,
+tocando las dos cosas. Con 0,75 quedan 274 px en el medio y diez de
+aire de cada lado. En el abanico esto no pasaba porque las flechas se
+apoyaban sobre las fotos vecinas.
+
+**Medido.** A 390 la foto va de 57 a 333, con las flechas en 12 y 342
+y nueve píxeles de aire entre cada una y la foto; a 360, cinco. A
+mitad del fundido la que sale está al 27 % detrás y la que entra al
 73 % adelante, las dos en el mismo lugar y del mismo tamaño. De 970
 para arriba el abanico de cinco está intacto: 228 px la del medio a
 970 y 300 a 1500. El gesto, probado en /carrera: a la izquierda
