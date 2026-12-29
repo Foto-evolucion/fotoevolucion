@@ -1422,6 +1422,39 @@ marco en escritorio y de dónde sale exactamente el recorte.
 promete la entrada de abajo también resultó falso. Ver «El banco de
 medición mentía sobre el mapa», del 29.
 
+### El globo del premio se le venía encima a la foto (29/12/2026)
+
+**Síntoma.** «El globito se toca con la foto. Se ve mal.» Con el globo
+ya abriéndose en el teléfono —ver la entrada del 28—, caía de lleno
+sobre el retrato de Omar y cortaba por la mitad la foto que asoma en
+la esquina de arriba.
+
+**Por qué.** Salía para abajo, y para abajo empieza la composición. El
+globo iba de 454 a 563 y la composición arranca en 400: estaba entero
+adentro.
+
+**Por qué no alcanzaba con correrlo.** Los tres círculos son el primer
+hijo de la composición, así que abajo de ellos no hay aire ninguno; y
+arriba hay 24 px, que no alcanzan para un globo de 109.
+
+**Cómo quedó.** El globo sale para arriba y la composición entera baja
+mientras hay uno abierto: 150 px de margen contra los 24 de siempre,
+con su transición. Es margen y no relleno a propósito, porque así el
+alto de la composición no cambia y las dos fotos de las esquinas, que
+se ubican en porcentaje de ese alto, bajan con ella sin
+desacomodarse. El estado abierto se detecta con
+`:has(.premioAbierto)`, sin tocar el componente.
+
+**Y la separación son 48 px, no 10.** La foto de la esquina tiene
+`top: -9 %`, o sea que asoma 34 px por encima del borde de la
+composición: con diez, el globo le seguía cayendo sobre el ángulo.
+
+**Medido.** A 390, los tres globos van de 388 a 478 —el más alto, de
+369 a 478—, con 33 a 52 px de aire respecto del botón de arriba y 11 a
+14 respecto de la foto de abajo. Ninguno se sale de la pantalla. El
+margen de la composición pasa de 24 a 150 al abrir y vuelve al cerrar.
+Escritorio sin cambios: el globo sigue saliendo de costado, 262 px.
+
 ### El banco de medición mentía sobre el mapa (29/12/2026)
 
 **Esta es la entrada importante de las tres del mapa.** Las otras dos

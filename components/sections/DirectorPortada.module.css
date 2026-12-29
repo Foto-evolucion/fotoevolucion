@@ -409,16 +409,47 @@
     transform: scale(1.12);
   }
 
+  /*
+    Y sale para arriba, no para abajo.
+
+    Abajo de los círculos empieza la composición, así que el globo caía
+    de lleno sobre el retrato y cortaba por la mitad la foto que asoma
+    en la esquina. Arriba hay aire, y el que falta se lo hace la regla
+    de acá abajo.
+  */
   .globo {
+    top: auto;
+    /* Cuarenta y ocho y no diez: la foto de la esquina asoma 34 px por
+       encima del borde de la composición —su `top` es −9 %—, así que
+       con diez el globo le seguía cayendo sobre el ángulo superior.
+       Con esto quedan once de aire entre los dos. */
+    bottom: calc(100% + 48px);
     left: 50%;
     right: auto;
     margin-inline: 0;
     width: min(320px, calc(100vw - 40px));
-    transform: translate(-50%, 6px);
+    transform: translate(-50%, -6px);
   }
 
   .premioAbierto .globo {
     transform: translate(-50%, 0);
+  }
+
+  /*
+    El lugar para el globo.
+
+    La composición entera baja mientras hay uno abierto: 126 px, que es
+    lo que mide el más alto de los tres —109— más su separación. Es
+    margen y no relleno a propósito: así el alto de la composición no
+    cambia, y las dos fotos de las esquinas, que se ubican en
+    porcentaje de ese alto, bajan con ella sin desacomodarse.
+  */
+  .composicion {
+    transition: margin-top 0.3s var(--curva);
+  }
+
+  .composicion:has(.premioAbierto) {
+    margin-top: 150px;
   }
 }
 
@@ -503,7 +534,8 @@
   }
 
   .premio,
-  .globo {
+  .globo,
+  .composicion {
     transition: none;
   }
 }
