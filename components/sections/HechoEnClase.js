@@ -38,12 +38,31 @@ function Cinta({ fotos, haciaLaDerecha = false }) {
                   Lo que sí hace falta es decir cuánto miden: la pieza es
                   un cuadrado de `clamp(130px, 17vw, 480px)` y antes se
                   bajaba el archivo entero —hasta 149 KB de 1000 px— para
-                  dibujarlo a 130 en un teléfono. */}
+                  dibujarlo a 130 en un teléfono.
+
+                  Y `fetchPriority="low"`, que no es decoración.
+
+                  React 19 precarga solo cada imagen que se renderiza en
+                  el servidor sin diferir: emite un `<link rel="preload">`
+                  por cada una. Con las catorce de las dos cintas, la
+                  portada arrancaba pidiendo 383 KB de fotos que están
+                  bien abajo —medido a 640 px de ancho— y los pedía con la
+                  misma prioridad que la foto del encabezado, que pesa 70.
+                  O sea cinco veces el peso de lo único que importa en la
+                  primera pantalla, compitiéndole el ancho de banda.
+
+                  `fetchPriority="low"` es la única salida que no obliga a
+                  elegir: React saltea el preload cuando lo ve —está en
+                  su propia condición, junto a `loading="lazy"`— pero las
+                  imágenes se siguen pidiendo igual, sin diferir, así que
+                  las casillas no quedan vacías. El visor de la galería ya
+                  usaba este mismo par en `MosaicoGaleria`. */}
               <Image
                 src={`/images/hecho-en-clase/${foto.archivo}`}
                 alt={tanda === 0 ? foto.alt : ""}
                 fill
                 sizes="clamp(130px, 17vw, 480px)"
+                fetchPriority="low"
                 loading="eager"
                 style={{ objectPosition: foto.encuadre }}
               />

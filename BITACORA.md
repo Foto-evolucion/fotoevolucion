@@ -306,6 +306,46 @@ ningún archivo inalcanzable.
 
 Orden: el más reciente arriba.
 
+### La portada precargaba 383 KB de fotos que están abajo de todo
+
+*2026-12-29.* Segunda pasada de la revisión de SEO, esta vez mirando
+rendimiento. La portada emitía **16 `<link rel="preload" as="image">`**,
+y catorce eran las fotos de las dos cintas de «Hecho en clase», que están
+bien abajo en la página.
+
+Medido: esas catorce pesan **383 KB a 640 px de ancho** y 567 a 1080. La
+foto del encabezado, que es lo único que importa para el LCP, pesa **70
+KB**. O sea que el navegador arrancaba pidiendo cinco veces y media el
+peso de la imagen que define la primera pantalla, con la misma prioridad,
+compitiéndole el ancho de banda.
+
+**La causa no es de Next, es de React 19.** React precarga por su cuenta
+cada imagen que se renderiza en el servidor sin diferir: emite un
+`<link rel="preload">` por cada una. La cinta lleva `loading="eager"` a
+propósito, porque son veintiocho imágenes en movimiento continuo y
+diferirlas deja casillas vacías que se llenan de golpe a la vista. Así
+que el `eager` tenía que quedarse.
+
+**Primero creí que era el `priority` de Next y me equivoqué.** Fui a leer
+`get-img-props.js` y ahí `meta.priority` sale del prop `priority`, que
+estas imágenes no tienen, así que el `ImagePreload` de Next ni se
+renderiza. La condición verdadera está en el propio React, en
+`react-dom-server`: saltea el preload si ve `loading="lazy"` **o**
+`fetchPriority="low"`. Vale la pena haber ido a buscarlo: si me quedaba
+con la explicación de Next, el arreglo hubiera sido el correcto por el
+motivo equivocado, y la próxima vez que pase no se reconoce.
+
+**El arreglo son dos palabras:** `fetchPriority="low"` junto al
+`loading="eager"`. React saltea el preload, pero las imágenes se siguen
+pidiendo sin diferir, así que las casillas no quedan vacías. Los
+preloads de la portada bajaron de 16 a 2 —el logo y el encabezado— y los
+veintiocho `<img>` de las cintas siguen los veintiocho en `eager`, cero
+en `lazy`.
+
+No era un caso nuevo: `MosaicoGaleria` ya usaba este mismo par para las
+dos fotos vecinas que precarga el visor. Era el único lugar del proyecto
+donde faltaba.
+
 ### Cinco cosas del SEO, encontradas en la revisión del 29/12
 
 *2026-12-29.* Repaso de SEO sobre el sitio ya terminado, midiendo el HTML
