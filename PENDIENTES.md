@@ -355,6 +355,50 @@ en vez de tocar un registro. El usuario lo dio por aceptable.
 El camino corto queda anotado abajo por si Omar no consigue la Clave
 Fiscal y hay que salir del paso igual.
 
+#### Qué hay que tocar en nic.ar, según el instructivo oficial
+
+Consultado el 29/12/2026 en
+`https://nic.ar/es/ayuda/instructivos/delegacion-de-dominios` y en la FAQ
+de `https://nic.ar/es/ayuda/faq`. **Los nombres de abajo son los
+oficiales**, no los de un blog: los tutoriales de agencias se contradicen
+entre sí en cómo se llama cada botón.
+
+1. Entrar a `nic.ar` y tocar **INGRESO**. Lleva a Trámites a Distancia.
+2. Elegir **«N° de CUIT/CUIL y Clave Fiscal»**. Pide **Clave Fiscal
+   nivel 2 o superior**; con nivel 1 no alcanza y hay que subirlo en
+   ARCA. La otra opción, «ID y Contraseña», es solo para no residentes.
+3. En la **Lista de dominios**, el botón **Delegar** del dominio.
+4. **Agregar una nueva delegación**, cargar los dos nameservers de
+   Vercel, **Guardar**.
+5. **Ejecutar Cambios**. Sin ese clic no se aplica nada: guardar las
+   filas no alcanza.
+
+**Tres cosas para no tocar ni confundir:**
+
+- **Autodelegar** es para cuando el servidor de DNS vive dentro del
+  mismo dominio (`ns1.fotoevolucion.com.ar`) y pide cargar la IP a mano.
+  **No es nuestro caso**: los de Vercel son `vercel-dns.com`.
+- **Transferir** es cambio de titularidad, no de DNS. La propia FAQ
+  aclara que al transferir «los datos de la Delegación permanecen
+  intactos». No va por ahí.
+- Los campos de **IPv4 e IPv6 van vacíos**. Solo se completan en el caso
+  de Autodelegar.
+
+**Datos sueltos del trámite:** exige **mínimo dos DNS**, es **gratis**, y
+NIC dice que el dominio «puede demorar hasta una (1) hora en activarse».
+
+**Lo que la fuente oficial no aclara:** si NIC valida que los
+nameservers ya respondan por el dominio antes de aceptar el cambio. No
+lo dice ni el instructivo ni la FAQ. Por las dudas **el orden va igual**:
+primero el dominio agregado en Vercel, después la delegación en nic.ar.
+Si NIC valida, así pasa; si no valida, igual evita el rato en que el
+dominio apunta a un lado que todavía no lo conoce.
+
+**Y el dato que falta para poder hacerlo:** los dos nameservers salen
+del panel de Vercel recién cuando el dominio está agregado al proyecto.
+Hasta que ese paso no esté hecho, el mensaje para Omar no se puede
+completar.
+
 **Camino corto, sin tocar NIC.ar.** Pedirle a Hostmar por mail que
 cambie, en la zona de `fotoevolucion.com.ar`:
 
