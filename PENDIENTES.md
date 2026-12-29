@@ -188,11 +188,13 @@ Los pasos 1 a 4 van encadenados: cada uno necesita el anterior, y el
 primero sigue trabado esperando al cliente, así que hoy no se puede
 avanzar por ahí.
 
-**Lo que falta para destrabar el paso 1 son dos cosas, y ninguna es
-técnica:** que Omar tenga a mano su Clave Fiscal de AFIP, y saber hasta
-cuándo está pagado el hosting de Hostmar. El resto ya está decidido y
-medido. La pregunta del correo del dominio se respondió el 29/12/2026
-—no usan ninguna casilla— y con eso quedó elegido el camino del paso 2.
+**Para destrabar el paso 1 falta una sola cosa, y no es técnica:** que
+Omar tenga a mano su Clave Fiscal de AFIP. Con eso se entra a nic.ar y
+se cambia la delegación. El resto ya está decidido y medido.
+
+Durante el 29/12/2026 se cerraron las otras dos: la escuela no usa
+ninguna casilla del dominio, y lo del hosting de Hostmar dejó de ser
+urgente —ver la pregunta 3 del paso 1b—.
 
 El paso 5 es la excepción: no depende del dominio ni de nada técnico y
 se puede hacer en cualquier momento. Lo único obligatorio es que esté
@@ -238,12 +240,11 @@ diciembre de 2018 y **vence el 13 de abril de 2027**.
 Esto destraba lo principal: **con la Clave Fiscal de Omar se entra a
 nic.ar y se maneja la delegación del dominio sin depender de nadie.**
 
-**El sitio anterior lo hizo un desarrollador que falleció.** Por eso es
-probable que nadie tenga hoy las credenciales del panel de Hostmar, y
-hay que averiguar quién paga ese hosting y hasta cuándo está pagado.
+**El sitio anterior lo hizo un desarrollador que falleció**, así que es
+probable que nadie tenga hoy las credenciales del panel de Hostmar.
 
-**De ahí sale el riesgo que conviene atender primero.** Los
-nameservers del dominio son de Hostmar. Si esa cuenta deja de
+**De ahí sale el riesgo, y es el que justifica el camino del paso 2.**
+Los nameservers del dominio son de Hostmar. Si esa cuenta deja de
 renovarse, el dominio **deja de resolver** y se cae todo lo que cuelgue
 de él, incluido el sitio nuevo si lo dejamos apuntado ahí. No alcanza
 con que el dominio esté al día en NIC.ar.
@@ -252,6 +253,12 @@ Por eso, de los dos caminos del paso 2, **conviene el de NIC.ar**: no
 es solo para evitar un panel inseguro, es para dejar de depender de una
 cuenta de hosting que nadie controla.
 
+**El riesgo se apaga solo al hacer el cambio.** Mientras la delegación
+siga en Hostmar hay una ventana abierta, pero se cierra sola con el paso
+2. Por eso no hace falta averiguar nada del hosting antes: la respuesta
+no cambiaría qué hacemos, solo cuánto apurarse. Lo que conviene es hacer
+el cambio pronto.
+
 **Y el correo ya no ata nada.** Mover los DNS no mueve el correo: los
 buzones viven en el servidor de Hostmar y dependen de que esa cuenta
 esté paga. Eso habría obligado a migrarlos como trabajo aparte, pero la
@@ -259,12 +266,13 @@ escuela confirmó el 29/12/2026 que no usa ninguna casilla del dominio,
 así que no hay nada que migrar. Los MX se pueden dejar morir con el
 hosting viejo.
 
-**Dos fechas para no perder de vista:**
+**Una fecha para no perder de vista:**
 
 - **13/04/2027** — vence el dominio en NIC.ar. Lo renueva Omar con su
   Clave Fiscal. Si se vence, se pierde.
-- **Sin confirmar** — hasta cuándo está pagado el hosting de Hostmar.
-  Es lo que hay que averiguar.
+
+Antes había una segunda, sin confirmar: hasta cuándo está pagado el
+hosting de Hostmar. Dejó de importar, por lo de acá arriba.
 
 
 ### Paso 1b — Lo que hay que preguntarle a la escuela
@@ -285,11 +293,25 @@ hosting viejo.
 2. ~~¿A nombre de quién está el dominio?~~ **Resuelto el 27/12/2026**:
    está a nombre de Omar. Lo que falta es que tenga a mano su Clave
    Fiscal de AFIP, que es con lo que se entra a nic.ar.
-3. **¿Quién paga el hosting de Hostmar y hasta cuándo está pagado?** El
-   desarrollador que hizo el sitio anterior falleció, así que puede que
-   lo pagara él y que nadie tenga las credenciales. La vía más rápida:
-   que busquen «hostmar», «proytec» o «renovación» en su correo. **Es
-   urgente**: si esa cuenta cae, el dominio deja de resolver.
+3. **¿Quién paga el hosting de Hostmar y hasta cuándo está pagado?**
+   **Ya no es urgente, y no va en el mensaje a Omar. Lo sacó el usuario
+   el 29/12/2026 y tiene razón.** Era urgente mientras el plan contemplaba
+   dejar el DNS en Hostmar: ahí el dominio dependía de esa cuenta y si
+   caía, dejaba de resolver. Con la delegación yendo a Vercel, Hostmar
+   deja de importar apenas se haga el cambio del paso 2, y el riesgo que
+   queda —que la cuenta caiga antes— se resuelve haciendo el cambio
+   pronto, no preguntando.
+
+   **Dónde sí sirve: después de migrar.** Si la escuela está pagando ese
+   hosting todos los meses, una vez que el sitio nuevo esté andando lo
+   puede dar de baja y ahorrarse la plata. Esta pregunta se hace ahí,
+   junto con el paso 2b, no antes.
+
+   El dato de contexto, para cuando llegue el momento: el desarrollador
+   que hizo el sitio anterior falleció, así que puede que lo pagara él y
+   que nadie tenga las credenciales. La vía más rápida para averiguarlo
+   es que busquen «hostmar», «proytec» o «renovación» en el correo de la
+   escuela.
 4. **¿Cuál es el correo bueno de cara al público?** El sitio anterior
    publica `escuelafotoevolucion@gmail.com` —medido el 29/12/2026: es la
    única dirección que aparece en toda la página— y el nuevo usa
@@ -420,6 +442,11 @@ cada uno por el camino elegido:**
 - El sitio anterior está indexado en Google. Antes del cambio conviene
   revisar qué direcciones tiene publicadas, para que las que anden dando
   vueltas no caigan en un error.
+- **Y después, con todo andando: preguntar quién paga el hosting de
+  Hostmar.** Una vez migrado no hace falta para nada, así que si la
+  escuela lo está pagando lo puede dar de baja y ahorrarse esa plata. La
+  pregunta va acá y no antes; el detalle está en la pregunta 3 del paso
+  1b.
 
 
 ### Paso 3 — Configurar Resend
