@@ -1418,6 +1418,65 @@ al incrustado de Google y se volvió. Ver «Vuelve el mapa incrustado de
 Google», acá abajo, que además corrige dos datos de esta: el ancho del
 marco en escritorio y de dónde sale exactamente el recorte.
 
+### Los dos carruseles crecían sin tope hasta los 960 px (28/12/2026)
+
+**Síntoma.** «Esto está horrible así, quedó bug el deslizar.» La
+captura era el abanico de trabajos en una ventana de 520 px: la foto
+del medio enorme y las dos vecinas cortadas por la mitad contra el
+borde.
+
+**Causa.** En modo angosto los lugares del abanico se miden en
+fracción del ancho disponible, y nada los frenaba. La foto del medio
+iba creciendo con la pantalla:
+
+| ancho | la del medio |
+|---|---|
+| 390 | 222 × 278 |
+| 520 | 300 × 375 |
+| 768 | 448 × 562 |
+| 960 | 564 × 707 |
+| 970 | 228 × 285 |
+
+A 961 entra el abanico de cinco y la foto vuelve a su tamaño del
+diseño: el salto era de más del doble, en un píxel.
+
+**Cómo quedó.** Las fracciones se miden contra el ancho del escenario
+en una pantalla de 390 —366 px— y no contra el ancho a secas. Por
+debajo todo encoge con la pantalla, igual que antes; por encima el
+abanico se queda quieto y se centra. La del medio queda en 222 en todo
+el rango angosto y el de cinco arranca en 228: el cambio ya no se nota.
+
+De yapa, las vecinas dejan de cortarse en cuanto hay lugar: a 390
+siguen asomando por el borde —no hay manera de meter tres enteras sin
+dejar la del medio en 145 px— pero de 520 para arriba entran enteras
+solas, porque lo que crece es la separación y no la foto.
+
+**El escenario se angosta con el abanico.** Si no, en una tablet las
+flechas se quedaban contra los bordes de la pantalla, a trescientos
+píxeles de la foto más cercana. El tope se lo pone el componente al
+escenario, así el número vive en un solo lugar.
+
+**Y el mismo defecto en /staff.** Ahí era peor: la foto grande es
+cuadrada y ocupa el renglón entero, así que a 960 medía 920 de lado y
+el bloque entero terminaba en 1961 px de alto, contra los 317 que mide
+un píxel más allá. Va con tope de 480 —el ancho que tiene la ficha en
+pantalla grande— y centrado.
+
+**Los otros dos carruseles están bien.** El de opiniones de la portada
+tiene la tarjeta en `min(400px, 78vw)`: mide 400 de 520 para arriba y
+sigue midiendo 400 en escritorio. La galería es una grilla, no crece.
+
+**Lo que no se tocó, y conviene mirar alguna vez.** Entre 700 y 960 px
+el sitio entero sigue en una columna, que es la decisión de la etapa
+móvil: la foto de cada ficha de curso mide 920 de lado, la tarjeta de
+un workshop ocupa la pantalla completa, y las personalidades del
+director se apilan en 4289 px de alto. No está roto —es un teléfono
+grande— pero una tablet en horizontal se vería mejor con dos columnas.
+
+**Medido.** La del medio: 204 a 360, 222 de 390 a 960, 228 a 970, 300
+a 1500. /staff: 350 a 390 y 480 de 520 a 960, con el bloque en 1175 de
+alto en vez de 1961.
+
 ### Los globos de los premios no se abrían en el teléfono (28/12/2026)
 
 **Síntoma.** Los tres círculos de reconocimientos de Omar en la portada
