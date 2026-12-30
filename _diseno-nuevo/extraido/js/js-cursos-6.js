@@ -1,3 +1,0 @@
-(function(){
-(function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;document.querySelectorAll('[data-car]').forEach(function(ph){var im=ph.querySelectorAll('img'),b=ph.querySelectorAll('.dts button'),n=im.length,c=0,t;function show(i){c=(i+n)%n;im.forEach(function(x,k){x.classList.toggle('on',k===c)});b.forEach(function(x,k){if(k===c)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')})}function start(){if(rm||n<2)return;clearInterval(t);t=setInterval(function(){show(c+1)},4000)}b.forEach(function(x,k){x.addEventListener('click',function(){show(k);start()})});start()})})()
-})();

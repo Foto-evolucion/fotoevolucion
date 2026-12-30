@@ -16,13 +16,18 @@ build/
 # para no arrastrar decenas de MB en la historia.
 _originales/
 
-# La maqueta de la disenadora: un HTML de 12,5 MB con todo adentro.
-# Al repo va solo lo util como referencia (plantillas, CSS y JS extraidos,
-# en _diseno-nuevo/extraido/). El original y las imagenes sueltas quedan
-# afuera: las imagenes entran al repo recien cuando pasan a public/.
-_diseno-nuevo/*.html
-_diseno-nuevo/extraido/img/
-_diseno-nuevo/extraido/*.csv
+# La maqueta de la disenadora y los bocetos del sitio anterior.
+#
+# Son material de referencia: el sitio no los usa para nada y el build
+# no los toca. Estaban en el repo porque servian para rehacer el diseno
+# pieza por pieza, pero el repositorio pasa a la escuela y ahi solo
+# agregan ruido. Quedan en la maquina del desarrollador.
+#
+# De _bocetos salen ademas tres .txt con los Terminos y Condiciones que
+# son copia identica, byte a byte, de los de content/terminos/, que son
+# los que el sitio lee de verdad. Verificado con diff el 30/12/2026.
+_diseno-nuevo/
+_bocetos/
 
 # Configuracion local del asistente (Claude Code), especifica de esta maquina
 .claude/settings.local.json

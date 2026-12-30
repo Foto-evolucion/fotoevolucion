@@ -1,3 +1,0 @@
-(function(){
-(function(){document.querySelectorAll('.om [data-pn]').forEach(function(p){var b=p.querySelector('.xb'),m=p.querySelectorAll('.more'),n=b.getAttribute('data-n');b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);m.forEach(function(x){x.hidden=!o});b.firstChild.textContent=o?'Ver menos':'Ver todo · '+n+' más'})})})();
-})();
