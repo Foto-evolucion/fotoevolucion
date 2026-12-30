@@ -240,16 +240,18 @@ mantener la estructura.
 ## Los Términos y Condiciones
 
 Son tres documentos, uno por curso. El alumno los acepta durante la
-inscripción, y además se pueden leer en el sitio:
+inscripción, y además cada uno tiene su propia página:
 
 | Documento | Enlace |
 | --- | --- |
-| Curso Inicial | `fotoevolucion.com.ar/terminos#curso-inicial` |
-| Curso Inicial Avanzado | `fotoevolucion.com.ar/terminos#curso-inicial-avanzado` |
-| Curso Profesional | `fotoevolucion.com.ar/terminos#curso-profesional` |
+| Curso Inicial | `fotoevolucion.com.ar/terminos/curso-inicial` |
+| Curso Inicial Avanzado | `fotoevolucion.com.ar/terminos/curso-inicial-avanzado` |
+| Curso Profesional | `fotoevolucion.com.ar/terminos/curso-profesional` |
 
-Esos enlaces se pueden mandar por WhatsApp y abren directo en el
-documento que corresponda.
+Esos enlaces se pueden mandar por WhatsApp. **Cada uno abre una página
+con un solo documento**, el del curso que corresponde, y desde ahí no se
+puede pasar a los otros dos: quien recibe el suyo no ve las condiciones
+de los demás.
 
 ### Cómo se cambian
 

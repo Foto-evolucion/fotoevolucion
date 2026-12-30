@@ -1,0 +1,48 @@
+.pagina {
+  padding-block: var(--tope-pagina) var(--seccion);
+}
+
+.encabezado {
+  margin-bottom: var(--e-7);
+}
+
+.nota {
+  font-size: var(--t-chico);
+  font-style: italic;
+  color: var(--celeste);
+  margin-bottom: var(--e-6);
+}
+
+.puntos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  margin: 0;
+  max-width: var(--ancho-texto);
+}
+
+.puntos li {
+  display: flex;
+  gap: var(--e-4);
+  align-items: flex-start;
+}
+
+.numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radio-pleno);
+  background-color: var(--celeste-tenue);
+  color: var(--celeste);
+  font-weight: var(--peso-bold);
+  font-size: var(--t-menor);
+  font-variant-numeric: tabular-nums;
+}
+
+.texto {
+  font-size: var(--t-chico);
+  color: var(--texto);
+}
