@@ -226,8 +226,4 @@ export const temarioProfesional = [
 export const temarioPdf = {
   ruta: "/descargas/Temario-Carrera-Foto-Evolucion.pdf",
   nombre: "Temario - Foto Evolución.pdf",
-  /* Para decirlo al lado del enlace: quien va a bajar algo agradece
-     saber de antemano cuánto pesa y cuántas páginas son. */
-  paginas: 4,
-  peso: "811 KB",
 };

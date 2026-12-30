@@ -178,6 +178,140 @@ del Inicial:
 
 En cuanto haya al menos uno, la tabla aparece sola en la página.
 
+## El temario
+
+Hay dos cosas distintas y conviene no confundirlas.
+
+### El PDF que se descarga
+
+Es el folleto que baja quien toca «Descargar temario completo», en las
+dos fichas de curso y en la Carrera. Es **uno solo para los tres**.
+
+Está en la carpeta [public/descargas/](public/descargas/) y hoy se llama
+`Temario-Carrera-Foto-Evolucion.pdf`.
+
+Para cambiarlo por uno nuevo:
+
+1. Entrá a esa carpeta.
+2. Arriba a la derecha, **Add file** y después **Upload files**.
+3. Arrastrá el PDF nuevo. **Que se llame exactamente igual que el
+   viejo**, letra por letra. Si se llama igual, reemplaza al anterior y
+   no hay que tocar nada más.
+4. Bajá y **Commit changes**.
+
+Si el archivo nuevo tiene otro nombre, hay que decírselo al sitio: abrí
+[content/temarios.js](content/temarios.js), andá al final y cambiá el
+nombre que aparece en `ruta`.
+
+### La lista corta que se ve en la página
+
+Arriba del botón de descarga hay cinco renglones con los grandes temas.
+Eso no sale del PDF: es texto aparte.
+
+Archivo: **[content/courses.js](content/courses.js)**
+
+Buscá `temarioBreve`. Hay dos, uno por curso:
+
+```js
+    temarioBreve: [
+      "Técnica fotográfica",
+      "Iluminación",
+      "Composición y lenguaje visual",
+      "Géneros fotográficos",
+      "Edición y portfolio",
+    ],
+```
+
+Cambiá los textos entre comillas, o agregá y sacá renglones. Cada uno
+lleva su coma al final.
+
+**Lo importante:** si cambiás el PDF, revisá que estos cinco sigan
+diciendo lo mismo. Son los dos únicos lugares donde el temario aparece,
+y si no coinciden, la página promete una cosa y el folleto trae otra.
+
+### El temario completo, tema por tema
+
+Los treinta y seis temas con su descripción están en
+[content/temarios.js](content/temarios.js). Hoy el sitio no los muestra
+—el detalle vive en el PDF— pero están cargados y se usan para armar las
+páginas. Si hay que cambiarlos, mejor pedirlo: es largo y hay que
+mantener la estructura.
+
+## Los Términos y Condiciones
+
+Son tres documentos, uno por curso. El alumno los acepta durante la
+inscripción, y además se pueden leer en el sitio:
+
+| Documento | Enlace |
+| --- | --- |
+| Curso Inicial | `fotoevolucion.com.ar/terminos#curso-inicial` |
+| Curso Inicial Avanzado | `fotoevolucion.com.ar/terminos#curso-inicial-avanzado` |
+| Curso Profesional | `fotoevolucion.com.ar/terminos#curso-profesional` |
+
+Esos enlaces se pueden mandar por WhatsApp y abren directo en el
+documento que corresponda.
+
+### Cómo se cambian
+
+Son archivos de texto común, sin nada de código. Son los más fáciles de
+editar de todo el proyecto.
+
+Están en la carpeta [content/terminos/](content/terminos/):
+
+- `curso-inicial.txt`
+- `curso-inicial-avanzado.txt`
+- `curso-profesional.txt`
+
+Abrí el que corresponda, tocá el lápiz y escribí. Dentro del texto no
+hacen falta comillas ni comas: es texto y nada más.
+
+### Cómo está armado el archivo
+
+```
+Leé con atención y completá solo cuando vayas a ¡Realizar el pago!
+Términos y Condiciones Curso Inicial
+
+1) El Curso Inicial consta de Bases Fotográficas y...
+
+2) La inscripción es anual. No se devolverá importe...
+```
+
+- **El primer renglón** es el aviso que sale arriba de todo.
+- **El segundo** es el título, y el sitio lo ignora: el título lo pone
+  la página sola.
+- **Después van los puntos**, cada uno con su número y un paréntesis:
+  `1)`, `2)`, `3)`.
+
+### Para cambiar, agregar o sacar un punto
+
+**Cambiar:** editá el texto y listo.
+
+**Agregar:** escribilo al final con el número que sigue, dejando un
+renglón en blanco antes:
+
+```
+15) El texto del punto nuevo.
+```
+
+**Sacar:** borrá el punto entero. Si borrás el 7, conviene renumerar los
+de abajo para que no quede un salto, aunque el sitio los muestra igual.
+
+Lo único obligatorio es **el número y el paréntesis al principio**. Es
+lo que el sitio usa para reconocer dónde empieza cada punto: si falta,
+ese texto no aparece.
+
+### Dos cosas que hay que resolver en los tres documentos
+
+Son del texto original y se muestran tal cual, porque un texto legal no
+se corrige por cuenta ajena:
+
+- **Hay puntos repetidos.** En «Curso inicial» y en «Curso inicial
+  avanzado», el 6 y el 7 dicen lo mismo. En «Curso profesional», el 16 y
+  el 17.
+- **El primer renglón dice «completá solo cuando vayas a ¡Realizar el
+  pago!»**, pero el sitio no cobra: acá la aceptación es el paso previo
+  al pago presencial en la escuela.
+
 ## Tres reglas para no romper nada
 
 **Las comillas van siempre.** Si borrás una comilla sin querer, el sitio
