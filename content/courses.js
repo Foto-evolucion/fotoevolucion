@@ -11,6 +11,7 @@
  */
 
 import { temarioInicial, temarioProfesional } from "./temarios";
+import { DESCUENTO } from "./site";
 
 export const cursos = [
   {
@@ -54,8 +55,12 @@ export const cursos = [
     /* La chapa que el diseño pone sobre la foto. Es un descuento, y los
        descuentos vencen: lo confirmó el usuario el 26/12/2026 y queda
        publicado. Cuando se termine, vaciar este campo lo saca de la
-       página sin tocar nada más. */
-    promo: "Aprovechá 56% OFF en la inscripción",
+       página sin tocar nada más.
+
+       El porcentaje sale de `DESCUENTO`, en `site.js`, que es el mismo
+       que usa el botón de la portada. En mayúsculas acá porque así lo
+       escribe la maqueta en esta ficha. */
+    promo: `Aprovechá ${DESCUENTO}% OFF en la inscripción`,
     /* La foto del encabezado lleva sombra en esta ficha y no en la del
        Profesional, que el diseño marca como `plain`. */
     fotoConSombra: true,

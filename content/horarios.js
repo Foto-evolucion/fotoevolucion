@@ -5,11 +5,21 @@
  * solo. Es una herramienta de comunicación comercial: la escuela decide
  * qué mostrar y lo edita acá.
  *
- * Estados:
- *   "disponible"     → fila normal
- *   "pocos-lugares"  → fila normal, etiqueta enfatizada
- *   "sin-cupos"      → fila atenuada
+ * Estados. Lo que cambia es el color del punto que va al lado del texto,
+ * y el texto mismo. La fila no se atenúa ni se resalta: eso decía este
+ * comentario hasta el 30/12/2026 y era falso, los colores están en
+ * `app/cursos/[slug]/curso.module.css`.
+ *
+ *   "disponible"     → punto verde   (#3ecf5a)
+ *   "pocos-lugares"  → punto amarillo (#f0b90b)
+ *   "sin-cupos"      → punto rojo    (#ff6b6b)
  *   "oculto"         → no se renderiza
+ *
+ * `sin-cupos` hace además otra cosa, y conviene tenerla presente: saca
+ * ese turno del desplegable del formulario de inscripción. Ver
+ * `opcionesDeCursada` en `inscripcion.js`. Es a propósito —no tiene
+ * sentido anotarse a una comisión llena— pero significa que el estado no
+ * es solo decorativo.
  *
  * `mensaje` es opcional y pisa la etiqueta por defecto del estado.
  * Sirve para textos como "QUEDAN 8 CUPOS" o "APURATE, QUEDAN POCOS".

@@ -23,12 +23,6 @@ import estilos from "./Visor.module.css";
  *
  * ---
  *
- * Esto vivía dentro de `Galeria`. Se separó cuando dejó de ser exclusivo
- * de esa grilla: las de los cursos y las de instituto tienen su propio
- * diseño —mosaico, collage escalonado— y meterlas en `Galeria` las
- * aplanaba. Con el visor aparte, cada grilla conserva su forma y abre la
- * misma vista ampliada.
- *
  * Se usa así:
  *
  *   const { fotos, abrir, visor } = useVisor(claves);

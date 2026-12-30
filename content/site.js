@@ -52,6 +52,23 @@ export const ANIO_FUNDACION = ENSENANDO_DESDE;
  */
 const CORREO = { usuario: "foto-escuela", dominio: "hotmail.com" };
 
+/**
+ * El descuento de la promoción, en por ciento.
+ *
+ * Un solo número para los dos lugares donde el porcentaje se ve: el
+ * botón celeste de la portada, acá abajo en `site.promocion`, y la chapa
+ * sobre la foto del Curso Inicial, en `courses.js`.
+ *
+ * Los dos textos están escritos distinto a propósito —en la ficha del
+ * curso va en mayúsculas y en la portada no—, porque así lo escribe la
+ * maqueta de la diseñadora. Lo que no puede estar en dos lados es el
+ * número: antes lo estaba, y cambiarlo en uno solo dejaba el sitio
+ * anunciando dos descuentos distintos.
+ *
+ * Se espera que la escuela lo cambie seguido. Ver el README.
+ */
+export const DESCUENTO = 56;
+
 export const site = {
   nombre: "Foto Evolución",
   nombreLargo: "Foto Evolución — Escuela de Fotografía",
@@ -61,7 +78,16 @@ export const site = {
   descripcion:
     "Escuela de fotografía en Morón, zona oeste del Gran Buenos Aires. Curso Inicial, Profesional y Carrera, con clases prácticas y grupos reducidos.",
 
-  // PENDIENTE_CLIENTE: dominio definitivo
+  /* El dominio ya no es un pendiente: es `fotoevolucion.com.ar`, a
+     nombre de Omar en NIC.ar, consultado el 27/12/2026. Acá decía
+     «PENDIENTE_CLIENTE: dominio definitivo» de cuando no se sabía.
+
+     Lo que sí queda por decidir es **con `www` o sin**. Los dos
+     resuelven y el servidor viejo no unifica: cada uno se queda en el
+     que entró. De este valor salen las canónicas, el sitemap y los datos
+     estructurados, así que el día del lanzamiento hay que elegir uno,
+     cargarlo en `NEXT_PUBLIC_SITIO` y que Vercel redirija el otro. Si
+     quedan los dos sirviendo lo mismo, Google ve dos sitios iguales. */
   url: process.env.NEXT_PUBLIC_SITIO || "https://www.fotoevolucion.com.ar",
 
   direccion: {
@@ -122,10 +148,10 @@ export const site = {
       del hero —antes era la marquesina de arriba de todo—.
 
       Con `etiqueta` vacía el botón no aparece y el hero queda con un
-      solo llamado a la acción. Es el lugar donde tocar el porcentaje
-      cuando la escuela lo cambie: no está escrito en ningún componente. */
+      solo llamado a la acción. El porcentaje sale de `DESCUENTO`, acá
+      arriba. */
   promocion: {
-    etiqueta: "Aprovechá 56% off en la inscripción",
+    etiqueta: `Aprovechá ${DESCUENTO}% off en la inscripción`,
     href: "/cursos/inicial",
   },
 
