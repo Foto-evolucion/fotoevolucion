@@ -858,10 +858,12 @@ cualquier aviso llega a quien no es el dueño.
 
 ### Antes de entregar nada
 
-**Sacar de `BITACORA.md` el apartado «Post-entrega del sitio».** Tiene
-la tarifa por hora, lo que se cobró el sitio y los precios que se van a
-proponer. Si el repositorio pasa tal cual, queda a la vista del
-cliente. Va a un archivo `*.local.md`, que el proyecto ya ignora.
+~~**Sacar de `BITACORA.md` el apartado «Post-entrega del sitio».**~~
+**Hecho el 30/12/2026.** Tenía la tarifa por hora, lo que se cobró el
+sitio y los precios a proponer, y si el repositorio pasaba tal cual
+quedaba a la vista del cliente. Está en `comercial.local.md`, que git
+ignora por el patrón `*.local.md`. Verificado después: en los archivos
+versionados no queda ninguna cifra de dinero, solo medidas en píxeles.
 
 Repasar también que no quede ninguna credencial en el historial: las
 claves viven en variables de entorno y nunca se commitearon, pero
