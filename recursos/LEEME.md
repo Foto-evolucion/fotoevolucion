@@ -22,4 +22,4 @@ Revisado el 19/12/2026 contra lo que el sitio usa hoy. Está todo cubierto.
 
 La **camarita plana** para el ícono de la pestaña. El que hay hoy es el
 render con sombra y resplandor, y a 32 píxeles eso se convierte en
-manchas grises. Está pedido a la diseñadora; ver `PENDIENTES.md`.
+manchas grises. Está pedido a la diseñadora.

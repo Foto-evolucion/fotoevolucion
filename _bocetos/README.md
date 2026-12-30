@@ -101,4 +101,4 @@ Si alguna vez hace falta verlos, siguen en el historial de git:
 - **`rounded-jumbo`:** se usaba 9 veces en la Home pero nunca estuvo
   definida en la config de Tailwind, así que no renderizaba nada.
 - **Contenido inventado:** los tres docentes, el testimonio y la
-  estadística de "2000+ alumnos" no se migraron. Ver `PENDIENTES.md`.
+  estadística de "2000+ alumnos" no se migraron.

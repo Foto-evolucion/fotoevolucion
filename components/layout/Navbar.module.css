@@ -213,8 +213,7 @@
     enlace común      blanco pleno       blanco al 70%
     subrayado activo  −7 px              −6 px
 
-  Queda copiado tal cual. Se lo consulta a la diseñadora: está anotado
-  en PENDIENTES.md.
+  Queda copiado tal cual. Se lo consulta a la diseñadora.
 */
 .activo::after {
   bottom: -6px;
