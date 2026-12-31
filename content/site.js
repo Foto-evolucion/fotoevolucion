@@ -87,8 +87,20 @@ export const site = {
      que entró. De este valor salen las canónicas, el sitemap y los datos
      estructurados, así que el día del lanzamiento hay que elegir uno,
      cargarlo en `NEXT_PUBLIC_SITIO` y que Vercel redirija el otro. Si
-     quedan los dos sirviendo lo mismo, Google ve dos sitios iguales. */
-  url: process.env.NEXT_PUBLIC_SITIO || "https://www.fotoevolucion.com.ar",
+     quedan los dos sirviendo lo mismo, Google ve dos sitios iguales.
+
+     **Resuelto el 31/12/2026: queda `www`.** Vercel lo configuró así y
+     el usuario lo dio por bueno; entrando sin `www` redirige.
+
+     La barra final se saca acá y no se confía en que esté bien escrita
+     en Vercel. Pasó: la variable se cargó con barra y el sitemap salió
+     con direcciones del tipo `.../​/cursos`, con doble barra, que para
+     Google son páginas distintas de las buenas. Es un error invisible
+     —el sitio se ve perfecto— y lo comete cualquiera al pegar una
+     dirección del navegador, que siempre la trae. */
+  url: (process.env.NEXT_PUBLIC_SITIO || "https://www.fotoevolucion.com.ar")
+    .trim()
+    .replace(/\/+$/, ""),
 
   direccion: {
     calle: "República Oriental del Uruguay 27",
