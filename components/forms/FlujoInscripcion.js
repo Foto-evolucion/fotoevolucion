@@ -170,6 +170,16 @@ export default function FlujoInscripcion({ variante, terminos, opcionesCursada }
 
         <div className={estilos.documento} tabIndex={0} role="region" aria-label="Términos y Condiciones">
           {/*
+            El destacado del documento, si lo trae. Es la primera línea
+            del `.txt` y acá va adentro del recuadro, con los puntos: lo
+            que se acepta es el documento entero, y si una condición vive
+            en ese renglón tiene que leerse antes de tildar la casilla.
+          */}
+          {terminos.encabezado && (
+            <p className={estilos.destacado}>{terminos.encabezado}</p>
+          )}
+
+          {/*
             Los mismos bloques que la página de /terminos, en el orden
             del archivo y sin saltear ninguno. Entre los puntos numerados
             puede haber párrafos sueltos, así que va en `div` y no en

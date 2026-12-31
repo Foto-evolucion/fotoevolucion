@@ -60,6 +60,15 @@
   margin: 0;
 }
 
+/* El destacado que trae el documento en su primera línea, cuando lo
+   trae. Mismo tratamiento que en la página de /terminos. */
+.destacado {
+  margin: 0 0 var(--e-5);
+  font-size: var(--t-chico);
+  font-style: italic;
+  color: var(--celeste);
+}
+
 /* Cada punto numerado. Era un `li` hasta que entre los puntos pudo
    haber párrafos sueltos, que no entran en una lista ordenada. Se ve
    igual. */

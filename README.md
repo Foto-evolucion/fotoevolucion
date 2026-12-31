@@ -269,20 +269,34 @@ hacen falta comillas ni comas: es texto y nada más.
 
 ### Cómo está armado el archivo
 
-```
-Leé con atención y completá solo cuando vayas a ¡Realizar el pago!
-Términos y Condiciones Curso Inicial
+Así es el del Curso Inicial, que arranca directo con los puntos:
 
+```
 1) El Curso Inicial consta de Bases Fotográficas y...
 
 2) La inscripción es anual. No se devolverá importe...
 ```
 
-- **El primer renglón** es el aviso que sale arriba de todo.
-- **El segundo** es el título, y el sitio lo ignora: el título lo pone
-  la página sola.
-- **Después van los puntos**, cada uno con su número y un paréntesis:
-  `1)`, `2)`, `3)`.
+Cada punto lleva su número y un paréntesis: `1)`, `2)`, `3)`. El título
+«Términos y Condiciones» lo pone la página sola, no va en el archivo.
+
+**Si querés una línea destacada arriba de todo**, escribila como primer
+renglón, sin número. Sale en celeste, debajo del título. Es lo que hace
+el de Curso Inicial Avanzado:
+
+```
+Aplica a quienes ingresan al Curso Inicial con el ciclo ya comenzado.
+
+1) El Curso Inicial consta de Bases Fotográficas y...
+```
+
+Esa línea es opcional. Si no la ponés, la página arranca directo con el
+punto 1.
+
+**Todo lo que escribas en el archivo se ve en la página.** No hay nada
+escondido ni ningún texto que salga de otro lado. Si agregás un párrafo
+y te olvidás de numerarlo, igual aparece: va a quedar sin el círculo
+celeste del número, y así te das cuenta.
 
 ### Para cambiar, agregar o sacar un punto
 
@@ -302,17 +316,31 @@ Lo único obligatorio es **el número y el paréntesis al principio**. Es
 lo que el sitio usa para reconocer dónde empieza cada punto: si falta,
 ese texto no aparece.
 
-### Dos cosas que hay que resolver en los tres documentos
+### Una cosa que conviene revisar
 
-Son del texto original y se muestran tal cual, porque un texto legal no
-se corrige por cuenta ajena:
+**Hay puntos repetidos**, y vienen del texto original. En «Curso
+inicial» y en «Curso inicial avanzado», el 6 y el 7 dicen lo mismo. En
+«Curso profesional», el 16 y el 17.
 
-- **Hay puntos repetidos.** En «Curso inicial» y en «Curso inicial
-  avanzado», el 6 y el 7 dicen lo mismo. En «Curso profesional», el 16 y
-  el 17.
-- **El primer renglón dice «completá solo cuando vayas a ¡Realizar el
-  pago!»**, pero el sitio no cobra: acá la aceptación es el paso previo
-  al pago presencial en la escuela.
+Se muestran tal cual porque un texto legal no se corrige por cuenta
+ajena. Si sobran, borralos y renumerá los de abajo.
+
+### El final de la página no se edita
+
+Después del último punto, la página agrega sola tres cosas: la casilla
+para declarar que acepta, el aviso de que es obligatoria, y el botón que
+lleva al formulario de inscripción del curso que corresponda.
+
+Eso no está en el archivo y no hace falta escribirlo: es lo que en la
+versión en papel eran los renglones «ME NOTIFICO ESTAR DE ACUERDO...»,
+«*Este campo es obligatorio» y «Aceptar». Acá se tilda y se sigue.
+
+El botón no se puede tocar hasta que la casilla esté tildada.
+
+Por eso esos renglones se sacaron de los `.txt`, junto con el título
+repetido y el «Leé con atención y completá solo cuando vayas a ¡Realizar
+el pago!», que no corresponde porque el sitio no cobra: el pago es
+presencial en la escuela.
 
 ## Tres reglas para no romper nada
 

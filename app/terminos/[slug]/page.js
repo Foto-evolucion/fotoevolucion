@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { documentos, leerTerminos } from "@/lib/terminos";
+import { variantes } from "@/content/inscripcion";
+import AceptarTerminos from "@/components/forms/AceptarTerminos";
 import TituloSeccion from "@/components/ui/TituloSeccion";
 import estilos from "./terminos.module.css";
 
@@ -44,6 +46,11 @@ export default async function PaginaTerminos({ params }) {
   const doc = leerTerminos(slug);
   if (!doc) notFound();
 
+  /* A qué inscripción lleva el botón del final. Cada variante declara
+     qué documento hay que aceptar, así que el vínculo sale de ahí y no
+     de una tabla aparte que después se desincroniza. */
+  const variante = variantes.find((v) => v.terminos === slug);
+
   return (
     <main className={`contenedor ${estilos.pagina}`}>
       {/*
@@ -62,7 +69,11 @@ export default async function PaginaTerminos({ params }) {
         escuela no tenía forma de cambiarlo ni de saber de dónde salía.
 
         Lo que va debajo del título sale ahora del archivo: su primera
-        línea, si tiene una que no sea un punto numerado.
+        línea, si tiene una que no sea un punto numerado. Hoy la usa solo
+        el Inicial Avanzado, para aclarar a quién le aplica.
+
+        El orden es el mismo en los tres: LEGALES, el título, el
+        destacado si lo hay, y los puntos.
       */}
       <TituloSeccion
         eyebrow="Legales"
@@ -72,9 +83,7 @@ export default async function PaginaTerminos({ params }) {
         className={estilos.encabezado}
       />
 
-      {doc.encabezado && <p className={estilos.aviso}>{doc.encabezado}</p>}
-
-      {doc.nota && <p className={estilos.nota}>{doc.nota}</p>}
+      {doc.encabezado && <p className={estilos.nota}>{doc.encabezado}</p>}
 
       {/*
         Los bloques en el orden del archivo, sin saltear ninguno.
@@ -99,6 +108,21 @@ export default async function PaginaTerminos({ params }) {
           )
         )}
       </div>
+
+      {/*
+        La declaración de aceptación y el paso al formulario.
+
+        Solo si el documento corresponde a una inscripción. Hoy los tres
+        corresponden, pero si algún día se agrega un documento suelto
+        —un reglamento interno, por ejemplo— la página se dibuja igual,
+        sin el botón, en vez de romperse.
+      */}
+      {variante && (
+        <AceptarTerminos
+          hrefInscripcion={`/inscripcion/${variante.slug}`}
+          nombreCurso={variante.nombre}
+        />
+      )}
     </main>
   );
 }

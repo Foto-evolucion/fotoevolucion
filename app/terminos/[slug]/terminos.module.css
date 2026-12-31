@@ -6,14 +6,7 @@
   margin-bottom: var(--e-7);
 }
 
-/* El aviso que trae el propio documento en su primera línea. */
-.aviso {
-  font-size: var(--t-chico);
-  color: var(--texto);
-  max-width: var(--ancho-texto);
-  margin-bottom: var(--e-6);
-}
-
+/* El destacado que trae el propio documento en su primera línea. */
 .nota {
   font-size: var(--t-chico);
   font-style: italic;
