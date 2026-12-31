@@ -52,8 +52,19 @@ export const horarios = {
     { dia: "Miércoles", desde: "19:00", hasta: "22:00", estado: "sin-cupos" },
   ],
 
-  /* PENDIENTE_CLIENTE: días y horarios del Curso Profesional.
-     Mientras esté vacío, la sección no se muestra en su página. */
+  /*
+    El Curso Profesional va vacío a propósito, y no es un pendiente.
+
+    Lo confirmó el usuario el 30/12/2026: ese curso **no tiene turnos
+    fijos**, se arreglan por consulta con la escuela. Estuvo anotado un
+    tiempo como dato que faltaba pedir; no falta.
+
+    Vacío, pasan dos cosas, las dos correctas: la página del curso no
+    dibuja la tabla de horarios, y el formulario de inscripción cambia el
+    desplegable por un casillero de texto para que el alumno escriba el
+    día y horario que acordó. Ver `opcionesDeCursada` en
+    `inscripcion.js` y el campo `cursada` en `FlujoInscripcion`.
+  */
   profesional: [],
 };
 

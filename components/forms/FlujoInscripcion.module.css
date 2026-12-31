@@ -10,14 +10,6 @@
   gap: var(--e-3);
 }
 
-.pasoNumero {
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-}
-
 .pasoTitulo {
   font-weight: var(--peso-black);
   font-size: var(--t-h2);
@@ -31,149 +23,8 @@
   max-width: 56ch;
 }
 
-/* ---------- Documento de Términos ---------- */
-
-/*
-  Con scroll propio: son 26 puntos y ocupan varias pantallas. Metidos en
-  su propia caja, se ve de un vistazo dónde empieza y dónde termina lo
-  que hay que aceptar, y el botón de continuar queda siempre a la vista.
-*/
-.documento {
-  max-height: min(55vh, 32rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: var(--e-6);
-  border: 1px solid var(--linea);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio-grande);
-}
-
-.documento:focus-visible {
-  outline: 2px solid var(--celeste);
-  outline-offset: 3px;
-}
-
-.puntos {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-5);
-  margin: 0;
-}
-
-/* El destacado que trae el documento en su primera línea, cuando lo
-   trae. Mismo tratamiento que en la página de /terminos. */
-.destacado {
-  margin: 0 0 var(--e-5);
-  font-size: var(--t-chico);
-  font-style: italic;
-  color: var(--celeste);
-}
-
-/* Cada punto numerado. Era un `li` hasta que entre los puntos pudo
-   haber párrafos sueltos, que no entran en una lista ordenada. Se ve
-   igual. */
-.punto {
-  display: flex;
-  gap: var(--e-4);
-  align-items: flex-start;
-}
-
-.puntos p {
-  margin: 0;
-  font-size: var(--t-chico);
-  color: var(--texto);
-}
-
-.numero {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radio-pleno);
-  background-color: var(--celeste-tenue);
-  color: var(--celeste);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- Aceptación ---------- */
-
-.aceptacion {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-5);
-  align-items: flex-start;
-  margin-top: var(--e-6);
-}
-
-.check {
-  display: flex;
-  gap: var(--e-4);
-  align-items: flex-start;
-  cursor: pointer;
-  font-size: var(--t-chico);
-  color: var(--texto);
-  max-width: 60ch;
-}
-
-.check input {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  margin-top: 1px;
-  accent-color: var(--celeste);
-  cursor: pointer;
-}
-
-.continuar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--e-3);
-  padding: var(--e-4) var(--e-7);
-  background-color: var(--celeste);
-  color: var(--negro);
-  border-radius: var(--radio-pleno);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-menor);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  min-height: 52px;
-  transition:
-    background-color var(--vel-rapida) var(--curva),
-    color var(--vel-rapida) var(--curva),
-    opacity var(--vel-rapida) var(--curva);
-}
-
 @media (hover: hover) {
-  .continuar:hover:not(:disabled) {
-    background-color: var(--negro);
-    color: var(--blanco);
   }
-}
-
-.continuar:disabled {
-  cursor: not-allowed;
-  background-color: var(--gris);
-  border-color: var(--gris);
-}
-
-.aceptado {
-  margin-top: var(--e-5);
-  padding: var(--e-3) var(--e-5);
-  align-self: flex-start;
-  border: 1px solid var(--celeste);
-  border-radius: var(--radio-pleno);
-  background-color: var(--celeste-tenue);
-  font-weight: var(--peso-bold);
-  font-size: var(--t-etiqueta);
-  letter-spacing: var(--track-etiqueta);
-  text-transform: uppercase;
-  color: var(--celeste);
-}
 
 /* ---------- Formulario ---------- */
 
@@ -397,13 +248,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .aceptacion {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--e-6);
   }
-}
 
 /* Lo mismo que en `Campo`: con menos de 16 px, Safari del iPhone hace
    zoom solo al tocar el desplegable y deja la página ampliada. */

@@ -1,30 +1,35 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { esquemaInscripcion, erroresPorCampo } from "@/lib/schemas";
 import { linkWhatsApp, hayWhatsApp } from "@/lib/whatsapp";
 import Campo from "./Campo";
-import { IconoWhatsApp, IconoFlecha } from "@/components/ui/Iconos";
+import Link from "next/link";
+import { IconoWhatsApp } from "@/components/ui/Iconos";
 import estilos from "./FlujoInscripcion.module.css";
 
 /**
- * Flujo de inscripción en dos pasos.
+ * El formulario de inscripción, y al terminar el aviso de que falta
+ * enviar el comprobante de pago por WhatsApp, que es el paso que cierra
+ * la inscripción del lado de la escuela.
  *
- *   1. Leer los Términos y Condiciones del curso y aceptarlos.
- *   2. Completar los datos personales.
+ * **Era un flujo de dos pasos y dejó de serlo el 30/12/2026.** El primero
+ * mostraba los Términos del curso enteros, con su casilla de aceptación,
+ * y recién después aparecían los datos. El problema apareció al sumarle
+ * la aceptación a `/terminos/<curso>`: quien venía de ahí los aceptaba,
+ * llegaba acá y se encontraba el mismo documento y la misma casilla otra
+ * vez. Dos páginas para lo mismo, y la sospecha de que la primera no
+ * había servido.
  *
- * Y al terminar, el aviso de que falta enviar el comprobante de pago por
- * WhatsApp, que es el paso que cierra la inscripción del lado de la
- * escuela.
+ * Ahora el documento se lee y se acepta en un solo lugar,
+ * `/terminos/<curso>`, y esto es nada más el formulario. La aceptación
+ * queda igual de declarada: va en una línea arriba del botón de enviar,
+ * con el enlace al documento completo.
  *
- * El paso 2 no se muestra hasta aceptar. No es solo cosmético: la
- * aceptación se envía como dato y el servidor la exige, así que no hay
- * forma de saltear el paso desde el navegador.
+ * `aceptaTerminos` se manda en `true` desde el vamos porque el servidor
+ * lo exige, y a esta altura del recorrido la aceptación ya ocurrió.
  */
-export default function FlujoInscripcion({ variante, terminos, opcionesCursada }) {
-  const [acepta, setAcepta] = useState(false);
-  const [paso, setPaso] = useState(1);
-
+export default function FlujoInscripcion({ variante, opcionesCursada }) {
   const VACIO = {
     nombre: "",
     apellido: "",
@@ -34,7 +39,7 @@ export default function FlujoInscripcion({ variante, terminos, opcionesCursada }
     email: "",
     curso: variante.nombre,
     cursada: opcionesCursada.length === 1 ? opcionesCursada[0].valor : "",
-    aceptaTerminos: false,
+    aceptaTerminos: true,
     sitioWeb: "",
   };
 
@@ -44,14 +49,6 @@ export default function FlujoInscripcion({ variante, terminos, opcionesCursada }
   const [mensajeError, setMensajeError] = useState("");
 
   const formRef = useRef(null);
-  const pasoDosRef = useRef(null);
-
-  // Al pasar al formulario, se lleva el foco y la vista hasta ahí.
-  useEffect(() => {
-    if (paso !== 2) return;
-    pasoDosRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    pasoDosRef.current?.querySelector("input")?.focus({ preventScroll: true });
-  }, [paso]);
 
   const actualizar = (campo) => (evento) => {
     setValores((previo) => ({ ...previo, [campo]: evento.target.value }));
@@ -62,11 +59,6 @@ export default function FlujoInscripcion({ variante, terminos, opcionesCursada }
         return siguiente;
       });
     }
-  };
-
-  const continuar = () => {
-    setValores((previo) => ({ ...previo, aceptaTerminos: true }));
-    setPaso(2);
   };
 
   const enfocarPrimerError = (mapa) => {
@@ -157,95 +149,27 @@ export default function FlujoInscripcion({ variante, terminos, opcionesCursada }
 
   return (
     <div className={estilos.flujo}>
-      {/* ---------- Paso 1: Términos ---------- */}
-      <section className={estilos.paso} aria-labelledby="paso-terminos">
-        <p className={estilos.pasoNumero}>Paso 1 de 2</p>
-        <h2 className={estilos.pasoTitulo} id="paso-terminos">
-          Términos y Condiciones
+      {/*
+        ---------- Los datos ----------
+
+        Antes acá arriba había un paso 1 que volvía a mostrar los
+        Términos enteros con su propia casilla de aceptación. Se sacó el
+        30/12/2026: el documento ya se lee y se acepta en
+        /terminos/<curso>, que es de donde viene quien llega hasta acá.
+        Pedir lo mismo dos veces, con el mismo texto, hace dudar de si la
+        primera vez sirvió.
+
+        Quien entra derecho a esta dirección también tiene la aceptación
+        a la vista: va arriba del botón de enviar, con el enlace al
+        documento completo.
+      */}
+      <section className={estilos.paso} aria-labelledby="paso-datos">
+        <h2 className={estilos.pasoTitulo} id="paso-datos">
+          Tus datos
         </h2>
         <p className={estilos.pasoBajada}>
-          Leelos con atención. Son las condiciones de cursada del{" "}
-          {variante.nombre}.
+          Con esto quedás anotado en el {variante.nombre}.
         </p>
-
-        <div className={estilos.documento} tabIndex={0} role="region" aria-label="Términos y Condiciones">
-          {/*
-            El destacado del documento, si lo trae. Es la primera línea
-            del `.txt` y acá va adentro del recuadro, con los puntos: lo
-            que se acepta es el documento entero, y si una condición vive
-            en ese renglón tiene que leerse antes de tildar la casilla.
-          */}
-          {terminos.encabezado && (
-            <p className={estilos.destacado}>{terminos.encabezado}</p>
-          )}
-
-          {/*
-            Los mismos bloques que la página de /terminos, en el orden
-            del archivo y sin saltear ninguno. Entre los puntos numerados
-            puede haber párrafos sueltos, así que va en `div` y no en
-            `ol`: una lista ordenada no admite párrafos entre sus ítems.
-          */}
-          <div className={estilos.puntos}>
-            {terminos.bloques.map((bloque, indice) =>
-              bloque.tipo === "punto" ? (
-                <div
-                  className={estilos.punto}
-                  key={`p-${bloque.numero}-${indice}`}
-                >
-                  <span className={estilos.numero}>{bloque.numero}</span>
-                  <p>{bloque.texto}</p>
-                </div>
-              ) : (
-                <p key={`t-${indice}`}>{bloque.texto}</p>
-              )
-            )}
-          </div>
-        </div>
-
-        {paso === 1 && (
-          <div className={estilos.aceptacion}>
-            <label className={estilos.check}>
-              <input
-                type="checkbox"
-                checked={acepta}
-                onChange={(e) => setAcepta(e.target.checked)}
-              />
-              <span>
-                Leí y acepto todas las condiciones del {variante.nombre}.
-              </span>
-            </label>
-
-            <button
-              type="button"
-              className={estilos.continuar}
-              onClick={continuar}
-              disabled={!acepta}
-            >
-              Continuar
-              <IconoFlecha width={18} height={18} />
-            </button>
-          </div>
-        )}
-
-        {paso === 2 && (
-          <p className={estilos.aceptado}>Aceptaste los Términos y Condiciones</p>
-        )}
-      </section>
-
-      {/* ---------- Paso 2: datos ---------- */}
-      {paso === 2 && (
-        <section
-          ref={pasoDosRef}
-          className={estilos.paso}
-          aria-labelledby="paso-datos"
-        >
-          <p className={estilos.pasoNumero}>Paso 2 de 2</p>
-          <h2 className={estilos.pasoTitulo} id="paso-datos">
-            Tus datos
-          </h2>
-          <p className={estilos.pasoBajada}>
-            Con esto quedás anotado en el {variante.nombre}.
-          </p>
 
           <form ref={formRef} className={estilos.form} onSubmit={enviar} noValidate>
             <div className={estilos.fila}>
@@ -380,16 +304,31 @@ export default function FlujoInscripcion({ variante, terminos, opcionesCursada }
               </p>
             )}
 
-            <button type="submit" className={estilos.enviar} disabled={enviando}>
-              {enviando ? "Enviando…" : "Enviar inscripción"}
-            </button>
+          {/*
+            La aceptación, en una línea y sin casilla.
 
-            <p className={estilos.nota}>
-              Usamos tus datos únicamente para gestionar tu inscripción.
-            </p>
-          </form>
-        </section>
-      )}
+            La casilla vive en /terminos/<curso>, que es donde el
+            documento se lee entero. Acá alcanza con dejar constancia y
+            con el enlace, para quien entró derecho a esta dirección o
+            quiera volver a leerlo.
+          */}
+          <p className={estilos.nota}>
+            Al enviar confirmás que leíste y aceptás los{" "}
+            <Link href={`/terminos/${variante.terminos}`}>
+              Términos y Condiciones
+            </Link>{" "}
+            del {variante.nombre}.
+          </p>
+
+          <button type="submit" className={estilos.enviar} disabled={enviando}>
+            {enviando ? "Enviando…" : "Enviar inscripción"}
+          </button>
+
+          <p className={estilos.nota}>
+            Usamos tus datos únicamente para gestionar tu inscripción.
+          </p>
+        </form>
+      </section>
     </div>
   );
 }

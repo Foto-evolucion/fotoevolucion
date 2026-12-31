@@ -139,16 +139,36 @@ propio:
 Lo único que conviene es que el color y el texto digan lo mismo. Verde
 diciendo «Cupos completos» confunde.
 
-### Una cosa que hace el rojo y no se ve
+### El mismo archivo arma el desplegable de la inscripción
 
-Poner `estado: "sin-cupos"` además **saca ese turno del formulario de
-inscripción**: deja de aparecer en el desplegable donde el alumno elige
-día y horario.
+Lo que cargás acá se usa en dos lugares a la vez:
+
+- La tabla de días y horarios de la página del curso.
+- El desplegable **«Día y horario de cursada»** del formulario de
+  inscripción, donde el alumno elige a cuál se anota.
+
+Se escribe una vez y aparece en los dos. No hay otra lista que mantener.
+
+En el desplegable cada opción se arma sola con el día y las horas, así:
+`Martes de 09:00 a 12:00`. Si cambiás un horario acá, cambia ahí.
+
+**Y el rojo hace una cosa más que no se ve:** poner
+`estado: "sin-cupos"` saca ese turno del desplegable. Deja de aparecer
+como opción.
 
 Es a propósito, para que nadie se anote a una comisión llena. Pero
 significa que el rojo no es solo un color: si querés mostrar que está
 completo y aun así seguir recibiendo anotados, usá `"pocos-lugares"` con
 un mensaje que lo aclare.
+
+Lo mismo con `"oculto"`: desaparece de los dos lados.
+
+**Si un curso no tiene ningún turno cargado**, el formulario no se
+rompe: cambia el desplegable por un casillero donde el alumno escribe a
+mano el día y horario que acordó con la escuela.
+
+Es el caso del **Curso Profesional**, que no tiene turnos fijos y se
+arregla por consulta. Está así a propósito.
 
 ### Agregar o sacar un turno
 
@@ -158,17 +178,16 @@ la hora. **Que no se te pierda la coma del final.**
 Para sacarlo, borrá el renglón completo. O mejor: ponele
 `estado: "oculto"`, así lo tenés guardado para cuando vuelva a abrir.
 
-### Los horarios del Curso Profesional
+### Si alguna vez el Profesional tiene turnos fijos
 
-Hoy están vacíos, y por eso la página del Curso Profesional no muestra
-la tabla de horarios. Buscá:
+Hoy va vacío a propósito, porque se arregla por consulta:
 
 ```js
   profesional: [],
 ```
 
-Para cargarlos, poné los renglones entre los corchetes, igual que los
-del Inicial:
+Si algún día pasa a tener turnos, se cargan entre los corchetes igual
+que los del Inicial:
 
 ```js
   profesional: [
@@ -176,7 +195,9 @@ del Inicial:
   ],
 ```
 
-En cuanto haya al menos uno, la tabla aparece sola en la página.
+En cuanto haya al menos uno, la tabla aparece sola en la página del
+curso y el formulario pasa a mostrar el desplegable en vez del casillero
+de texto.
 
 ## El temario
 

@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import FlujoInscripcion from "@/components/forms/FlujoInscripcion";
 import Logo from "@/components/layout/Logo";
 import { variantes, variantePorSlug, opcionesDeCursada } from "@/content/inscripcion";
-import { leerTerminos } from "@/lib/terminos";
 import estilos from "./inscripcion.module.css";
 
 /**
@@ -39,9 +38,6 @@ export default async function PaginaInscripcion({ params }) {
   const variante = variantePorSlug(curso);
   if (!variante) notFound();
 
-  const terminos = leerTerminos(variante.terminos);
-  if (!terminos) notFound();
-
   return (
     <main className={`contenedor ${estilos.pagina}`}>
       <header className={estilos.encabezado}>
@@ -49,15 +45,17 @@ export default async function PaginaInscripcion({ params }) {
         <p className={estilos.eyebrow}>Inscripción</p>
         <h1 className={estilos.titulo}>{variante.nombre}</h1>
         {variante.nota && <p className={estilos.nota}>{variante.nota}</p>}
+        {/* Antes decía «Dos pasos: leés y aceptás las condiciones, y
+            después completás tus datos». Dejó de ser cierto el
+            30/12/2026, cuando los Términos pasaron a leerse y aceptarse
+            en su propia página y esto quedó siendo solo el formulario. */}
         <p className={estilos.bajada}>
-          Dos pasos: leés y aceptás las condiciones de cursada, y después
-          completás tus datos.
+          Completá tus datos y quedás anotado.
         </p>
       </header>
 
       <FlujoInscripcion
         variante={variante}
-        terminos={terminos}
         opcionesCursada={opcionesDeCursada(variante)}
       />
     </main>
