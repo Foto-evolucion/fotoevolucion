@@ -5,7 +5,7 @@ Leé con atención y completá solo cuando vayas a ¡Realizar el pago!
 2) La inscripción es anual. No se devolverá importe alguno en caso de no comenzar o abandonar por razones personales.
 
 3) Las cuotas se comenzarán a pagar ininterrumpidamente (desde el mes que inicie las clases hasta el mes de finalización inclusive) de la Siguiente manera: la Cuota 1 el primer día de clases, las siguientes del 1 al 12 de cada mes por adelantado. En caso de Promociones o Descuentos se aplicarán siempre y cuando sea en Efectivo, pago a Término y dentro de nuestros días y horarios de atención al público, de lunes a Jueves de 16:30 a 20:30 o en el horario del curso. Las promociones no se extenderán por ningún motivo ajeno a la escuela (paros, feriados, etc).
-
+git commit -m "
 4) Si asististe, aunque sea una sola clase (contando desde el día 1 de cada mes) se deberá abonar el mes completo.
 
 5) Pasado el día 12 (en cualquier modalidad de pago) se pierde cualquier promo o descuento, debiendo abonar el valor de la cuota real más el recargo por pago fuera de término (5% por cada semana sin abonar), se seguirá acumulando el recargo hasta cancelar la totalidad de la deuda.
