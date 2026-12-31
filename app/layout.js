@@ -13,7 +13,7 @@ import { robotsSegunEntorno } from "@/lib/indexacion";
 /**
  * Las páginas se rehacen, como mucho, una vez por día.
  *
- * Están todas prerenderizadas, que es lo que queremos: se sirven armadas
+ * Están todas prerenderizadas, que es lo buscado: se sirven armadas
  * desde el CDN. El problema es que `aniosTrayectoria()` se resuelve al
  * compilar, así que el "35 años" que aparece en la portada, en el pie, en
  * /instituto y en /director queda escrito en el HTML. Sin esto, el 1 de

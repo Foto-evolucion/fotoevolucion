@@ -136,7 +136,7 @@
   white-space: nowrap;
   /* El diseño deja el interlineado del menú en `normal`, que no es un
      número fijo: lo decide la tipografía. Acá va igual, sin número
-     fijo, porque las métricas de nuestra Archivo ya están igualadas a
+     fijo, porque las métricas de la Archivo de acá ya están igualadas a
      las de la de Google en app/fuentes.js. */
   line-height: normal;
   color: rgb(255 255 255 / 0.7);

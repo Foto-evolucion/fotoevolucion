@@ -55,25 +55,50 @@ export default async function PaginaTerminos({ params }) {
         en el título de la pestaña, que no se ve en la página y sirve
         para no tener tres pestañas iguales.
       */}
+      {/*
+        Sin bajada escrita acá. Decía «Al inscribirte se te va a pedir
+        que las aceptes» y se sacó el 30/12/2026: era texto escrito a
+        mano en el componente, que no estaba en ningún `.txt`, así que la
+        escuela no tenía forma de cambiarlo ni de saber de dónde salía.
+
+        Lo que va debajo del título sale ahora del archivo: su primera
+        línea, si tiene una que no sea un punto numerado.
+      */}
       <TituloSeccion
         eyebrow="Legales"
         titulo="Términos y Condiciones"
-        bajada="Al inscribirte se te va a pedir que las aceptes."
         nivel="h1"
         tamano="grande"
         className={estilos.encabezado}
       />
 
+      {doc.encabezado && <p className={estilos.aviso}>{doc.encabezado}</p>}
+
       {doc.nota && <p className={estilos.nota}>{doc.nota}</p>}
 
-      <ol className={estilos.puntos}>
-        {doc.puntos.map((punto, indice) => (
-          <li key={`${punto.numero}-${indice}`}>
-            <span className={estilos.numero}>{punto.numero}</span>
-            <p className={estilos.texto}>{punto.texto}</p>
-          </li>
-        ))}
-      </ol>
+      {/*
+        Los bloques en el orden del archivo, sin saltear ninguno.
+
+        Va en `<div>` y no en `<ol>` porque entre los puntos puede haber
+        párrafos sueltos, y una lista ordenada con párrafos adentro no es
+        HTML válido. La numeración que se ve es la del archivo, no la que
+        cuenta el navegador: si el documento salta del 6 al 8, la página
+        muestra 6 y 8.
+      */}
+      <div className={estilos.puntos}>
+        {doc.bloques.map((bloque, indice) =>
+          bloque.tipo === "punto" ? (
+            <div className={estilos.punto} key={`p-${bloque.numero}-${indice}`}>
+              <span className={estilos.numero}>{bloque.numero}</span>
+              <p className={estilos.texto}>{bloque.texto}</p>
+            </div>
+          ) : (
+            <p className={estilos.texto} key={`t-${indice}`}>
+              {bloque.texto}
+            </p>
+          )
+        )}
+      </div>
     </main>
   );
 }

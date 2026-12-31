@@ -60,7 +60,10 @@
   margin: 0;
 }
 
-.puntos li {
+/* Cada punto numerado. Era un `li` hasta que entre los puntos pudo
+   haber párrafos sueltos, que no entran en una lista ordenada. Se ve
+   igual. */
+.punto {
   display: flex;
   gap: var(--e-4);
   align-items: flex-start;

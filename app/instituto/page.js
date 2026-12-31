@@ -16,7 +16,7 @@ export const metadata = {
 
 /**
  * Los cuatro beneficios, con el nombre que les da el diseño y la foto
- * que ya teníamos para cada uno. El diseño los muestra numerados y sin
+ * que ya estaban cargados para cada uno. El diseño los muestra numerados y sin
  * texto: el título es todo lo que dicen.
  */
 const BENEFICIOS = [

@@ -40,7 +40,7 @@ export async function generateMetadata({ params }) {
     ? hastaElPrimerPunto
     : `${hastaElPrimerPunto}.`;
   /* La ubicación va al final y es lo primero que se pierde si la
-     descripción se pasa de largo, que es justo lo que no queremos: es la
+     descripción se pasa de largo, que es justo lo que no conviene: es la
      parte que compite en las búsquedas por zona. Así que cuando no
      entra, se acorta ella en vez de quedar cortada por Google. */
   const armar = (ubicacion) =>

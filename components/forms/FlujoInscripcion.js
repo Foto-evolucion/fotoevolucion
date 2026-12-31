@@ -169,14 +169,27 @@ export default function FlujoInscripcion({ variante, terminos, opcionesCursada }
         </p>
 
         <div className={estilos.documento} tabIndex={0} role="region" aria-label="Términos y Condiciones">
-          <ol className={estilos.puntos}>
-            {terminos.puntos.map((punto, indice) => (
-              <li key={`${punto.numero}-${indice}`}>
-                <span className={estilos.numero}>{punto.numero}</span>
-                <p>{punto.texto}</p>
-              </li>
-            ))}
-          </ol>
+          {/*
+            Los mismos bloques que la página de /terminos, en el orden
+            del archivo y sin saltear ninguno. Entre los puntos numerados
+            puede haber párrafos sueltos, así que va en `div` y no en
+            `ol`: una lista ordenada no admite párrafos entre sus ítems.
+          */}
+          <div className={estilos.puntos}>
+            {terminos.bloques.map((bloque, indice) =>
+              bloque.tipo === "punto" ? (
+                <div
+                  className={estilos.punto}
+                  key={`p-${bloque.numero}-${indice}`}
+                >
+                  <span className={estilos.numero}>{bloque.numero}</span>
+                  <p>{bloque.texto}</p>
+                </div>
+              ) : (
+                <p key={`t-${indice}`}>{bloque.texto}</p>
+              )
+            )}
+          </div>
         </div>
 
         {paso === 1 && (

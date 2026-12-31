@@ -6,6 +6,14 @@
   margin-bottom: var(--e-7);
 }
 
+/* El aviso que trae el propio documento en su primera línea. */
+.aviso {
+  font-size: var(--t-chico);
+  color: var(--texto);
+  max-width: var(--ancho-texto);
+  margin-bottom: var(--e-6);
+}
+
 .nota {
   font-size: var(--t-chico);
   font-style: italic;
@@ -21,7 +29,10 @@
   max-width: var(--ancho-texto);
 }
 
-.puntos li {
+/* Cada punto numerado. Antes era un `li`: ahora es un `div`, porque
+   entre los puntos puede haber párrafos sueltos y no caben en una
+   lista ordenada. Se ve igual. */
+.punto {
   display: flex;
   gap: var(--e-4);
   align-items: flex-start;

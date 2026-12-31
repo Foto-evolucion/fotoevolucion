@@ -15,7 +15,7 @@
  * posterior y es el que la escuela reparte, así que es el que vale. Lo
  * anterior queda en el historial de git, en el commit 69663bc.
  *
- * Los bloques también son del folleto y ya no nuestros: el Inicial
+ * Los bloques también son del folleto y ya no propios: el Inicial
  * viene partido en "Bases fotográficas" y "Técnicas avanzadas", que son
  * sus dos niveles reales. **Eso cierra el pendiente de que Omar validara
  * la agrupación**: la agrupación ahora es suya.

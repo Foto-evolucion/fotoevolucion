@@ -3,7 +3,7 @@
  *
  * Todo esto sale de su CV, por la diseñadora, y está en la maqueta de
  * diciembre de 2026. Son datos del cliente: no se corrigen ni se
- * reordenan por nuestra cuenta.
+ * reordenan por cuenta propia.
  *
  * Vive aparte de `content/personas.js` por tamaño: son más de mil
  * palabras entre premios y currículum, y ahí dentro tapaban al resto

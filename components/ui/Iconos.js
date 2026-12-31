@@ -129,7 +129,7 @@ export function IconoCertificado(props) {
 /**
  * El teléfono con el que el diseño rotula el WhatsApp en el pie y en
  * /contacto. No es el logo de WhatsApp: ese se reserva para el botón
- * flotante, que es nuestro y se decidió dejar como está.
+ * flotante, que es propio del sitio y se decidió dejar como está.
  */
 export function IconoTelefono(props) {
   return (

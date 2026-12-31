@@ -3,7 +3,7 @@ import estilos from "./IconoBeneficio.module.css";
 /**
  * El ícono de un beneficio, tal como lo dibujó la diseñadora.
  *
- * Son los PNG del diseño, no dibujos nuestros. Van como máscara y no
+ * Son los PNG del diseño, no dibujos propios. Van como máscara y no
  * como imagen: la silueta la pone el archivo y el color lo pone el CSS
  * con `currentColor`, así el mismo ícono sale oscuro sobre la ficha
  * gris de la rueda y celeste dentro del panel, sin tener dos archivos.

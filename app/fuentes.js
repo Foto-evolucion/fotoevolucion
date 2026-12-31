@@ -14,7 +14,7 @@ import localFont from "next/font/local";
  * Los tres `override` de abajo no son un ajuste estético: corrigen una
  * diferencia real contra el diseño. La Archivo que la maqueta pide a
  * Google Fonts declara, sobre un cuerpo de 15,43 px, una línea de 22 px
- * con la base a 17; nuestros archivos declaran una línea de 17 con la
+ * con la base a 17; los archivos de acá declaran una línea de 17 con la
  * base a 14. Misma tipografía, mismo dibujo, otras métricas —el
  * subconjunto quedó con las medidas tipográficas en vez de las de
  * ventana—.

@@ -215,7 +215,7 @@ export default function AprenderHaciendo({
           /* El escenario se angosta con el abanico: si no, en una
              tablet las flechas se quedaban contra los bordes de la
              pantalla, a trescientos píxeles de la foto más cercana.
-             Medirlo angostado es lo que queremos: la cuenta de arriba
+             Medirlo angostado es lo que hace falta: la cuenta de arriba
              ya no lo deja crecer más que esto. */
           maxWidth: angosto ? `${ANGOSTO_TOPE}px` : undefined,
         }}

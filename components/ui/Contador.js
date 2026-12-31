@@ -67,7 +67,7 @@ export default function Contador({ hasta, desde = 0, paso = 1, prefijo = "" }) {
        valores mide varios miles de píxeles de alto, así que nunca llega
        a tener el 40% dentro de la pantalla y la animación no arrancaba
        jamás. La ventana, en cambio, mide un renglón: que esté a la
-       vista es exactamente lo que queremos saber. */
+       vista es exactamente el dato que hace falta. */
     observador.observe(ventana);
     return () => observador.disconnect();
   }, [valores.length]);

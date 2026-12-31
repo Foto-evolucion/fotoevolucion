@@ -85,7 +85,7 @@ export function useVisor(claves) {
       }
     };
 
-    /* El <dialog> cierra solo con Escape; sincronizamos nuestro estado. */
+    /* El <dialog> cierra solo con Escape; acá se sincroniza el estado. */
     const alCerrar = () => setActiva(null);
 
     dialogo.addEventListener("keydown", alTeclear);
